@@ -280,6 +280,16 @@ export const themeRecord = records.acquire("theme", []);
 export type RegistryValue = Expect<
   Equal<ReturnType<typeof themeRecord.get>, Theme>
 >;
+export type RegistryFallback = Expect<
+  Equal<typeof themeRecord.fallback, Theme>
+>;
+// A key without a fallback falls back to undefined, and its type says so.
+export type MissingFallback = Expect<
+  Equal<
+    ReturnType<typeof store.value<"secure.token">>["fallback"],
+    string | undefined
+  >
+>;
 // @ts-expect-error registry lookups are limited to declared schema paths
 records.acquire("missing", []);
 // @ts-expect-error the lookup parameter is a key, not an arbitrary return type

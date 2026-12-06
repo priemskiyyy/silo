@@ -46,6 +46,7 @@ snapshot can never be delivered stale.
 | Member       | Does                                                                                      | Creates a read |
 | ------------ | ----------------------------------------------------------------------------------------- | -------------- |
 | `get()`      | Returns the current snapshot, synchronously, on every adapter.                            | no             |
+| `fallback`   | What `get()` reads while nothing is stored: the declared fallback, or `undefined`.        | no             |
 | `subscribe`  | Registers a listener for the next change. Returns the unsubscribe.                        | no             |
 | `set(value)` | Encodes, queues persistence, then commits the snapshot and status. Encoding errors throw. | no             |
 | `remove()`   | Resets the snapshot to the fallback and queues the deletion.                              | no             |

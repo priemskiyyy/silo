@@ -22,6 +22,13 @@ import type { ValueStatus } from "src/types/ValueStatus";
  * ```
  */
 export type SiloValue<TValue> = ObservableValue<TValue> & {
+  /**
+   * What `get` reads while nothing is stored: the declared fallback, or
+   * `undefined` for a key without one. A server render on an empty store
+   * shows it, so a hydrating client can render the same.
+   * @example `const initial = theme.fallback;`
+   */
+  fallback: TValue;
   set: (value: TValue) => void;
   remove: () => void;
   status: ObservableValue<ValueStatus>;

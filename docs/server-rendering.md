@@ -6,7 +6,8 @@ description: "Render persisted values without React hydration mismatches, create
 
 The server usually cannot read a browser's localStorage or IndexedDB. Its initial
 value may differ from the browser's saved value. For React, render a consistent
-placeholder while `useValueStatus` reports `hydrating`.
+placeholder while `useValueStatus` reports `hydrating`, or the value's
+[fallback](#rendering-the-fallback-while-hydrating).
 
 Create one store per server request and one for the browser application. Do not
 share a mutable Silo instance between requests.
@@ -119,6 +120,33 @@ or arrange matching initial data on both sides.
 These status snapshots are specific to the React binding. Vue, Solid, and
 Svelte use their own SSR behavior; see their framework pages and coordinate
 server/client values in the application's framework integration.
+
+## Rendering the fallback while hydrating
+
+A server store with nothing in it renders every value's fallback. When the
+fallback is a sensible first frame, render it instead of a placeholder:
+`handle.fallback` is what the server rendered, with the value's own type.
+
+```tsx
+import { useValue, useValueStatus } from "@priemskiyyy/silo-react";
+import type { createSilo } from "./store";
+
+export const ThemeLabel = ({
+  silo,
+}: {
+  silo: ReturnType<typeof createSilo>;
+}) => {
+  const handle = silo.value("theme");
+  const [theme] = useValue(handle);
+  const status = useValueStatus(handle);
+
+  return <span>{status.state === "hydrating" ? handle.fallback : theme}</span>;
+};
+```
+
+This holds while the server store is empty. A server that seeds values, for
+example from a request cookie, renders those instead, and the client needs the
+same data to match it.
 
 ## Browser adapter behavior on the server
 

@@ -357,3 +357,31 @@ test("scoped codecs use the current clock and never share a different store's cl
   silo.dispose();
   other.dispose();
 });
+
+test("a handle carries its fallback, whatever is stored, at every scope", () => {
+  const mock = createMockAdapter();
+  mock.store.set("silo:settings", { scheme: "dark" });
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [mock.adapter],
+        schema: {
+          settings: value({ fallback: { scheme: "light" } }),
+          token: value<string>(),
+        },
+      },
+    },
+  });
+  const settings = silo.value("settings");
+
+  expect(settings.get()).toEqual({ scheme: "dark" });
+  expect(settings.fallback).toEqual({ scheme: "light" });
+  settings.remove();
+  // The very reference get() falls back to, so rendering either is the same.
+  expect(settings.get()).toBe(settings.fallback);
+  expect(silo.scope("users:7").value("settings").fallback).toBe(
+    settings.fallback,
+  );
+  expect(silo.value("token").fallback).toBeUndefined();
+  silo.dispose();
+});

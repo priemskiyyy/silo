@@ -78,6 +78,7 @@ export class ValueRecord {
     });
     this.handle = {
       ...this.#state.select((snapshot) => snapshot.value),
+      fallback: resources.codec.fallback,
       status: this.#state.select((snapshot) => snapshot.status),
       set: this.set,
       remove: this.remove,
