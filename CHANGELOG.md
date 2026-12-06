@@ -20,6 +20,10 @@
 - Core: optional per-storage `keys: { encode, decode }` preserves existing physical keys. Migrations translate keys in both directions, and scope release uses logical scope membership.
 - React, Vue, Solid, Svelte: `useValue` and `useValueStatus` accept explicit value handles without a provider or registration. Reactive inputs retarget subscriptions; missing handles are rejected.
 
+## @priemskiyyy/silo 0.1.1 - 2026-12-06
+
+- A value handle carries its `fallback`, typed like `get()`, so a prerendered or server-rendered page can render it while the browser hydrates.
+
 ## @priemskiyyy/silo 0.1.0 - 2026-09-17
 
 - First release. `Silo` takes named `storages`, each a schema of `value` entries and an ordered candidate list of adapters. The first candidate whose `available()` passes at construction is kept for the store's life, the last is taken regardless, and the rest are disposed, so a list ending in `memory()` always constructs. Keys of the default storage are addressed bare, keys of every other storage as `storage.key`, and the same key may live in several storages.
