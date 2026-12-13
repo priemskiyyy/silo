@@ -1,0 +1,935 @@
+library:
+  name: silo-workspace
+  version: 0.1.1
+  repository: https://github.com/priemskiyyy/silo
+  description: "Typed reactive persistence: values declared once with a schema and a fallback, read synchronously from a cache, written through coalesced writes to any storage adapter, with migrations, scopes, cross-tab updates and framework bindings."
+  primary_framework: framework-agnostic
+domains:
+  - name: "Declaring values and storages"
+    slug: declaring
+    description: "Stored values with schemas, codecs, fallbacks and expiry, and the storages and candidate adapters that hold them."
+  - name: "Reading and writing values"
+    slug: values
+    description: "Value handles, subscriptions, hydration, flush, failures, scopes and the store's lifecycle."
+  - name: "Values in components"
+    slug: framework-bindings
+    description: "The React, Vue, Solid and Svelte bindings over one store."
+  - name: "Evolving stored data"
+    slug: data-evolution
+    description: "Migrations between schema versions and adoption over existing persistence code."
+  - name: "Storage adapters"
+    slug: adapters
+    description: "Adapters for a backend, existing or new, and the bridge that adds live updates."
+  - name: "Testing"
+    slug: testing
+    description: "Tests for code that reads and writes values, with the mock and memory adapters."
+  - name: "Inspecting the store"
+    slug: tooling
+    description: "Seeing storages, records and events during development."
+skills:
+  - name: declare-values
+    slug: declare-values
+    domain: declaring
+    description: "Use when declaring what a Silo store holds (@priemskiyyy/silo): value({ schema, codec, fallback, expires }) schema entries, validating stored data with Zod, Valibot or ArkType, codecs for a Date, Set or Map, fallbacks versus stored defaults, null versus absent, expiring tokens and dismissed banners, schema constants checked with satisfies SiloSchema, and deriving types with KeyOf, InferSchema and InferValue. Not for choosing adapters or namespaces (configure-storages), reading and writing handles (silo-store) or changing data that is already stored (write-migrations)."
+    packages:
+      - "@priemskiyyy/silo"
+    tasks:
+      - "Declare typed values with a schema, codec or fallback"
+      - "Choose what a key reads when nothing is stored"
+      - "Expire a value"
+      - "Derive types from the store"
+    covers: []
+    failure_modes:
+      - mistake: "Seeding defaults with `set()` at startup"
+        mechanism: "On an asynchronous storage, `get()` reads the fallback (here `undefined`) until hydration lands, and a `set()` or `remove()` issued before the read completes supersedes it: the stored preference is overwritten by the default and the read result is discarded. Declare the fallback instead."
+        source: "docs/hydration-and-flush.md#hydrated, docs/defaults-and-removal.md"
+        priority: CRITICAL
+        status: active
+      - mistake: "Type-only declarations for data others write"
+        mechanism: "`value<User>()` hands back whatever is stored, typed as `User`: data from an older release or another client crashes later, far from the cause. With a schema it reads `undefined` and reports a `hydrate` error with the issues."
+        source: "docs/schema-and-codecs.md#validating-with-a-standard-schema"
+        priority: HIGH
+        status: active
+      - mistake: "A `Date`, `Map` or `Set` on a text adapter without a codec"
+        mechanism: "the `isoDate` codec above, a number timestamp (`value({ schema: z.number() })`), or `localStorage({ format: superjson })`. Under JSON the date is written as a string, so every reload fails `z.date()`, reads `undefined` and reports a `hydrate` error."
+        source: "docs/schema-and-codecs.md#what-survives-a-round-trip"
+        priority: HIGH
+        status: active
+      - mistake: "A transform whose output fails the schema"
+        mechanism: "The first write stores the number `5`; the next hydration validates `5` against `z.string()`, fails, and the key falls back with a `hydrate` error. Use `z.coerce.number()`, which accepts both, or a codec when writing and reading need different conversions."
+        source: "docs/schema-and-codecs.md#validating-with-a-standard-schema"
+        priority: HIGH
+        status: active
+      - mistake: "Asynchronous validators"
+        mechanism: "An async refinement or a library that validates asynchronously makes `decode` throw `Silo cannot decode with an asynchronous schema`, so every read reports a `hydrate` error. Validators must be synchronous."
+        source: "src/utils/value.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Removing `expires` from a key that has data"
+        mechanism: "Adding `expires` is safe: bare values written before it read normally and never expire. Removing it is breaking, because the stored `{ value, expires: { at } }` envelope then reaches `decode` whole and fails the schema."
+        source: "docs/ttl.md#adding-expiry-is-not-a-breaking-change"
+        priority: MEDIUM
+        status: active
+      - mistake: "A `null` fallback on a nullable key"
+        mechanism: "`value<string | null>({ fallback: null })` reads `null` both after `set(null)` and after `remove()`, though the backend holds a key in one case and nothing in the other. Leave the fallback out when the difference matters."
+        source: "docs/defaults-and-removal.md#null-is-an-ordinary-value"
+        priority: MEDIUM
+        status: active
+  - name: configure-storages
+    slug: configure-storages
+    domain: declaring
+    description: "Use when deciding where Silo values live (@priemskiyyy/silo): the storages option with a default storage and named ones addressed as storage.key, candidate adapter lists such as [localStorage(), memory()], available() probes gated by consent, choosing between localStorage, sessionStorage, IndexedDB, cookies, the URL, MMKV, AsyncStorage, secure stores, Redis or HTTP, synchronous versus asynchronous storages and the first frame, text formats such as superjson, namespaces and colliding keys, which adapters hear other tabs and devices, and silo.native. Not for the value declarations themselves (declare-values) or existing keys written before Silo (migrate-to-silo)."
+    packages:
+      - "@priemskiyyy/silo"
+    tasks:
+      - "Choose an adapter and a candidate list for each storage"
+      - "Keep storages that share a backend apart"
+      - "Know which adapters observe other tabs and devices"
+      - "Reach the backend through silo.native"
+    covers: []
+    failure_modes:
+      - mistake: "A lone browser adapter"
+        mechanism: '`adapters: [localStorage()]` in a store that is also constructed during server rendering, in tests without a DOM, or for users who block site data. The probe fails, no candidate is left and `new Silo()` throws `No adapter could initialize storage "default".` Correct: `[localStorage(), memory()]` when session-only data is acceptable, or a server adapter on the server.'
+        source: "src/utils/internal/adapter/AcquiredStorages.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Calling the DOM global after importing the adapter"
+        mechanism: "The import shadows `window.localStorage` in that module, so `localStorage.getItem` calls a property of the adapter factory and fails. The same applies to `sessionStorage`."
+        source: "docs/adapters.md#localstorage-and-sessionstorage-shadow-the-dom-globals"
+        priority: HIGH
+        status: active
+      - mistake: "Writing around the store"
+        mechanism: "`globalThis.localStorage.setItem(\"silo:theme\", \"\\\"dark\\\"\")` or `silo.native.default.set(...)` in the same tab to \"sync\" a value. The `storage` event never fires in the tab that wrote, so the store's snapshot stays old, no subscriber runs, the codec and schema are skipped and `flush()` knows nothing about it."
+        source: "docs/native-access.md#what-a-native-write-bypasses"
+        priority: HIGH
+        status: active
+      - mistake: "Two storages with the same namespace on one medium"
+        mechanism: "`default` and `account` both over `localStorage()` with the store's namespace both store `id` at `silo:id`, so writing one overwrites the other with no error. Give each its own `namespace`."
+        source: "docs/storages.md#isolate-storages-that-share-a-backend"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting `memory()` to catch an IndexedDB open failure"
+        mechanism: "`[indexedDb(), memory()]` selects IndexedDB whenever the API exists. If the database then fails to open, every read reports a `hydrate` error and memory is never tried."
+        source: "docs/adapters.md#candidate-lists-and-available"
+        priority: HIGH
+        status: active
+      - mistake: "An asynchronous candidate in a first-frame storage"
+        mechanism: "`adapters: [localStorageAdapter(), indexedDb(), memory()]` turns the default storage asynchronous even when `localStorage` wins, so the theme renders its fallback first and migrations run asynchronously. Keep first-frame storages synchronous throughout the list."
+        source: "docs/sync-vs-async.md#the-list-decides-the-mode"
+        priority: MEDIUM
+        status: active
+      - mistake: "Changing `format` or `namespace` over existing data"
+        mechanism: "Old text no longer parses under a new format, and a new namespace composes different physical keys, so existing users read fallbacks (with `hydrate` errors in the format case). Move the data in a migration, or keep the old setting."
+        source: "docs/adapters.md#text-formats, docs/storages.md"
+        priority: MEDIUM
+        status: active
+  - name: silo-store
+    slug: silo-store
+    domain: values
+    description: "Use when reading, writing or observing Silo values (@priemskiyyy/silo) outside a framework hook, or deciding who creates and disposes the store: silo.value(key) handles with get, subscribe, set, remove, fallback and status, waiting with hydrated(), flush() and reload(), silo.status and ready() during migrations, write and hydrate errors, stored values that must not be mutated, synchronous versus asynchronous first reads, one store per application or per server request, and dispose(). Not for per-user scopes and sign-out (scope-values) or component hooks (react-values, vue-values, solid-values, svelte-values)."
+    packages:
+      - "@priemskiyyy/silo"
+    tasks:
+      - "Read and write values outside components"
+      - "Observe values and status with subscriptions"
+      - "Wait for hydration and durability"
+      - "Handle read and write failures"
+      - "Own and dispose the store"
+    covers: []
+    failure_modes:
+      - mistake: "One store shared by server requests"
+        mechanism: "A module-level store used while rendering on a server holds every request's writes in one set of records, so one user's values can render for another. Browser adapters are unavailable there, so such a store runs on `memory()`, or throws from the constructor when its list has no other candidate."
+        source: "docs/server-rendering.md"
+        priority: CRITICAL
+        status: active
+      - mistake: "Read-modify-write before hydration on an asynchronous storage"
+        mechanism: "`await entries.hydrated()` and check `status` first, as in the pattern above. Right after `silo.value(key)` on IndexedDB, AsyncStorage or any async adapter, `get()` is the fallback `[]`, and the write supersedes the pending read: every stored entry is replaced by one."
+        source: "docs/hydration-and-flush.md#hydrated"
+        priority: CRITICAL
+        status: active
+      - mistake: "Copying `get()` into a variable or polling it"
+        mechanism: "A copy is stale the moment hydration lands, another tab writes or the value expires; polling misses changes between ticks and never stops. Hold the handle and call `get()` when needed, or subscribe."
+        source: "docs/reactive-values.md"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting `subscribe` to replay or pass the value"
+        mechanism: "`subscribe(listener)` does not call the listener on subscription, and the listener receives no argument. `theme.subscribe((next) => apply(next))` does not compile; code that only initializes inside the listener stays empty until the first change."
+        source: "src/types/ObservableValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Mutating a stored value"
+        mechanism: '`entries.set([...entries.get(), "new entry"])`. The mutation changes the shared snapshot for every reader, notifies nobody, and setting the same reference again is deduplicated, so subscribers and framework hooks never re-render.'
+        source: "docs/reactive-values.md#stored-values-are-immutable"
+        priority: HIGH
+        status: active
+      - mistake: "Catching errors around `set()`"
+        mechanism: "`try { draft.set(text) } catch { showError() }`. An adapter that refuses the write (quota, blocked storage, a 5xx) never throws from `set()`; only the codec's `encode` does."
+        source: "docs/errors-and-recovery.md"
+        priority: HIGH
+        status: active
+      - mistake: "Treating `hydrated()` as success"
+        mechanism: '`await value.hydrated()` resolves after a failed read too: the adapter threw or the stored data failed the schema, and the value reads its fallback. Check `value.status.get()` before treating the fallback as "nothing stored".'
+        source: "docs/hydration-and-flush.md#hydrated"
+        priority: HIGH
+        status: active
+      - mistake: "Constructing the store more than once"
+        mechanism: "A `new Silo(...)` inside a function called from several modules, or inside a component, creates stores whose records and write queues do not know about each other over the same keys, and none of them is disposed. Export one instance; pass a factory only where a store per request or per test is the point."
+        source: "docs/silo.md#one-store-per-application"
+        priority: HIGH
+        status: active
+      - mistake: "Disposing without flushing"
+        mechanism: "`dispose()` cannot wait. Writes queued behind the one in flight are discarded, and whether the in-flight write lands depends on the adapter, so on an asynchronous storage the last edit can be lost."
+        source: "docs/hydration-and-flush.md#before-disposing"
+        priority: MEDIUM
+        status: active
+  - name: scope-values
+    slug: scope-values
+    domain: values
+    description: "Use when keeping separate Silo values (@priemskiyyy/silo) per user, workspace, account or document: silo.scope(segment) and nested scopes, encoding IDs from URLs or other untrusted input, global versus workspace versus user preferences, deleting a user's data on sign-out with clear(), freeing cached records with release() when leaving a workspace or closing a document, the scope prop on a framework provider, and the empty-namespace collision. Not for the value handle API itself (silo-store) or for renaming keys across every user (write-migrations)."
+    packages:
+      - "@priemskiyyy/silo"
+    tasks:
+      - "Keep values per user, workspace or document"
+      - "Clear a user's data on sign-out"
+      - "Release cached records"
+    covers: []
+    failure_modes:
+      - mistake: "Untrusted IDs as raw segments"
+        mechanism: "`:` is the segment separator, so an ID like `7:users:9` reads and writes another scope's values."
+        source: "docs/scopes.md#a-segment-may-contain-the-separator"
+        priority: CRITICAL
+        status: active
+      - mistake: "Writing scoped values before the ID exists"
+        mechanism: "`<SiloProvider silo={silo} scope={user === undefined ? undefined : \\`users:${user.id}\\`}>`with editable components rendered before sign-in finishes. An`undefined` scope selects the root, so those components read and write the shared root values, and the signed-in user's values later appear empty."
+        source: "docs/scopes.md#in-react"
+        priority: HIGH
+        status: active
+      - mistake: "Sign-out that only releases"
+        mechanism: "`release()` frees memory and leaves every stored value on the device: the signed-out user's drafts and tokens stay readable to the next person using it. Call `clear()` for the data, then `release()` for the records."
+        source: "docs/scopes.md#clear"
+        priority: HIGH
+        status: active
+      - mistake: "Releasing while components still use the handles"
+        mechanism: "A released record's handles go inactive: they keep showing the last snapshot, ignore `set()` without an error and stop notifying, so edits made in a still-mounted editor are silently lost. Release after the scope's consumers have unmounted, for example in the navigation handler after the route changed."
+        source: "docs/scopes.md#release"
+        priority: HIGH
+        status: active
+      - mistake: "Never releasing per-document scopes"
+        mechanism: "Opening hundreds of documents in one session keeps a record, a snapshot and a write queue for every key reached in each one. Release a document's scope when its editor closes and a workspace's scope when the user switches away."
+        source: "docs/scopes.md#cached-handles"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting a scoped value to inherit from its parent"
+        mechanism: '`silo.scope("users:42").value("theme").get()` reads the schema fallback when the user stored nothing, not the global `theme`. Compute the precedence from separate handles.'
+        source: "docs/scopes.md#global-workspace-and-user-values-together"
+        priority: MEDIUM
+        status: active
+      - mistake: "An empty namespace with scopes"
+        mechanism: 'With `namespace: ""`, `scope("a").value("b")` and another store''s root key `b` under namespace `"a"` both land on `a:b`, and nothing detects it. Keep the default namespace, or a distinct one, on any storage that uses scopes.'
+        source: "docs/scopes.md#do-not-mix-an-empty-namespace-with-scopes"
+        priority: MEDIUM
+        status: active
+  - name: write-migrations
+    slug: write-migrations
+    domain: data-evolution
+    description: "Use when stored Silo data (@priemskiyyy/silo) has to change between releases: the migrations option keyed by version, renaming a key, reshaping a stored value, deleting keys the schema no longer declares, moving a key into another storage with copy, move and rename, rewriting every user's or workspace's keys with keys(), synchronous versus asynchronous steps, checkpoints and reruns, silo.status during migrations, failed migrations, and testing a step against planted data. Not for declaring new keys (declare-values) or adopting keys written before Silo existed (migrate-to-silo)."
+    packages:
+      - "@priemskiyyy/silo"
+    tasks:
+      - "Rename or reshape stored data"
+      - "Move a key to another storage"
+      - "Recover from a failed migration"
+    covers: []
+    failure_modes:
+      - mistake: "A step that is not safe to rerun"
+        mechanism: "The checkpoint is saved after each step, not with it. A step that throws after changing data, a tab closed mid-step or a failed checkpoint write makes the step run again on the next start, and two tabs opening cold at once can both run it: nothing locks across tabs."
+        source: "docs/migrations.md#the-concurrency-ceiling-named"
+        priority: CRITICAL
+        status: active
+      - mistake: "An inline `async` step on synchronous storages"
+        mechanism: "with only `localStorage()` and `memory()` candidates. TypeScript accepts a function returning a promise where `void` is expected, so this compiles; at runtime the store reports `Silo cannot await migration 2 on the synchronous local-storage adapter: a step that returns a promise needs an asynchronous adapter.` on `silo.status`, values read their fallbacks and writes are refused."
+        source: "src/utils/internal/migrations/Migrations.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Deleting old steps"
+        mechanism: "Removing step `2` once step `3` ships means a user still on version `1` runs only step `3` and keeps version-1 data that now fails the schema. Keep every step users can still need; delete one only when upgrades from before it are no longer supported."
+        source: "docs/migrations.md"
+        priority: HIGH
+        status: active
+      - mistake: "Treating raw values as decoded"
+        mechanism: '`const theme = store.get("theme") as "light" | "dark"`, or `new Date(store.get("seenAt"))` assuming the codec ran, or reading `store.get("token")` as a string on a key with `expires`. No codec, schema or expiry handling runs inside a migration.'
+        source: "docs/migrations.md#keys-inside-a-migration"
+        priority: HIGH
+        status: active
+      - mistake: "Retrying after a failed migration on the same store"
+        mechanism: 'A step that throws sets `silo.status` to `{ state: "error", error: { phase: "migrate", cause } }`, rejects `ready()`, makes the values not written read their fallback with a `hydrate` error and refuses every write. Data the failing step already changed is not rolled back.'
+        source: "docs/migrations.md#failure-semantics"
+        priority: HIGH
+        status: active
+      - mistake: "The URL storage as the default storage"
+        mechanism: "The version record lives in the default storage. A `searchParams()` default storage has no version in a fresh or shared link, so every visit runs every step against the URL."
+        source: "docs/adapters.md#traps"
+        priority: MEDIUM
+        status: active
+      - mistake: "Changing the namespace or key mapping without a plan for the checkpoint"
+        mechanism: "The version record's address is composed like any key. A new store `namespace`, default-storage `namespace` or `keys` mapping moves it, the store reads version `0`, and every step runs again against data that may already be migrated."
+        source: "docs/migrations.md#the-lifecycle"
+        priority: MEDIUM
+        status: active
+      - mistake: "`keys()` on an adapter that cannot list"
+        mechanism: "The Expo secure store has no key list, and `http({ keys: false })` drops it. `keys()` there fails the migration with `The <name> storage adapter cannot list its keys, so a migration cannot enumerate this namespace.` Address known keys directly on such storages."
+        source: "src/utils/internal/migrations/MigrationStore.ts"
+        priority: MEDIUM
+        status: active
+  - name: migrate-to-silo
+    slug: migrate-to-silo
+    domain: data-evolution
+    description: "Use when introducing Silo (@priemskiyyy/silo) into an application that already persists data with localStorage.getItem and setItem, JSON.parse, a hand-written storage event listener, a useLocalStorage hook, or another persistence library: keeping users' existing values, moving legacy keys into Silo's namespace with a first migration, plain-text values that are not JSON, keeping legacy key names with namespace '' or a keys mapping, and removing the old reads, writes and listeners. Not for changing data Silo already owns (write-migrations)."
+    packages:
+      - "@priemskiyyy/silo"
+    tasks:
+      - "Replace direct storage calls with Silo handles"
+      - "Keep existing physical keys and formats readable"
+    covers: []
+    failure_modes:
+      - mistake: "Declaring the old names without moving the data"
+        mechanism: 'The store reads `silo:theme`, finds nothing and renders `light` for every existing user; their `theme` key stays orphaned. Move the key in a first migration, or set the storage''s `namespace` to `""` deliberately.'
+        source: "src/utils/internal/Keyspace.ts"
+        priority: CRITICAL
+        status: active
+      - mistake: "Reading plain text through the JSON format"
+        mechanism: '`localStorage` holding `dark` (written by `setItem("theme", "dark")`) is not JSON, and the adapter''s `JSON.parse` throws. Inside a migration, `store.get` or `move` on that key throws, the migration fails, and the whole store closes: values read their fallbacks and every write is refused.'
+        source: "src/generators/createTextStorageAdapter.ts, docs/migrations.md#failure-semantics"
+        priority: CRITICAL
+        status: active
+      - mistake: "Keeping `setItem` calls next to the store"
+        mechanism: 'leaving `localStorage.setItem("silo:theme", JSON.stringify(next))` in a settings screen while the header reads `silo.value("theme")`. A write in the same tab fires no `storage` event, so the store''s snapshot and subscribers never see it, and the next `set()` overwrites it.'
+        source: "docs/native-access.md#what-a-native-write-bypasses"
+        priority: HIGH
+        status: active
+      - mistake: "Keeping a hand-written `storage` listener"
+        mechanism: 'A leftover `window.addEventListener("storage", ...)` that parses and applies the value runs next to Silo''s own observation: two code paths react to one change, and the listener still misses same-tab writes. Delete it and subscribe to the handle.'
+        source: "docs/external-observation.md"
+        priority: HIGH
+        status: active
+      - mistake: "Seeding values from the old keys at startup"
+        mechanism: '`silo.value("theme").set(globalThis.localStorage.getItem("theme") ?? "light")` on every start. It writes the fallback on devices without the old key, overwrites what the user chose through Silo with the stale old value on every start while the old key exists, and on an asynchronous storage supersedes the stored value before it was read.'
+        source: "docs/migrations.md"
+        priority: MEDIUM
+        status: active
+  - name: write-adapter
+    slug: write-adapter
+    domain: adapters
+    description: "Use when connecting Silo (@priemskiyyy/silo) to a backend no shipped adapter covers: createTextStorageAdapter for string stores (a native key-value module, a KV service, a file) and createStorageAdapter for structured ones, sync versus async mode, available() probes, opaque physical keys, observe with StorageChange reports and echo suppression, the keyspace declaration, dispose, the options type, and the shared testStorageAdapter conformance suite from @priemskiyyy/silo/testing. Not for choosing among shipped adapters (configure-storages)."
+    packages:
+      - "@priemskiyyy/silo"
+    tasks:
+      - "Write an adapter for a new backend"
+      - "Run the conformance suite"
+    covers: []
+    failure_modes:
+      - mistake: "A mode that does not match every operation"
+        mechanism: '`createStorageAdapter({ mode: "sync", get: (key) => client.get(key), ... })` where `client.get` returns a promise. The core takes the promise object as the raw value, and conformance fails with `a "sync" adapter must return a settled value from every operation, never a promise`.'
+        source: "src/testing/testStorageAdapter.ts, src/generators/createTextStorageAdapter.ts"
+        priority: CRITICAL
+        status: active
+      - mistake: "Swallowing write failures"
+        mechanism: 'The core catches a thrown or rejected `set`, keeps the optimistic snapshot and reports `{ phase: "write" }`; `flush()` rejects. A swallowed failure makes a full disk look like a successful save.'
+        source: "docs/writing-an-adapter.md#rules"
+        priority: HIGH
+        status: active
+      - mistake: "Touching the platform at import or in the factory"
+        mechanism: "`const storage = globalThis.localStorage;` at module scope or as the factory's first line. It throws when site data is blocked, and on a server it captures `undefined` that every later operation trips over, so a list ending in `memory()` cannot fall back cleanly."
+        source: "docs/writing-an-adapter.md#rules"
+        priority: HIGH
+        status: active
+      - mistake: "Caching, deduplicating or coalescing writes in the adapter"
+        mechanism: 'The core already keeps one write in flight with a latest-wins pending slot per key. An adapter that batches, debounces or skips "unchanged" writes reorders them under the core, resolves `flush()` before data is durable, or drops a write that was meant to overwrite another client''s value.'
+        source: "docs/writing-an-adapter.md#rules"
+        priority: HIGH
+        status: active
+      - mistake: "Closing what the application owns in `dispose()`"
+        mechanism: "`dispose: () => client.quit()` on a Redis client, or closing a database the application handed over, breaks every other user of that client when one store is disposed (tests, hot module replacement, a per-request store). Release only listeners and connections the adapter itself created."
+        source: "docs/writing-an-adapter.md#rules"
+        priority: HIGH
+        status: active
+      - mistake: "Rewriting keys"
+        mechanism: "Lowercasing, trimming or stripping the namespace from the key the core passed breaks `keys()` enumeration in migrations and observed changes, which match physical keys exactly. Store keys unchanged, or encode reversibly and decode in `keys()` and `observe`."
+        source: "docs/writing-an-adapter.md#rules"
+        priority: MEDIUM
+        status: active
+      - mistake: "Echoing the adapter's own writes later"
+        mechanism: "The core drops an observed report that arrives while its own write to that key is in flight, which covers platforms that echo synchronously. A platform that delivers the echo after the write settled makes the core treat it as an outside change."
+        source: "docs/writing-an-adapter.md#what-self-suppression-means"
+        priority: MEDIUM
+        status: active
+      - mistake: "Answering `null` for an absent key from a structured `get`"
+        mechanism: "`undefined` means absent and nothing else; `null` is an ordinary stored value. A structured `get` returning `null` for a missing row turns every absent key into a stored `null` that skips the fallback. (Text mappings may return `null` from `read`; the generator maps it to absent.)"
+        source: "src/types/StorageAdapterShape.ts"
+        priority: MEDIUM
+        status: active
+  - name: test-silo
+    slug: test-silo
+    domain: testing
+    description: "Use when writing tests for code that uses Silo (@priemskiyyy/silo): a fresh store per test over memory() or createMockAdapter from @priemskiyyy/silo/mock, seeding persisted data under physical keys like silo:theme, holding asynchronous reads open to test loading states, refused writes and quota errors with onCall, changes from another tab with emit, expiry with the now option instead of fake timers, flush() instead of sleeps, candidate lists, migrations, and disposing stores between tests. Not for testing an adapter implementation (write-adapter) or rendering components (the framework skills)."
+    packages:
+      - "@priemskiyyy/silo"
+    tasks:
+      - "Test reads, writes and loading states"
+      - "Test failures, external changes, migrations and expiry"
+    covers: []
+    failure_modes:
+      - mistake: "Seeding the schema key instead of the physical key"
+        mechanism: '`mock.store.set("silo:theme", "dark")`. The store reads `silo:theme`, so the test sees the fallback and either fails confusingly or, worse, passes for the wrong reason when the fallback equals the expected value.'
+        source: "docs/testing.md#the-controls"
+        priority: HIGH
+        status: active
+      - mistake: "Importing the application's store into tests"
+        mechanism: "The application's module-level store keeps its records, write queues and adapter between tests, so one test's writes leak into the next and test order changes results. Over `localStorage()` in jsdom the data also persists across tests in a file."
+        source: "docs/testing.md"
+        priority: HIGH
+        status: active
+      - mistake: "Asserting an asynchronous store right after construction"
+        mechanism: '`expect(silo.value("theme").get()).toBe("dark")` on a `mode: "async"` mock or an IndexedDB store reads the fallback: the stored value arrives after the read settles. Await `hydrated()` (or settle the held call first), then assert.'
+        source: "docs/testing.md#read-what-was-persisted"
+        priority: HIGH
+        status: active
+      - mistake: "Sleeping until a write lands"
+        mechanism: "`await new Promise((resolve) => setTimeout(resolve, 50))` before checking `mock.store` is slow and flaky, and passes even when the write failed. `await handle.flush()` or `await silo.flush()` resolves exactly when the writes reached the adapter and rejects when one failed."
+        source: "docs/hydration-and-flush.md"
+        priority: HIGH
+        status: active
+      - mistake: "Mocking Silo or the framework hooks"
+        mechanism: '`vi.mock("@priemskiyyy/silo-react")` returning a canned tuple tests none of hydration, status, coalescing or external changes, and drifts from the real hook signatures. A real store over `memory()` is as cheap as a mock and behaves like production.'
+        source: "docs/testing.md#choose-the-right-layer"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting `memory()` to prove text encoding"
+        mechanism: "`memory()` keeps structured clones, so a `Date` or a `Map` round-trips in a test that will fail against `localStorage()`, where JSON turns them into a string and `{}`. Test codecs and formats against the real text adapter in jsdom (clearing storage between tests), or against the codec directly."
+        source: "docs/testing.md#choose-the-right-layer"
+        priority: MEDIUM
+        status: active
+      - mistake: "A mock-adapter store under a typed `SiloProvider`"
+        mechanism: "When the application augments `Register`, `SiloProvider` accepts only stores whose storages match the registered ones. A test store over `memory()` fits when every candidate list in the application ends in `memory()`; a `createMockAdapter()` store does not, because its `native` is the mock's controls, and `tsc` rejects it."
+        source: "src/mock/createMockAdapter.ts"
+        priority: MEDIUM
+        status: active
+  - name: react-values
+    slug: react-values
+    domain: framework-bindings
+    description: "Use when reading or writing Silo values in React components (@priemskiyyy/silo-react): SiloProvider with an optional scope, useValue with value or updater setters and onChange, useValueStatus for loading, error and server-rendered placeholders, useSiloStatus for migrations, useScope, useSilo, useNativeStorage, typing every hook through the Register interface, value handles passed to hooks, React Server Components and hydration mismatches, StrictMode, and component tests over memory(). Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
+    packages:
+      - "@priemskiyyy/silo-react"
+    tasks:
+      - "Read and write values in React components"
+      - "Render loading and error states"
+      - "Type key-based hooks with Register"
+    covers: []
+    failure_modes:
+      - mistake: "Copying a value into component state"
+        mechanism: "The copy never hears another tab, another component or a later hydration. On an asynchronous storage it is taken before the read lands, so the effect writes the fallback over the stored value on mount."
+        source: "docs/react.md#usevalue"
+        priority: HIGH
+        status: active
+      - mistake: "Constructing or disposing the store in a component"
+        mechanism: "`const silo = useMemo(() => new Silo({ ... }), [])` with `useEffect(() => () => silo.dispose(), [])`. A render that is thrown away builds a store nobody disposes, and in StrictMode development React runs the cleanup once right after mounting, disposing the store while the tree still uses it: writes stop and `silo.value()` throws `This Silo was disposed.` Construct the store at module scope (or per request on a server) and dispose it where it was constructed."
+        source: "docs/react.md#siloprovider"
+        priority: HIGH
+        status: active
+      - mistake: "Mutating the previous value in an updater"
+        mechanism: "`setEntries((entries) => { entries.push(entry); return entries; })`. The snapshot is the stored reference and is compared with `Object.is`, so returning the mutated array changes the shared value without notifying anyone and nothing rerenders."
+        source: "docs/react.md#usevalue"
+        priority: HIGH
+        status: active
+      - mistake: "Gating server-rendered markup on `useValue` alone"
+        mechanism: 'rendering `theme === "dark" ? <Moon /> : <Sun />` from `useValue("theme")` in a server-rendered page. The server store has no browser storage and renders the fallback; the browser''s synchronous `localStorage` already holds the stored value during hydration, so React reports a hydration mismatch.'
+        source: "docs/server-rendering.md"
+        priority: HIGH
+        status: active
+      - mistake: "Missing the `Register` augmentation"
+        mechanism: 'Without `declare module "@priemskiyyy/silo-react" { interface Register { silo: typeof silo } }`, key-based hooks accept any string and return `unknown`, so a typo compiles and every value needs a cast. Declare it once next to the store; handles passed to hooks are typed without it.'
+        source: "src/types/Register.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Storing a function through the setter"
+        mechanism: "`setCallback(handler)` calls `handler` as an updater, like `useState`. Wrap it: `setCallback(() => handler)`."
+        source: "docs/react.md#usevalue"
+        priority: MEDIUM
+        status: active
+      - mistake: "Key-based hooks outside a provider"
+        mechanism: '`useValue("theme")` without a `SiloProvider` above throws `Silo hooks must be used within a SiloProvider.` Wrap the tree once at the root, or pass a handle (`useValue(silo.value("theme"))`), which needs no provider.'
+        source: "src/hooks/useValue.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Passing the store from a Server Component"
+        mechanism: '`@priemskiyyy/silo-react` is marked `"use client"`, and a store is not serializable, so a Server Component cannot hand it to a Client Component as a prop. Import or create it inside the client integration.'
+        source: "docs/server-rendering.md#react-server-components"
+        priority: MEDIUM
+        status: active
+  - name: vue-values
+    slug: vue-values
+    domain: framework-bindings
+    description: "Use when reading or writing Silo values in Vue 3 components (@priemskiyyy/silo-vue): SiloProvider with an optional scope, useValue as a writable computed ref for v-model, keys and handles from refs or getters, onChange, useValueStatus and useSiloStatus, useScope and useSilo as computed refs, typing through the Register interface, calling composables during setup, server rendering and hydration, and component tests. Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
+    packages:
+      - "@priemskiyyy/silo-vue"
+    tasks:
+      - "Read and write values in Vue components"
+      - "Bind values with v-model"
+    covers: []
+    failure_modes:
+      - mistake: "Copying a value into a `ref`"
+        mechanism: "The copy never hears another tab, another component or a later hydration, and on an asynchronous storage it holds the fallback; the watcher then writes stale values back."
+        source: "docs/vue.md#read-and-write"
+        priority: HIGH
+        status: active
+      - mistake: "Calling composables outside `setup`"
+        mechanism: 'Calling `useValue("theme")` in an event handler, a timer or a module-level helper runs without a component instance: `inject` finds no provider (`Silo composables must be used within a SiloProvider.` even when one is mounted), and the subscription, which attaches in `onMounted`, never attaches. Call composables synchronously in `setup` or in composables called from it; use the returned ref in handlers.'
+        source: "src/composables/internal/useObservableValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Storage-dependent markup in server-rendered HTML"
+        mechanism: "The server store renders fallbacks; a synchronous browser adapter can already hold another value during hydration, and Vue reports a hydration mismatch. `useValueStatus` reflects the store's real status on the server and is not a hydration boundary."
+        source: "docs/vue.md#server-rendering"
+        priority: HIGH
+        status: active
+      - mistake: "Treating `useSilo()` or `useScope()` as the store"
+        mechanism: "`useSilo().flush()` fails to compile and throws at runtime: both return computed refs. Read `.value`."
+        source: "src/composables/useSilo.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Constructing or disposing the store in a component"
+        mechanism: "`new Silo()` in `setup` builds a store per component instance, and `onUnmounted(() => silo.dispose())` disposes one that other components still read. Construct it once in a module (or per request on a server) and dispose it where it was constructed."
+        source: "docs/vue.md#shared-api"
+        priority: MEDIUM
+        status: active
+      - mistake: "Augmenting the wrong module"
+        mechanism: '`Register` must be declared on `"@priemskiyyy/silo-vue"`. Declaring it on the core package or the React binding leaves Vue keys typed as `string` and values as `unknown`.'
+        source: "src/types/Register.ts"
+        priority: MEDIUM
+        status: active
+  - name: solid-values
+    slug: solid-values
+    domain: framework-bindings
+    description: "Use when reading or writing Silo values in SolidJS components (@priemskiyyy/silo-solid): SiloProvider with an optional scope, useValue returning an accessor and a setter with updaters, keys and handles from getters, onChange, useValueStatus and useSiloStatus accessors, useSilo and useScope as accessors, typing through the Register interface, reading accessors inside tracking scopes, primitives outside a reactive owner, server rendering and hydration. Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
+    packages:
+      - "@priemskiyyy/silo-solid"
+    tasks:
+      - "Read and write values in Solid components"
+    covers: []
+    failure_modes:
+      - mistake: "Reading an accessor once in the component body"
+        mechanism: "A Solid component body runs once. `theme()` read there captures the first snapshot, which on an asynchronous storage is the fallback, and never updates after hydration or another tab's write."
+        source: "src/primitives/internal/useObservableValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Copying a value into a signal"
+        mechanism: '`const [theme, setTheme] = createSignal(silo.value("theme").get())` with an effect that writes it back. The signal never hears another tab, another component or hydration, and the effect writes the stale copy over the stored value.'
+        source: "docs/solid.md#read-and-write"
+        priority: HIGH
+        status: active
+      - mistake: "Primitives outside a reactive owner"
+        mechanism: 'Calling `useValue("theme")` in an event handler, a `setTimeout` or module code has no owner: `useContext` finds no provider (`Silo primitives must be used within a SiloProvider.` even when one is mounted), and the subscription effect is never disposed. Create primitives in the component body or in functions it calls, and use the accessor in handlers.'
+        source: "src/primitives/useValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Storage-dependent markup in server-rendered HTML"
+        mechanism: "The server store renders fallbacks, and a synchronous browser adapter can already hold another value during hydration, so the hydrated DOM does not match. `useValueStatus` reflects the store's real status on the server and is not a hydration boundary."
+        source: "docs/solid.md#server-rendering"
+        priority: HIGH
+        status: active
+      - mistake: "Treating `useSilo()` or `useScope()` as the store"
+        mechanism: "`useSilo().flush()` fails to compile and throws at runtime: both return accessors. Call them: `useSilo()().flush()`."
+        source: "src/primitives/useSilo.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Storing a function through the setter"
+        mechanism: "`setCallback(handler)` calls `handler` as an updater. Wrap it: `setCallback(() => handler)`."
+        source: "docs/solid.md#read-and-write"
+        priority: MEDIUM
+        status: active
+      - mistake: "Constructing or disposing the store in a component"
+        mechanism: "`new Silo()` in a component body builds a store per instance, and `onCleanup(() => silo.dispose())` disposes one other components still read. Construct it once in a module (or per request on a server) and dispose it where it was constructed."
+        source: "docs/solid.md#shared-api"
+        priority: MEDIUM
+        status: active
+  - name: svelte-values
+    slug: svelte-values
+    domain: framework-bindings
+    description: "Use when reading or writing Silo values in Svelte 5 components (@priemskiyyy/silo-svelte): SiloProvider with an optional scope, useValue returning an object with a writable current for bind:value, keys and handles from getters, onChange, useValueStatus and useSiloStatus, useSilo and useScope as current getters, typing through the Register interface, calling utilities during component initialization, not destructuring current, server rendering and hydration in SvelteKit. Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
+    packages:
+      - "@priemskiyyy/silo-svelte"
+    tasks:
+      - "Read and write values in Svelte components"
+      - "Bind values with bind:value"
+    covers: []
+    failure_modes:
+      - mistake: "Destructuring `current`"
+        mechanism: 'keep the object, `const theme = useValue("theme")`, and read `theme.current` in markup. Destructuring reads the snapshot once during initialization, which on an asynchronous storage is the fallback, and never updates; assigning the destructured variable writes nothing.'
+        source: "docs/svelte.md#read-and-write"
+        priority: HIGH
+        status: active
+      - mistake: "Copying a value into `$state`"
+        mechanism: '`let theme = $state(silo.value("theme").get())` with an `$effect` that calls `silo.value("theme").set(theme)`. The copy never hears another tab, another component or hydration, and the effect writes the stale copy back over the stored value.'
+        source: "docs/svelte.md#read-and-write"
+        priority: HIGH
+        status: active
+      - mistake: "Utilities outside component initialization"
+        mechanism: 'Calling `useValue("theme")` in an event handler, a timeout or a plain module fails: `getContext` and `$effect` only work while a component initializes, so Svelte throws its own initialization error. Call utilities at the top level of `<script>` or in a rune-module helper called from there, and use the returned object in handlers.'
+        source: "src/utilities/useValue.svelte.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Storage-dependent markup in server-rendered HTML"
+        mechanism: "The server store renders fallbacks; a synchronous browser adapter can already hold another value during hydration, and the hydrated DOM does not match. `useValueStatus` reflects the store's real status on the server and is not a hydration boundary."
+        source: "docs/svelte.md#server-rendering"
+        priority: HIGH
+        status: active
+      - mistake: "A key captured from a prop at initialization"
+        mechanism: "`useValue(preferenceKey)` with `let { preferenceKey } = $props()` binds the key the component was created with; a later prop change keeps reading the old key. Pass a getter: `useValue(() => preferenceKey)`."
+        source: "docs/svelte.md#read-and-write"
+        priority: MEDIUM
+        status: active
+      - mistake: "Treating `useSilo()` or `useScope()` as the store"
+        mechanism: "`useSilo().flush()` fails to compile and throws at runtime: both return `{ current }`."
+        source: "src/utilities/useSilo.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Constructing or disposing the store in a component"
+        mechanism: "`new Silo()` in a component's script builds a store per instance, and `onDestroy(() => silo.dispose())` disposes one other components still read. Construct it once in a module (or per request on a server) and dispose it where it was constructed."
+        source: "docs/svelte.md#shared-api"
+        priority: MEDIUM
+        status: active
+  - name: indexeddb-adapter
+    slug: indexeddb-adapter
+    domain: adapters
+    description: "Use when storing Silo values in IndexedDB (@priemskiyyy/silo-indexeddb): indexedDb({ name, store, version, sharing, available }) in a named asynchronous storage, large values, a Date, Map, Blob or ArrayBuffer without a codec, falling back to memory when the database cannot open, an existing database without Silo's object store, pinned versions, blocked upgrades, cross-tab announcements, silo.native database() access, and reading before hydration. Not for choosing between adapters in general (configure-storages)."
+    packages:
+      - "@priemskiyyy/silo-indexeddb"
+    tasks:
+      - "Store large or structured values in IndexedDB"
+      - "Handle open failures and upgrades"
+    covers: []
+    failure_modes:
+      - mistake: "Expecting `memory()` to catch an open failure"
+        mechanism: '`adapters: [indexedDb(), memory()]` as the only defense for browsers where IndexedDB refuses to open. Candidate selection is synchronous and final, so the store keeps IndexedDB and every value reports `{ state: "error", error: { phase: "hydrate" } }`.'
+        source: "docs/recipes.md#check-indexeddb-before-startup"
+        priority: HIGH
+        status: active
+      - mistake: "Pointing Silo at an existing database without its object store"
+        mechanism: '`indexedDb({ name: "app" })` on a database another library created at version 3 opens at version 3, runs no upgrade, and every operation fails with `NotFoundError` because the `values` store was never created. Give Silo its own `name`, or pass a `version` above the existing one so the upgrade creates the store.'
+        source: "docs/adapters.md#indexeddb"
+        priority: HIGH
+        status: active
+      - mistake: "Pinning `version`"
+        mechanism: "With `version: 2`, a tab running a later release that opened the database at version 3 makes this tab's next open fail with `VersionError`. Leave `version` out unless an upgrade is needed to create the store, and raise it only together with every release that shares the database."
+        source: "docs/adapters.md#indexeddb"
+        priority: HIGH
+        status: active
+      - mistake: "Read-modify-write before hydration"
+        mechanism: "`entries.set([...entries.get(), entry])` right after constructing the store or acquiring the handle reads the fallback and overwrites the stored list. Await `hydrated()` first."
+        source: "docs/hydration-and-flush.md#hydrated"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting observation to see every writer"
+        mechanism: "`observe` hears only writes another Silo IndexedDB adapter on the same database and store announced over `BroadcastChannel` after committing. Writes from devtools, another library or `deleteDatabase` go unnoticed until `reload()`."
+        source: "src/indexedDb.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "IndexedDB in a first-frame storage"
+        mechanism: "`default: { adapters: [indexedDb(), memory()] }` for the theme renders the fallback on every load and runs migrations asynchronously. Keep first-frame values on `localStorage()` and put IndexedDB in a named storage."
+        source: "docs/sync-vs-async.md"
+        priority: MEDIUM
+        status: active
+  - name: search-params-adapter
+    slug: search-params-adapter
+    domain: adapters
+    description: "Use when keeping Silo values in the URL (@priemskiyyy/silo-search-params): searchParams({ hash, sharing, namespace, format }) for filters, sort orders, pages and search queries in a shareable link, a named url storage, validating parameters as untrusted input, readable links with a plain-text format and z.coerce, replaceState writes, back and forward, client-side router navigations, cross-tab sharing, and server rendering. Not for choosing between adapters in general (configure-storages)."
+    packages:
+      - "@priemskiyyy/silo-search-params"
+    tasks:
+      - "Keep filters and sort orders in a shareable URL"
+    covers: []
+    failure_modes:
+      - mistake: "URL parameters without a schema and fallback"
+        mechanism: "`value<T>()` trusts the stored text, so `?filter=anything` reaches the application typed as a valid filter."
+        source: "docs/adapters.md#search-params"
+        priority: HIGH
+        status: active
+      - mistake: "The URL as the default storage"
+        mechanism: "`default: { adapters: [searchParams()] }` stores the migration version in the URL, which a shared link does not carry, so every visit runs every migration step against the URL. Keep it a named storage."
+        source: "docs/adapters.md#search-params"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting router navigations to update values"
+        mechanism: 'After `router.push("/list?filter=done")`, `silo.value("url.filter").get()` still returns the previous value: `pushState` fires no event the adapter hears. Reload the URL handles after each navigation, as above.'
+        source: "src/searchParams.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Quoted strings in hand-read links"
+        mechanism: "Under `JSON`, `?filter=%22open%22` is what a person sees and has to type. Pass a plain-text `format` and coerce non-string schemas."
+        source: "docs/adapters.md#text-formats"
+        priority: MEDIUM
+        status: active
+      - mistake: "A router that rewrites the whole query string"
+        mechanism: "A router that replaces `location.search` with only the parameters it manages drops Silo's parameters, and nothing reports it. Let one side own each parameter, merge rather than replace, and reload the URL handles afterwards."
+        source: "docs/adapters.md#search-params"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting server-rendered URL values"
+        mechanism: "On a server there is no `location`, so the probe fails and `[searchParams(), memory()]` selects memory: every URL value renders its fallback, and the browser then shows the link's values. Parse the request URL yourself for server-rendered markup, or render URL-dependent markup after hydration."
+        source: "src/searchParams.ts"
+        priority: MEDIUM
+        status: active
+  - name: http-adapter
+    slug: http-adapter
+    domain: adapters
+    description: "Use when storing Silo values on your own server (@priemskiyyy/silo-http): http({ url, headers, fetch, keys, format }) in a named asynchronous storage, implementing the four key-value routes on the server (GET, PUT and DELETE per key, GET for the key list), 404 for absent keys, percent-encoded physical keys, per-user rows, auth tokens that rotate, offline and 5xx write errors, and changes made on other devices. Not for live updates across devices (simulcast-adapter) or choosing between adapters in general (configure-storages)."
+    packages:
+      - "@priemskiyyy/silo-http"
+    tasks:
+      - "Persist values to your own server"
+      - "Implement the key-value routes"
+    covers: []
+    failure_modes:
+      - mistake: "Rows that are not scoped to the user"
+        mechanism: "A server that stores rows by key alone gives every user the same `silo:settings`: one user's write is the next user's read. Keys say nothing about who is asking."
+        source: "docs/adapters.md#http"
+        priority: CRITICAL
+        status: active
+      - mistake: "Answering absent keys with anything but `404`"
+        mechanism: '`200` with an empty body, or `204`, for a key that was never written. The adapter parses the empty text, `JSON.parse("")` throws, and the value reports a `hydrate` error instead of reading its fallback.'
+        source: "src/http.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Headers captured once"
+        mechanism: "`http({ url, headers: { authorization: \\`Bearer ${session.token}\\` } })`. The token is read when the store is constructed; after it rotates every request fails with `401`and every write reports a`write` error."
+        source: "src/types/HttpAdapterOptions.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Parsing keys as paths or logical names"
+        mechanism: "The adapter sends the physical key percent encoded in one path segment. A server that splits it on `:`, strips the namespace, or expects `settings` instead of `silo:settings` stores under the wrong name, and its key list no longer matches what the adapter enumerates."
+        source: "src/http.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting other devices' writes to appear"
+        mechanism: "There is no `observe`, so a value another device saved stays stale in this store until `reload()` or a fresh handle after its scope was released. Use the simulcast bridge for live updates."
+        source: "docs/adapters.md#http"
+        priority: MEDIUM
+        status: active
+      - mistake: "A custom `format` the server does not speak"
+        mechanism: "The `content-type` stays `application/json` whatever `format` is. A server that parses bodies as JSON rejects or rewrites `superjson` or `devalue` text."
+        source: "docs/adapters.md#http"
+        priority: MEDIUM
+        status: active
+  - name: simulcast-adapter
+    slug: simulcast-adapter
+    domain: adapters
+    description: "Use when Silo values (@priemskiyyy/silo-simulcast) must update live when another device or tab writes them: simulcast({ adapter, channel, publish, available }) wrapping http(), cookie(), asyncStorage() or any adapter without observe, a channel from @priemskiyyy/simulcast's RealtimeClient (Ably, Pusher, Centrifugo, Supabase, WebSocket, BroadcastChannel), the publication shape with physical keys and adapter-level values, server-side announcements versus publish, echoes, reconnects and missed publications, and who disposes the realtime client. Not for the storage adapter underneath (http-adapter, configure-storages)."
+    packages:
+      - "@priemskiyyy/silo-simulcast"
+    tasks:
+      - "Update values live across devices"
+    covers: []
+    failure_modes:
+      - mistake: "Publishing logical keys or decoded values"
+        mechanism: 'a server that publishes `{ key: "settings", value: { locale: "de" } }` with the schema key, or a `Date` object for a key whose codec stores ISO strings. The store matches publications by physical key, so `settings` updates nothing, and the codec''s `decode` receives a value of the wrong shape and reports a `read` error.'
+        source: "docs/adapters.md#simulcast-bridge"
+        priority: HIGH
+        status: active
+      - mistake: "Assuming reconnects replay what was missed"
+        mechanism: "Values stay stale after a dropped connection until the next publication for the same key. Reload on reconnect or use transport replay, as above."
+        source: "docs/adapters.md#simulcast-bridge"
+        priority: HIGH
+        status: active
+      - mistake: "Two announcers for one write"
+        mechanism: "A server that publishes after each `PUT` plus a client `publish` puts every change on the channel twice. Other devices apply both, and an object value decodes into a new reference each time, so their subscribers run twice."
+        source: "docs/adapters.md#simulcast-bridge"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting `dispose()` to disconnect the realtime client"
+        mechanism: "The channel and the `RealtimeClient` belong to the application. Disposing the store leaves the connection open; disconnect it where it was connected."
+        source: "docs/adapters.md#simulcast-bridge"
+        priority: MEDIUM
+        status: active
+      - mistake: "Relying on `publish` for durability"
+        mechanism: "`publish` runs after the wrapped adapter resolved the write, and its failures are swallowed. Do not persist anything through it or expect its errors on the value's status."
+        source: "src/simulcast.ts"
+        priority: MEDIUM
+        status: active
+  - name: silo-devtools
+    slug: silo-devtools
+    domain: tooling
+    description: "Use when inspecting a Silo store while developing or debugging (@priemskiyyy/silo-devtools): the SiloDevtools floating panel and SiloDevtoolsPanel embedded inspector, the React components from @priemskiyyy/silo-devtools/react, siloDevtoolsPlugin for TanStack Devtools, keeping them out of production builds, which adapter each storage chose, cached records and physical keys, the event timeline, hidden and redacted values, diagnosing a value that reads its fallback, and reading silo.diagnostics for custom logging. Not for changing stored data from code (silo-store)."
+    packages:
+      - "@priemskiyyy/silo-devtools"
+    tasks:
+      - "Inspect storages, records, migrations and events"
+      - "Add Silo to TanStack Devtools"
+    covers: []
+    failure_modes:
+      - mistake: "Shipping the inspector to production"
+        mechanism: "Rendering `<SiloDevtools />` unconditionally ships the panel to every user, and its Set and Remove buttons write real values through the store. Gate it on the bundler's development flag, as in Setup."
+        source: "docs/devtools.md#mount-it"
+        priority: HIGH
+        status: active
+      - mistake: "The React component outside a provider"
+        mechanism: "`<SiloDevtools />` and the React `SiloDevtoolsPanel` read the store from `SiloProvider` and throw `Silo hooks must be used within a SiloProvider.` without one. Render them inside the provider, or use `siloDevtoolsPlugin({ silo })` or the class with an explicit store."
+        source: "src/react.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Trusting redaction with real data"
+        mechanism: 'Values are hidden until "Show values" is ticked, and properties named like `token`, `authorization`, `password`, `secret` or `cookie` read `[Redacted]`, but redaction matches property names only. A token stored under another name, or inside an error cause, is shown and copied in full.'
+        source: "docs/devtools.md#record-events"
+        priority: MEDIUM
+        status: active
+      - mistake: "Reading a missing record as missing data"
+        mechanism: "Diagnostics create no demand, so the list holds only keys the running code reached. A stored key that no screen has acquired yet does not appear; acquire it (or open the screen) before concluding the data is gone."
+        source: "docs/devtools.md#inspect-storages-and-records"
+        priority: MEDIUM
+        status: active
+gaps:
+  - skill: cookie-adapter
+    question: Write the cookie adapter skill.
+    context: Planned in skill_tree.yaml; configure-storages lists the adapter and agents use the adapter docs until then.
+    status: open
+  - skill: chrome-storage-adapter
+    question: Write the chrome-storage adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: async-storage-adapter
+    question: Write the async-storage adapter skill.
+    context: Planned in skill_tree.yaml; migrate-to-silo covers moving existing AsyncStorage keys.
+    status: open
+  - skill: mmkv-adapter
+    question: Write the mmkv adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: expo-secure-store-adapter
+    question: Write the expo-secure-store adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: react-native-keychain-adapter
+    question: Write the react-native-keychain adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: capacitor-preferences-adapter
+    question: Write the capacitor-preferences adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: icloud-adapter
+    question: Write the icloud adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: electron-store-adapter
+    question: Write the electron-store adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: tauri-store-adapter
+    question: Write the tauri-store adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: json-file-adapter
+    question: Write the json-file adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: sqlite-adapter
+    question: Write the sqlite adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: redis-adapter
+    question: Write the redis adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: unstorage-adapter
+    question: Write the unstorage adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: cloudflare-kv-adapter
+    question: Write the cloudflare-kv adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: cloudflare-durable-objects-adapter
+    question: Write the cloudflare-durable-objects adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: vue-values
+    question: Check Vue and Svelte single-file component examples in CI.
+    context: Intent checks ts and tsx fences only. The vue and svelte fences in
+      vue-values and svelte-values were checked with vue-tsc and svelte-check
+      by a local script that is not part of the repository.
+    status: open
+  - skill: silo-devtools
+    question: Exercise the inspector's interface claims in a browser.
+    context:
+      The panel behaviors in silo-devtools (amber fallback storages, record
+      filters, hidden values, redaction) were read from the sources and
+      docs/devtools.md; only the examples were compiled.
+    status: open
+tensions:
+  - name: Optimistic writes versus durability
+    skills:
+      - silo-store
+      - http-adapter
+      - indexeddb-adapter
+    description:
+      "`set()` updates the snapshot at once and reports adapter failures on
+      the value's status; only `flush()` confirms that the backend holds the
+      value."
+    implication: An agent that shows "saved" right after `set()`, or wraps it in
+      try/catch, reports success for writes the server or the browser refused.
+  - name: First frame versus capacity
+    skills:
+      - configure-storages
+      - indexeddb-adapter
+      - search-params-adapter
+    description:
+      Synchronous adapters answer on the first render but hold little;
+      IndexedDB and HTTP hold more but render fallbacks
+      until hydration, and one asynchronous candidate makes the whole storage
+      asynchronous.
+    implication:
+      Adding IndexedDB to a theme storage brings back the fallback flash,
+      and putting large data in localStorage hits the quota as write errors.
+  - name: Server rendering across bindings
+    skills:
+      - react-values
+      - vue-values
+      - solid-values
+      - svelte-values
+    description:
+      React's useValueStatus reports hydrating on the server and during the
+      hydrating render; the Vue, Solid and Svelte status utilities report the
+      store's real status.
+    implication:
+      Carrying the React gating habit to the other bindings still produces
+      hydration mismatches unless storage-dependent markup renders after mount.
+  - name: Who announces a write
+    skills:
+      - http-adapter
+      - simulcast-adapter
+    description:
+      The server that stored a value or the writing client can announce it on
+      the channel, and the writer hears its own announcement either way.
+    implication: Announcing from both doubles every change on other devices, and
+      subscribers that are not safe to repeat run twice.
+cross_references:
+  - from: silo-store
+    to: silo-devtools
+    reason: The status, records and events a handle produces are what the inspector shows.
+  - from: declare-values
+    to: write-migrations
+    reason: Changing the shape of a key that already holds data needs a migration step.
+  - from: configure-storages
+    to: write-migrations
+    reason: Changing a format, namespace or key mapping over existing data needs a migration.
+  - from: migrate-to-silo
+    to: write-migrations
+    reason: Legacy keys move into Silo through migration steps.
+  - from: write-adapter
+    to: test-silo
+    reason: A new adapter is verified with the conformance suite, and code over it with the mock adapter.
+  - from: http-adapter
+    to: simulcast-adapter
+    reason: The HTTP adapter cannot observe other devices; the bridge adds live updates.
+  - from: scope-values
+    to: silo-store
+    reason: Scoped handles follow the same subscription, hydration and flush rules.

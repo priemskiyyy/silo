@@ -1,0 +1,624 @@
+library:
+  name: silo-workspace
+generated_from:
+  domain_map: _artifacts/domain_map.yaml
+  skill_spec: _artifacts/skill_spec.md
+skills:
+  - name: declare-values
+    slug: declare-values
+    domain: declaring
+    package: packages/core
+    path: skills/declare-values/SKILL.md
+    description:
+      "Use when declaring what a Silo store holds (@priemskiyyy/silo):
+      value({ schema, codec, fallback, expires }) schema entries, validating
+      stored data with Zod, Valibot or ArkType, codecs for a Date, Set or Map,
+      fallbacks versus stored defaults, null versus absent, expiring tokens and
+      dismissed banners, schema constants checked with satisfies SiloSchema, and
+      deriving types with KeyOf, InferSchema and InferValue. Not for choosing
+      adapters or namespaces (configure-storages), reading and writing handles
+      (silo-store) or changing data that is already stored (write-migrations)."
+    sources:
+      - src/utils/value.ts
+      - src/types/ValueDefinition.ts
+      - src/types/Expiration.ts
+      - src/utils/internal/values/ValueCodec.ts
+      - priemskiyyy/silo:docs/schema-and-codecs.md
+      - priemskiyyy/silo:docs/defaults-and-removal.md
+      - priemskiyyy/silo:docs/ttl.md
+    requires: []
+    purpose:
+      Teach how to declare each stored key once, with a validator or codec, a
+      fallback and an optional expiry, so read types, validation of data written
+      by older releases or other clients, and expiry come from the declaration
+      instead of casts, startup writes and hand-written checks.
+  - name: configure-storages
+    slug: configure-storages
+    domain: declaring
+    package: packages/core
+    path: skills/configure-storages/SKILL.md
+    description:
+      "Use when deciding where Silo values live (@priemskiyyy/silo): the
+      storages option with a default storage and named ones addressed as
+      storage.key, candidate adapter lists such as [localStorage(), memory()],
+      available() probes gated by consent, choosing between localStorage,
+      sessionStorage, IndexedDB, cookies, the URL, MMKV, AsyncStorage, secure
+      stores, Redis or HTTP, synchronous versus asynchronous storages and the
+      first frame, text formats such as superjson, namespaces and colliding
+      keys, which adapters hear other tabs and devices, and silo.native. Not for
+      the value declarations themselves (declare-values) or existing keys
+      written before Silo (migrate-to-silo)."
+    sources:
+      - src/types/Storages.ts
+      - src/types/SiloOptions.ts
+      - src/utils/internal/adapter/AcquiredStorages.ts
+      - src/utils/internal/Keyspace.ts
+      - priemskiyyy/silo:docs/storages.md
+      - priemskiyyy/silo:docs/adapters.md
+      - priemskiyyy/silo:docs/sync-vs-async.md
+      - priemskiyyy/silo:docs/external-observation.md
+      - priemskiyyy/silo:docs/native-access.md
+    requires:
+      - declare-values
+    purpose:
+      Teach how to split a store into named storages, order each candidate
+      adapter list so construction succeeds where persistence is optional, keep
+      the first frame synchronous where it matters, keep storages that share a
+      medium from colliding, and know which backends report outside changes and
+      what a native write bypasses.
+  - name: silo-store
+    slug: silo-store
+    domain: values
+    package: packages/core
+    path: skills/silo-store/SKILL.md
+    description: "Use when reading, writing or observing Silo values
+      (@priemskiyyy/silo) outside a framework hook, or deciding who creates and
+      disposes the store: silo.value(key) handles with get, subscribe, set,
+      remove, fallback and status, waiting with hydrated(), flush() and
+      reload(), silo.status and ready() during migrations, write and hydrate
+      errors, stored values that must not be mutated, synchronous versus
+      asynchronous first reads, one store per application or per server request,
+      and dispose(). Not for per-user scopes and sign-out (scope-values) or
+      component hooks (react-values, vue-values, solid-values, svelte-values)."
+    sources:
+      - src/utils/Silo.ts
+      - src/types/SiloValue.ts
+      - src/types/ObservableValue.ts
+      - src/utils/internal/values/SiloValues.ts
+      - src/utils/internal/values/ValueRecord.ts
+      - priemskiyyy/silo:docs/silo.md
+      - priemskiyyy/silo:docs/reactive-values.md
+      - priemskiyyy/silo:docs/hydration-and-flush.md
+      - priemskiyyy/silo:docs/errors-and-recovery.md
+      - priemskiyyy/silo:docs/server-rendering.md
+    requires:
+      - declare-values
+    references:
+      - references/errors.md
+      - references/server-rendering.md
+    purpose:
+      "Teach the lifecycle of one Silo store and its value handles: code outside
+      components observes values through subscriptions instead of copies or
+      polling, writes are optimistic and confirmed through flush and status,
+      reads before hydration are not trusted, and only the code that constructs
+      the store disposes it."
+  - name: scope-values
+    slug: scope-values
+    domain: values
+    package: packages/core
+    path: skills/scope-values/SKILL.md
+    description: "Use when keeping separate Silo values (@priemskiyyy/silo) per
+      user, workspace, account or document: silo.scope(segment) and nested
+      scopes, encoding IDs from URLs or other untrusted input, global versus
+      workspace versus user preferences, deleting a user's data on sign-out with
+      clear(), freeing cached records with release() when leaving a workspace or
+      closing a document, the scope prop on a framework provider, and the
+      empty-namespace collision. Not for the value handle API itself
+      (silo-store) or for renaming keys across every user (write-migrations)."
+    sources:
+      - src/utils/Silo.ts
+      - src/types/SiloScope.ts
+      - src/utils/internal/Keyspace.ts
+      - src/utils/internal/values/SiloValues.ts
+      - priemskiyyy/silo:docs/scopes.md
+      - priemskiyyy/silo:docs/recipes.md
+    requires:
+      - silo-store
+    purpose:
+      Teach how to address the same schema under per-user, per-workspace or
+      per-document prefixes, encode untrusted segments, delete a scope's data
+      and free its cached records at the right moment, and avoid writing scoped
+      data to the root before an ID exists.
+  - name: write-migrations
+    slug: write-migrations
+    domain: data-evolution
+    package: packages/core
+    path: skills/write-migrations/SKILL.md
+    description: "Use when stored Silo data (@priemskiyyy/silo) has to change
+      between releases: the migrations option keyed by version, renaming a key,
+      reshaping a stored value, deleting keys the schema no longer declares,
+      moving a key into another storage with copy, move and rename, rewriting
+      every user's or workspace's keys with keys(), synchronous versus
+      asynchronous steps, checkpoints and reruns, silo.status during migrations,
+      failed migrations, and testing a step against planted data. Not for
+      declaring new keys (declare-values) or adopting keys written before Silo
+      existed (migrate-to-silo)."
+    sources:
+      - src/utils/internal/migrations/Migrations.ts
+      - src/utils/internal/migrations/MigrationStore.ts
+      - src/types/SiloOptions.ts
+      - src/types/SyncMigrationStore.ts
+      - src/types/AsyncMigrationStore.ts
+      - priemskiyyy/silo:docs/migrations.md
+      - priemskiyyy/silo:docs/recipes.md
+    requires:
+      - silo-store
+    purpose:
+      Teach how to write versioned migration steps that read raw stored data,
+      change it only when it has the old shape, survive reruns and concurrent
+      tabs, run in the mode the storages allow, and are tested against planted
+      old data, so a schema change never turns existing users' values into
+      fallbacks.
+  - name: migrate-to-silo
+    slug: migrate-to-silo
+    domain: data-evolution
+    package: packages/core
+    path: skills/migrate-to-silo/SKILL.md
+    description:
+      "Use when introducing Silo (@priemskiyyy/silo) into an application
+      that already persists data with localStorage.getItem and setItem,
+      JSON.parse, a hand-written storage event listener, a useLocalStorage hook,
+      or another persistence library: keeping users' existing values, moving
+      legacy keys into Silo's namespace with a first migration, plain-text
+      values that are not JSON, keeping legacy key names with namespace '' or a
+      keys mapping, and removing the old reads, writes and listeners. Not for
+      changing data Silo already owns (write-migrations)."
+    sources:
+      - src/utils/internal/Keyspace.ts
+      - src/utils/internal/migrations/MigrationStore.ts
+      - src/generators/createTextStorageAdapter.ts
+      - priemskiyyy/silo:docs/storages.md
+      - priemskiyyy/silo:docs/migrations.md
+      - priemskiyyy/silo:docs/native-access.md
+    requires:
+      - configure-storages
+      - write-migrations
+    purpose:
+      "Teach how to adopt Silo over data that is already on users' devices
+      without resetting it: inventory the existing keys and their text, move
+      them under Silo's namespace in a first migration or keep their names
+      deliberately, and replace every direct read, write and storage listener
+      with handles, so Silo becomes the only writer."
+  - name: write-adapter
+    slug: write-adapter
+    domain: adapters
+    package: packages/core
+    path: skills/write-adapter/SKILL.md
+    description: "Use when connecting Silo (@priemskiyyy/silo) to a backend no
+      shipped adapter covers: createTextStorageAdapter for string stores (a
+      native key-value module, a KV service, a file) and createStorageAdapter
+      for structured ones, sync versus async mode, available() probes, opaque
+      physical keys, observe with StorageChange reports and echo suppression,
+      the keyspace declaration, dispose, the options type, and the shared
+      testStorageAdapter conformance suite from @priemskiyyy/silo/testing. Not
+      for choosing among shipped adapters (configure-storages)."
+    sources:
+      - src/generators/createTextStorageAdapter.ts
+      - src/generators/createStorageAdapter.ts
+      - src/types/StorageAdapterShape.ts
+      - src/types/StorageChange.ts
+      - src/types/TextStorageChange.ts
+      - src/types/KeyspaceDeclaration.ts
+      - src/testing/testStorageAdapter.ts
+      - priemskiyyy/silo:docs/writing-an-adapter.md
+      - priemskiyyy/silo:docs/testing-adapters.md
+    requires:
+      - configure-storages
+    purpose:
+      "Teach how to map a storage backend onto the adapter contract and nothing
+      more: pick the generator and the mode, report failures and outside changes
+      faithfully, keep keys and values opaque, leave ordering, coalescing and
+      decoding to the core, release only what the adapter opened, and prove it
+      with the conformance suite."
+  - name: test-silo
+    slug: test-silo
+    domain: testing
+    package: packages/core
+    path: skills/test-silo/SKILL.md
+    description: "Use when writing tests for code that uses Silo
+      (@priemskiyyy/silo): a fresh store per test over memory() or
+      createMockAdapter from @priemskiyyy/silo/mock, seeding persisted data
+      under physical keys like silo:theme, holding asynchronous reads open to
+      test loading states, refused writes and quota errors with onCall, changes
+      from another tab with emit, expiry with the now option instead of fake
+      timers, flush() instead of sleeps, candidate lists, migrations, and
+      disposing stores between tests. Not for testing an adapter implementation
+      (write-adapter) or rendering components (the framework skills)."
+    sources:
+      - src/mock.ts
+      - src/mock/createMockAdapter.ts
+      - src/utils/Silo.ts
+      - priemskiyyy/silo:docs/testing.md
+    requires:
+      - silo-store
+    purpose:
+      Teach how to test application code against a real Silo store over memory()
+      or the mock adapter, seeded under physical keys, driven deterministically
+      through held calls, emitted changes, an injected clock and flush barriers,
+      and disposed after every test, instead of mocking Silo, sleeping or
+      sharing the application's store.
+  - name: react-values
+    slug: react-values
+    domain: framework-bindings
+    package: packages/react
+    path: skills/react-values/SKILL.md
+    description: "Use when reading or writing Silo values in React components
+      (@priemskiyyy/silo-react): SiloProvider with an optional scope, useValue
+      with value or updater setters and onChange, useValueStatus for loading,
+      error and server-rendered placeholders, useSiloStatus for migrations,
+      useScope, useSilo, useNativeStorage, typing every hook through the
+      Register interface, value handles passed to hooks, React Server Components
+      and hydration mismatches, StrictMode, and component tests over memory().
+      Not for the store's own lifecycle (silo-store) or scopes and sign-out
+      (scope-values)."
+    sources:
+      - src/context/SiloProvider.tsx
+      - src/hooks/useValue.ts
+      - src/hooks/useValueStatus.ts
+      - src/hooks/useSiloStatus.ts
+      - src/hooks/internal/useObservableValue.ts
+      - src/types/Register.ts
+      - priemskiyyy/silo:docs/react.md
+      - priemskiyyy/silo:docs/server-rendering.md
+    requires:
+      - "@priemskiyyy/silo#silo-store"
+    purpose:
+      Teach React code to read Silo values through useValue and useValueStatus
+      instead of copying them into component state, to type the hooks once
+      through Register, to gate first-frame and server-rendered markup on
+      status, and to leave the store's construction and disposal outside
+      components.
+  - name: vue-values
+    slug: vue-values
+    domain: framework-bindings
+    package: packages/vue
+    path: skills/vue-values/SKILL.md
+    description: "Use when reading or writing Silo values in Vue 3 components
+      (@priemskiyyy/silo-vue): SiloProvider with an optional scope, useValue as
+      a writable computed ref for v-model, keys and handles from refs or
+      getters, onChange, useValueStatus and useSiloStatus, useScope and useSilo
+      as computed refs, typing through the Register interface, calling
+      composables during setup, server rendering and hydration, and component
+      tests. Not for the store's own lifecycle (silo-store) or scopes and
+      sign-out (scope-values)."
+    sources:
+      - src/context/SiloProvider.ts
+      - src/composables/useValue.ts
+      - src/composables/useValueStatus.ts
+      - src/composables/useSilo.ts
+      - src/composables/internal/useObservableValue.ts
+      - src/types/Register.ts
+      - priemskiyyy/silo:docs/vue.md
+      - priemskiyyy/silo:docs/server-rendering.md
+    requires:
+      - "@priemskiyyy/silo#silo-store"
+    purpose:
+      Teach Vue code to bind Silo values through useValue's writable computed
+      ref instead of copying them into refs, to call composables during setup so
+      their subscriptions attach on mount, to pass reactive keys as getters, and
+      to keep the store's construction and disposal outside components.
+  - name: solid-values
+    slug: solid-values
+    domain: framework-bindings
+    package: packages/solid
+    path: skills/solid-values/SKILL.md
+    description: "Use when reading or writing Silo values in SolidJS components
+      (@priemskiyyy/silo-solid): SiloProvider with an optional scope, useValue
+      returning an accessor and a setter with updaters, keys and handles from
+      getters, onChange, useValueStatus and useSiloStatus accessors, useSilo and
+      useScope as accessors, typing through the Register interface, reading
+      accessors inside tracking scopes, primitives outside a reactive owner,
+      server rendering and hydration. Not for the store's own lifecycle
+      (silo-store) or scopes and sign-out (scope-values)."
+    sources:
+      - src/context/SiloProvider.ts
+      - src/primitives/useValue.ts
+      - src/primitives/useValueStatus.ts
+      - src/primitives/useSilo.ts
+      - src/primitives/internal/useObservableValue.ts
+      - src/types/Register.ts
+      - priemskiyyy/silo:docs/solid.md
+      - priemskiyyy/silo:docs/server-rendering.md
+    requires:
+      - "@priemskiyyy/silo#silo-store"
+    purpose:
+      Teach Solid code to read Silo values through useValue accessors inside
+      tracking scopes instead of copying them into signals or reading them once,
+      to create primitives under a reactive owner, to pass reactive keys as
+      getters, and to keep the store's construction and disposal outside
+      components.
+  - name: svelte-values
+    slug: svelte-values
+    domain: framework-bindings
+    package: packages/svelte
+    path: skills/svelte-values/SKILL.md
+    description: "Use when reading or writing Silo values in Svelte 5 components
+      (@priemskiyyy/silo-svelte): SiloProvider with an optional scope, useValue
+      returning an object with a writable current for bind:value, keys and
+      handles from getters, onChange, useValueStatus and useSiloStatus, useSilo
+      and useScope as current getters, typing through the Register interface,
+      calling utilities during component initialization, not destructuring
+      current, server rendering and hydration in SvelteKit. Not for the store's
+      own lifecycle (silo-store) or scopes and sign-out (scope-values)."
+    sources:
+      - src/context/SiloProvider.svelte
+      - src/utilities/useValue.svelte.ts
+      - src/utilities/internal/useObservableValue.svelte.ts
+      - src/utilities/useSilo.ts
+      - src/types/Register.ts
+      - priemskiyyy/silo:docs/svelte.md
+      - priemskiyyy/silo:docs/server-rendering.md
+    requires:
+      - "@priemskiyyy/silo#silo-store"
+    purpose: Teach Svelte 5 code to read Silo values through the object useValue
+      returns instead of copying or destructuring its current snapshot, to call
+      utilities during component initialization, to pass reactive keys as
+      getters, and to keep the store's construction and disposal outside
+      components.
+  - name: indexeddb-adapter
+    slug: indexeddb-adapter
+    domain: adapters
+    package: packages/adapters/indexeddb
+    path: skills/indexeddb-adapter/SKILL.md
+    description: "Use when storing Silo values in IndexedDB
+      (@priemskiyyy/silo-indexeddb): indexedDb({ name, store, version, sharing,
+      available }) in a named asynchronous storage, large values, a Date, Map,
+      Blob or ArrayBuffer without a codec, falling back to memory when the
+      database cannot open, an existing database without Silo's object store,
+      pinned versions, blocked upgrades, cross-tab announcements, silo.native
+      database() access, and reading before hydration. Not for choosing between
+      adapters in general (configure-storages)."
+    sources:
+      - src/indexedDb.ts
+      - src/types/IndexedDbAdapterOptions.ts
+      - src/types/IndexedDbHandle.ts
+      - priemskiyyy/silo:docs/adapters.md
+      - priemskiyyy/silo:docs/recipes.md
+    requires:
+      - "@priemskiyyy/silo#configure-storages"
+      - "@priemskiyyy/silo#silo-store"
+    purpose:
+      "Teach how to put large or structured values in IndexedDB through Silo:
+      keep it out of first-frame storages, open the database before constructing
+      the store when a memory fallback is required, give Silo its own database
+      or object store, leave the version unpinned, and wait for hydration before
+      read-modify-write."
+  - name: search-params-adapter
+    slug: search-params-adapter
+    domain: adapters
+    package: packages/adapters/search-params
+    path: skills/search-params-adapter/SKILL.md
+    description: "Use when keeping Silo values in the URL
+      (@priemskiyyy/silo-search-params): searchParams({ hash, sharing,
+      namespace, format }) for filters, sort orders, pages and search queries in
+      a shareable link, a named url storage, validating parameters as untrusted
+      input, readable links with a plain-text format and z.coerce, replaceState
+      writes, back and forward, client-side router navigations, cross-tab
+      sharing, and server rendering. Not for choosing between adapters in
+      general (configure-storages)."
+    sources:
+      - src/searchParams.ts
+      - src/types/SearchParamsAdapterOptions.ts
+      - priemskiyyy/silo:docs/adapters.md
+      - priemskiyyy/silo:docs/recipes.md
+    requires:
+      - "@priemskiyyy/silo#configure-storages"
+      - "@priemskiyyy/silo#declare-values"
+    purpose:
+      "Teach how to keep shareable UI state in the query string through Silo: a
+      named storage with a schema and fallback for every parameter, a plain-text
+      format for readable links, and an explicit reload after client-side
+      navigations the adapter cannot observe."
+  - name: http-adapter
+    slug: http-adapter
+    domain: adapters
+    package: packages/adapters/http
+    path: skills/http-adapter/SKILL.md
+    description: "Use when storing Silo values on your own server
+      (@priemskiyyy/silo-http): http({ url, headers, fetch, keys, format }) in a
+      named asynchronous storage, implementing the four key-value routes on the
+      server (GET, PUT and DELETE per key, GET for the key list), 404 for absent
+      keys, percent-encoded physical keys, per-user rows, auth tokens that
+      rotate, offline and 5xx write errors, and changes made on other devices.
+      Not for live updates across devices (simulcast-adapter) or choosing
+      between adapters in general (configure-storages)."
+    sources:
+      - src/http.ts
+      - src/types/HttpAdapterOptions.ts
+      - src/types/HttpHandle.ts
+      - priemskiyyy/silo:docs/adapters.md
+    requires:
+      - "@priemskiyyy/silo#configure-storages"
+      - "@priemskiyyy/silo#silo-store"
+    purpose:
+      "Teach how to keep Silo values on an application server through the http
+      adapter: implement the server side of its key-value contract exactly,
+      scope rows to the signed-in user, send fresh credentials per request, and
+      handle the asynchronous, unobserved nature of the storage with hydration,
+      flush, status and reload."
+  - name: simulcast-adapter
+    slug: simulcast-adapter
+    domain: adapters
+    package: packages/adapters/simulcast
+    path: skills/simulcast-adapter/SKILL.md
+    description: "Use when Silo values (@priemskiyyy/silo-simulcast) must update
+      live when another device or tab writes them: simulcast({ adapter, channel,
+      publish, available }) wrapping http(), cookie(), asyncStorage() or any
+      adapter without observe, a channel from @priemskiyyy/simulcast's
+      RealtimeClient (Ably, Pusher, Centrifugo, Supabase, WebSocket,
+      BroadcastChannel), the publication shape with physical keys and
+      adapter-level values, server-side announcements versus publish, echoes,
+      reconnects and missed publications, and who disposes the realtime client.
+      Not for the storage adapter underneath (http-adapter,
+      configure-storages)."
+    sources:
+      - src/simulcast.ts
+      - src/readChange.ts
+      - src/types/SimulcastAdapterOptions.ts
+      - src/types/SimulcastChannel.ts
+      - priemskiyyy/silo:docs/adapters.md
+      - priemskiyyy/silo:docs/recipes.md
+    requires:
+      - "@priemskiyyy/silo#configure-storages"
+      - "@priemskiyyy/silo-http#http-adapter"
+    purpose:
+      "Teach how to add live change notifications to a storage adapter with the
+      simulcast bridge: one announcer per write, publications carrying physical
+      keys and adapter-level values, recovery after missed publications, and a
+      realtime client the application owns."
+  - name: silo-devtools
+    slug: silo-devtools
+    domain: tooling
+    package: packages/devtools
+    path: skills/silo-devtools/SKILL.md
+    description: "Use when inspecting a Silo store while developing or debugging
+      (@priemskiyyy/silo-devtools): the SiloDevtools floating panel and
+      SiloDevtoolsPanel embedded inspector, the React components from
+      @priemskiyyy/silo-devtools/react, siloDevtoolsPlugin for TanStack
+      Devtools, keeping them out of production builds, which adapter each
+      storage chose, cached records and physical keys, the event timeline,
+      hidden and redacted values, diagnosing a value that reads its fallback,
+      and reading silo.diagnostics for custom logging. Not for changing stored
+      data from code (silo-store)."
+    sources:
+      - src/SiloDevtools.ts
+      - src/SiloDevtoolsPanel.ts
+      - src/siloDevtoolsPlugin.ts
+      - src/react.ts
+      - priemskiyyy/silo:docs/devtools.md
+    requires:
+      - "@priemskiyyy/silo#silo-store"
+    purpose:
+      Teach how to mount the Silo inspector only in development, read what it
+      shows (chosen adapters, reached records, physical keys, hydrate outcomes,
+      write and migration events) to diagnose fallbacks and lost writes, and
+      build monitoring on silo.diagnostics without creating demand.
+  - name: cookie-adapter
+    slug: cookie-adapter
+    domain: adapters
+    package: packages/adapters/cookie
+    path: skills/cookie-adapter/SKILL.md
+    status: planned
+    description: Values the server sees on every request, in cookies through
+      @priemskiyyy/silo-cookie.
+  - name: chrome-storage-adapter
+    slug: chrome-storage-adapter
+    domain: adapters
+    package: packages/adapters/chrome-storage
+    path: skills/chrome-storage-adapter/SKILL.md
+    status: planned
+    description: A browser extension's storage area through
+      @priemskiyyy/silo-chrome-storage.
+  - name: async-storage-adapter
+    slug: async-storage-adapter
+    domain: adapters
+    package: packages/adapters/async-storage
+    path: skills/async-storage-adapter/SKILL.md
+    status: planned
+    description: React Native AsyncStorage through @priemskiyyy/silo-async-storage.
+  - name: mmkv-adapter
+    slug: mmkv-adapter
+    domain: adapters
+    package: packages/adapters/mmkv
+    path: skills/mmkv-adapter/SKILL.md
+    status: planned
+    description: React Native MMKV through @priemskiyyy/silo-mmkv.
+  - name: expo-secure-store-adapter
+    slug: expo-secure-store-adapter
+    domain: adapters
+    package: packages/adapters/expo-secure-store
+    path: skills/expo-secure-store-adapter/SKILL.md
+    status: planned
+    description: Tokens and secrets in Expo SecureStore through
+      @priemskiyyy/silo-expo-secure-store.
+  - name: react-native-keychain-adapter
+    slug: react-native-keychain-adapter
+    domain: adapters
+    package: packages/adapters/react-native-keychain
+    path: skills/react-native-keychain-adapter/SKILL.md
+    status: planned
+    description: Tokens and secrets in bare React Native through
+      @priemskiyyy/silo-react-native-keychain.
+  - name: capacitor-preferences-adapter
+    slug: capacitor-preferences-adapter
+    domain: adapters
+    package: packages/adapters/capacitor-preferences
+    path: skills/capacitor-preferences-adapter/SKILL.md
+    status: planned
+    description: Capacitor Preferences through @priemskiyyy/silo-capacitor-preferences.
+  - name: icloud-adapter
+    slug: icloud-adapter
+    domain: adapters
+    package: packages/adapters/icloud
+    path: skills/icloud-adapter/SKILL.md
+    status: planned
+    description: The iCloud key-value store through @priemskiyyy/silo-icloud.
+  - name: electron-store-adapter
+    slug: electron-store-adapter
+    domain: adapters
+    package: packages/adapters/electron-store
+    path: skills/electron-store-adapter/SKILL.md
+    status: planned
+    description: electron-store or conf through @priemskiyyy/silo-electron-store.
+  - name: tauri-store-adapter
+    slug: tauri-store-adapter
+    domain: adapters
+    package: packages/adapters/tauri-store
+    path: skills/tauri-store-adapter/SKILL.md
+    status: planned
+    description: The Tauri store plugin through @priemskiyyy/silo-tauri-store.
+  - name: json-file-adapter
+    slug: json-file-adapter
+    domain: adapters
+    package: packages/adapters/json-file
+    path: skills/json-file-adapter/SKILL.md
+    status: planned
+    description: One JSON file on disk through @priemskiyyy/silo-json-file.
+  - name: sqlite-adapter
+    slug: sqlite-adapter
+    domain: adapters
+    package: packages/adapters/sqlite
+    path: skills/sqlite-adapter/SKILL.md
+    status: planned
+    description: A SQLite key-value table through @priemskiyyy/silo-sqlite.
+  - name: redis-adapter
+    slug: redis-adapter
+    domain: adapters
+    package: packages/adapters/redis
+    path: skills/redis-adapter/SKILL.md
+    status: planned
+    description: Redis on the server through @priemskiyyy/silo-redis.
+  - name: unstorage-adapter
+    slug: unstorage-adapter
+    domain: adapters
+    package: packages/adapters/unstorage
+    path: skills/unstorage-adapter/SKILL.md
+    status: planned
+    description: Any unstorage driver through @priemskiyyy/silo-unstorage.
+  - name: cloudflare-kv-adapter
+    slug: cloudflare-kv-adapter
+    domain: adapters
+    package: packages/adapters/cloudflare-kv
+    path: skills/cloudflare-kv-adapter/SKILL.md
+    status: planned
+    description: Cloudflare Workers KV through @priemskiyyy/silo-cloudflare-kv.
+  - name: cloudflare-durable-objects-adapter
+    slug: cloudflare-durable-objects-adapter
+    domain: adapters
+    package: packages/adapters/cloudflare-durable-objects
+    path: skills/cloudflare-durable-objects-adapter/SKILL.md
+    status: planned
+    description: Durable Object storage through
+      @priemskiyyy/silo-cloudflare-durable-objects.
+distribution:
+  mode: none

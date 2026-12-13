@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "baseline": "91b16c402f88a62a7b0bebde113e131abf603424",
+  "items": {
+    "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
+      "fingerprint": "35ab46a5e8a23c08d7b03cd06c7af8646542bccc22730151ab0ddd91ae5ec21e",
+      "snapshot": {
+        "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "80e270e40667406aadf5fceca8efb1781037d4016819cfb88db21786e34b88ce",
+        "packages/adapters/http/src/http.ts": "996d3b8586bffea15ceeede81e01ce17fc2f811c1c653a295c34d1fc03a87b39",
+        "packages/adapters/http/src/types/HttpAdapterOptions.ts": "a7b35243c4950551598bb454f1d77a43a9a8a8c8327ac850f6b2c9c27bf77ded",
+        "packages/adapters/http/src/types/HttpHandle.ts": "c187029bc8fd072fc6df2dc3b58e1b222a256eccbd8a3add5302f02cdbb6cd4d"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": {
+      "fingerprint": "9e7fd13b883b99018c37f16f55372950bc2591d6f2b3d8adae419c8e97ef4716",
+      "snapshot": {
+        "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
+        "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
+        "packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": "1eaeaa7041bc87f8994ee99c5d8c409fc73d98664cbb9134bc2f0d439238d209",
+        "packages/adapters/indexeddb/src/indexedDb.ts": "92f819ca9ecd48620b692d0a12e5644329705bfa332424c895599e8d59256693",
+        "packages/adapters/indexeddb/src/types/IndexedDbAdapterOptions.ts": "ca70151c7b8e14756fabb1f3418c27322855a989eb218c834b48149e814ed97c",
+        "packages/adapters/indexeddb/src/types/IndexedDbHandle.ts": "45765d7a11096ff1b4aba975352501d45bd5af7b35d85ab0bbdf9a58d0963984"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/adapters/search-params/skills/search-params-adapter/SKILL.md": {
+      "fingerprint": "2c92d73a8e29c77459cb24261103f8e89e09a7b30ba4f120234c4daff9c6a3da",
+      "snapshot": {
+        "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
+        "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
+        "packages/adapters/search-params/skills/search-params-adapter/SKILL.md": "6d04a0701527a3c94fba66e0881d95982d698987937b7e01c00a2895f6a47700",
+        "packages/adapters/search-params/src/searchParams.ts": "e1c648b450876b8f7208a0128b34bc84d3e4b78a87b12ffe9e8573f958edcac5",
+        "packages/adapters/search-params/src/types/SearchParamsAdapterOptions.ts": "6dfb1c235a43e35f55feed8c757007574da978a9dfad59284f2b39fe70e70b03"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/search-params/skills/search-params-adapter/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/adapters/simulcast/skills/simulcast-adapter/SKILL.md": {
+      "fingerprint": "5f59f56620df99a0db1b7f630b629b22a88425dc39a8b32914783589c01f4f59",
+      "snapshot": {
+        "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
+        "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
+        "packages/adapters/simulcast/skills/simulcast-adapter/SKILL.md": "9b4b701955bdef657d5f4e0b19940f3417d7faf4e117a0e56a92f40d5abefb3e",
+        "packages/adapters/simulcast/src/readChange.ts": "929d0f06c557589ae5c7eff28ff11b153caaa0cbf8b852abdd746b1f8c7e4823",
+        "packages/adapters/simulcast/src/simulcast.ts": "c56f6757a6adda72b96361f64975014d1cd63721e6c822bd5d2ee256851aae76",
+        "packages/adapters/simulcast/src/types/SimulcastAdapterOptions.ts": "e5e5d0f248c86a51be24fc850227026de72021ad4a649379762bb489a62290c0",
+        "packages/adapters/simulcast/src/types/SimulcastChannel.ts": "24768215be9c9bac9fee512355913718c5effcad53f051092d3c04bfefa6e7d0"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/simulcast/skills/simulcast-adapter/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/core/skills/configure-storages/SKILL.md": {
+      "fingerprint": "390ff008eee6ad942ba15dd330c1cd3eb4961450b74ca74b09ed2d7140b843ee",
+      "snapshot": {
+        "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
+        "docs/external-observation.md": "1944957f3b6b2339935b740eb6466f4cbfb98ce047dfd9a2dfb11be7eadbc29c",
+        "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
+        "docs/storages.md": "5831f16e0ca3f08ff50786ed6011ca19686b69fe08e6dab878f929ec856dfecc",
+        "docs/sync-vs-async.md": "d8600ce3a462c42be23b708c0b506160dba11b0c5948e9c153068554e29b060f",
+        "packages/core/skills/configure-storages/SKILL.md": "cd9f8d3ee90a9efef9166c1dde0c30709639204589962c66f0ff15a7436dd533",
+        "packages/core/src/types/SiloOptions.ts": "6ad7020dba71e37609963d17ddd04486bf866394b17a222516b9cf6ee847cc8c",
+        "packages/core/src/types/Storages.ts": "eaa482450f3a9a6d7f44799e07d4bb5c0ac130788d584d50162d2f4e3d34c94e",
+        "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
+        "packages/core/src/utils/internal/adapter/AcquiredStorages.ts": "5fce0719e2889012327a903b01185e63552369d7c15fa521921e6976cff25ff0"
+      },
+      "head": "08c2667dc89f36ccecff226c86e37684db34ff72",
+      "outcome": "no-change",
+      "reason": "Comment rewrap only",
+      "evidence": [
+        "Changed: packages/core/src/types/SiloOptions.ts at 08c2667dc89f36ccecff226c86e37684db34ff72"
+      ]
+    },
+    "skill:packages/core/skills/declare-values/SKILL.md": {
+      "fingerprint": "7b985854116d1d6efec19318a29d1384b3803e515f757adb8b676da47892aa4f",
+      "snapshot": {
+        "docs/defaults-and-removal.md": "47950ebfe0b2799a7813e9caa50b87ca8e5f8f03baa93093566f9435a6d81991",
+        "docs/schema-and-codecs.md": "3a81359645aac1a46cd0c0a4744cac523ddd6c0f2afcafd97fa2caab231c8f00",
+        "docs/ttl.md": "2970f32687a49cdeaab064d8b0b7b3dcf50a8de018bfa37bdce9dbea8ebf3c97",
+        "packages/core/skills/declare-values/SKILL.md": "22ad99a620173266cf8ec0ea5acf6cb1c369bff77dfa0a1218edd10501d6b5c4",
+        "packages/core/src/types/Expiration.ts": "83743ab6d9697b88b172a8e02e53106ddd987eb935ce12e8a2bbba1296e260d1",
+        "packages/core/src/types/ValueDefinition.ts": "d938b68a7fd6aa87a28491a008f4d0701cabb74f20eee858734fe41ce9f86e11",
+        "packages/core/src/utils/internal/values/ValueCodec.ts": "2c8f7d84a22566d63b90bc099b1e724ca8641fb8c662bf9d9e22e7968a13293c",
+        "packages/core/src/utils/value.ts": "3246013f5ce42392357b2f3cf4d0cba2c384c42a1f547012cdaaf9fa0c54a293"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/declare-values/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/core/skills/migrate-to-silo/SKILL.md": {
+      "fingerprint": "c88b8786244eb1f92cec12bd063a32aed68eb5b5fb0692e1fbffa3bd0c8b2679",
+      "snapshot": {
+        "docs/migrations.md": "5997a444d351187f00746c58ceca9cf675e0ef16f5ffe3b7c3941268d51aef64",
+        "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
+        "docs/storages.md": "5831f16e0ca3f08ff50786ed6011ca19686b69fe08e6dab878f929ec856dfecc",
+        "packages/core/skills/migrate-to-silo/SKILL.md": "bdf09073402c8e325d938ac417deec28bf24413fe3ae2eb2d38715e74a8ab070",
+        "packages/core/src/generators/createTextStorageAdapter.ts": "68c61246dbc2b635acabdd7dd437b03275c9afc20ce2a078ce49b081e98d2d6f",
+        "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
+        "packages/core/src/utils/internal/migrations/MigrationStore.ts": "a24c3f9d7efe463f5380a0e326de5fb22f93b0edaa1664128a15c7dee15f3bfd"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/migrate-to-silo/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/core/skills/scope-values/SKILL.md": {
+      "fingerprint": "898562275f197bfab4bdd7aacc4a346a69ffceea0c4bd5ab49320454580fed8b",
+      "snapshot": {
+        "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
+        "docs/scopes.md": "fe1b1f079d96eb90539b23c99d02f99461d84d08334d07a2f0e530e99fe3dff0",
+        "packages/core/skills/scope-values/SKILL.md": "519e04bc35e33ff3a9607ca1de080e52fada084759018c357a81cd67d73f03a9",
+        "packages/core/src/types/SiloScope.ts": "8802bacad89fe935eaef473ae71d16016442dbf472c0a32ad1aed655318f5268",
+        "packages/core/src/utils/Silo.ts": "8b66a6647d0378d449ea99b8ce44e2e7b2d8f22279c0d23e58e71aa149e06df2",
+        "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
+        "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/scope-values/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/core/skills/silo-store/SKILL.md": {
+      "fingerprint": "78059d9debc5d8a842de4930f5cf76fbc69e1901db3ce1c1d0c03e0ac23470f2",
+      "snapshot": {
+        "docs/errors-and-recovery.md": "ccc0ab0dc79bddf28f78de8d8db874f9a6f9a36efbbc4768764ff0add85814ff",
+        "docs/hydration-and-flush.md": "ff92c747a8bd14f7073b1106306890c070c91e15e0a2371d28b2d39cdd8ac2f7",
+        "docs/reactive-values.md": "78a3b14854c48f78e9dd1aaf8d261bf4be9c20ccac2dfc259cc17c9a1618758a",
+        "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
+        "docs/silo.md": "8fb46f5088ce4e19d3f66e067eb7278fa4a3e152711e681d9de62773162c117d",
+        "packages/core/skills/silo-store/SKILL.md": "98ea6125f1e1f5fa7ebdfa985e82515b06405250d4a2caece0c155f7145a9c35",
+        "packages/core/skills/silo-store/references/errors.md": "3d1810228abf1e22759ed09829755ad943dec87f2ec5a6b31e0a1d9484165cbf",
+        "packages/core/skills/silo-store/references/server-rendering.md": "88fd6d200aa63bf2c9259cb80fd9be2680e6d411761f3d32d329e06b7503a89c",
+        "packages/core/src/types/ObservableValue.ts": "c0346ca426bede6e6324d665ff58f251968885427acc26572b41b8c80d366a63",
+        "packages/core/src/types/SiloValue.ts": "ea8eb5b750c1f775a15e07af0afbb413dfa7a0dd1ff7223788abaa989b2cad63",
+        "packages/core/src/utils/Silo.ts": "8b66a6647d0378d449ea99b8ce44e2e7b2d8f22279c0d23e58e71aa149e06df2",
+        "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189",
+        "packages/core/src/utils/internal/values/ValueRecord.ts": "f05db2cc8c2fa69c1e25911dfc862b314c98d8c6c761ab8280d3ef755d1e273b"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/silo-store/SKILL.md, packages/core/skills/silo-store/references/errors.md, packages/core/skills/silo-store/references/server-rendering.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/core/skills/test-silo/SKILL.md": {
+      "fingerprint": "cee5998f0b5a4e2ee272031cd23f4fc8cf2e6208e95ccc309aec75ae3e3061af",
+      "snapshot": {
+        "docs/testing.md": "368ec829d44516d086aeec0eeb758c69354b7c7245182e5d04a07c2013365e70",
+        "packages/core/skills/test-silo/SKILL.md": "0369561304452d897da5462890655b738351e97c4fce1d0cc44da4ae01c5ae82",
+        "packages/core/src/mock.ts": "a0376e1fbd470c15ea43de5f3027fabe4649af1e75e90446e28edd888816d18e",
+        "packages/core/src/mock/createMockAdapter.ts": "d105f6dcaaaa8a5edefeea510b213d7e866c6412f1b8aa146368d716454165f5",
+        "packages/core/src/utils/Silo.ts": "8b66a6647d0378d449ea99b8ce44e2e7b2d8f22279c0d23e58e71aa149e06df2"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/test-silo/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/core/skills/write-adapter/SKILL.md": {
+      "fingerprint": "e0c9a659eefbd231209fb16badae0449934026b039a5de0da29f04fd6e513b14",
+      "snapshot": {
+        "docs/testing-adapters.md": "40c46bea781df9cf678e316ab4ea3c9e9f9da79218cdd70ff00eb81c3d8e26ef",
+        "docs/writing-an-adapter.md": "e53ebf7ec35ff75edba089be951c1fbfdddc466c263d96cf9ba77a73f1dfbc77",
+        "packages/core/skills/write-adapter/SKILL.md": "795a45dc1c0e08676a98fdf7b21db9de2f8ab561cab74c9af2e262fa55eb803b",
+        "packages/core/src/generators/createStorageAdapter.ts": "37d66ad6e39bad23643ce9f7273211408a77326534247034da5586f1fd367a0b",
+        "packages/core/src/generators/createTextStorageAdapter.ts": "68c61246dbc2b635acabdd7dd437b03275c9afc20ce2a078ce49b081e98d2d6f",
+        "packages/core/src/testing/testStorageAdapter.ts": "587edcdee7759f946b2f7165c968a7b64975d227c00df10011ae0a2458c69a3b",
+        "packages/core/src/types/KeyspaceDeclaration.ts": "49a28273dc316859c6bc2a1ff9be7b468586b85bc16a3c10a998b58b05f30595",
+        "packages/core/src/types/StorageAdapterShape.ts": "5063cefc00ddce71016dc9804e150df343fc7034c615db1d6b3a72c09c944a1c",
+        "packages/core/src/types/StorageChange.ts": "45ce1c3717379370d294ce359172a65c55bd81b83530c6553d23e6485cb1d569",
+        "packages/core/src/types/TextStorageChange.ts": "ddf9598cc16f3be8ff166136545d26c47a44e9db3c673edcf154e54a066ce89f"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/core/skills/write-adapter/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/core/skills/write-migrations/SKILL.md": {
+      "fingerprint": "2ade9738075e4b1926d0a9040987da28b1bba2eb4ad183a934022d68100df1c3",
+      "snapshot": {
+        "docs/migrations.md": "5997a444d351187f00746c58ceca9cf675e0ef16f5ffe3b7c3941268d51aef64",
+        "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
+        "packages/core/skills/write-migrations/SKILL.md": "6845cb0c418b45bc65673d2b4b87fca6125fb324a1af1a0e791b767072084e05",
+        "packages/core/src/types/AsyncMigrationStore.ts": "cd0cc4e34597597d1a34fdf5906180ed0b0eed33dd4eed87f57989809d2b933f",
+        "packages/core/src/types/SiloOptions.ts": "6ad7020dba71e37609963d17ddd04486bf866394b17a222516b9cf6ee847cc8c",
+        "packages/core/src/types/SyncMigrationStore.ts": "3d9e49bb4dc6c1f3325db6797a8c57f5181a62e60fee81710aca17c7dec754cd",
+        "packages/core/src/utils/internal/migrations/MigrationStore.ts": "a24c3f9d7efe463f5380a0e326de5fb22f93b0edaa1664128a15c7dee15f3bfd",
+        "packages/core/src/utils/internal/migrations/Migrations.ts": "10c25ba0a1411822d8e4541e23bb8cf6b70887602ddc9a542b0319ce9829e038"
+      },
+      "head": "08c2667dc89f36ccecff226c86e37684db34ff72",
+      "outcome": "no-change",
+      "reason": "Comment rewrap only",
+      "evidence": [
+        "Changed: packages/core/src/types/SiloOptions.ts at 08c2667dc89f36ccecff226c86e37684db34ff72"
+      ]
+    },
+    "skill:packages/devtools/skills/silo-devtools/SKILL.md": {
+      "fingerprint": "dc3c853cb303c05931e48751daf38e023fa4df6db0e9b377aee57f569aeae437",
+      "snapshot": {
+        "docs/devtools.md": "13856adcc035dad715518043cb4d6863c689c415908d8cb939b3aa2e72056912",
+        "packages/devtools/skills/silo-devtools/SKILL.md": "1fea11daf4aad51f4b097525713cd7840a45c762ec915db943ccf032d1025181",
+        "packages/devtools/src/SiloDevtools.ts": "b75b97ae38c35e6852b68a5083b3efca0d11336a1e7c4e204c5cbb3aa8f08b25",
+        "packages/devtools/src/SiloDevtoolsPanel.ts": "b9ca146586a244eee2b43a01896694f1d6177d1c4a6021ac11eac2a5194e1488",
+        "packages/devtools/src/react.ts": "af4804697c00a1ae061926d0adfa4213a5ee6256145cd9a3e7bbf6df3691c20d",
+        "packages/devtools/src/siloDevtoolsPlugin.ts": "af12d84dd439e58ac3213bc8c5b88e676c86fb30be4a41bb9156d94193be108e"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/devtools/skills/silo-devtools/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/react/skills/react-values/SKILL.md": {
+      "fingerprint": "dbc8b50e567a77862d31f3ec8282803f8d1ed3673cefc344ad39ca0ba96ab85b",
+      "snapshot": {
+        "docs/react.md": "53bc2659a61dd9e76b0cee89fc47a586b77c4d43ae0ccf1949f8f2c26ad3089c",
+        "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
+        "packages/react/skills/react-values/SKILL.md": "245e466de1aad85796a1ae7c7902d8499f5386da36c533baf086fc74a3a6a02b",
+        "packages/react/src/context/SiloProvider.tsx": "f49127beac01b539437d23c08267fd52b522627a2482bb590a2d1a466461f44a",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "3124d0010884aaa70e53fe57aff75a89e0d2d8c69ea97e4c83b3ac2f4bfc1076",
+        "packages/react/src/hooks/useSiloStatus.ts": "59e2073efeb19bd65dd64f1a3e695589b3c4ee0f308073edc5ecf92c14709679",
+        "packages/react/src/hooks/useValue.ts": "5283294f2adfb97aed36eb416847c1ac5e4ca058d78a6a5129952b6dda6015f4",
+        "packages/react/src/hooks/useValueStatus.ts": "334aadf276fdbca0153748154dcf5a65bf672c7856416bec434f1312101d3729",
+        "packages/react/src/types/Register.ts": "adff8d322ca2f9879f0290d04cac91fefad48c1ca14b8348d86f22c05a26106e"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/react/skills/react-values/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/solid/skills/solid-values/SKILL.md": {
+      "fingerprint": "f5411e87a7d2ae68b2b494e605294c39256d0ab602b39066ae7da940f5bfab09",
+      "snapshot": {
+        "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
+        "docs/solid.md": "7ce0aaf903a515403ca3a8079901d9903697132ebf7e2cef1aee007c3bb3805a",
+        "packages/solid/skills/solid-values/SKILL.md": "8e67fb221d7720b634cdc6d14010ba40ec9d138877062f9b4b8b5735191ee37a",
+        "packages/solid/src/context/SiloProvider.ts": "72d53a39f1b405ea95af48f4d9746219286fdcecc20242b0feb7379568762d7c",
+        "packages/solid/src/primitives/internal/useObservableValue.ts": "1b402f421b64622bd7bf2fda6b8a27434e57d9917b8ac03ee7b06bf5f984eab0",
+        "packages/solid/src/primitives/useSilo.ts": "432092801eea520737eac53776e1fc605fa2d9495260f621d2ea578eda3ada29",
+        "packages/solid/src/primitives/useValue.ts": "9e5cbfeb704c0eac8d85fada35b0636ecea8a15b57280446a98a9dd05123551a",
+        "packages/solid/src/primitives/useValueStatus.ts": "8af1b2213a352de1d56a505fda972a69a2e9054914fe9168e9c0847980fc9cea",
+        "packages/solid/src/types/Register.ts": "1db24a3dfa56711fa5a5d04d066f60eb621853c83328d596ba44e4a492d40253"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/solid/skills/solid-values/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/svelte/skills/svelte-values/SKILL.md": {
+      "fingerprint": "35be31f5b01ef5eb1e6b2e3d7227373bcc6ab4a564607681e9c4bcb297b88969",
+      "snapshot": {
+        "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
+        "docs/svelte.md": "524fa1fac1f167083208e897b8631640bfe5ea0462b6072d7703ae4cf8740082",
+        "packages/svelte/skills/svelte-values/SKILL.md": "aecfecde568f3f2327fe629023a6d71f611d36ca8782b94e31c90f22864070b2",
+        "packages/svelte/src/context/SiloProvider.svelte": "f30be6968f6ef02cf083817eaeb100792190b766d37a6338200061b419aa6429",
+        "packages/svelte/src/types/Register.ts": "d7546e77196262af62e0c485207e6e02e537abe0b9debba1201c2b4c6ea46013",
+        "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "e5e64979c551cd2d1a86f4508e0bd06d2981b00ecb2917308a7a9de3c58d7fb3",
+        "packages/svelte/src/utilities/useSilo.ts": "db6ea9e00b452e41e0e36bf7c42aaa3eb91efab785ec74b5d3fdff315dc749e7",
+        "packages/svelte/src/utilities/useValue.svelte.ts": "77d1f364373f000000534d455b74be4852a25db4160b2dc3edd8424f79018024"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/svelte/skills/svelte-values/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "skill:packages/vue/skills/vue-values/SKILL.md": {
+      "fingerprint": "1a9ff6bd4167f1106ad18d4a1e9c8adaa789f791290d871c8957adcb2b824cdb",
+      "snapshot": {
+        "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
+        "docs/vue.md": "8162c528e8d3ca9a126e816e8a025e16cb714e6276664638eef7ddd82c0a1d81",
+        "packages/vue/skills/vue-values/SKILL.md": "2f1636848aa1ef1cd0a868bab9a412f47beb25a6b7f3e596418d301a710bce91",
+        "packages/vue/src/composables/internal/useObservableValue.ts": "ee21bedbff9914f27bf4abfb38a6a385ab6093f42f93b618d2d74e75c826269b",
+        "packages/vue/src/composables/useSilo.ts": "e13256413660aa1deff6a6e19fa31a053a48a53065473ada57f47fe57ea0f9c4",
+        "packages/vue/src/composables/useValue.ts": "b8657e23d0932db977f45bf965330d73395a9e4458e81dd76e0734dce4643321",
+        "packages/vue/src/composables/useValueStatus.ts": "e88f8195a50c75ed3674f11e743da1550855f8e7605f7e5932e8eb507cda2422",
+        "packages/vue/src/context/SiloProvider.ts": "7692700fe7ab877a21d72c79061732c956a0589189c651f44bfac32a54958130",
+        "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
+      },
+      "head": "91b16c402f88a62a7b0bebde113e131abf603424",
+      "outcome": "updated",
+      "reason": "First batch: 17 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/vue/skills/vue-values/SKILL.md at 91b16c402f88a62a7b0bebde113e131abf603424"
+      ]
+    },
+    "planning:_artifacts": {
+      "fingerprint": "fbd94d709cb15a1a4dc680b50dda56d1465798b8acd63b8371e701d9301a032b",
+      "snapshot": {
+        "_artifacts/domain_map.yaml": "f6f3e21fb60de3b197a45424b9c02d8514eea6ac0a891235342b3dc62a507c80",
+        "_artifacts/skill_spec.md": "ef8a524b605eff7b4d0413c779ea807e57f5193baafea1101d7c99acf1de3511",
+        "_artifacts/skill_tree.yaml": "e49457128668a2b573ae7e295cc3d1dc0cb491482d4b73617a7aaa34770115b1",
+        "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
+        "docs/defaults-and-removal.md": "47950ebfe0b2799a7813e9caa50b87ca8e5f8f03baa93093566f9435a6d81991",
+        "docs/devtools.md": "13856adcc035dad715518043cb4d6863c689c415908d8cb939b3aa2e72056912",
+        "docs/errors-and-recovery.md": "ccc0ab0dc79bddf28f78de8d8db874f9a6f9a36efbbc4768764ff0add85814ff",
+        "docs/external-observation.md": "1944957f3b6b2339935b740eb6466f4cbfb98ce047dfd9a2dfb11be7eadbc29c",
+        "docs/hydration-and-flush.md": "ff92c747a8bd14f7073b1106306890c070c91e15e0a2371d28b2d39cdd8ac2f7",
+        "docs/migrations.md": "5997a444d351187f00746c58ceca9cf675e0ef16f5ffe3b7c3941268d51aef64",
+        "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
+        "docs/react.md": "53bc2659a61dd9e76b0cee89fc47a586b77c4d43ae0ccf1949f8f2c26ad3089c",
+        "docs/reactive-values.md": "78a3b14854c48f78e9dd1aaf8d261bf4be9c20ccac2dfc259cc17c9a1618758a",
+        "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
+        "docs/schema-and-codecs.md": "3a81359645aac1a46cd0c0a4744cac523ddd6c0f2afcafd97fa2caab231c8f00",
+        "docs/scopes.md": "fe1b1f079d96eb90539b23c99d02f99461d84d08334d07a2f0e530e99fe3dff0",
+        "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
+        "docs/silo.md": "8fb46f5088ce4e19d3f66e067eb7278fa4a3e152711e681d9de62773162c117d",
+        "docs/solid.md": "7ce0aaf903a515403ca3a8079901d9903697132ebf7e2cef1aee007c3bb3805a",
+        "docs/storages.md": "5831f16e0ca3f08ff50786ed6011ca19686b69fe08e6dab878f929ec856dfecc",
+        "docs/svelte.md": "524fa1fac1f167083208e897b8631640bfe5ea0462b6072d7703ae4cf8740082",
+        "docs/sync-vs-async.md": "d8600ce3a462c42be23b708c0b506160dba11b0c5948e9c153068554e29b060f",
+        "docs/testing-adapters.md": "40c46bea781df9cf678e316ab4ea3c9e9f9da79218cdd70ff00eb81c3d8e26ef",
+        "docs/testing.md": "368ec829d44516d086aeec0eeb758c69354b7c7245182e5d04a07c2013365e70",
+        "docs/ttl.md": "2970f32687a49cdeaab064d8b0b7b3dcf50a8de018bfa37bdce9dbea8ebf3c97",
+        "docs/vue.md": "8162c528e8d3ca9a126e816e8a025e16cb714e6276664638eef7ddd82c0a1d81",
+        "docs/writing-an-adapter.md": "e53ebf7ec35ff75edba089be951c1fbfdddc466c263d96cf9ba77a73f1dfbc77",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "80e270e40667406aadf5fceca8efb1781037d4016819cfb88db21786e34b88ce",
+        "packages/adapters/http/src/http.ts": "996d3b8586bffea15ceeede81e01ce17fc2f811c1c653a295c34d1fc03a87b39",
+        "packages/adapters/http/src/types/HttpAdapterOptions.ts": "a7b35243c4950551598bb454f1d77a43a9a8a8c8327ac850f6b2c9c27bf77ded",
+        "packages/adapters/http/src/types/HttpHandle.ts": "c187029bc8fd072fc6df2dc3b58e1b222a256eccbd8a3add5302f02cdbb6cd4d",
+        "packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": "1eaeaa7041bc87f8994ee99c5d8c409fc73d98664cbb9134bc2f0d439238d209",
+        "packages/adapters/indexeddb/src/indexedDb.ts": "92f819ca9ecd48620b692d0a12e5644329705bfa332424c895599e8d59256693",
+        "packages/adapters/indexeddb/src/types/IndexedDbAdapterOptions.ts": "ca70151c7b8e14756fabb1f3418c27322855a989eb218c834b48149e814ed97c",
+        "packages/adapters/indexeddb/src/types/IndexedDbHandle.ts": "45765d7a11096ff1b4aba975352501d45bd5af7b35d85ab0bbdf9a58d0963984",
+        "packages/adapters/search-params/skills/search-params-adapter/SKILL.md": "6d04a0701527a3c94fba66e0881d95982d698987937b7e01c00a2895f6a47700",
+        "packages/adapters/search-params/src/searchParams.ts": "e1c648b450876b8f7208a0128b34bc84d3e4b78a87b12ffe9e8573f958edcac5",
+        "packages/adapters/search-params/src/types/SearchParamsAdapterOptions.ts": "6dfb1c235a43e35f55feed8c757007574da978a9dfad59284f2b39fe70e70b03",
+        "packages/adapters/simulcast/skills/simulcast-adapter/SKILL.md": "9b4b701955bdef657d5f4e0b19940f3417d7faf4e117a0e56a92f40d5abefb3e",
+        "packages/adapters/simulcast/src/readChange.ts": "929d0f06c557589ae5c7eff28ff11b153caaa0cbf8b852abdd746b1f8c7e4823",
+        "packages/adapters/simulcast/src/simulcast.ts": "c56f6757a6adda72b96361f64975014d1cd63721e6c822bd5d2ee256851aae76",
+        "packages/adapters/simulcast/src/types/SimulcastAdapterOptions.ts": "e5e5d0f248c86a51be24fc850227026de72021ad4a649379762bb489a62290c0",
+        "packages/adapters/simulcast/src/types/SimulcastChannel.ts": "24768215be9c9bac9fee512355913718c5effcad53f051092d3c04bfefa6e7d0",
+        "packages/core/skills/configure-storages/SKILL.md": "cd9f8d3ee90a9efef9166c1dde0c30709639204589962c66f0ff15a7436dd533",
+        "packages/core/skills/declare-values/SKILL.md": "22ad99a620173266cf8ec0ea5acf6cb1c369bff77dfa0a1218edd10501d6b5c4",
+        "packages/core/skills/migrate-to-silo/SKILL.md": "bdf09073402c8e325d938ac417deec28bf24413fe3ae2eb2d38715e74a8ab070",
+        "packages/core/skills/scope-values/SKILL.md": "519e04bc35e33ff3a9607ca1de080e52fada084759018c357a81cd67d73f03a9",
+        "packages/core/skills/silo-store/SKILL.md": "98ea6125f1e1f5fa7ebdfa985e82515b06405250d4a2caece0c155f7145a9c35",
+        "packages/core/skills/silo-store/references/errors.md": "3d1810228abf1e22759ed09829755ad943dec87f2ec5a6b31e0a1d9484165cbf",
+        "packages/core/skills/silo-store/references/server-rendering.md": "88fd6d200aa63bf2c9259cb80fd9be2680e6d411761f3d32d329e06b7503a89c",
+        "packages/core/skills/test-silo/SKILL.md": "0369561304452d897da5462890655b738351e97c4fce1d0cc44da4ae01c5ae82",
+        "packages/core/skills/write-adapter/SKILL.md": "795a45dc1c0e08676a98fdf7b21db9de2f8ab561cab74c9af2e262fa55eb803b",
+        "packages/core/skills/write-migrations/SKILL.md": "6845cb0c418b45bc65673d2b4b87fca6125fb324a1af1a0e791b767072084e05",
+        "packages/core/src/generators/createStorageAdapter.ts": "37d66ad6e39bad23643ce9f7273211408a77326534247034da5586f1fd367a0b",
+        "packages/core/src/generators/createTextStorageAdapter.ts": "68c61246dbc2b635acabdd7dd437b03275c9afc20ce2a078ce49b081e98d2d6f",
+        "packages/core/src/mock.ts": "a0376e1fbd470c15ea43de5f3027fabe4649af1e75e90446e28edd888816d18e",
+        "packages/core/src/mock/createMockAdapter.ts": "d105f6dcaaaa8a5edefeea510b213d7e866c6412f1b8aa146368d716454165f5",
+        "packages/core/src/testing/testStorageAdapter.ts": "587edcdee7759f946b2f7165c968a7b64975d227c00df10011ae0a2458c69a3b",
+        "packages/core/src/types/AsyncMigrationStore.ts": "cd0cc4e34597597d1a34fdf5906180ed0b0eed33dd4eed87f57989809d2b933f",
+        "packages/core/src/types/Expiration.ts": "83743ab6d9697b88b172a8e02e53106ddd987eb935ce12e8a2bbba1296e260d1",
+        "packages/core/src/types/KeyspaceDeclaration.ts": "49a28273dc316859c6bc2a1ff9be7b468586b85bc16a3c10a998b58b05f30595",
+        "packages/core/src/types/ObservableValue.ts": "c0346ca426bede6e6324d665ff58f251968885427acc26572b41b8c80d366a63",
+        "packages/core/src/types/SiloOptions.ts": "6ad7020dba71e37609963d17ddd04486bf866394b17a222516b9cf6ee847cc8c",
+        "packages/core/src/types/SiloScope.ts": "8802bacad89fe935eaef473ae71d16016442dbf472c0a32ad1aed655318f5268",
+        "packages/core/src/types/SiloValue.ts": "ea8eb5b750c1f775a15e07af0afbb413dfa7a0dd1ff7223788abaa989b2cad63",
+        "packages/core/src/types/StorageAdapterShape.ts": "5063cefc00ddce71016dc9804e150df343fc7034c615db1d6b3a72c09c944a1c",
+        "packages/core/src/types/StorageChange.ts": "45ce1c3717379370d294ce359172a65c55bd81b83530c6553d23e6485cb1d569",
+        "packages/core/src/types/Storages.ts": "eaa482450f3a9a6d7f44799e07d4bb5c0ac130788d584d50162d2f4e3d34c94e",
+        "packages/core/src/types/SyncMigrationStore.ts": "3d9e49bb4dc6c1f3325db6797a8c57f5181a62e60fee81710aca17c7dec754cd",
+        "packages/core/src/types/TextStorageChange.ts": "ddf9598cc16f3be8ff166136545d26c47a44e9db3c673edcf154e54a066ce89f",
+        "packages/core/src/types/ValueDefinition.ts": "d938b68a7fd6aa87a28491a008f4d0701cabb74f20eee858734fe41ce9f86e11",
+        "packages/core/src/utils/Silo.ts": "8b66a6647d0378d449ea99b8ce44e2e7b2d8f22279c0d23e58e71aa149e06df2",
+        "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
+        "packages/core/src/utils/internal/adapter/AcquiredStorages.ts": "5fce0719e2889012327a903b01185e63552369d7c15fa521921e6976cff25ff0",
+        "packages/core/src/utils/internal/migrations/MigrationStore.ts": "a24c3f9d7efe463f5380a0e326de5fb22f93b0edaa1664128a15c7dee15f3bfd",
+        "packages/core/src/utils/internal/migrations/Migrations.ts": "10c25ba0a1411822d8e4541e23bb8cf6b70887602ddc9a542b0319ce9829e038",
+        "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189",
+        "packages/core/src/utils/internal/values/ValueCodec.ts": "2c8f7d84a22566d63b90bc099b1e724ca8641fb8c662bf9d9e22e7968a13293c",
+        "packages/core/src/utils/internal/values/ValueRecord.ts": "f05db2cc8c2fa69c1e25911dfc862b314c98d8c6c761ab8280d3ef755d1e273b",
+        "packages/core/src/utils/value.ts": "3246013f5ce42392357b2f3cf4d0cba2c384c42a1f547012cdaaf9fa0c54a293",
+        "packages/devtools/skills/silo-devtools/SKILL.md": "1fea11daf4aad51f4b097525713cd7840a45c762ec915db943ccf032d1025181",
+        "packages/devtools/src/SiloDevtools.ts": "b75b97ae38c35e6852b68a5083b3efca0d11336a1e7c4e204c5cbb3aa8f08b25",
+        "packages/devtools/src/SiloDevtoolsPanel.ts": "b9ca146586a244eee2b43a01896694f1d6177d1c4a6021ac11eac2a5194e1488",
+        "packages/devtools/src/react.ts": "af4804697c00a1ae061926d0adfa4213a5ee6256145cd9a3e7bbf6df3691c20d",
+        "packages/devtools/src/siloDevtoolsPlugin.ts": "af12d84dd439e58ac3213bc8c5b88e676c86fb30be4a41bb9156d94193be108e",
+        "packages/react/skills/react-values/SKILL.md": "245e466de1aad85796a1ae7c7902d8499f5386da36c533baf086fc74a3a6a02b",
+        "packages/react/src/context/SiloProvider.tsx": "f49127beac01b539437d23c08267fd52b522627a2482bb590a2d1a466461f44a",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "3124d0010884aaa70e53fe57aff75a89e0d2d8c69ea97e4c83b3ac2f4bfc1076",
+        "packages/react/src/hooks/useSiloStatus.ts": "59e2073efeb19bd65dd64f1a3e695589b3c4ee0f308073edc5ecf92c14709679",
+        "packages/react/src/hooks/useValue.ts": "5283294f2adfb97aed36eb416847c1ac5e4ca058d78a6a5129952b6dda6015f4",
+        "packages/react/src/hooks/useValueStatus.ts": "334aadf276fdbca0153748154dcf5a65bf672c7856416bec434f1312101d3729",
+        "packages/react/src/types/Register.ts": "adff8d322ca2f9879f0290d04cac91fefad48c1ca14b8348d86f22c05a26106e",
+        "packages/solid/skills/solid-values/SKILL.md": "8e67fb221d7720b634cdc6d14010ba40ec9d138877062f9b4b8b5735191ee37a",
+        "packages/solid/src/context/SiloProvider.ts": "72d53a39f1b405ea95af48f4d9746219286fdcecc20242b0feb7379568762d7c",
+        "packages/solid/src/primitives/internal/useObservableValue.ts": "1b402f421b64622bd7bf2fda6b8a27434e57d9917b8ac03ee7b06bf5f984eab0",
+        "packages/solid/src/primitives/useSilo.ts": "432092801eea520737eac53776e1fc605fa2d9495260f621d2ea578eda3ada29",
+        "packages/solid/src/primitives/useValue.ts": "9e5cbfeb704c0eac8d85fada35b0636ecea8a15b57280446a98a9dd05123551a",
+        "packages/solid/src/primitives/useValueStatus.ts": "8af1b2213a352de1d56a505fda972a69a2e9054914fe9168e9c0847980fc9cea",
+        "packages/solid/src/types/Register.ts": "1db24a3dfa56711fa5a5d04d066f60eb621853c83328d596ba44e4a492d40253",
+        "packages/svelte/skills/svelte-values/SKILL.md": "aecfecde568f3f2327fe629023a6d71f611d36ca8782b94e31c90f22864070b2",
+        "packages/svelte/src/context/SiloProvider.svelte": "f30be6968f6ef02cf083817eaeb100792190b766d37a6338200061b419aa6429",
+        "packages/svelte/src/types/Register.ts": "d7546e77196262af62e0c485207e6e02e537abe0b9debba1201c2b4c6ea46013",
+        "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "e5e64979c551cd2d1a86f4508e0bd06d2981b00ecb2917308a7a9de3c58d7fb3",
+        "packages/svelte/src/utilities/useSilo.ts": "db6ea9e00b452e41e0e36bf7c42aaa3eb91efab785ec74b5d3fdff315dc749e7",
+        "packages/svelte/src/utilities/useValue.svelte.ts": "77d1f364373f000000534d455b74be4852a25db4160b2dc3edd8424f79018024",
+        "packages/vue/skills/vue-values/SKILL.md": "2f1636848aa1ef1cd0a868bab9a412f47beb25a6b7f3e596418d301a710bce91",
+        "packages/vue/src/composables/internal/useObservableValue.ts": "ee21bedbff9914f27bf4abfb38a6a385ab6093f42f93b618d2d74e75c826269b",
+        "packages/vue/src/composables/useSilo.ts": "e13256413660aa1deff6a6e19fa31a053a48a53065473ada57f47fe57ea0f9c4",
+        "packages/vue/src/composables/useValue.ts": "b8657e23d0932db977f45bf965330d73395a9e4458e81dd76e0734dce4643321",
+        "packages/vue/src/composables/useValueStatus.ts": "e88f8195a50c75ed3674f11e743da1550855f8e7605f7e5932e8eb507cda2422",
+        "packages/vue/src/context/SiloProvider.ts": "7692700fe7ab877a21d72c79061732c956a0589189c651f44bfac32a54958130",
+        "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
+      },
+      "head": "08c2667dc89f36ccecff226c86e37684db34ff72",
+      "outcome": "no-change",
+      "reason": "Comment rewrap only",
+      "evidence": [
+        "Changed: packages/core/src/types/SiloOptions.ts at 08c2667dc89f36ccecff226c86e37684db34ff72"
+      ]
+    }
+  }
+}
