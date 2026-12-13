@@ -10,6 +10,7 @@
     "build": "pnpm -r --filter './packages/*' --filter './packages/adapters/*' build",
     "format": "prettier --write .",
     "lint:prettier": "prettier --check .",
+    "lint:skills": "intent maintainer validate",
     "lint:typescript": "tsc --noEmit && pnpm -r lint:typescript",
     "lint:eslint": "eslint .",
     "test:unit": "vitest run",
@@ -25,7 +26,7 @@
     "lint:docs": "vue-tsc --noEmit -p docs/tsconfig.json",
     "lint:browser": "tsc --noEmit -p tests/browser",
     "test:browser": "pnpm build && pnpm lint:browser && playwright test -c tests/browser/playwright.config.ts",
-    "check": "pnpm build && pnpm lint:typescript && pnpm lint:eslint && pnpm lint:prettier && pnpm test:unit && pnpm test:memory && pnpm -r --filter './examples/*' build",
+    "check": "pnpm build && pnpm lint:typescript && pnpm lint:eslint && pnpm lint:prettier && pnpm lint:skills && pnpm test:unit && pnpm test:memory && pnpm -r --filter './examples/*' build",
     "check:release": "pnpm check && pnpm lint:docs && pnpm build:docs && pnpm verify:docs && pnpm test:browser && pnpm test:package && pnpm verify:release",
     "test:examples": "pnpm build && pnpm -r --filter './examples/*' build && playwright test -c examples/playwright.config.ts"
   },
