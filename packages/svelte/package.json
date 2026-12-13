@@ -22,7 +22,8 @@
     "!dist/**/*.fixture.*",
     "!dist/**/*.contracts.*",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/svelte-values"
   ],
   "types": "./dist/index.d.ts",
   "exports": {
@@ -50,7 +51,8 @@
     "persistence",
     "reactive",
     "typescript",
-    "silo"
+    "silo",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/silo/",
   "svelte": "./dist/index.js"
