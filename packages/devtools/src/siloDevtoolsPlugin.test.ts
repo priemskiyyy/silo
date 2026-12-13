@@ -1,0 +1,69 @@
+import { fireEvent, getByTestId, within } from "@testing-library/dom";
+import { TanStackDevtoolsCore } from "@tanstack/devtools";
+import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import {
+  createStore,
+  getInspector,
+  macrotask,
+  stubResizeObserver,
+  waitForPluginPane,
+} from "src/devtools.fixture";
+import { siloDevtoolsPlugin } from "src/siloDevtoolsPlugin";
+
+beforeEach(stubResizeObserver);
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  document.body.replaceChildren();
+  localStorage.clear();
+});
+
+test("renders the inspector in a TanStack Devtools pane, follows the shell's theme and unmounts with the pane", async () => {
+  const { silo, mock } = createStore();
+  const plugin: TanStackDevtoolsPlugin = siloDevtoolsPlugin({ silo });
+  const shell = new TanStackDevtoolsCore({
+    config: { defaultOpen: true, theme: "dark" },
+    plugins: [{ ...plugin, defaultOpen: true }],
+  });
+
+  shell.mount(document.body.appendChild(document.createElement("div")));
+
+  const { pane, host, shadow } = await waitForPluginPane("silo");
+
+  expect(plugin).toMatchObject({ id: "silo", name: "Silo" });
+  expect(host.parentElement).toBe(pane);
+  expect(host.dataset.theme).toBe("dark");
+  expect(shadow.querySelector(".launcher, .panel, .resize")).toBeNull();
+  expect(mock.calls).toEqual([]);
+
+  silo.value("theme").set("dark");
+  await macrotask();
+  expect(
+    within(getInspector(shadow)).getByRole("button", { name: /theme/ }),
+  ).toBeTruthy();
+
+  fireEvent.click(getByTestId(document.body, "tsd-tab-settings"));
+  // The settings tab loads lazily.
+  const themeSelect = await vi.waitFor(() => {
+    const found = [...document.querySelectorAll("select")].find((select) =>
+      [...select.options].some((option) => option.value === "light"),
+    );
+
+    if (found === undefined) {
+      throw new Error("Expected the theme select in the shell's settings.");
+    }
+
+    return found;
+  });
+
+  fireEvent.change(themeSelect, { target: { value: "light" } });
+  await vi.waitFor(() => expect(host.dataset.theme).toBe("light"));
+  expect(pane.contains(host)).toBe(true);
+  expect(pane.childElementCount).toBe(1);
+
+  shell.unmount();
+  expect(host.isConnected).toBe(false);
+  expect(pane.contains(host)).toBe(false);
+  silo.dispose();
+});

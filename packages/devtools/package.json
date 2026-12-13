@@ -1,7 +1,7 @@
 {
   "name": "@priemskiyyy/silo-devtools",
   "version": "0.1.0",
-  "description": "Devtools for silo: a framework-independent inspector for a store's storages, records, migrations and events, with a React wrapper.",
+  "description": "Devtools for silo: a framework-independent inspector for a store's storages, records, migrations and events, with a React wrapper and a TanStack Devtools plugin.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -54,13 +54,15 @@
   },
   "devDependencies": {
     "@priemskiyyy/silo": "workspace:*",
-    "@priemskiyyy/silo-react": "workspace:*"
+    "@priemskiyyy/silo-react": "workspace:*",
+    "@tanstack/devtools": "0.17.0"
   },
   "keywords": [
     "storage",
     "persistence",
     "devtools",
     "inspector",
+    "tanstack-devtools",
     "debugging",
     "react",
     "typescript",

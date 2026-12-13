@@ -1,5 +1,6 @@
 import { Silo, value } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
+import { vi } from "vitest";
 
 export const createStore = () => {
   const mock = createMockAdapter();
@@ -17,6 +18,18 @@ export const createStore = () => {
 };
 
 export const macrotask = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+/** The TanStack shell measures its panes; jsdom has no `ResizeObserver`. */
+export const stubResizeObserver = () => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+};
 
 const findPanelHosts = (container: ParentNode) =>
   [...container.querySelectorAll("div")].flatMap((host) =>
@@ -44,4 +57,22 @@ export const getInspector = (shadow: ShadowRoot) => {
   }
 
   return inspector;
+};
+
+/** Polls until the TanStack shell has rendered the plugin's pane and the inspector inside it. */
+export const waitForPluginPane = async (pluginId: string) => {
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const pane = document.querySelector(
+      `[data-testid="plugin-pane-${pluginId}"]`,
+    );
+    const [found] = pane === null ? [] : findPanelHosts(pane);
+
+    if (pane !== null && found !== undefined) {
+      return { pane, ...found };
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+
+  throw new Error(`Timed out waiting for the ${pluginId} pane to render.`);
 };
