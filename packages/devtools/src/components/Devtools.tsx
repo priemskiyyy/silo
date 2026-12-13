@@ -1,15 +1,10 @@
-import {
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-  untrack,
-} from "solid-js";
+import { createEffect, createMemo, createSignal, untrack } from "solid-js";
 import type { Accessor } from "solid-js";
 import type { Silo } from "@priemskiyyy/silo";
 import { Launcher } from "src/components/Launcher";
 import { DevtoolsPanel } from "src/components/Panel/DevtoolsPanel";
 import { useObservableValue } from "src/hooks/useObservableValue";
+import { useRecording } from "src/hooks/useRecording";
 import { useStoredValue } from "src/hooks/useStoredValue";
 import { styles } from "src/styles";
 import type { PanelPosition } from "src/types/PanelPosition";
@@ -46,7 +41,6 @@ export const Devtools = (props: DevtoolsProps) => {
   const events = useObservableValue(() => props.log);
   const panel = createMemo(() => state().panel);
   const recording = createMemo(() => state().recording);
-  const isPaused = createMemo(() => recording().isPaused);
   const position = createMemo(() => preferences().position ?? "bottom");
   const size = createMemo(() => {
     const { height, width } = preferences();
@@ -79,22 +73,7 @@ export const Devtools = (props: DevtoolsProps) => {
     setPreferences({ ...preferences(), position: next });
   };
 
-  createEffect(() => {
-    props.log.setLimit(props.maxEvents());
-  });
-
-  createEffect(() => {
-    if (isPaused()) {
-      return;
-    }
-
-    const { diagnostics } = props.silo();
-    onCleanup(
-      diagnostics.events.subscribe((event) =>
-        props.log.add(event, recording().showValues),
-      ),
-    );
-  });
+  useRecording(props, recording);
 
   // Only the panel state is tracked here; reading the preferences would re-run this on its own write.
   createEffect(() => {

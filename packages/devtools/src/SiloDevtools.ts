@@ -1,9 +1,9 @@
-import { createComponent, createSignal } from "solid-js";
-import type { Accessor, Setter } from "solid-js";
+import { createComponent } from "solid-js";
 import { render } from "solid-js/web";
 import type { Silo } from "@priemskiyyy/silo";
 import { Devtools } from "src/components/Devtools";
-import { EventLog } from "src/utils/EventLog";
+import { createDevtoolsSource } from "src/utils/createDevtoolsSource";
+import type { DevtoolsSource } from "src/utils/createDevtoolsSource";
 
 export type SiloDevtoolsOptions = {
   silo: Silo;
@@ -27,12 +27,8 @@ export type SiloDevtoolsOptions = {
  * ```
  */
 export class SiloDevtools {
-  #silo: Accessor<Silo>;
-  #setSilo: Setter<Silo>;
-  #maxEvents: Accessor<number>;
-  #setMaxEvents: Setter<number>;
+  #source: DevtoolsSource;
   #initialIsOpen: boolean;
-  #log: EventLog;
   #dispose: (() => void) | null = null;
 
   constructor({
@@ -40,14 +36,8 @@ export class SiloDevtools {
     initialIsOpen = false,
     maxEvents = 200,
   }: SiloDevtoolsOptions) {
-    const [currentSilo, setSilo] = createSignal(silo);
-    const [currentMaxEvents, setMaxEvents] = createSignal(maxEvents);
-    this.#silo = currentSilo;
-    this.#setSilo = setSilo;
-    this.#maxEvents = currentMaxEvents;
-    this.#setMaxEvents = setMaxEvents;
+    this.#source = createDevtoolsSource(silo, maxEvents);
     this.#initialIsOpen = initialIsOpen;
-    this.#log = new EventLog(maxEvents);
   }
 
   /** Renders into `element` through a shadow root and starts recording. Throws when already mounted. */
@@ -62,10 +52,10 @@ export class SiloDevtools {
     this.#dispose = render(
       () =>
         createComponent(Devtools, {
-          silo: this.#silo,
-          maxEvents: this.#maxEvents,
+          silo: this.#source.silo,
+          maxEvents: this.#source.maxEvents,
           initialIsOpen: this.#initialIsOpen,
-          log: this.#log,
+          log: this.#source.log,
         }),
       root,
     );
@@ -83,10 +73,10 @@ export class SiloDevtools {
 
   /** Points the inspector at another store, for example after its adapters changed. */
   setSilo = (silo: Silo) => {
-    this.#setSilo(() => silo);
+    this.#source.setSilo(silo);
   };
 
   setMaxEvents = (maxEvents: number) => {
-    this.#setMaxEvents(maxEvents);
+    this.#source.setMaxEvents(maxEvents);
   };
 }
