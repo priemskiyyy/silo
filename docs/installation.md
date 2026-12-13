@@ -120,8 +120,9 @@ pnpm add -D @priemskiyyy/silo-devtools
 
 - [Devtools](devtools.md) mounts a browser inspector over `silo.diagnostics`.
   The React wrapper is a separate import, `@priemskiyyy/silo-devtools/react`,
-  and the package root works without a framework. Do not mount it in React
-  Native.
+  and the package root works without a framework. Both entry points export
+  `siloDevtoolsPlugin` for [TanStack Devtools](devtools.md#tanstack-devtools).
+  Do not mount it in React Native.
 - [Application testing](testing.md) uses `@priemskiyyy/silo/mock`, included in
   the core.
 - [Adapter conformance](testing-adapters.md) uses `@priemskiyyy/silo/testing`,

@@ -42,6 +42,24 @@ The class exposes `mount(element)`, `unmount()`, `setSilo(silo)` for an
 application that rebuilds its store, and `setMaxEvents(count)`. Mounting twice
 throws; recorded events survive an unmount and reappear on the next mount.
 
+## TanStack Devtools
+
+In an application that already renders TanStack Devtools, add Silo as a
+plugin. It renders the inspector in a TanStack pane and follows the shell's
+theme:
+
+```tsx
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import { siloDevtoolsPlugin } from "@priemskiyyy/silo-devtools/react";
+
+<TanStackDevtools plugins={[siloDevtoolsPlugin({ silo })]} />;
+```
+
+`siloDevtoolsPlugin` from the package root does the same for
+`TanStackDevtoolsCore`. `SiloDevtoolsPanel` mounts the inspector into an
+element of your own: it fills the element, has no launcher, close button,
+docking or resizing, and takes an optional `theme` of `"light"` or `"dark"`.
+
 ## What it shows
 
 The header carries the store status and the migration version. The sidebar

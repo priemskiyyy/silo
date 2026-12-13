@@ -1,5 +1,5 @@
 ---
-description: "Install the Silo browser devtools to inspect storages, cached records, migration state and the event timeline, or build an inspector on the diagnostics API."
+description: "Install the Silo browser devtools to inspect storages, cached records, migration state and the event timeline, add them to TanStack Devtools as a plugin, or build an inspector on the diagnostics API."
 ---
 
 # Devtools
@@ -64,6 +64,66 @@ The class adds four methods:
 
 The React wrapper calls `setSilo` and `setMaxEvents` for you when its provider
 or its `maxEvents` prop changes.
+
+## TanStack Devtools
+
+If the application already renders
+[TanStack Devtools](https://tanstack.com/devtools), add Silo as a plugin
+instead of mounting a second panel. The plugin renders the inspector in a
+TanStack pane, without the launcher, the close button or docking, and follows
+the shell's light or dark theme.
+
+```tsx
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import { siloDevtoolsPlugin } from "@priemskiyyy/silo-devtools/react";
+
+export const Devtools = () => (
+  <TanStackDevtools plugins={[siloDevtoolsPlugin({ silo })]} />
+);
+```
+
+The shell usually renders outside `SiloProvider`, so the plugin takes the store
+explicitly, plus an optional `maxEvents`. Without React, pass the plugin from
+the package root to `TanStackDevtoolsCore`, which works the same in Vue, Solid
+and Svelte:
+
+```ts
+import { TanStackDevtoolsCore } from "@tanstack/devtools";
+import { siloDevtoolsPlugin } from "@priemskiyyy/silo-devtools";
+
+new TanStackDevtoolsCore({
+  plugins: [siloDevtoolsPlugin({ silo })],
+}).mount(document.body.appendChild(document.createElement("div")));
+```
+
+Spread the plugin and add `defaultOpen: true` to open the Silo tab first.
+Closing the tab unmounts the inspector and stops recording. Reopening it shows
+the events recorded before it closed.
+
+To place the inspector in a page of your own, mount `SiloDevtoolsPanel`. It
+fills its container and records like the floating panel, but has no launcher,
+close button, docking or resizing, and stores no preferences.
+
+```ts
+import { SiloDevtoolsPanel } from "@priemskiyyy/silo-devtools";
+
+const container = document.createElement("div");
+container.style.height = "400px";
+document.body.append(container);
+
+const panel = new SiloDevtoolsPanel({ silo });
+panel.mount(container, { theme: "dark" });
+```
+
+| Method                                 | Effect                                                                                                                                                                                   |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mount(element, { theme })`            | Renders into `element` and starts recording. `theme` is `"light"` or `"dark"`; without it the panel follows the system. Mounting into the same element again only applies the new theme. |
+| `unmount()`                            | Removes the panel and stops recording. Recorded events survive and reappear on the next mount.                                                                                           |
+| `setSilo(silo)`, `setMaxEvents(count)` | The same as on `SiloDevtools`.                                                                                                                                                           |
+
+Mounting into another element moves the panel there. React gets the same
+inspector as a `SiloDevtoolsPanel` component, which reads the store from the
+nearest provider and takes `maxEvents` and `theme` props.
 
 ## Inspect storages and records
 
