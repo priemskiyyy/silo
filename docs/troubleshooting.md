@@ -16,8 +16,9 @@ Work down the list; each is a different physical key or a different backend.
   probe failed and `memory()` won, so the reload started empty. Check
   `silo.diagnostics.get().storages`: the winner's `adapter` name says which.
   The data written before the block is still in the other backend, untouched.
-- **The key is not the key.** A different `namespace`, a different scope, or a
-  different storage composes a different physical key. The devtools record
+- **The key is not the key.** A different `namespace` or a different scope
+  composes a different physical key, and a different storage may read another
+  backend. The devtools record
   detail shows the physical key; compare it with what the backend holds.
 - **The raw value did not decode.** The status is
   `{ state: "error", error: { phase: "hydrate" } }`. The raw is kept
@@ -179,9 +180,10 @@ The default probes of browser adapters report unavailable when their APIs are
 absent, so a following memory adapter can be selected. Memory data belongs only
 to that store instance.
 
-Used alone, localStorage, sessionStorage, cookie, and searchParams return absent
-values without their browser APIs and report failed writes. IndexedDB reads also
-fail without its API. See [Server rendering](server-rendering.md) for a complete
+Used alone, localStorage, sessionStorage, cookie, searchParams, and IndexedDB
+are unavailable without their browser APIs, so the constructor throws an
+`AggregateError`: `No adapter could initialize storage "default".` End the list
+with `memory()`. See [Server rendering](server-rendering.md) for a complete
 setup and React hydration handling.
 
 ## TypeScript rejects the key

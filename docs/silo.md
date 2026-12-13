@@ -36,7 +36,9 @@ export const silo = new Silo({
 ## What construction does
 
 1. Chooses one adapter per storage: the first candidate whose `available()`
-   passes, or the last one regardless. Candidates that lost are disposed.
+   passes and that starts without throwing. When no candidate does, the
+   constructor throws an `AggregateError` with each candidate's failure.
+   Candidates that lost are disposed.
 2. Composes a keyspace per storage and validates the namespace, every storage
    name and every schema key. A bad one throws out of the constructor.
 3. Starts migrations. On synchronous storages they finish inside the

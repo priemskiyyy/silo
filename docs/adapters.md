@@ -558,11 +558,12 @@ Parameters this adapter did not write are left exactly as they are. `native` is
 the `Location`, or `null`. `keys` lists each parameter name once.
 
 With `sharing: "cross-tab"`, every write is announced over a `BroadcastChannel`
-named by the path, and each other tab on that path writes it into its own URL
+named by the path when the channel first opens, and each other tab on that path writes it into its own URL
 before reporting it, so the address bars converge and a reload in any of them
 reads the last write. `"single-tab"` is the default, because a URL is one tab's
-by design. The query and the fragment use separate channels, and a tab on another
-path is never reached.
+by design. The query and the fragment use separate channels. The channel does not follow
+client-side navigation: after the router moves to another path, the tab still
+talks to the first path's channel.
 
 A plain-text format keeps strings unquoted in the link, `?note=hello` instead
 of `?note=%22hello%22`; the [Fieldbook example](examples.md) ships one, with an
@@ -1414,12 +1415,12 @@ physical key percent encoded, for example `silo%3Ausers%3A7%3Atheme`. `native`
 is `{ url }` with the base URL, trailing slash removed. No `observe`; the
 [simulcast bridge](#simulcast-bridge) adds one.
 
-| Request                                                                       | Answer                                                               |
-| ----------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `GET {url}/{key}`                                                             | `200` with the value as a JSON body, or `404` when the key is absent |
-| `PUT {url}/{key}` with `Content-Type: application/json` and the value as body | any `2xx`                                                            |
-| `DELETE {url}/{key}`                                                          | any `2xx`, or `404` for a key that was not there                     |
-| `GET {url}`                                                                   | `200` with a JSON array of the physical keys the server holds        |
+| Request                                                                       | Answer                                                                           |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `GET {url}/{key}`                                                             | `200` (any `2xx`) with the value as a JSON body, or `404` when the key is absent |
+| `PUT {url}/{key}` with `Content-Type: application/json` and the value as body | any `2xx`                                                                        |
+| `DELETE {url}/{key}`                                                          | any `2xx`, or `404` for a key that was not there                                 |
+| `GET {url}`                                                                   | `200` (any `2xx`) with a JSON array of the physical keys the server holds        |
 
 Any other status fails the operation with an error naming the method, the
 resource and the status, which the core reports on the value's status as a
@@ -1543,8 +1544,8 @@ traffic.
 Browser adapters can be imported and constructed on the server. Their default
 availability checks fail when the corresponding browser API is absent, allowing
 a following memory adapter to be selected. Used alone, localStorage,
-sessionStorage, cookie, and searchParams return absent values and report failed
-writes; IndexedDB reads also fail without its API.
+sessionStorage, cookie, searchParams, and IndexedDB leave the storage without a
+candidate, and the constructor throws an `AggregateError`.
 
 For persistent server data, use an appropriate server adapter and initialize its
 client in the application. Keep mutable request state in a request-local Silo.

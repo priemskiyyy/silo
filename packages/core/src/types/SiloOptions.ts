@@ -7,12 +7,12 @@ import type { SyncMigration } from "src/types/SyncMigration";
  *
  * `storages` names the backends, each with its schema and an ordered list of
  * candidate adapters. The first candidate whose `available()` probe passes is
- * chosen when the store is constructed and kept for its life, the last is
- * taken regardless, and the rest are disposed. The storages decide which
- * migration flavour `migrations` takes: all synchronous candidates make
- * synchronous migrations, one asynchronous candidate anywhere makes them
- * asynchronous. End every list with `memory()` to always land on a backend
- * that works.
+ * chosen when the store is constructed and kept for its life, and the rest are
+ * disposed; when none passes, the constructor throws an `AggregateError`. The
+ * storages decide which migration flavour `migrations` takes: all synchronous
+ * candidates make synchronous migrations, one asynchronous candidate anywhere
+ * makes them asynchronous. End every list with `memory()` to always land on a
+ * backend that works.
  *
  * `namespace` defaults to `"silo"` and `""` is the deliberate opt-in to a shared
  * keyspace; a storage's own `namespace` overrides it for the keys that live

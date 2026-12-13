@@ -284,8 +284,10 @@ than failing.
 
 ## Diagnose a value that reads its fallback
 
-1. Find the storage in the sidebar. If it is amber, the intended adapter's
-   probe failed and `memory()` won; the data is in the other backend, untouched.
+1. Find the storage in the sidebar. Amber marks a storage running on
+   `memory()`. Unless memory is the intended backend, every earlier candidate's
+   probe failed or it threw while starting; the data is in the other backend,
+   untouched.
 2. Check the header. A store stuck in `migrating` or in `error` has not opened
    the gate, and no record below it has hydrated.
 3. Select the record and read its `hydrate landed` row. `absent` means the
@@ -293,9 +295,11 @@ than failing.
    the envelope's `expires.at` has passed; `invalid` means the raw value did not
    decode, and the cause is in the row.
 4. Compare the physical key in the detail with what the backend holds. A
-   different namespace, scope or storage composes a different key.
-5. If the record shows `outside dropped`, another tab wrote while this one had
-   a write in flight, and the local write won.
+   different namespace or scope composes a different key, and two storages
+   with the same namespace compose the same one.
+5. If the record shows `outside dropped` with a `reason`, another tab wrote
+   while this one had a write in flight, and the local write won. With a
+   `cause`, the outside change would not decode.
 
 Redaction matches known property names and does not guarantee removal of every
 sensitive value; inspect copied context before sharing it.

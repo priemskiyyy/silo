@@ -36,15 +36,15 @@ what was already persisted". The key is the physical key the core composes,
 version record is `silo::version`. See [Scopes](scopes.md) and
 [Storages and namespaces](storages.md).
 
-| Option             | Default  | Effect                                                                                          |
-| ------------------ | -------- | ----------------------------------------------------------------------------------------------- |
-| `mode`             | `"sync"` | `"async"` produces an `AsyncStorageAdapter`, typed by an overload so it is accepted only there. |
-| `hold`             | `false`  | Async only: every operation stays open until the test settles its recorded call, in any order.  |
-| `onCall`           |          | Runs inside every operation once the call is recorded. Throw to fail that one operation.        |
-| `observe`          | `true`   | `false` drops `observe` from the adapter, for code paths that must cope without observation.    |
-| `keys`             | `true`   | `false` drops `keys`, so a migration that enumerates throws the way it would on such a backend. |
-| `available`        | `true`   | What the availability probe answers, for testing a candidate list that falls through.           |
-| `emitAfterDispose` | `false`  | Keeps `emit` delivering after `dispose`, which a conforming adapter never does.                 |
+| Option             | Default  | Effect                                                                                                         |
+| ------------------ | -------- | -------------------------------------------------------------------------------------------------------------- |
+| `mode`             | `"sync"` | `"async"` produces an `AsyncStorageAdapter`, typed by an overload so it is accepted only there.                |
+| `hold`             | `false`  | Async only: every `get`, `set` and `remove` stays open until the test settles its recorded call, in any order. |
+| `onCall`           |          | Runs inside every `get`, `set` and `remove` once the call is recorded. Throw to fail that one operation.       |
+| `observe`          | `true`   | `false` drops `observe` from the adapter, for code paths that must cope without observation.                   |
+| `keys`             | `true`   | `false` drops `keys`, so a migration that enumerates throws the way it would on such a backend.                |
+| `available`        | `true`   | What the availability probe answers, for testing a candidate list that falls through.                          |
+| `emitAfterDispose` | `false`  | Keeps `emit` delivering after `dispose`, which a conforming adapter never does.                                |
 
 ## Read what was persisted
 
@@ -77,8 +77,8 @@ what the next section is for.
 
 ## Hold an operation open to test a loading state
 
-`{ mode: "async", hold: true }` makes every operation stay open until the test
-settles its recorded call. Nothing resolves on its own, so a loading state is
+`{ mode: "async", hold: true }` makes every `get`, `set` and `remove` stay open
+until the test settles its recorded call. Nothing resolves on its own, so a loading state is
 observable for exactly as long as the test wants it:
 
 ```tsx
@@ -184,7 +184,7 @@ emit, and assert the snapshot is still the written value. See
 
 ## Test a refused write
 
-`onCall` runs inside every operation once the call is recorded. Throwing from
+`onCall` runs inside every `get`, `set` and `remove` once the call is recorded. Throwing from
 it fails that one operation, which is how quota exhaustion and a disk failure
 are modelled:
 

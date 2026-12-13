@@ -309,9 +309,10 @@ A step that throws, or a promise that rejects, stops the chain:
 
 - `silo.status` becomes `{ state: "error", error: { phase: "migrate", cause } }`
   and `silo.ready()` rejects with the same cause.
-- The gate stays CLOSED on purpose. Every value reads its fallback with
-  `{ state: "error", error: { phase: "hydrate", cause } }`, and every write is
-  refused with `{ phase: "write" }` rather than reaching the adapter. Writing
+- The gate stays CLOSED on purpose. Values that were not written read their
+  fallback with `{ state: "error", error: { phase: "hydrate", cause } }`, and
+  every write is refused with `{ phase: "write" }` rather than reaching the
+  adapter; a value set anyway keeps the edit on screen with that error. Writing
   schema-shaped values over data that is still a version behind is worse than
   refusing to write.
 - The stored version stays at the last saved checkpoint. Data changed by the

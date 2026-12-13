@@ -38,14 +38,14 @@ with. A value's status carries `hydrate`, `read`, or `write`; the store's
 own status only ever carries `migrate`, so narrowing on `error.phase` is
 exhaustive on each.
 
-| Phase     | Where          | Cause                                                       | The snapshot then holds | Recovery                                                                 |
-| --------- | -------------- | ----------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------ |
-| `hydrate` | `value.status` | `adapter.get` threw or rejected                             | the fallback            | `reload()` after recovery, or `set()` / `remove()` to replace the data   |
-| `hydrate` | `value.status` | `decode` threw, including a validator rejecting stored data | the fallback            | `set()` or `remove()`, or fix the codec                                  |
-| `read`    | `value.status` | A reload or external change cannot be read or decoded       | the current value       | Fix the cause and call `reload()`                                        |
-| `write`   | `value.status` | `adapter.set` or `adapter.remove` threw or rejected         | the value you set       | `set()` again, or reconcile against `get()`                              |
-| `write`   | `value.status` | a migration failed, so the write was never allowed through  | the value you set       | fix the step, reload                                                     |
-| `migrate` | `silo.status`  | a migration step threw or rejected                          | every value: fallback   | fix the step, reload; the saved checkpoint determines which steps repeat |
+| Phase     | Where          | Cause                                                       | The snapshot then holds    | Recovery                                                                 |
+| --------- | -------------- | ----------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------ |
+| `hydrate` | `value.status` | `adapter.get` threw or rejected                             | the fallback               | `reload()` after recovery, or `set()` / `remove()` to replace the data   |
+| `hydrate` | `value.status` | `decode` threw, including a validator rejecting stored data | the fallback               | `set()` or `remove()`, or fix the codec                                  |
+| `read`    | `value.status` | A reload or external change cannot be read or decoded       | the current value          | Fix the cause and call `reload()`                                        |
+| `write`   | `value.status` | `adapter.set` or `adapter.remove` threw or rejected         | the value you set          | `set()` again, or reconcile against `get()`                              |
+| `write`   | `value.status` | a migration failed, so the write was never allowed through  | the value you set          | fix the step, reload                                                     |
+| `migrate` | `silo.status`  | a migration step threw or rejected                          | unwritten values: fallback | fix the step, reload; the saved checkpoint determines which steps repeat |
 
 Accepting a newer mutation clears a value's error. A read that succeeds
 later does too.
@@ -184,13 +184,13 @@ is another `set()`.
 
 ## Symptoms
 
-| Symptom                                              | Phase     | What happened                                                | What to do                                                                       |
-| ---------------------------------------------------- | --------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------- |
-| Value reads its fallback on a device that had data   | `hydrate` | the raw would not decode, or the adapter threw               | check the cause; ship a migration or a lenient codec                             |
-| Screen shows the new value, reload shows the old one | `write`   | the adapter refused the write: quota, blocked storage, a 5xx | watch the status and tell the user; retry with `set()`                           |
-| Every value reads its fallback, nothing persists     | `migrate` | a migration step failed and closed the store                 | read `silo.status`, fix the step, reload                                         |
-| `flush()` keeps rejecting                            | `write`   | nothing newer was accepted since the failure                 | intended; `set()` again clears it                                                |
-| Nothing at all persists, no error anywhere           |           | the store selected `memory()`                                | check `silo.diagnostics.get().storages`; the probe of the first candidate failed |
+| Symptom                                              | Phase     | What happened                                                | What to do                                                                                                 |
+| ---------------------------------------------------- | --------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Value reads its fallback on a device that had data   | `hydrate` | the raw would not decode, or the adapter threw               | check the cause; ship a migration or a lenient codec                                                       |
+| Screen shows the new value, reload shows the old one | `write`   | the adapter refused the write: quota, blocked storage, a 5xx | watch the status and tell the user; retry with `set()`                                                     |
+| Values read their fallbacks, nothing persists        | `migrate` | a migration step failed and closed the store                 | read `silo.status`, fix the step, reload                                                                   |
+| `flush()` keeps rejecting                            | `write`   | nothing newer was accepted since the failure                 | intended; `set()` again clears it                                                                          |
+| Nothing at all persists, no error anywhere           |           | the store selected `memory()`                                | check `silo.diagnostics.get().storages`; every earlier candidate's probe failed or it threw while starting |
 
 ## Quota exhaustion
 

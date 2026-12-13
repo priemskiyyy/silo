@@ -38,9 +38,9 @@ export type MockControls<TAdapter> = MockNative & {
 
 export type MockAdapterOptions = {
   mode?: "sync" | "async";
-  /** Runs inside every operation once the call is recorded. Throw to fail that one operation. */
+  /** Runs inside every `get`, `set` and `remove` once the call is recorded. Throw to fail that one operation. */
   onCall?: (call: MockCall) => void;
-  /** Async only: every operation stays open until the test settles its recorded call, in any order. */
+  /** Async only: every `get`, `set` and `remove` stays open until the test settles its recorded call, in any order. */
   hold?: boolean;
   /** `false` drops `observe` from the adapter, for the core's capability guard. */
   observe?: boolean;

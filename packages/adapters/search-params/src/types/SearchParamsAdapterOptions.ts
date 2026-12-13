@@ -15,8 +15,9 @@ export type SearchParamsAdapterOptions = {
    * a `BroadcastChannel`, and writes theirs into this tab's own URL, so the
    * address bars of every tab on this path converge and a reload in any of
    * them reads what the last one wrote. `"single-tab"`, the default, keeps
-   * the URL this tab's own, which is what a URL is by design. Tabs on
-   * another path are never reached.
+   * the URL this tab's own, which is what a URL is by design. The channel is
+   * named by the path when it first opens and does not follow client-side
+   * navigation.
    */
   sharing?: "cross-tab" | "single-tab";
   /**

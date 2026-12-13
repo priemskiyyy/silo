@@ -52,12 +52,12 @@ await settings.flush();
 
 One resource per key under the base URL, where `{key}` is the physical key percent encoded, for example `silo%3Ausers%3A7%3Atheme`.
 
-| Request                                                                            | Answer                                                               |
-| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `GET {url}/{key}`                                                                  | `200` with the value as a JSON body, or `404` when the key is absent |
-| `PUT {url}/{key}` with `Content-Type: application/json` and the JSON value as body | any `2xx`                                                            |
-| `DELETE {url}/{key}`                                                               | any `2xx`, or `404` for a key that was not there                     |
-| `GET {url}`                                                                        | `200` with a JSON array of the physical keys the server holds        |
+| Request                                                                            | Answer                                                                           |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `GET {url}/{key}`                                                                  | `200` (any `2xx`) with the value as a JSON body, or `404` when the key is absent |
+| `PUT {url}/{key}` with `Content-Type: application/json` and the JSON value as body | any `2xx`                                                                        |
+| `DELETE {url}/{key}`                                                               | any `2xx`, or `404` for a key that was not there                                 |
+| `GET {url}`                                                                        | `200` (any `2xx`) with a JSON array of the physical keys the server holds        |
 
 Any other status fails the operation with an error naming the method, the resource and the status, which the core reports on the value's status as a hydrate or write error. A body that is not JSON fails the same way. A network failure from `fetch` propagates as it is.
 
