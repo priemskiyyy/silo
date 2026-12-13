@@ -2,7 +2,7 @@ import { within } from "@testing-library/dom";
 import { act, cleanup, render } from "@testing-library/react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { TanStackDevtoolsReactPlugin } from "@tanstack/react-devtools";
-import { StrictMode, createElement } from "react";
+import { Fragment, StrictMode, createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { Silo, value } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
@@ -120,6 +120,30 @@ test("the plugin renders the panel in a TanStack Devtools pane with the shell's 
   ).toBeTruthy();
   view.unmount();
   expect(host.isConnected).toBe(false);
+  silo.dispose();
+});
+
+test("a plugin created again on every render keeps its panel", async () => {
+  stubResizeObserver();
+  const { silo } = createStore();
+  const Shell = ({ title }: { title: string }) =>
+    createElement(
+      Fragment,
+      null,
+      createElement("h1", null, title),
+      createElement(TanStackDevtools, {
+        config: { defaultOpen: true },
+        plugins: [{ ...siloDevtoolsPlugin({ silo }), defaultOpen: true }],
+      }),
+    );
+  const view = render(createElement(Shell, { title: "Inbox" }));
+  const { host } = await waitForPluginPane("silo");
+
+  view.rerender(createElement(Shell, { title: "Settings" }));
+  await act(async () => {});
+
+  expect(host.isConnected).toBe(true);
+  expect((await waitForPluginPane("silo")).host).toBe(host);
   silo.dispose();
 });
 

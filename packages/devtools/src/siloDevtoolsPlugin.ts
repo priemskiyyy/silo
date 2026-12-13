@@ -1,4 +1,5 @@
 import { SiloDevtoolsPanel } from "src/SiloDevtoolsPanel";
+import { getPluginPanel } from "src/internal/getPluginPanel";
 import type { SiloDevtoolsPanelOptions } from "src/SiloDevtoolsPanel";
 import type { DevtoolsTheme } from "src/types/DevtoolsTheme";
 
@@ -15,7 +16,10 @@ import type { DevtoolsTheme } from "src/types/DevtoolsTheme";
  * ```
  */
 export const siloDevtoolsPlugin = (options: SiloDevtoolsPanelOptions) => {
-  const panel = new SiloDevtoolsPanel(options);
+  const panel = getPluginPanel(
+    options.silo,
+    () => new SiloDevtoolsPanel(options),
+  );
 
   return {
     id: "silo",

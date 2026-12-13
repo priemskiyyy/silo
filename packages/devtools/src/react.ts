@@ -9,6 +9,7 @@ import type {
   SiloDevtoolsPanelOptions,
 } from "@priemskiyyy/silo-devtools";
 import { useSilo } from "@priemskiyyy/silo-react";
+import { getPluginPanel } from "src/internal/getPluginPanel";
 
 export type SiloDevtoolsProps = Omit<SiloDevtoolsOptions, "silo">;
 
@@ -61,7 +62,7 @@ export const SiloDevtools = ({
 };
 
 type PanelHostProps = {
-  panel: Panel;
+  panel: Pick<Panel, "mount" | "unmount">;
   theme: DevtoolsTheme | undefined;
 };
 
@@ -128,7 +129,7 @@ export const SiloDevtoolsPanel = ({
  * ```
  */
 export const siloDevtoolsPlugin = (options: SiloDevtoolsPanelOptions) => {
-  const panel = new Panel(options);
+  const panel = getPluginPanel(options.silo, () => new Panel(options));
 
   return {
     id: "silo",

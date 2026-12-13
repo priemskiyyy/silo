@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import {
   createStore,
   getInspector,
+  getPanelHost,
   macrotask,
   stubResizeObserver,
   waitForPluginPane,
@@ -65,5 +66,29 @@ test("renders the inspector in a TanStack Devtools pane, follows the shell's the
   shell.unmount();
   expect(host.isConnected).toBe(false);
   expect(pane.contains(host)).toBe(false);
+  silo.dispose();
+});
+
+test("a plugin created again for the same store keeps one inspector in the pane", async () => {
+  const { silo } = createStore();
+  const shell = new TanStackDevtoolsCore({
+    config: { defaultOpen: true },
+    plugins: [{ ...siloDevtoolsPlugin({ silo }), defaultOpen: true }],
+  });
+
+  shell.mount(document.body.appendChild(document.createElement("div")));
+
+  const { host } = await waitForPluginPane("silo");
+  const next = siloDevtoolsPlugin({ silo });
+  const render = vi.spyOn(next, "render");
+
+  shell.setConfig({ plugins: [{ ...next, defaultOpen: true }] });
+  await vi.waitFor(() => expect(render).toHaveBeenCalled());
+
+  const { pane } = await waitForPluginPane("silo");
+
+  expect(getPanelHost(pane).host).toBe(host);
+
+  shell.unmount();
   silo.dispose();
 });
