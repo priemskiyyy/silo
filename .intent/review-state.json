@@ -443,6 +443,18 @@
       "evidence": [
         "Changed: packages/core/src/types/SiloOptions.ts at 08c2667dc89f36ccecff226c86e37684db34ff72"
       ]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "c6bf6fb207f23761d13452e6d5087acdd4d468a80754632c9f325586b5e62481",
+      "snapshot": {
+        "CONTRIBUTING.md": "cffa9fdbd7e51c85d0a934ad0ccf1971c61107e9e0a166a78b44743301fbea77"
+      },
+      "head": "a8a72453b4767ce3f2ffe8839c15f717e43a2b20",
+      "outcome": "no-change",
+      "reason": "Contributor guide and check script only; no skill teaches them",
+      "evidence": [
+        "Changed: CONTRIBUTING.md at a8a72453b4767ce3f2ffe8839c15f717e43a2b20"
+      ]
     }
   }
 }
