@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/indexeddb-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -49,7 +50,8 @@
     "cross-tab",
     "typescript",
     "silo",
-    "state"
+    "state",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/silo/"
 }
