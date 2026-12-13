@@ -19,7 +19,15 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/declare-values",
+    "skills/configure-storages",
+    "skills/silo-store",
+    "skills/scope-values",
+    "skills/write-migrations",
+    "skills/migrate-to-silo",
+    "skills/write-adapter",
+    "skills/test-silo"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -60,7 +68,8 @@
     "mmkv",
     "redis",
     "migrations",
-    "devtools"
+    "devtools",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/silo/",
   "peerDependencies": {
