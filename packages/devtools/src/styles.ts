@@ -1,6 +1,11 @@
 const Z_INDEX_DEVTOOLS = 99_999;
 
-/** Scoped by the shadow root, so selectors stay short and host styles never leak in. */
+const LIGHT_PALETTE = `
+  --bg: #ffffff; --raised: #f5f7fa; --hover: #eceff4; --border: #dde3ec; --text: #1a2230; --muted: #647084;
+  --accent: #b45309; --accent-text: #92400e; --ok: #15803d; --warn: #b45309; --error: #dc2626; --well: #f3f5f9; color-scheme: light;
+`;
+
+/** Scoped by the shadow root, so selectors stay short and host styles never leak in. A `data-theme` on the host overrides the system scheme. */
 export const styles = `
 :host {
   --bg: #0e1218; --raised: #141a23; --hover: #1a212c; --border: #252d3a; --text: #e6ebf2; --muted: #8592a6;
@@ -9,11 +14,9 @@ export const styles = `
   color-scheme: dark; color: var(--text); font: var(--font); text-align: left;
 }
 @media (prefers-color-scheme: light) {
-  :host {
-    --bg: #ffffff; --raised: #f5f7fa; --hover: #eceff4; --border: #dde3ec; --text: #1a2230; --muted: #647084;
-    --accent: #b45309; --accent-text: #92400e; --ok: #15803d; --warn: #b45309; --error: #dc2626; --well: #f3f5f9; color-scheme: light;
-  }
+  :host(:not([data-theme="dark"])) {${LIGHT_PALETTE}}
 }
+:host([data-theme="light"]) {${LIGHT_PALETTE}}
 *, *::before, *::after { box-sizing: border-box; }
 button, input, textarea { font: inherit; color: inherit; letter-spacing: normal; }
 button { cursor: pointer; border: 1px solid var(--border); border-radius: 8px; background: var(--raised); padding: 5px 11px; transition: background 120ms, border-color 120ms; }
@@ -131,4 +134,10 @@ details[open] .expand { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+`;
+
+/** The embedded inspector fills whatever element it is mounted in, instead of floating over the page. */
+export const embeddedStyles = `
+:host { display: block; height: 100%; }
+.inspector { container-type: inline-size; display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--bg); }
 `;
