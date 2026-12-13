@@ -55,7 +55,8 @@
   "devDependencies": {
     "@priemskiyyy/silo": "workspace:*",
     "@priemskiyyy/silo-react": "workspace:*",
-    "@tanstack/devtools": "0.17.0"
+    "@tanstack/devtools": "0.17.0",
+    "@tanstack/react-devtools": "0.10.15"
   },
   "keywords": [
     "storage",

@@ -1,14 +1,27 @@
-import { cleanup, render } from "@testing-library/react";
+import { within } from "@testing-library/dom";
+import { act, cleanup, render } from "@testing-library/react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import type { TanStackDevtoolsReactPlugin } from "@tanstack/react-devtools";
 import { StrictMode, createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { Silo, value } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
 import { SiloProvider } from "@priemskiyyy/silo-react";
-import { afterEach, expect, test } from "vitest";
-import { SiloDevtools } from "src/react";
+import { afterEach, expect, test, vi } from "vitest";
+import {
+  createStore,
+  getInspector,
+  getPanelHost,
+  macrotask,
+  stubResizeObserver,
+  waitForPluginPane,
+} from "src/devtools.fixture";
+import { SiloDevtools, SiloDevtoolsPanel, siloDevtoolsPlugin } from "src/react";
+import type { DevtoolsTheme } from "src/types/DevtoolsTheme";
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   localStorage.clear();
 });
 
@@ -57,5 +70,103 @@ test("server rendering emits only the host element and reaches no value", () => 
 
   expect(html).toBe('<div data-silo-devtools=""></div>');
   expect(mock.calls).toEqual([]);
+  silo.dispose();
+});
+
+test("the panel mounts one host under Strict Mode, applies a new theme to it in place and removes it on unmount", () => {
+  const { silo, mock } = createStore();
+  const panel = (theme: DevtoolsTheme) =>
+    createElement(
+      StrictMode,
+      null,
+      createElement(
+        SiloProvider,
+        { silo },
+        createElement(SiloDevtoolsPanel, { theme }),
+      ),
+    );
+  const view = render(panel("dark"));
+  const { host, shadow } = getPanelHost(view.container);
+
+  expect(host.dataset.theme).toBe("dark");
+  expect(shadow.textContent).toContain("All records");
+  view.rerender(panel("light"));
+  expect(getPanelHost(view.container).host).toBe(host);
+  expect(host.dataset.theme).toBe("light");
+  view.unmount();
+  expect(host.isConnected).toBe(false);
+  expect(shadow.childElementCount).toBe(0);
+  expect(mock.calls).toEqual([]);
+  silo.dispose();
+});
+
+test("the plugin renders the panel in a TanStack Devtools pane with the shell's theme", async () => {
+  stubResizeObserver();
+  const { silo } = createStore();
+  const plugin: TanStackDevtoolsReactPlugin = siloDevtoolsPlugin({ silo });
+  const view = render(
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true, theme: "dark" },
+      plugins: [{ ...plugin, defaultOpen: true }],
+    }),
+  );
+  const { host, shadow } = await waitForPluginPane("silo");
+
+  expect(host.dataset.theme).toBe("dark");
+  silo.value("theme").set("dark");
+  await macrotask();
+  expect(
+    within(getInspector(shadow)).getByRole("button", { name: /theme/ }),
+  ).toBeTruthy();
+  view.unmount();
+  expect(host.isConnected).toBe(false);
+  silo.dispose();
+});
+
+test("closing the plugin's tab unmounts the panel and reopening it mounts it again with the recorded events", async () => {
+  stubResizeObserver();
+  const { silo } = createStore();
+
+  render(
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true },
+      plugins: [{ ...siloDevtoolsPlugin({ silo }), defaultOpen: true }],
+    }),
+  );
+
+  const { host } = await waitForPluginPane("silo");
+  const wrapper = host.parentElement;
+
+  silo.value("theme").set("dark");
+  await macrotask();
+
+  const close = document.querySelector('button[aria-label="Close Silo"]');
+
+  if (!(close instanceof HTMLButtonElement)) {
+    throw new Error("Expected the Silo tab's close button.");
+  }
+
+  await act(async () => close.click());
+  // The shell keeps the portal, so the host component never unmounts and only
+  // the plugin's destroy can take the panel out of it.
+  expect(wrapper?.contains(host)).toBe(false);
+
+  const reopen = [...document.querySelectorAll("button")].find(
+    (button) => button.textContent === "Silo",
+  );
+
+  if (reopen === undefined) {
+    throw new Error("Expected the button that reopens Silo.");
+  }
+
+  await act(async () => reopen.click());
+
+  const reopened = await waitForPluginPane("silo");
+
+  expect(reopened.host).not.toBe(host);
+  expect(
+    within(getInspector(reopened.shadow)).getByLabelText("Event timeline")
+      .textContent,
+  ).toContain("write durable");
   silo.dispose();
 });
