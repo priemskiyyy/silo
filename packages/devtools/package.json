@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/silo-devtools"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -67,7 +68,8 @@
     "debugging",
     "react",
     "typescript",
-    "silo"
+    "silo",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/silo/"
 }
