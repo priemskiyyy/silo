@@ -9,7 +9,7 @@ import type {
   SiloDevtoolsPanelOptions,
 } from "@priemskiyyy/silo-devtools";
 import { useSilo } from "@priemskiyyy/silo-react";
-import { getPluginPanel } from "src/internal/getPluginPanel";
+import { getPluginPanel } from "src/utils/internal/getPluginPanel";
 
 export type SiloDevtoolsProps = Omit<SiloDevtoolsOptions, "silo">;
 

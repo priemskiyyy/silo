@@ -1,7 +1,7 @@
 import { SiloDevtoolsPanel } from "src/SiloDevtoolsPanel";
-import { getPluginPanel } from "src/internal/getPluginPanel";
 import type { SiloDevtoolsPanelOptions } from "src/SiloDevtoolsPanel";
 import type { DevtoolsTheme } from "src/types/DevtoolsTheme";
+import { getPluginPanel } from "src/utils/internal/getPluginPanel";
 import { mountPluginPanel } from "src/utils/internal/mountPluginPanel";
 
 /**
