@@ -69,6 +69,34 @@ test("renders the inspector in a TanStack Devtools pane, follows the shell's the
   silo.dispose();
 });
 
+test("a plugin for another store replaces the inspector in the pane", async () => {
+  const { silo } = createStore();
+  const { silo: nextSilo } = createStore();
+  const shell = new TanStackDevtoolsCore({
+    config: { defaultOpen: true },
+    plugins: [{ ...siloDevtoolsPlugin({ silo }), defaultOpen: true }],
+  });
+
+  shell.mount(document.body.appendChild(document.createElement("div")));
+
+  const { host, shadow } = await waitForPluginPane("silo");
+  const next = siloDevtoolsPlugin({ silo: nextSilo });
+  const render = vi.spyOn(next, "render");
+
+  shell.setConfig({ plugins: [{ ...next, defaultOpen: true }] });
+  await vi.waitFor(() => expect(render).toHaveBeenCalled());
+
+  const { pane } = await waitForPluginPane("silo");
+
+  expect(getPanelHost(pane).host).not.toBe(host);
+  expect(host.isConnected).toBe(false);
+  expect(shadow.childElementCount).toBe(0);
+
+  shell.unmount();
+  silo.dispose();
+  nextSilo.dispose();
+});
+
 test("a plugin created again for the same store keeps one inspector in the pane", async () => {
   const { silo } = createStore();
   const shell = new TanStackDevtoolsCore({

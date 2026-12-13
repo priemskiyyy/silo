@@ -147,6 +147,30 @@ test("a plugin created again on every render keeps its panel", async () => {
   silo.dispose();
 });
 
+test("a plugin for another store replaces the panel", async () => {
+  stubResizeObserver();
+  const { silo } = createStore();
+  const { silo: nextSilo } = createStore();
+  const Shell = ({ store }: { store: Silo }) =>
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true },
+      plugins: [{ ...siloDevtoolsPlugin({ silo: store }), defaultOpen: true }],
+    });
+  const view = render(createElement(Shell, { store: silo }));
+  const { host } = await waitForPluginPane("silo");
+
+  view.rerender(createElement(Shell, { store: nextSilo }));
+
+  await vi.waitFor(async () => {
+    const { pane } = await waitForPluginPane("silo");
+
+    expect(host.isConnected).toBe(false);
+    expect(getPanelHost(pane).host).not.toBe(host);
+  });
+  silo.dispose();
+  nextSilo.dispose();
+});
+
 test("closing the plugin's tab unmounts the panel and reopening it mounts it again with the recorded events", async () => {
   stubResizeObserver();
   const { silo } = createStore();

@@ -2,6 +2,7 @@ import { SiloDevtoolsPanel } from "src/SiloDevtoolsPanel";
 import { getPluginPanel } from "src/internal/getPluginPanel";
 import type { SiloDevtoolsPanelOptions } from "src/SiloDevtoolsPanel";
 import type { DevtoolsTheme } from "src/types/DevtoolsTheme";
+import { mountPluginPanel } from "src/utils/internal/mountPluginPanel";
 
 /**
  * A TanStack Devtools plugin that renders `SiloDevtoolsPanel` in its own
@@ -25,7 +26,7 @@ export const siloDevtoolsPlugin = (options: SiloDevtoolsPanelOptions) => {
     id: "silo",
     name: "Silo",
     render: (container: HTMLElement, { theme }: { theme: DevtoolsTheme }) => {
-      panel.mount(container, { theme });
+      mountPluginPanel(container, panel, theme);
     },
     destroy: () => {
       panel.unmount();
