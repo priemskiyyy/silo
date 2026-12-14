@@ -1,13 +1,6 @@
 ---
 name: http-adapter
-description: "Use when storing Silo values on your own server
-  (@priemskiyyy/silo-http): http({ url, headers, fetch, keys, format }) in a
-  named asynchronous storage, implementing the four key-value routes on the
-  server (GET, PUT and DELETE per key, GET for the key list), 404 for absent
-  keys, percent-encoded physical keys, per-user rows, auth tokens that
-  rotate, offline and 5xx write errors, and changes made on other devices.
-  Not for live updates across devices (simulcast-adapter) or choosing
-  between adapters in general (configure-storages)."
+description: "Use when storing Silo values on your own server with @priemskiyyy/silo-http: adding the adapter to a named storage, implementing the key-value routes on the server, answering keys that were never written, keeping rows per user, sending tokens that rotate, handling offline and server write errors, and picking up changes made on other devices. Not for live updates across devices (simulcast-adapter) or choosing between adapters in general (configure-storages)."
 metadata:
   purpose: "Teach how to keep Silo values on an application server through the http adapter: implement the server side of its key-value contract exactly, scope rows to the signed-in user, send fresh credentials per request, and handle the asynchronous, unobserved nature of the storage with hydration, flush, status and reload."
   type: core
@@ -25,7 +18,16 @@ requires:
 
 # HTTP storage
 
-This skill builds on `@priemskiyyy/silo#configure-storages` and `@priemskiyyy/silo#silo-store`.
+Read `@priemskiyyy/silo#configure-storages` and `@priemskiyyy/silo#silo-store` first: this adapter is one candidate in a storage, and its values are ordinary handles.
+
+## Rules
+
+- Implement the four routes exactly, and answer `404` for a key that was never written (see Implement the server contract exactly).
+- Resolve the user from the request's credentials before touching any row (see Common Mistakes: Rows that are not scoped to the user).
+- Decode the key segment and treat it as an opaque physical key (see Common Mistakes: Parsing keys as paths or logical names).
+- Pass `headers` as a function wherever credentials can change (see Send credentials per request).
+- Await `hydrated()` before a read-modify-write, and `flush()` before confirming a save (see Wait for the first read and confirm saves).
+- Call `reload()`, or wrap the adapter in `simulcast()`, to see changes made on other devices (see Pick up changes made elsewhere).
 
 `http()` maps each physical key to one resource under a base URL on a server you run. It speaks its own small contract, not an arbitrary REST API. It is asynchronous and has no `observe`: a value changed on another device reaches this store only through `reload()`, a freshly acquired handle, or the simulcast bridge.
 
@@ -85,6 +87,8 @@ export const silo = new Silo({
 
 ### Implement the server contract exactly
 
+Use this when you write the server routes that the adapter calls.
+
 | Request                                             | Answer                                                                  |
 | --------------------------------------------------- | ----------------------------------------------------------------------- |
 | `GET {url}/{key}`                                   | `200` (any `2xx`) with the stored body, or `404` when the key is absent |
@@ -131,13 +135,32 @@ export const handleKv = async (
 };
 ```
 
-`{key}` is the physical key, percent encoded: `silo%3Asettings`, or `silo%3Ausers%3A7%3Atheme` under a scope. Store the body text as received and return it unchanged. `rows` stands for storage that belongs to the authenticated user: resolve the user from the request's credentials before touching it. Any status outside the table fails the operation with an error naming the method, resource and status; a network failure propagates as `fetch` threw it.
+- `{key}` is the physical key, percent encoded: `silo%3Asettings`, or `silo%3Ausers%3A7%3Atheme` under a scope.
+- Store the body text as received and return it unchanged.
+- `rows` stands for storage that belongs to the authenticated user. Resolve the user from the request's credentials before touching it.
+- Any status outside the table fails the operation with an error naming the method, the resource and the status. A network failure propagates as `fetch` threw it.
 
 ### Send credentials per request
 
-Pass `headers` as a function, as in Setup: it is called and awaited for every request, so a refreshed token is used on the next read or write. An object is captured once at construction.
+Use this when a request needs a token that can be refreshed while the app runs.
 
-### Wait, flush and watch status
+```ts
+import { http } from "@priemskiyyy/silo-http";
+
+declare const auth: { getToken: () => Promise<string> };
+
+export const remote = http({
+  url: "https://api.example.com/kv",
+  headers: async () => ({ authorization: `Bearer ${await auth.getToken()}` }),
+});
+```
+
+- A `headers` function is called and awaited for every request, so a refreshed token is used on the next read or write.
+- A `headers` object is captured once, when the adapter is constructed.
+
+### Wait for the first read and confirm saves
+
+Use this when code updates a remote value based on its current content, or tells the user it was saved.
 
 ```ts
 import { silo } from "src/silo";
@@ -156,9 +179,13 @@ export const enableDigest = async () => {
 };
 ```
 
-The first `get()` is the fallback until the `GET` answers, and a write before that supersedes the read. A refused `PUT` (offline, `401`, `5xx`) keeps the value on screen, reports `{ phase: "write" }` and makes `flush()` reject until a newer write is accepted; nothing retries on its own, so retry with `set()`.
+- The first `get()` is the fallback until the `GET` answers. A write issued before that supersedes the read.
+- A refused `PUT` keeps the value on screen and reports `{ phase: "write" }`. Being offline, a `401` or a `5xx` all refuse it.
+- `flush()` then rejects until a newer write is accepted. Nothing retries on its own, so retry with `set()`.
 
 ### Pick up changes made elsewhere
+
+Use this when another device or the server itself can change a value this store already holds.
 
 ```ts
 import { silo } from "src/silo";
@@ -172,29 +199,125 @@ export const refreshSettings = async () => {
 };
 ```
 
-Another device's write does not reach a cached record. Call `reload()` when the screen regains focus or after the server tells you something changed, or wrap the adapter in `simulcast()` to receive the server's publications (simulcast-adapter skill).
+- Another device's write does not reach a cached record.
+- Call `reload()` when the screen regains focus, or after the server tells you something changed.
+- For live updates, wrap the adapter in `simulcast()` to receive the server's publications (simulcast-adapter skill).
 
 ## Common Mistakes
 
 ### CRITICAL: Rows that are not scoped to the user
 
-A server that stores rows by key alone gives every user the same `silo:settings`: one user's write is the next user's read. Keys say nothing about who is asking. Resolve the user from the request's credentials and keep each user's rows apart on the server; a client-side `scope("users:...")` changes the key, not who may read it. Source: docs/adapters.md#http.
+Wrong:
+
+```ts
+const rows = new Map<string, string>();
+
+export const saveValue = async (request: Request, key: string) => {
+  rows.set(key, await request.text());
+  return new Response(null, { status: 204 });
+};
+```
+
+Correct:
+
+```ts
+declare const userIdFrom: (request: Request) => Promise<string>;
+
+const rowsByUser = new Map<string, Map<string, string>>();
+
+export const saveValue = async (request: Request, key: string) => {
+  const userId = await userIdFrom(request);
+  const rows = rowsByUser.get(userId) ?? new Map<string, string>();
+
+  rows.set(key, await request.text());
+  rowsByUser.set(userId, rows);
+  return new Response(null, { status: 204 });
+};
+```
+
+A server that stores rows by key alone gives every user the same `silo:settings`, so one user's write is the next user's read. Keys say nothing about who is asking, so resolve the user from the request's credentials and keep each user's rows apart. A client-side `scope("users:...")` changes the key, not who may read it. Source: docs/adapters.md#http.
 
 ### HIGH: Answering absent keys with anything but `404`
 
-Wrong: `200` with an empty body, or `204`, for a key that was never written. The adapter parses the empty text, `JSON.parse("")` throws, and the value reports a `hydrate` error instead of reading its fallback. `200` with the body `null` is a stored `null`, not absent. Answer `404`. Source: src/http.ts.
+Wrong:
+
+```ts
+export const readValue = (rows: Map<string, string>, key: string) =>
+  new Response(rows.get(key) ?? "", { status: 200 });
+```
+
+Correct:
+
+```ts
+export const readValue = (rows: Map<string, string>, key: string) => {
+  const body = rows.get(key);
+
+  if (body === undefined) {
+    return new Response(null, { status: 404 });
+  }
+
+  return new Response(body, {
+    headers: { "content-type": "application/json" },
+  });
+};
+```
+
+The adapter parses the empty text of a `200` or a `204`, and `JSON.parse("")` throws. The value then reports a `hydrate` error instead of reading its fallback. A `200` with the body `null` is a stored `null`, not an absent key. Source: src/http.ts.
 
 ### HIGH: Headers captured once
 
-Wrong: `http({ url, headers: { authorization: \`Bearer ${session.token}\` } })`. The token is read when the store is constructed; after it rotates every request fails with `401`and every write reports a`write` error. Pass a function. Source: src/types/HttpAdapterOptions.ts.
+Wrong:
+
+```ts
+import { http } from "@priemskiyyy/silo-http";
+
+declare const session: { token: string };
+
+export const remote = http({
+  url: "https://api.example.com/kv",
+  headers: { authorization: `Bearer ${session.token}` },
+});
+```
+
+Correct:
+
+```ts
+import { http } from "@priemskiyyy/silo-http";
+
+declare const session: { token: string };
+
+export const remote = http({
+  url: "https://api.example.com/kv",
+  headers: () => ({ authorization: `Bearer ${session.token}` }),
+});
+```
+
+The object reads the token once, when the store is constructed. After the token rotates, every request fails with `401` and every write reports a `write` error. Source: src/types/HttpAdapterOptions.ts.
 
 ### HIGH: Parsing keys as paths or logical names
 
-The adapter sends the physical key percent encoded in one path segment. A server that splits it on `:`, strips the namespace, or expects `settings` instead of `silo:settings` stores under the wrong name, and its key list no longer matches what the adapter enumerates. Decode the segment with `decodeURIComponent` and treat it as an opaque string. Source: src/http.ts.
+Wrong:
+
+```ts
+export const keyOf = (request: Request) => {
+  const segment = new URL(request.url).pathname.slice("/kv/".length);
+
+  return decodeURIComponent(segment).replace(/^silo:/, "");
+};
+```
+
+Correct:
+
+```ts
+export const keyOf = (request: Request) =>
+  decodeURIComponent(new URL(request.url).pathname.slice("/kv/".length));
+```
+
+The adapter sends the physical key percent encoded in one path segment. A server that splits it on `:`, strips the namespace, or expects `settings` instead of `silo:settings` stores under the wrong name. Its key list then no longer matches what the adapter enumerates. Decode the segment with `decodeURIComponent` and treat it as an opaque string. Source: src/http.ts.
 
 ### MEDIUM: Expecting other devices' writes to appear
 
-There is no `observe`, so a value another device saved stays stale in this store until `reload()` or a fresh handle after its scope was released. Use the simulcast bridge for live updates. Source: docs/adapters.md#http.
+There is no `observe`, so a value another device saved stays stale in this store until `reload()`, or until a fresh handle is acquired after its scope was released. Use the simulcast bridge for live updates. Source: docs/adapters.md#http.
 
 ### MEDIUM: A custom `format` the server does not speak
 
@@ -202,7 +325,8 @@ The `content-type` stays `application/json` whatever `format` is. A server that 
 
 ## Completion
 
-- The server answers `404` for absent keys, stores and returns bodies unchanged, decodes the key segment, and keeps rows per authenticated user.
-- `headers` is a function wherever credentials can change.
-- Code that saves remote values awaits `hydrated()` before read-modify-write and `flush()` before confirming, and shows `write` errors to the user.
-- Values changed on another device appear after `reload()` or through simulcast.
+- Request a key that was never written and check that the server answers `404`, that a stored body comes back unchanged, and that a scoped key like `silo%3Ausers%3A7%3Atheme` is decoded. If one fails, fix the route against the contract table.
+- Save the same value as two different users. If one user reads the other's value, resolve the user from the credentials before touching rows.
+- `grep -rn "headers:" src` shows a function wherever credentials can change. If one is an object, wrap it in a function.
+- Code that saves remote values awaits `hydrated()` before a read-modify-write and `flush()` before confirming, and shows `write` errors to the user. If a step is missing, add it as in Wait for the first read and confirm saves.
+- Change a value on another device, then return to this one. If it stays stale, call `reload()` at that moment or wrap the adapter in `simulcast()`.
