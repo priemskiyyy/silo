@@ -186,10 +186,12 @@ export const DraftEditor = ({ onSaveFailed }: DraftEditorProps) => {
 
 Use this when a value lives on an asynchronous storage, or the page is rendered on a server.
 
-```tsx
+<!-- snippet: check -->
+
+```tsx no-check
 import { useValue, useValueStatus } from "@priemskiyyy/silo-react";
 
-const assertNever = (value: { state: never }): never => {
+const assertNever = (value: never): never => {
   throw new Error(`Unhandled: ${JSON.stringify(value)}`);
 };
 
