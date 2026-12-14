@@ -30,7 +30,7 @@ skills:
   - name: declare-values
     slug: declare-values
     domain: declaring
-    description: "Use when declaring what a Silo store holds (@priemskiyyy/silo): value({ schema, codec, fallback, expires }) schema entries, validating stored data with Zod, Valibot or ArkType, codecs for a Date, Set or Map, fallbacks versus stored defaults, null versus absent, expiring tokens and dismissed banners, schema constants checked with satisfies SiloSchema, and deriving types with KeyOf, InferSchema and InferValue. Not for choosing adapters or namespaces (configure-storages), reading and writing handles (silo-store) or changing data that is already stored (write-migrations)."
+    description: "Use when declaring what a Silo store holds with @priemskiyyy/silo: validating stored data with Zod, Valibot or ArkType, storing a Date, Set or Map, choosing between a fallback and undefined, telling null from absent, expiring tokens and dismissed banners, checking schema constants with satisfies, and deriving types from the declarations. Not for choosing adapters or namespaces (configure-storages), reading and writing values (silo-store) or changing data that is already stored (write-migrations)."
     packages:
       - "@priemskiyyy/silo"
     tasks:
@@ -78,7 +78,7 @@ skills:
   - name: configure-storages
     slug: configure-storages
     domain: declaring
-    description: "Use when deciding where Silo values live (@priemskiyyy/silo): the storages option with a default storage and named ones addressed as storage.key, candidate adapter lists such as [localStorage(), memory()], available() probes gated by consent, choosing between localStorage, sessionStorage, IndexedDB, cookies, the URL, MMKV, AsyncStorage, secure stores, Redis or HTTP, synchronous versus asynchronous storages and the first frame, text formats such as superjson, namespaces and colliding keys, which adapters hear other tabs and devices, and silo.native. Not for the value declarations themselves (declare-values) or existing keys written before Silo (migrate-to-silo)."
+    description: "Use when deciding where Silo values live with @priemskiyyy/silo: splitting a store into named storages, ordering candidate adapter lists so the store still constructs, gating storage on consent, choosing between localStorage, sessionStorage, IndexedDB, cookies, the URL, React Native, secure and server backends, keeping the first frame synchronous, picking a text format, keeping storages from colliding, and hearing other tabs and devices. Not for value declarations (declare-values) or keys written before Silo (migrate-to-silo)."
     packages:
       - "@priemskiyyy/silo"
     tasks:
@@ -126,7 +126,7 @@ skills:
   - name: silo-store
     slug: silo-store
     domain: values
-    description: "Use when reading, writing or observing Silo values (@priemskiyyy/silo) outside a framework hook, or deciding who creates and disposes the store: silo.value(key) handles with get, subscribe, set, remove, fallback and status, waiting with hydrated(), flush() and reload(), silo.status and ready() during migrations, write and hydrate errors, stored values that must not be mutated, synchronous versus asynchronous first reads, one store per application or per server request, and dispose(). Not for per-user scopes and sign-out (scope-values) or component hooks (react-values, vue-values, solid-values, svelte-values)."
+    description: "Use when reading, writing or watching Silo values outside a component with @priemskiyyy/silo: reacting to a change from plain code, confirming that a save reached storage, waiting for the first read before updating a list, showing read and write failures, reloading data changed elsewhere, waiting for migrations, and deciding who creates and disposes the store. Not for per-user scopes and sign-out (scope-values) or component hooks (react-values, vue-values, solid-values, svelte-values)."
     packages:
       - "@priemskiyyy/silo"
     tasks:
@@ -185,7 +185,7 @@ skills:
   - name: scope-values
     slug: scope-values
     domain: values
-    description: "Use when keeping separate Silo values (@priemskiyyy/silo) per user, workspace, account or document: silo.scope(segment) and nested scopes, encoding IDs from URLs or other untrusted input, global versus workspace versus user preferences, deleting a user's data on sign-out with clear(), freeing cached records with release() when leaving a workspace or closing a document, the scope prop on a framework provider, and the empty-namespace collision. Not for the value handle API itself (silo-store) or for renaming keys across every user (write-migrations)."
+    description: "Use when keeping separate values per user, workspace or document with @priemskiyyy/silo: building a scope from an ID that came from a URL or a server, showing global, workspace and user preferences side by side, deleting a user's data on sign-out, freeing memory when the user leaves a workspace or closes a document, and scoping a component tree. Not for the value handle itself (silo-store) or renaming keys for every user (write-migrations)."
     packages:
       - "@priemskiyyy/silo"
     tasks:
@@ -232,7 +232,7 @@ skills:
   - name: write-migrations
     slug: write-migrations
     domain: data-evolution
-    description: "Use when stored Silo data (@priemskiyyy/silo) has to change between releases: the migrations option keyed by version, renaming a key, reshaping a stored value, deleting keys the schema no longer declares, moving a key into another storage with copy, move and rename, rewriting every user's or workspace's keys with keys(), synchronous versus asynchronous steps, checkpoints and reruns, silo.status during migrations, failed migrations, and testing a step against planted data. Not for declaring new keys (declare-values) or adopting keys written before Silo existed (migrate-to-silo)."
+    description: "Use when stored Silo data has to change between releases with @priemskiyyy/silo: renaming a key, reshaping a stored value, deleting keys the schema no longer declares, moving a key into another storage, rewriting every user's or workspace's keys, writing synchronous or asynchronous steps, handling reruns and failed migrations, and testing a step against planted data. Not for declaring new keys (declare-values) or adopting keys written before Silo (migrate-to-silo)."
     packages:
       - "@priemskiyyy/silo"
     tasks:
@@ -284,7 +284,7 @@ skills:
   - name: migrate-to-silo
     slug: migrate-to-silo
     domain: data-evolution
-    description: "Use when introducing Silo (@priemskiyyy/silo) into an application that already persists data with localStorage.getItem and setItem, JSON.parse, a hand-written storage event listener, a useLocalStorage hook, or another persistence library: keeping users' existing values, moving legacy keys into Silo's namespace with a first migration, plain-text values that are not JSON, keeping legacy key names with namespace '' or a keys mapping, and removing the old reads, writes and listeners. Not for changing data Silo already owns (write-migrations)."
+    description: "Use when introducing @priemskiyyy/silo into an application that already saves data with localStorage calls, a useLocalStorage hook or another persistence library: keeping every user's existing values, moving old keys under Silo in a first migration, reading old plain-text values that are not JSON, keeping old key names that other code still reads, and removing the old reads, writes and storage listeners. Not for changing data Silo already owns (write-migrations)."
     packages:
       - "@priemskiyyy/silo"
     tasks:
@@ -320,7 +320,7 @@ skills:
   - name: write-adapter
     slug: write-adapter
     domain: adapters
-    description: "Use when connecting Silo (@priemskiyyy/silo) to a backend no shipped adapter covers: createTextStorageAdapter for string stores (a native key-value module, a KV service, a file) and createStorageAdapter for structured ones, sync versus async mode, available() probes, opaque physical keys, observe with StorageChange reports and echo suppression, the keyspace declaration, dispose, the options type, and the shared testStorageAdapter conformance suite from @priemskiyyy/silo/testing. Not for choosing among shipped adapters (configure-storages)."
+    description: "Use when connecting @priemskiyyy/silo to a backend no shipped adapter covers: wrapping a string store such as a native key-value module, a KV service or a file, wrapping a structured backend, choosing synchronous or asynchronous mode, probing the platform, reporting changes made elsewhere, releasing resources on dispose, and proving the adapter with the shared conformance suite. Not for choosing among shipped adapters (configure-storages)."
     packages:
       - "@priemskiyyy/silo"
     tasks:
@@ -371,7 +371,7 @@ skills:
   - name: test-silo
     slug: test-silo
     domain: testing
-    description: "Use when writing tests for code that uses Silo (@priemskiyyy/silo): a fresh store per test over memory() or createMockAdapter from @priemskiyyy/silo/mock, seeding persisted data under physical keys like silo:theme, holding asynchronous reads open to test loading states, refused writes and quota errors with onCall, changes from another tab with emit, expiry with the now option instead of fake timers, flush() instead of sleeps, candidate lists, migrations, and disposing stores between tests. Not for testing an adapter implementation (write-adapter) or rendering components (the framework skills)."
+    description: "Use when testing code that uses @priemskiyyy/silo: building a fresh store per test, seeding persisted data, testing loading states, refused writes and quota errors, simulating another tab's change, testing expiry without fake timers, waiting for writes without sleeps, testing candidate lists and migrations, and disposing stores between tests. Not for testing an adapter implementation (write-adapter) or rendering components (react-values, vue-values, solid-values, svelte-values)."
     packages:
       - "@priemskiyyy/silo"
     tasks:
@@ -417,7 +417,7 @@ skills:
   - name: react-values
     slug: react-values
     domain: framework-bindings
-    description: "Use when reading or writing Silo values in React components (@priemskiyyy/silo-react): SiloProvider with an optional scope, useValue with value or updater setters and onChange, useValueStatus for loading, error and server-rendered placeholders, useSiloStatus for migrations, useScope, useSilo, useNativeStorage, typing every hook through the Register interface, value handles passed to hooks, React Server Components and hydration mismatches, StrictMode, and component tests over memory(). Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
+    description: "Use when reading or writing Silo values in React components with @priemskiyyy/silo-react: rendering a stored value, reacting to its changes from a component, showing loading, error and server-rendered placeholders, waiting for migrations, scoping a subtree, typing keys once, and testing components over memory(). Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
     packages:
       - "@priemskiyyy/silo-react"
     tasks:
@@ -469,7 +469,7 @@ skills:
   - name: vue-values
     slug: vue-values
     domain: framework-bindings
-    description: "Use when reading or writing Silo values in Vue 3 components (@priemskiyyy/silo-vue): SiloProvider with an optional scope, useValue as a writable computed ref for v-model, keys and handles from refs or getters, onChange, useValueStatus and useSiloStatus, useScope and useSilo as computed refs, typing through the Register interface, calling composables during setup, server rendering and hydration, and component tests. Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
+    description: "Use when reading or writing Silo values in Vue 3 components with @priemskiyyy/silo-vue: binding a stored value with v-model, reacting to its changes from a component, following props with getter keys, showing loading and error states, reaching the store and its scope, typing keys once, and server rendering. Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
     packages:
       - "@priemskiyyy/silo-vue"
     tasks:
@@ -510,7 +510,7 @@ skills:
   - name: solid-values
     slug: solid-values
     domain: framework-bindings
-    description: "Use when reading or writing Silo values in SolidJS components (@priemskiyyy/silo-solid): SiloProvider with an optional scope, useValue returning an accessor and a setter with updaters, keys and handles from getters, onChange, useValueStatus and useSiloStatus accessors, useSilo and useScope as accessors, typing through the Register interface, reading accessors inside tracking scopes, primitives outside a reactive owner, server rendering and hydration. Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
+    description: "Use when reading or writing Silo values in SolidJS components with @priemskiyyy/silo-solid: reading a stored value through an accessor, writing it with updaters, reacting to its changes from a component, following props with getter keys, reaching the store and its scope, typing keys once, and server rendering. Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
     packages:
       - "@priemskiyyy/silo-solid"
     tasks:
@@ -555,7 +555,7 @@ skills:
   - name: svelte-values
     slug: svelte-values
     domain: framework-bindings
-    description: "Use when reading or writing Silo values in Svelte 5 components (@priemskiyyy/silo-svelte): SiloProvider with an optional scope, useValue returning an object with a writable current for bind:value, keys and handles from getters, onChange, useValueStatus and useSiloStatus, useSilo and useScope as current getters, typing through the Register interface, calling utilities during component initialization, not destructuring current, server rendering and hydration in SvelteKit. Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
+    description: "Use when reading or writing Silo values in Svelte 5 components with @priemskiyyy/silo-svelte: binding a stored value through current, reacting to its changes from a component, following props with getter keys, calling utilities during component initialization, reaching the store and its scope, typing keys once, and server rendering in SvelteKit. Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
     packages:
       - "@priemskiyyy/silo-svelte"
     tasks:
@@ -601,7 +601,7 @@ skills:
   - name: indexeddb-adapter
     slug: indexeddb-adapter
     domain: adapters
-    description: "Use when storing Silo values in IndexedDB (@priemskiyyy/silo-indexeddb): indexedDb({ name, store, version, sharing, available }) in a named asynchronous storage, large values, a Date, Map, Blob or ArrayBuffer without a codec, falling back to memory when the database cannot open, an existing database without Silo's object store, pinned versions, blocked upgrades, cross-tab announcements, silo.native database() access, and reading before hydration. Not for choosing between adapters in general (configure-storages)."
+    description: "Use when storing large or structured Silo values in IndexedDB with @priemskiyyy/silo-indexeddb: adding the adapter to a named storage, storing dates, maps, blobs or array buffers without a codec, falling back to memory when the database cannot open, sharing a database with other code, choosing a version, syncing tabs, reaching the database directly, and reading before hydration. Not for choosing between adapters in general (configure-storages)."
     packages:
       - "@priemskiyyy/silo-indexeddb"
     tasks:
@@ -642,7 +642,7 @@ skills:
   - name: search-params-adapter
     slug: search-params-adapter
     domain: adapters
-    description: "Use when keeping Silo values in the URL (@priemskiyyy/silo-search-params): searchParams({ hash, sharing, namespace, format }) for filters, sort orders, pages and search queries in a shareable link, a named url storage, validating parameters as untrusted input, readable links with a plain-text format and z.coerce, replaceState writes, back and forward, client-side router navigations, cross-tab sharing, and server rendering. Not for choosing between adapters in general (configure-storages)."
+    description: "Use when keeping Silo values in the URL with @priemskiyyy/silo-search-params: filters, sort orders, pages and search queries in a shareable link, validating parameters that anyone can edit, readable links without quoted strings, back and forward, client-side router navigations, sharing a filter across tabs, and server rendering. Not for choosing between adapters in general (configure-storages)."
     packages:
       - "@priemskiyyy/silo-search-params"
     tasks:
@@ -682,7 +682,7 @@ skills:
   - name: http-adapter
     slug: http-adapter
     domain: adapters
-    description: "Use when storing Silo values on your own server (@priemskiyyy/silo-http): http({ url, headers, fetch, keys, format }) in a named asynchronous storage, implementing the four key-value routes on the server (GET, PUT and DELETE per key, GET for the key list), 404 for absent keys, percent-encoded physical keys, per-user rows, auth tokens that rotate, offline and 5xx write errors, and changes made on other devices. Not for live updates across devices (simulcast-adapter) or choosing between adapters in general (configure-storages)."
+    description: "Use when storing Silo values on your own server with @priemskiyyy/silo-http: adding the adapter to a named storage, implementing the key-value routes on the server, answering keys that were never written, keeping rows per user, sending tokens that rotate, handling offline and server write errors, and picking up changes made on other devices. Not for live updates across devices (simulcast-adapter) or choosing between adapters in general (configure-storages)."
     packages:
       - "@priemskiyyy/silo-http"
     tasks:
@@ -723,7 +723,7 @@ skills:
   - name: simulcast-adapter
     slug: simulcast-adapter
     domain: adapters
-    description: "Use when Silo values (@priemskiyyy/silo-simulcast) must update live when another device or tab writes them: simulcast({ adapter, channel, publish, available }) wrapping http(), cookie(), asyncStorage() or any adapter without observe, a channel from @priemskiyyy/simulcast's RealtimeClient (Ably, Pusher, Centrifugo, Supabase, WebSocket, BroadcastChannel), the publication shape with physical keys and adapter-level values, server-side announcements versus publish, echoes, reconnects and missed publications, and who disposes the realtime client. Not for the storage adapter underneath (http-adapter, configure-storages)."
+    description: "Use when Silo values must update live after another device or tab writes them, with @priemskiyyy/silo-simulcast: wrapping an adapter that cannot observe changes, such as http() or cookie(), connecting a realtime channel, announcing writes from the server or from the client, the publication shape, echoes of a device's own writes, reconnects and missed publications, and shutting down the realtime client. Not for the storage adapter underneath (http-adapter, configure-storages)."
     packages:
       - "@priemskiyyy/silo-simulcast"
     tasks:
@@ -758,7 +758,7 @@ skills:
   - name: silo-devtools
     slug: silo-devtools
     domain: tooling
-    description: "Use when inspecting a Silo store while developing or debugging (@priemskiyyy/silo-devtools): the SiloDevtools floating panel and SiloDevtoolsPanel embedded inspector, the React components from @priemskiyyy/silo-devtools/react, siloDevtoolsPlugin for TanStack Devtools, keeping them out of production builds, which adapter each storage chose, cached records and physical keys, the event timeline, hidden and redacted values, diagnosing a value that reads its fallback, and reading silo.diagnostics for custom logging. Not for changing stored data from code (silo-store)."
+    description: "Use when inspecting a Silo store while developing or debugging with @priemskiyyy/silo-devtools: adding the floating inspector to a React app or to any other page, embedding it in a container or in TanStack Devtools, keeping it out of production builds, finding out why a value shows its fallback or a write was lost, and logging store failures. Not for changing stored data from code (silo-store)."
     packages:
       - "@priemskiyyy/silo-devtools"
     tasks:

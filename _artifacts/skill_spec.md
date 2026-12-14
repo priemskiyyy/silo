@@ -259,11 +259,12 @@ Silo declares stored values once with a schema and a fallback, reads them synchr
 
 ## Subsystems & Reference Candidates
 
-| Skill              | Subsystems                                      | Reference candidates                                                             |
-| ------------------ | ----------------------------------------------- | -------------------------------------------------------------------------------- |
-| silo-store         | value handles, store status, diagnostics        | errors (references/errors.md), server rendering (references/server-rendering.md) |
-| configure-storages | every shipped adapter (one table row each)      | one reference per adapter once the planned adapter skills exist                  |
-| test-silo          | memory adapter, mock adapter, conformance suite | none                                                                             |
+| Skill              | Subsystems                                      | Reference candidates                                                                                                                          |
+| ------------------ | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| silo-store         | value handles, store status, diagnostics        | errors (references/errors.md), reload and migrations (references/reload-and-migrations.md), server rendering (references/server-rendering.md) |
+| react-values       | hooks, provider, component tests                | testing components (references/testing.md)                                                                                                    |
+| configure-storages | every shipped adapter (one table row each)      | one reference per adapter once the planned adapter skills exist                                                                               |
+| test-silo          | memory adapter, mock adapter, conformance suite | none                                                                                                                                          |
 
 ## Remaining Gaps
 

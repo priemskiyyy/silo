@@ -1,15 +1,6 @@
 ---
 name: simulcast-adapter
-description:
-  "Use when Silo values (@priemskiyyy/silo-simulcast) must update live
-  when another device or tab writes them: simulcast({ adapter, channel,
-  publish, available }) wrapping http(), cookie(), asyncStorage() or any
-  adapter without observe, a channel from @priemskiyyy/simulcast's
-  RealtimeClient (Ably, Pusher, Centrifugo, Supabase, WebSocket,
-  BroadcastChannel), the publication shape with physical keys and
-  adapter-level values, server-side announcements versus publish, echoes,
-  reconnects and missed publications, and who disposes the realtime client.
-  Not for the storage adapter underneath (http-adapter, configure-storages)."
+description: "Use when Silo values must update live after another device or tab writes them, with @priemskiyyy/silo-simulcast: wrapping an adapter that cannot observe changes, such as http() or cookie(), connecting a realtime channel, announcing writes from the server or from the client, the publication shape, echoes of a device's own writes, reconnects and missed publications, and shutting down the realtime client. Not for the storage adapter underneath (http-adapter, configure-storages)."
 metadata:
   purpose: "Teach how to add live change notifications to a storage adapter with the simulcast bridge: one announcer per write, publications carrying physical keys and adapter-level values, recovery after missed publications, and a realtime client the application owns."
   type: core
@@ -29,7 +20,15 @@ requires:
 
 # Live updates with the simulcast bridge
 
-This skill builds on `@priemskiyyy/silo#configure-storages` and `@priemskiyyy/silo-http#http-adapter`.
+Read `@priemskiyyy/silo#configure-storages` and `@priemskiyyy/silo-http#http-adapter` first: the bridge wraps a storage adapter such as `http()`.
+
+## Rules
+
+- Announce each write exactly once, from the server that stored it or from `publish`, never both (see Announce each write exactly once).
+- Publish physical keys and adapter-level values (see Common Mistakes: Publishing logical keys or decoded values).
+- Keep subscribers safe to run twice, because a device can hear its own announcement (see Announce each write exactly once).
+- Reload the values that matter when the connection comes back (see Recover publications missed while disconnected).
+- Dispose the store first, then call the cleanup that `connect()` returned (see Own the realtime client outside the store).
 
 `simulcast()` wraps an adapter and adds an `observe` fed by a realtime channel. Reads and writes still go to the wrapped adapter, which also decides the mode, `native`, `keys` and keyspace. When a publication arrives, the store applies it as an outside change: the snapshot updates and subscribers run, without a re-read.
 
@@ -74,7 +73,8 @@ export const silo = new Silo({
 });
 ```
 
-Swap `broadcastChannel()` for the provider the application runs (Ably, Pusher, Centrifugo, Supabase, Phoenix, MQTT, a WebSocket). `channel` is anything with `subscribe(onPublication)` returning a stop; `realtime.channel(name)` fits as it is.
+- Swap `broadcastChannel()` for the provider the application runs: Ably, Pusher, Centrifugo, Supabase, Phoenix, MQTT or a WebSocket.
+- `channel` is anything with `subscribe(onPublication)` returning a stop. `realtime.channel(name)` fits as it is.
 
 | Option      | Default               | Meaning                                                                                      |
 | ----------- | --------------------- | -------------------------------------------------------------------------------------------- |
@@ -87,7 +87,7 @@ Swap `broadcastChannel()` for the provider the application runs (Ably, Pusher, C
 
 ### Announce each write exactly once
 
-The natural announcer is the server that stored the value: after a successful `PUT` or `DELETE`, it publishes the change on the channel every client subscribes to. Without a server in the loop, pass `publish` and the bridge announces this device's own writes after each write resolves:
+Use this when you decide who tells other devices about a write.
 
 ```ts
 import { Silo, value } from "@priemskiyyy/silo";
@@ -119,11 +119,14 @@ export const silo = new Silo({
 });
 ```
 
-Failed writes are not announced, and a `publish` that throws or rejects is ignored: the data is already durable, so the write still succeeds. Use either the server or `publish`, not both, or every write arrives twice.
-
-The writing device can hear its own announcement. It is dropped while the write is still in flight; after that, a primitive is deduplicated, but an object decodes into a new reference and notifies subscribers once more with the same content. Keep subscribers safe to run twice.
+- The natural announcer is the server that stored the value. After a successful `PUT` or `DELETE`, it publishes the change on the channel every client subscribes to.
+- Without a server in the loop, pass `publish`, as above. The bridge then announces this device's own writes after each write resolves.
+- Failed writes are not announced. A `publish` that throws or rejects is ignored, because the data is already durable and the write still succeeds.
+- The writing device can hear its own announcement, which is dropped while the write is in flight. After that a primitive is deduplicated, but an object decodes into a new reference and notifies subscribers once more with the same content.
 
 ### Publish the shape the store applies
+
+Use this when a server or a client builds the messages it publishes on the channel.
 
 ```ts
 type Publication =
@@ -139,9 +142,14 @@ export const announceRemoved = (key: string): Publication => ({ key });
 export const announceEverything = (): Publication => ({ key: null });
 ```
 
-`key` is the physical key exactly as the adapter saw it (`silo:settings`, `silo:users:7:settings`; for `http()` the decoded path segment). `value` is the adapter-level value, what the wrapped adapter's `get` would return: the parsed JSON body for `http()`, the `{ value, expires: { at } }` envelope for an expiring key. A missing `value` is a removal, and `{ key: null }` makes every cached value re-read. Anything else on the channel is ignored, so it can carry other traffic. The codec's `decode` (and the schema) still runs on the published value, so a bad publication reports a `read` error instead of corrupting the snapshot.
+- `key` is the physical key exactly as the adapter saw it, such as `silo:settings` or `silo:users:7:settings`. For `http()` it is the decoded path segment.
+- `value` is the adapter-level value, what the wrapped adapter's `get` would return. That is the parsed JSON body for `http()`, and the `{ value, expires: { at } }` envelope for an expiring key.
+- A missing `value` is a removal, and `{ key: null }` makes every cached value re-read. Anything else on the channel is ignored, so the channel can carry other traffic.
+- The codec's `decode` and the schema still run on the published value. A bad publication reports a `read` error instead of corrupting the snapshot.
 
 ### Recover publications missed while disconnected
+
+Use this when the realtime connection can drop, as it does on mobile networks and on sleeping laptops.
 
 ```ts
 import { realtime, silo } from "src/silo";
@@ -158,37 +166,104 @@ export const stopRecovery = realtime.connection.subscribe(() => {
 });
 ```
 
-`realtime.connection` notifies only when the state changes, so `connected` inside the listener means the connection just came back. The handler drops the rejection of `reload()` because a failed read is already reported as a `read` error on the value's status. The bridge never re-reads on reconnect, so a change published while the connection was down is missed for good. Reload the values that matter when the connection comes back, configure replay in the transport where it has one, or release the affected scopes and acquire fresh handles once their consumers stopped.
+- `realtime.connection` notifies only when the state changes, so `connected` inside the listener means the connection just came back.
+- The rejection of `reload()` is dropped, because a failed read is already reported as a `read` error on the value's status.
+- The bridge never re-reads on reconnect, so a change published while the connection was down is missed for good.
+- Instead of reloading, configure replay in the transport where it has one, or release the affected scopes and acquire fresh handles once their consumers stopped.
 
 ### Own the realtime client outside the store
 
-`silo.dispose()` stops the bridge's observers and disposes the wrapped adapter. It does not close the channel or disconnect the `RealtimeClient`: call the cleanup `connect()` returned when the application shuts down, after disposing the store.
+Use this when the application shuts down, or a test tears the store down.
+
+```ts
+import { disconnect, silo } from "src/silo";
+
+export const shutDown = async () => {
+  await silo.flush();
+  silo.dispose();
+  disconnect();
+};
+```
+
+- `silo.dispose()` stops the bridge's observers and disposes the wrapped adapter.
+- It does not close the channel or disconnect the `RealtimeClient`. Call the cleanup that `connect()` returned after disposing the store.
 
 ## Common Mistakes
 
 ### HIGH: Publishing logical keys or decoded values
 
-Wrong: a server that publishes `{ key: "settings", value: { locale: "de" } }` with the schema key, or a `Date` object for a key whose codec stores ISO strings. The store matches publications by physical key, so `settings` updates nothing, and the codec's `decode` receives a value of the wrong shape and reports a `read` error. Publish the key the adapter used and the value as stored. Source: docs/adapters.md#simulcast-bridge.
+Wrong:
+
+```ts
+declare const channel: { publish: (data: unknown) => void };
+
+export const announceSettings = (locale: string) => {
+  channel.publish({ key: "settings", value: { locale } });
+};
+```
+
+Correct:
+
+```ts
+declare const channel: { publish: (data: unknown) => void };
+
+export const announceSettings = (storedBody: string) => {
+  channel.publish({ key: "silo:settings", value: JSON.parse(storedBody) });
+};
+```
+
+The store matches publications by physical key, so `settings` updates nothing. A decoded value, such as a `Date` for a key whose codec stores ISO strings, reaches the codec's `decode` in the wrong shape and reports a `read` error. Publish the key the adapter used and the value as stored. Source: docs/adapters.md#simulcast-bridge.
 
 ### HIGH: Assuming reconnects replay what was missed
 
-Values stay stale after a dropped connection until the next publication for the same key. Reload on reconnect or use transport replay, as above. Source: docs/adapters.md#simulcast-bridge.
+Wrong: relying on publications alone.
+
+```ts
+import { silo } from "src/silo";
+
+const settings = silo.value("remote.settings");
+const applyLocale = () => {
+  document.documentElement.lang = settings.get().locale;
+};
+
+applyLocale();
+export const stopLocale = settings.subscribe(applyLocale);
+```
+
+Correct: also reload when the connection comes back.
+
+```ts
+import { realtime, silo } from "src/silo";
+
+export const stopRecovery = realtime.connection.subscribe(() => {
+  if (realtime.connection.get() !== "connected") {
+    return;
+  }
+
+  silo
+    .value("remote.settings")
+    .reload()
+    .catch(() => {});
+});
+```
+
+Values stay stale after a dropped connection until the next publication for the same key. Reload on reconnect, or use replay in the transport. A failed reload already shows as a `read` error on the value's status, so the empty `catch` only keeps the rejection from going unhandled. Source: docs/adapters.md#simulcast-bridge.
 
 ### MEDIUM: Two announcers for one write
 
-A server that publishes after each `PUT` plus a client `publish` puts every change on the channel twice. Other devices apply both, and an object value decodes into a new reference each time, so their subscribers run twice. Choose one announcer. Source: docs/adapters.md#simulcast-bridge.
+A server that publishes after each `PUT`, plus a client `publish`, puts every change on the channel twice. Other devices apply both, and an object value decodes into a new reference each time, so their subscribers run twice. Choose one announcer. Source: docs/adapters.md#simulcast-bridge.
 
 ### MEDIUM: Expecting `dispose()` to disconnect the realtime client
 
-The channel and the `RealtimeClient` belong to the application. Disposing the store leaves the connection open; disconnect it where it was connected. Source: docs/adapters.md#simulcast-bridge.
+The channel and the `RealtimeClient` belong to the application. Disposing the store leaves the connection open, so disconnect it where it was connected. Source: docs/adapters.md#simulcast-bridge.
 
 ### MEDIUM: Relying on `publish` for durability
 
-`publish` runs after the wrapped adapter resolved the write, and its failures are swallowed. Do not persist anything through it or expect its errors on the value's status. Source: src/simulcast.ts.
+`publish` runs after the wrapped adapter resolved the write, and its failures are swallowed. Do not persist anything through it, or expect its errors on the value's status. Source: src/simulcast.ts.
 
 ## Completion
 
-- A write on one device or tab updates subscribers on another without a reload, and the devtools show the adapter as `<name>+simulcast`.
-- Each write is announced by exactly one party, with physical keys and adapter-level values.
-- After the realtime connection drops and returns, the important values are reloaded.
-- Shutdown disposes the store and then disconnects the realtime client.
+- Write a value in one tab or device and watch another. If subscribers there do not run without a reload, check that the devtools show the adapter as `<name>+simulcast` and that the publication carries the physical key.
+- Watch the channel during one write. If the change arrives twice, remove either the server's announcement or the client's `publish`.
+- Drop the realtime connection, write elsewhere, then reconnect. If the value stays stale, reload it from a `realtime.connection` subscription.
+- Shut the application down and check the realtime connection. If it stays open, call the cleanup that `connect()` returned after `silo.dispose()`.
