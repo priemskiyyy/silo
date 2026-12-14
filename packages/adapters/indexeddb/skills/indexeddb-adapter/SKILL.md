@@ -110,7 +110,9 @@ export const addEntry = async (body: string) => {
 
   await entries.hydrated();
 
-  if (entries.status.get().state === "error") {
+  const status = entries.status.get();
+
+  if (status.state === "error" && status.error.phase === "hydrate") {
     throw new Error("Saved entries could not be read");
   }
 
@@ -120,7 +122,7 @@ export const addEntry = async (body: string) => {
 ```
 
 - Right after `silo.value(key)` the snapshot is the fallback `[]`. A write issued before the read lands supersedes it, so the stored list would be replaced.
-- Await `hydrated()`, check `status`, then write.
+- Await `hydrated()`, check `status`, then write. Only a `hydrate` error leaves the fallback in place of the stored list. After a `read` or `write` error the snapshot is a real list, and writing again is how a refused write is retried.
 - Await `flush()` before telling the user the entry is saved.
 
 ### Open the database before constructing the store when memory must catch failures
@@ -293,7 +295,9 @@ export const addEntry = async (body: string) => {
 
   await entries.hydrated();
 
-  if (entries.status.get().state === "error") {
+  const status = entries.status.get();
+
+  if (status.state === "error" && status.error.phase === "hydrate") {
     throw new Error("Saved entries could not be read");
   }
 

@@ -3,36 +3,36 @@
   "baseline": "91b16c402f88a62a7b0bebde113e131abf603424",
   "items": {
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "143734f139db62c8d2d1dcbedfb67a3005b013b6a6a5e5a3a76a2cad5f939a98",
+      "fingerprint": "564e6debc8a8f75a09ba1017dcfc5d6257f24d5c6c7b566c3a357f97e0beeaed",
       "snapshot": {
         "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "cacc8a5c2ffa4d5b9d1048c5dd637244b008fcfbb50db336d18d43e5e0f720b1",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "8c655af923690fa06306e8b716ea4d5f9b185e37b0c9e03258a6575fbc8ece23",
         "packages/adapters/http/src/http.ts": "996d3b8586bffea15ceeede81e01ce17fc2f811c1c653a295c34d1fc03a87b39",
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "a7b35243c4950551598bb454f1d77a43a9a8a8c8327ac850f6b2c9c27bf77ded",
         "packages/adapters/http/src/types/HttpHandle.ts": "c187029bc8fd072fc6df2dc3b58e1b222a256eccbd8a3add5302f02cdbb6cd4d"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
+      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
       "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
       "evidence": [
-        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
       ]
     },
     "skill:packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": {
-      "fingerprint": "9bb46c31a2684c573329c52e6c6a4ecc5c5ec498e4c4e4cf44b9230933450351",
+      "fingerprint": "7a37d39f2a96d20a0fa599ef316fe89c33b6ed88fa95f974533039f06b0695ff",
       "snapshot": {
         "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
         "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
-        "packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": "344828262fc5b6f92c6be11db79ee8985ba83a0d3f2bf235982b0f9a253b0578",
+        "packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": "56cab7530d9e689d3bf991118034946bab64f9e6372c9f9e03154e6230fd1e5c",
         "packages/adapters/indexeddb/src/indexedDb.ts": "92f819ca9ecd48620b692d0a12e5644329705bfa332424c895599e8d59256693",
         "packages/adapters/indexeddb/src/types/IndexedDbAdapterOptions.ts": "ca70151c7b8e14756fabb1f3418c27322855a989eb218c834b48149e814ed97c",
         "packages/adapters/indexeddb/src/types/IndexedDbHandle.ts": "45765d7a11096ff1b4aba975352501d45bd5af7b35d85ab0bbdf9a58d0963984"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
+      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
       "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
       "evidence": [
-        "Changed: packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "Changed: packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
       ]
     },
     "skill:packages/adapters/search-params/skills/search-params-adapter/SKILL.md": {
@@ -70,24 +70,24 @@
       ]
     },
     "skill:packages/core/skills/configure-storages/SKILL.md": {
-      "fingerprint": "a743ba0834935e9e44724f6ae5454d61dc13921288774ff3ce0136a17deb97ac",
+      "fingerprint": "09117ca53136ba14754af53b7d7551753254ea12091e27e1ca879d2b519f2276",
       "snapshot": {
         "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
         "docs/external-observation.md": "1944957f3b6b2339935b740eb6466f4cbfb98ce047dfd9a2dfb11be7eadbc29c",
         "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
         "docs/storages.md": "5831f16e0ca3f08ff50786ed6011ca19686b69fe08e6dab878f929ec856dfecc",
         "docs/sync-vs-async.md": "d8600ce3a462c42be23b708c0b506160dba11b0c5948e9c153068554e29b060f",
-        "packages/core/skills/configure-storages/SKILL.md": "e5832455cc9a21881a9ed5c14ca9219f5a0c52c11abb1a207d08c66a3558ad69",
+        "packages/core/skills/configure-storages/SKILL.md": "baf2b49e7409cb77f7cf69c96fb7852057aa835fbfc26e423387afa39c151742",
         "packages/core/src/types/SiloOptions.ts": "6ad7020dba71e37609963d17ddd04486bf866394b17a222516b9cf6ee847cc8c",
         "packages/core/src/types/Storages.ts": "eaa482450f3a9a6d7f44799e07d4bb5c0ac130788d584d50162d2f4e3d34c94e",
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/adapter/AcquiredStorages.ts": "5fce0719e2889012327a903b01185e63552369d7c15fa521921e6976cff25ff0"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
+      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
       "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
       "evidence": [
-        "Changed: packages/core/skills/configure-storages/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "Changed: packages/core/skills/configure-storages/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
       ]
     },
     "skill:packages/core/skills/declare-values/SKILL.md": {
@@ -110,21 +110,21 @@
       ]
     },
     "skill:packages/core/skills/migrate-to-silo/SKILL.md": {
-      "fingerprint": "62d4d329977e632fd243a093e060990a3a06fb56fbae4f11f6b13862aa9c4c48",
+      "fingerprint": "4daa21e60602cf3384fc250789f10ef56ecdefb238fb0732c301aac9ee5a1f8f",
       "snapshot": {
         "docs/migrations.md": "5997a444d351187f00746c58ceca9cf675e0ef16f5ffe3b7c3941268d51aef64",
         "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
         "docs/storages.md": "5831f16e0ca3f08ff50786ed6011ca19686b69fe08e6dab878f929ec856dfecc",
-        "packages/core/skills/migrate-to-silo/SKILL.md": "0ba899661d03006ebab5227ce522f3e609b71b9b5d213a662e5ebf6225406676",
+        "packages/core/skills/migrate-to-silo/SKILL.md": "ea311631a10f53656dd132083e913408b38b1187a54ea70ffe66ac310db2be29",
         "packages/core/src/generators/createTextStorageAdapter.ts": "68c61246dbc2b635acabdd7dd437b03275c9afc20ce2a078ce49b081e98d2d6f",
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/migrations/MigrationStore.ts": "a24c3f9d7efe463f5380a0e326de5fb22f93b0edaa1664128a15c7dee15f3bfd"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
+      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
       "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
       "evidence": [
-        "Changed: packages/core/skills/migrate-to-silo/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "Changed: packages/core/skills/migrate-to-silo/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
       ]
     },
     "skill:packages/core/skills/scope-values/SKILL.md": {
@@ -146,14 +146,14 @@
       ]
     },
     "skill:packages/core/skills/silo-store/SKILL.md": {
-      "fingerprint": "b35183668a5414b050e8af3df261ae3eba2e1cc022631e1b033ef159c64dc146",
+      "fingerprint": "8b169b9882b2382f0f5d4108ad0dd2cdae6f1be7afec59ebcf0958d944f1f0bb",
       "snapshot": {
         "docs/errors-and-recovery.md": "ccc0ab0dc79bddf28f78de8d8db874f9a6f9a36efbbc4768764ff0add85814ff",
         "docs/hydration-and-flush.md": "ff92c747a8bd14f7073b1106306890c070c91e15e0a2371d28b2d39cdd8ac2f7",
         "docs/reactive-values.md": "78a3b14854c48f78e9dd1aaf8d261bf4be9c20ccac2dfc259cc17c9a1618758a",
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
         "docs/silo.md": "8fb46f5088ce4e19d3f66e067eb7278fa4a3e152711e681d9de62773162c117d",
-        "packages/core/skills/silo-store/SKILL.md": "da7a4e515faceacd29e0f74845075f9f2f54e42b3a03928779f3c052c72a7a41",
+        "packages/core/skills/silo-store/SKILL.md": "8ccba76f0e955df0085941be80c08928e3d933bf33f52bb696b14402b03a82ab",
         "packages/core/skills/silo-store/references/errors.md": "240ceee12e9951719b4e187a63dee7a1b3552c36fe7ffd24eefd9201dd74ad51",
         "packages/core/skills/silo-store/references/reload-and-migrations.md": "0ee2ba0265a28101bc02af87e639f00df8abdc195b99241460cb639f97b23f7b",
         "packages/core/skills/silo-store/references/server-rendering.md": "25148783902c2b3dee6a7ef1a86b402062308ed1b8e7a9d74f0cf000eeb6ab4f",
@@ -163,35 +163,36 @@
         "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189",
         "packages/core/src/utils/internal/values/ValueRecord.ts": "f05db2cc8c2fa69c1e25911dfc862b314c98d8c6c761ab8280d3ef755d1e273b"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
+      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
       "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
       "evidence": [
-        "Changed: packages/core/skills/silo-store/SKILL.md, packages/core/skills/silo-store/references/errors.md, packages/core/skills/silo-store/references/reload-and-migrations.md, packages/core/skills/silo-store/references/server-rendering.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "Changed: packages/core/skills/silo-store/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
       ]
     },
     "skill:packages/core/skills/test-silo/SKILL.md": {
-      "fingerprint": "7353c0fdfde09e4c765caa221577bfb1f9799064f50f2a01cb94b01af9747eba",
+      "fingerprint": "498809439fe2e77bbede76150996fba399d765fc1c865acceb3a307068303407",
       "snapshot": {
         "docs/testing.md": "368ec829d44516d086aeec0eeb758c69354b7c7245182e5d04a07c2013365e70",
-        "packages/core/skills/test-silo/SKILL.md": "adaef0622fc12049fc6f4fbc3a28abdd887cb1b074069babcd927ee7fc996ff6",
+        "packages/core/skills/test-silo/SKILL.md": "f08fd37feb2011b0d15b245c155cbee712e6aad68e85245c6c7247d350d78e06",
         "packages/core/src/mock.ts": "a0376e1fbd470c15ea43de5f3027fabe4649af1e75e90446e28edd888816d18e",
         "packages/core/src/mock/createMockAdapter.ts": "d105f6dcaaaa8a5edefeea510b213d7e866c6412f1b8aa146368d716454165f5",
         "packages/core/src/utils/Silo.ts": "8b66a6647d0378d449ea99b8ce44e2e7b2d8f22279c0d23e58e71aa149e06df2"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
+      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
       "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
       "evidence": [
-        "Changed: packages/core/skills/test-silo/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "Changed: packages/core/skills/test-silo/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "2a1a79d3d4343e6729429a974f0ca99b0532ae36fbf211a2d05b1f3cae33f3c9",
+      "fingerprint": "ba07e7420ef9037778a6c4573d46beefa1179e78d0e21b25277c9c379e7dd9b4",
       "snapshot": {
         "docs/testing-adapters.md": "40c46bea781df9cf678e316ab4ea3c9e9f9da79218cdd70ff00eb81c3d8e26ef",
         "docs/writing-an-adapter.md": "e53ebf7ec35ff75edba089be951c1fbfdddc466c263d96cf9ba77a73f1dfbc77",
-        "packages/core/skills/write-adapter/SKILL.md": "10b67462df1dec1559b2967a417a2f01f609589304635952fef5aecfc2bf9b1a",
+        "packages/core/skills/write-adapter/SKILL.md": "8314d949657279e1fee5a75affd40b07a99b0a1584983b3bc66496fb72be0ea4",
+        "packages/core/skills/write-adapter/references/structured-backend.md": "a2e9e726dcfc1d1ae97e5f706ccbd0d7144cf6861d81eaa8263dfcca00828ba4",
         "packages/core/src/generators/createStorageAdapter.ts": "37d66ad6e39bad23643ce9f7273211408a77326534247034da5586f1fd367a0b",
         "packages/core/src/generators/createTextStorageAdapter.ts": "68c61246dbc2b635acabdd7dd437b03275c9afc20ce2a078ce49b081e98d2d6f",
         "packages/core/src/testing/testStorageAdapter.ts": "587edcdee7759f946b2f7165c968a7b64975d227c00df10011ae0a2458c69a3b",
@@ -200,30 +201,30 @@
         "packages/core/src/types/StorageChange.ts": "45ce1c3717379370d294ce359172a65c55bd81b83530c6553d23e6485cb1d569",
         "packages/core/src/types/TextStorageChange.ts": "ddf9598cc16f3be8ff166136545d26c47a44e9db3c673edcf154e54a066ce89f"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
+      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
       "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "Changed: packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/structured-backend.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
       ]
     },
     "skill:packages/core/skills/write-migrations/SKILL.md": {
-      "fingerprint": "3faf7f9fa0acb64736762e3f10cb382b61979b64c73dea2d715e02ee495111d0",
+      "fingerprint": "10a41103c58be0bb905461ad129130e0a31ea2c67d718216ba015c64e4c8e3bb",
       "snapshot": {
         "docs/migrations.md": "5997a444d351187f00746c58ceca9cf675e0ef16f5ffe3b7c3941268d51aef64",
         "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
-        "packages/core/skills/write-migrations/SKILL.md": "efb7b75cf56a7fbc9a969dac3bc4c89ae5b3f280da23536c7f1bf47b23839284",
+        "packages/core/skills/write-migrations/SKILL.md": "db0e8bbd4a2b850d69345e8adb1fcf043249023a7a120983dd81b53dcd93310a",
         "packages/core/src/types/AsyncMigrationStore.ts": "cd0cc4e34597597d1a34fdf5906180ed0b0eed33dd4eed87f57989809d2b933f",
         "packages/core/src/types/SiloOptions.ts": "6ad7020dba71e37609963d17ddd04486bf866394b17a222516b9cf6ee847cc8c",
         "packages/core/src/types/SyncMigrationStore.ts": "3d9e49bb4dc6c1f3325db6797a8c57f5181a62e60fee81710aca17c7dec754cd",
         "packages/core/src/utils/internal/migrations/MigrationStore.ts": "a24c3f9d7efe463f5380a0e326de5fb22f93b0edaa1664128a15c7dee15f3bfd",
         "packages/core/src/utils/internal/migrations/Migrations.ts": "10c25ba0a1411822d8e4541e23bb8cf6b70887602ddc9a542b0319ce9829e038"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
+      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
       "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
       "evidence": [
-        "Changed: packages/core/skills/write-migrations/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "Changed: packages/core/skills/write-migrations/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
       ]
     },
     "skill:packages/devtools/skills/silo-devtools/SKILL.md": {
@@ -244,11 +245,12 @@
       ]
     },
     "skill:packages/react/skills/react-values/SKILL.md": {
-      "fingerprint": "a8a266dd07606741695e360d3972b154c3190e5070c74737335483f3c827fdc1",
+      "fingerprint": "b27c8714d45f521e000214e0d308b8b560f0881e44ee79aa02c5c8aec9652a85",
       "snapshot": {
         "docs/react.md": "d157eeb279975746d056184a78a69ef8cfc6fbd84ae965cafad8dcff0d94f8be",
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
-        "packages/react/skills/react-values/SKILL.md": "6a066ea06c7f10cacf9b9e20c1411417b7fa51e6676047c904df439a29b7213d",
+        "packages/react/skills/react-values/SKILL.md": "caae6ec837551ccecd2f55ac2b80a2f496c444af5ec7f2c1b241e2191c2d3a12",
+        "packages/react/skills/react-values/references/scopes.md": "24a596f5db9bb6567a89777e681fa052ee43d2ef9f96f1272f64fe92c4dabe01",
         "packages/react/skills/react-values/references/testing.md": "cd34765e1b1cafb8e212260692067722d1f205946793caefb42066161c23137a",
         "packages/react/src/context/SiloProvider.tsx": "f49127beac01b539437d23c08267fd52b522627a2482bb590a2d1a466461f44a",
         "packages/react/src/hooks/internal/useObservableValue.ts": "3124d0010884aaa70e53fe57aff75a89e0d2d8c69ea97e4c83b3ac2f4bfc1076",
@@ -257,19 +259,19 @@
         "packages/react/src/hooks/useValueStatus.ts": "334aadf276fdbca0153748154dcf5a65bf672c7856416bec434f1312101d3729",
         "packages/react/src/types/Register.ts": "adff8d322ca2f9879f0290d04cac91fefad48c1ca14b8348d86f22c05a26106e"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
+      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
       "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
       "evidence": [
-        "Changed: docs/react.md, packages/react/skills/react-values/SKILL.md, packages/react/skills/react-values/references/testing.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "Changed: packages/react/skills/react-values/SKILL.md, packages/react/skills/react-values/references/scopes.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
       ]
     },
     "skill:packages/solid/skills/solid-values/SKILL.md": {
-      "fingerprint": "da5af28c8900d64027f90eb1850b0c50a260aae6e5e4532c92bb3e22f3680c10",
+      "fingerprint": "12996aa1adca1028311f4293fc9e8b53037ec1c8d5268fd3968c42f1a87114db",
       "snapshot": {
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
         "docs/solid.md": "7ce0aaf903a515403ca3a8079901d9903697132ebf7e2cef1aee007c3bb3805a",
-        "packages/solid/skills/solid-values/SKILL.md": "a1f1e8da93ef482f83deff80f3f9aac29751a7046911c251ffa57ebf7c632d07",
+        "packages/solid/skills/solid-values/SKILL.md": "4f17e3842381c468ddac337989df8eaa2ecdd2c38b0d0453e8285ec58fd03c51",
         "packages/solid/src/context/SiloProvider.ts": "72d53a39f1b405ea95af48f4d9746219286fdcecc20242b0feb7379568762d7c",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "1b402f421b64622bd7bf2fda6b8a27434e57d9917b8ac03ee7b06bf5f984eab0",
         "packages/solid/src/primitives/useSilo.ts": "432092801eea520737eac53776e1fc605fa2d9495260f621d2ea578eda3ada29",
@@ -277,38 +279,38 @@
         "packages/solid/src/primitives/useValueStatus.ts": "8af1b2213a352de1d56a505fda972a69a2e9054914fe9168e9c0847980fc9cea",
         "packages/solid/src/types/Register.ts": "1db24a3dfa56711fa5a5d04d066f60eb621853c83328d596ba44e4a492d40253"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
+      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
       "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
       "evidence": [
-        "Changed: packages/solid/skills/solid-values/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "Changed: packages/solid/skills/solid-values/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
       ]
     },
     "skill:packages/svelte/skills/svelte-values/SKILL.md": {
-      "fingerprint": "de4c501c9485e76d41b61d65c1aeafbc2a775087e60d0af9af013848b21f47d9",
+      "fingerprint": "42e8bb2ad988ee0c91fc3accba22b0dda757990ee27b76b588c8d4b91c548d15",
       "snapshot": {
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
         "docs/svelte.md": "524fa1fac1f167083208e897b8631640bfe5ea0462b6072d7703ae4cf8740082",
-        "packages/svelte/skills/svelte-values/SKILL.md": "fcd89b2e302687836e959056d7a85294e68912838f5639692df59a41e6ec19a4",
+        "packages/svelte/skills/svelte-values/SKILL.md": "c7cb05bd0a0fa5569ace3425fa2ab440b2bb5d6553c435a2f94fbc6eacad14e8",
         "packages/svelte/src/context/SiloProvider.svelte": "f30be6968f6ef02cf083817eaeb100792190b766d37a6338200061b419aa6429",
         "packages/svelte/src/types/Register.ts": "d7546e77196262af62e0c485207e6e02e537abe0b9debba1201c2b4c6ea46013",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "e5e64979c551cd2d1a86f4508e0bd06d2981b00ecb2917308a7a9de3c58d7fb3",
         "packages/svelte/src/utilities/useSilo.ts": "db6ea9e00b452e41e0e36bf7c42aaa3eb91efab785ec74b5d3fdff315dc749e7",
         "packages/svelte/src/utilities/useValue.svelte.ts": "77d1f364373f000000534d455b74be4852a25db4160b2dc3edd8424f79018024"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
+      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
       "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
       "evidence": [
-        "Changed: packages/svelte/skills/svelte-values/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "Changed: packages/svelte/skills/svelte-values/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
       ]
     },
     "skill:packages/vue/skills/vue-values/SKILL.md": {
-      "fingerprint": "fde2f72b8b6169def5675729d4559ae54aa2bed302c2665d9716af1f3d50e2c3",
+      "fingerprint": "ca12b5883fed627bbe7cdedbdfd227b40e209715f06d5afd3ece3b36ee9ab14f",
       "snapshot": {
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
-        "docs/vue.md": "8162c528e8d3ca9a126e816e8a025e16cb714e6276664638eef7ddd82c0a1d81",
-        "packages/vue/skills/vue-values/SKILL.md": "146e9fe34409f8b3e99cc2effc3b8c5faba4167f055a449f837e27cfa97399c6",
+        "docs/vue.md": "bb3dd0718167d02ed828702d8afd61f1b7711b71f2f4e31873bb0030c2b173e4",
+        "packages/vue/skills/vue-values/SKILL.md": "cc0b64f5f5e22d22338ee23acdea928a2b4301f1805734c7959072482817f46f",
         "packages/vue/src/composables/internal/useObservableValue.ts": "ee21bedbff9914f27bf4abfb38a6a385ab6093f42f93b618d2d74e75c826269b",
         "packages/vue/src/composables/useSilo.ts": "e13256413660aa1deff6a6e19fa31a053a48a53065473ada57f47fe57ea0f9c4",
         "packages/vue/src/composables/useValue.ts": "b8657e23d0932db977f45bf965330d73395a9e4458e81dd76e0734dce4643321",
@@ -316,19 +318,19 @@
         "packages/vue/src/context/SiloProvider.ts": "7692700fe7ab877a21d72c79061732c956a0589189c651f44bfac32a54958130",
         "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
+      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
       "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
       "evidence": [
-        "Changed: packages/vue/skills/vue-values/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "Changed: docs/vue.md, packages/vue/skills/vue-values/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "aa4cd757201d8c3328c43294807149b6e304611ee9cf1891b4b5e407bf3168c5",
+      "fingerprint": "629bcb569b65e9663c481d8bcb951a34ef123d1582014e7586dbb1645630fc6e",
       "snapshot": {
         "_artifacts/domain_map.yaml": "084e633271f4cc370534b698ba3d314159d943daa4d44981b295d88430f05b23",
-        "_artifacts/skill_spec.md": "10247809a8dd129014fde6f04e97e9d27d2d26c00f3d3dc40babdf4b3a9a7639",
-        "_artifacts/skill_tree.yaml": "8bce122b86cf420f473d12fd56b0f0e6fb6761b5cee211b1d609ccb0e907bc79",
+        "_artifacts/skill_spec.md": "9e276dd73b5960d0c3a4550f53208f1a45576ed20a0c3a3c4f237ccb3d9f7d5f",
+        "_artifacts/skill_tree.yaml": "298a6f0578ec1122ed5ab48040a24a86325c0b85229243fbccd3a6f873dd1ee2",
         "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
         "docs/defaults-and-removal.md": "47950ebfe0b2799a7813e9caa50b87ca8e5f8f03baa93093566f9435a6d81991",
         "docs/devtools.md": "13856adcc035dad715518043cb4d6863c689c415908d8cb939b3aa2e72056912",
@@ -351,13 +353,13 @@
         "docs/testing-adapters.md": "40c46bea781df9cf678e316ab4ea3c9e9f9da79218cdd70ff00eb81c3d8e26ef",
         "docs/testing.md": "368ec829d44516d086aeec0eeb758c69354b7c7245182e5d04a07c2013365e70",
         "docs/ttl.md": "2970f32687a49cdeaab064d8b0b7b3dcf50a8de018bfa37bdce9dbea8ebf3c97",
-        "docs/vue.md": "8162c528e8d3ca9a126e816e8a025e16cb714e6276664638eef7ddd82c0a1d81",
+        "docs/vue.md": "bb3dd0718167d02ed828702d8afd61f1b7711b71f2f4e31873bb0030c2b173e4",
         "docs/writing-an-adapter.md": "e53ebf7ec35ff75edba089be951c1fbfdddc466c263d96cf9ba77a73f1dfbc77",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "cacc8a5c2ffa4d5b9d1048c5dd637244b008fcfbb50db336d18d43e5e0f720b1",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "8c655af923690fa06306e8b716ea4d5f9b185e37b0c9e03258a6575fbc8ece23",
         "packages/adapters/http/src/http.ts": "996d3b8586bffea15ceeede81e01ce17fc2f811c1c653a295c34d1fc03a87b39",
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "a7b35243c4950551598bb454f1d77a43a9a8a8c8327ac850f6b2c9c27bf77ded",
         "packages/adapters/http/src/types/HttpHandle.ts": "c187029bc8fd072fc6df2dc3b58e1b222a256eccbd8a3add5302f02cdbb6cd4d",
-        "packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": "344828262fc5b6f92c6be11db79ee8985ba83a0d3f2bf235982b0f9a253b0578",
+        "packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": "56cab7530d9e689d3bf991118034946bab64f9e6372c9f9e03154e6230fd1e5c",
         "packages/adapters/indexeddb/src/indexedDb.ts": "92f819ca9ecd48620b692d0a12e5644329705bfa332424c895599e8d59256693",
         "packages/adapters/indexeddb/src/types/IndexedDbAdapterOptions.ts": "ca70151c7b8e14756fabb1f3418c27322855a989eb218c834b48149e814ed97c",
         "packages/adapters/indexeddb/src/types/IndexedDbHandle.ts": "45765d7a11096ff1b4aba975352501d45bd5af7b35d85ab0bbdf9a58d0963984",
@@ -369,17 +371,18 @@
         "packages/adapters/simulcast/src/simulcast.ts": "c56f6757a6adda72b96361f64975014d1cd63721e6c822bd5d2ee256851aae76",
         "packages/adapters/simulcast/src/types/SimulcastAdapterOptions.ts": "e5e5d0f248c86a51be24fc850227026de72021ad4a649379762bb489a62290c0",
         "packages/adapters/simulcast/src/types/SimulcastChannel.ts": "24768215be9c9bac9fee512355913718c5effcad53f051092d3c04bfefa6e7d0",
-        "packages/core/skills/configure-storages/SKILL.md": "e5832455cc9a21881a9ed5c14ca9219f5a0c52c11abb1a207d08c66a3558ad69",
+        "packages/core/skills/configure-storages/SKILL.md": "baf2b49e7409cb77f7cf69c96fb7852057aa835fbfc26e423387afa39c151742",
         "packages/core/skills/declare-values/SKILL.md": "467fe50c80092f6e51d8d144f40e28dac37b51cd8814170bd73708421a52b661",
-        "packages/core/skills/migrate-to-silo/SKILL.md": "0ba899661d03006ebab5227ce522f3e609b71b9b5d213a662e5ebf6225406676",
+        "packages/core/skills/migrate-to-silo/SKILL.md": "ea311631a10f53656dd132083e913408b38b1187a54ea70ffe66ac310db2be29",
         "packages/core/skills/scope-values/SKILL.md": "400063ebccb55c473ed9cc28afd4b8863386ece57dfc693c8141fefbe4f27365",
-        "packages/core/skills/silo-store/SKILL.md": "da7a4e515faceacd29e0f74845075f9f2f54e42b3a03928779f3c052c72a7a41",
+        "packages/core/skills/silo-store/SKILL.md": "8ccba76f0e955df0085941be80c08928e3d933bf33f52bb696b14402b03a82ab",
         "packages/core/skills/silo-store/references/errors.md": "240ceee12e9951719b4e187a63dee7a1b3552c36fe7ffd24eefd9201dd74ad51",
         "packages/core/skills/silo-store/references/reload-and-migrations.md": "0ee2ba0265a28101bc02af87e639f00df8abdc195b99241460cb639f97b23f7b",
         "packages/core/skills/silo-store/references/server-rendering.md": "25148783902c2b3dee6a7ef1a86b402062308ed1b8e7a9d74f0cf000eeb6ab4f",
-        "packages/core/skills/test-silo/SKILL.md": "adaef0622fc12049fc6f4fbc3a28abdd887cb1b074069babcd927ee7fc996ff6",
-        "packages/core/skills/write-adapter/SKILL.md": "10b67462df1dec1559b2967a417a2f01f609589304635952fef5aecfc2bf9b1a",
-        "packages/core/skills/write-migrations/SKILL.md": "efb7b75cf56a7fbc9a969dac3bc4c89ae5b3f280da23536c7f1bf47b23839284",
+        "packages/core/skills/test-silo/SKILL.md": "f08fd37feb2011b0d15b245c155cbee712e6aad68e85245c6c7247d350d78e06",
+        "packages/core/skills/write-adapter/SKILL.md": "8314d949657279e1fee5a75affd40b07a99b0a1584983b3bc66496fb72be0ea4",
+        "packages/core/skills/write-adapter/references/structured-backend.md": "a2e9e726dcfc1d1ae97e5f706ccbd0d7144cf6861d81eaa8263dfcca00828ba4",
+        "packages/core/skills/write-migrations/SKILL.md": "db0e8bbd4a2b850d69345e8adb1fcf043249023a7a120983dd81b53dcd93310a",
         "packages/core/src/generators/createStorageAdapter.ts": "37d66ad6e39bad23643ce9f7273211408a77326534247034da5586f1fd367a0b",
         "packages/core/src/generators/createTextStorageAdapter.ts": "68c61246dbc2b635acabdd7dd437b03275c9afc20ce2a078ce49b081e98d2d6f",
         "packages/core/src/mock.ts": "a0376e1fbd470c15ea43de5f3027fabe4649af1e75e90446e28edd888816d18e",
@@ -412,7 +415,8 @@
         "packages/devtools/src/SiloDevtoolsPanel.ts": "b9ca146586a244eee2b43a01896694f1d6177d1c4a6021ac11eac2a5194e1488",
         "packages/devtools/src/react.ts": "af4804697c00a1ae061926d0adfa4213a5ee6256145cd9a3e7bbf6df3691c20d",
         "packages/devtools/src/siloDevtoolsPlugin.ts": "af12d84dd439e58ac3213bc8c5b88e676c86fb30be4a41bb9156d94193be108e",
-        "packages/react/skills/react-values/SKILL.md": "6a066ea06c7f10cacf9b9e20c1411417b7fa51e6676047c904df439a29b7213d",
+        "packages/react/skills/react-values/SKILL.md": "caae6ec837551ccecd2f55ac2b80a2f496c444af5ec7f2c1b241e2191c2d3a12",
+        "packages/react/skills/react-values/references/scopes.md": "24a596f5db9bb6567a89777e681fa052ee43d2ef9f96f1272f64fe92c4dabe01",
         "packages/react/skills/react-values/references/testing.md": "cd34765e1b1cafb8e212260692067722d1f205946793caefb42066161c23137a",
         "packages/react/src/context/SiloProvider.tsx": "f49127beac01b539437d23c08267fd52b522627a2482bb590a2d1a466461f44a",
         "packages/react/src/hooks/internal/useObservableValue.ts": "3124d0010884aaa70e53fe57aff75a89e0d2d8c69ea97e4c83b3ac2f4bfc1076",
@@ -420,20 +424,20 @@
         "packages/react/src/hooks/useValue.ts": "5283294f2adfb97aed36eb416847c1ac5e4ca058d78a6a5129952b6dda6015f4",
         "packages/react/src/hooks/useValueStatus.ts": "334aadf276fdbca0153748154dcf5a65bf672c7856416bec434f1312101d3729",
         "packages/react/src/types/Register.ts": "adff8d322ca2f9879f0290d04cac91fefad48c1ca14b8348d86f22c05a26106e",
-        "packages/solid/skills/solid-values/SKILL.md": "a1f1e8da93ef482f83deff80f3f9aac29751a7046911c251ffa57ebf7c632d07",
+        "packages/solid/skills/solid-values/SKILL.md": "4f17e3842381c468ddac337989df8eaa2ecdd2c38b0d0453e8285ec58fd03c51",
         "packages/solid/src/context/SiloProvider.ts": "72d53a39f1b405ea95af48f4d9746219286fdcecc20242b0feb7379568762d7c",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "1b402f421b64622bd7bf2fda6b8a27434e57d9917b8ac03ee7b06bf5f984eab0",
         "packages/solid/src/primitives/useSilo.ts": "432092801eea520737eac53776e1fc605fa2d9495260f621d2ea578eda3ada29",
         "packages/solid/src/primitives/useValue.ts": "9e5cbfeb704c0eac8d85fada35b0636ecea8a15b57280446a98a9dd05123551a",
         "packages/solid/src/primitives/useValueStatus.ts": "8af1b2213a352de1d56a505fda972a69a2e9054914fe9168e9c0847980fc9cea",
         "packages/solid/src/types/Register.ts": "1db24a3dfa56711fa5a5d04d066f60eb621853c83328d596ba44e4a492d40253",
-        "packages/svelte/skills/svelte-values/SKILL.md": "fcd89b2e302687836e959056d7a85294e68912838f5639692df59a41e6ec19a4",
+        "packages/svelte/skills/svelte-values/SKILL.md": "c7cb05bd0a0fa5569ace3425fa2ab440b2bb5d6553c435a2f94fbc6eacad14e8",
         "packages/svelte/src/context/SiloProvider.svelte": "f30be6968f6ef02cf083817eaeb100792190b766d37a6338200061b419aa6429",
         "packages/svelte/src/types/Register.ts": "d7546e77196262af62e0c485207e6e02e537abe0b9debba1201c2b4c6ea46013",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "e5e64979c551cd2d1a86f4508e0bd06d2981b00ecb2917308a7a9de3c58d7fb3",
         "packages/svelte/src/utilities/useSilo.ts": "db6ea9e00b452e41e0e36bf7c42aaa3eb91efab785ec74b5d3fdff315dc749e7",
         "packages/svelte/src/utilities/useValue.svelte.ts": "77d1f364373f000000534d455b74be4852a25db4160b2dc3edd8424f79018024",
-        "packages/vue/skills/vue-values/SKILL.md": "146e9fe34409f8b3e99cc2effc3b8c5faba4167f055a449f837e27cfa97399c6",
+        "packages/vue/skills/vue-values/SKILL.md": "cc0b64f5f5e22d22338ee23acdea928a2b4301f1805734c7959072482817f46f",
         "packages/vue/src/composables/internal/useObservableValue.ts": "ee21bedbff9914f27bf4abfb38a6a385ab6093f42f93b618d2d74e75c826269b",
         "packages/vue/src/composables/useSilo.ts": "e13256413660aa1deff6a6e19fa31a053a48a53065473ada57f47fe57ea0f9c4",
         "packages/vue/src/composables/useValue.ts": "b8657e23d0932db977f45bf965330d73395a9e4458e81dd76e0734dce4643321",
@@ -441,11 +445,11 @@
         "packages/vue/src/context/SiloProvider.ts": "7692700fe7ab877a21d72c79061732c956a0589189c651f44bfac32a54958130",
         "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
+      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
       "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
       "evidence": [
-        "Changed: _artifacts/skill_tree.yaml at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "Changed: _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/vue.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md, packages/core/skills/configure-storages/SKILL.md, packages/core/skills/migrate-to-silo/SKILL.md, packages/core/skills/silo-store/SKILL.md, packages/core/skills/test-silo/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/structured-backend.md, packages/core/skills/write-migrations/SKILL.md, packages/react/skills/react-values/SKILL.md, packages/react/skills/react-values/references/scopes.md, packages/solid/skills/solid-values/SKILL.md, packages/svelte/skills/svelte-values/SKILL.md, packages/vue/skills/vue-values/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
       ]
     },
     "source:CONTRIBUTING.md": {
