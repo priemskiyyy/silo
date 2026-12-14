@@ -151,11 +151,16 @@ export const JournalStatus = (props: JournalStatusProps) => {
       props.onSaveFailed(next.error.cause);
     }
   });
+  const isUnsaved = () => {
+    const current = status();
+
+    return current.state === "error" && current.error.phase === "write";
+  };
 
   return (
     <p>
       {entries().length} entries
-      <Show when={status().state === "error"}> (not saved)</Show>
+      <Show when={isUnsaved()}> (not saved)</Show>
     </p>
   );
 };
@@ -286,6 +291,11 @@ type JournalStatusProps = { onSaveFailed: (cause: unknown) => void };
 
 export const JournalStatus = (props: JournalStatusProps) => {
   const status = useValueStatus("entries");
+  const isUnsaved = () => {
+    const current = status();
+
+    return current.state === "error" && current.error.phase === "write";
+  };
 
   createEffect(() => {
     const current = status();
@@ -296,7 +306,7 @@ export const JournalStatus = (props: JournalStatusProps) => {
   });
 
   return (
-    <Show when={status().state === "error"}>
+    <Show when={isUnsaved()}>
       <p>Not saved</p>
     </Show>
   );
@@ -318,9 +328,14 @@ export const JournalStatus = (props: JournalStatusProps) => {
       props.onSaveFailed(next.error.cause);
     }
   });
+  const isUnsaved = () => {
+    const current = status();
+
+    return current.state === "error" && current.error.phase === "write";
+  };
 
   return (
-    <Show when={status().state === "error"}>
+    <Show when={isUnsaved()}>
       <p>Not saved</p>
     </Show>
   );
