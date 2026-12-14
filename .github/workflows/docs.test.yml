@@ -17,6 +17,22 @@ on:
       - "scripts/verify-docs.mjs"
       - "scripts/verify-snippets.mjs"
       - "scripts/snippets.*"
+  push:
+    branches:
+      - "main"
+    paths:
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/actions/setup/**"
+      - ".github/workflows/docs.test.yml"
+      - "docs/**"
+      - "examples/react-web/**"
+      - "packages/**"
+      - "README.md"
+      - "scripts/verify-docs.mjs"
+      - "scripts/verify-snippets.mjs"
+      - "scripts/snippets.*"
 
 permissions:
   contents: read
