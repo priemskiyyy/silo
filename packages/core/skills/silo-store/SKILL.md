@@ -1,15 +1,6 @@
 ---
 name: silo-store
-description:
-  "Use when reading, writing or observing Silo values (@priemskiyyy/silo)
-  outside a framework hook, or deciding who creates and disposes the store:
-  silo.value(key) handles with get, subscribe, set, remove, fallback and
-  status, waiting with hydrated(), flush() and reload(), silo.status and
-  ready() during migrations, write and hydrate errors, stored values that must
-  not be mutated, synchronous versus asynchronous first reads, one store per
-  application or per server request, and dispose(). Not for per-user scopes
-  and sign-out (scope-values) or component hooks (react-values, vue-values,
-  solid-values, svelte-values)."
+description: "Use when reading, writing or watching Silo values outside a component with @priemskiyyy/silo: reacting to a change from plain code, confirming that a save reached storage, waiting for the first read before updating a list, showing read and write failures, reloading data changed elsewhere, waiting for migrations, and deciding who creates and disposes the store. Not for per-user scopes and sign-out (scope-values) or component hooks (react-values, vue-values, solid-values, svelte-values)."
 metadata:
   purpose: "Teach the lifecycle of one Silo store and its value handles: code outside components observes values through subscriptions instead of copies or polling, writes are optimistic and confirmed through flush and status, reads before hydration are not trusted, and only the code that constructs the store disposes it."
   type: core
@@ -34,7 +25,17 @@ requires:
 
 Read declare-values first: the store is built from those declarations.
 
-A `Silo` owns the chosen adapters, one cached record per stored key, the write queues and the migrations. `silo.value(key)` returns that key's handle: an observable snapshot plus writes and barriers. Code observes handles; only the code that constructs the store disposes it.
+## Rules
+
+- Create the store once at module scope in a browser or mobile application, and one per request on a server (see Common Mistakes: One store shared by server requests).
+- Hold the value handle and call `get()` when the decision happens, never a copy of the value (see Read at the moment of the decision).
+- Act on a change with `subscribe`, and read `get()` once first when the current value matters (see Act on a change with a subscription).
+- Await `hydrated()` and check `status` before a read-modify-write on an asynchronous storage (see Common Mistakes: Read-modify-write before hydration on an asynchronous storage).
+- Await `flush()` before telling the user something was saved (see Confirm a save with `flush()`).
+- Write a new reference for every change, never a mutated snapshot (see Replace values, never mutate them).
+- Dispose only where the store was created, after `flush()` (see Dispose where the store was created).
+
+A `Silo` owns the chosen adapters, one cached record per stored key, the write queues and the migrations. `silo.value(key)` returns that key's value handle: an observable snapshot plus writes and barriers. Code observes handles. Only the code that constructs the store disposes it.
 
 ## Setup
 
@@ -64,25 +65,28 @@ export const silo = new Silo({
 });
 ```
 
-Create the store once, at module scope, in a browser or mobile application; on a server, create one per request (see Common Mistakes). Construction picks one adapter per storage and starts migrations; it reads no values. Default-storage keys are addressed bare (`silo.value("theme")`), every other storage as `storage.key` (`silo.value("journal.entries")`).
+- Construction picks one adapter per storage and starts migrations. It reads no values.
+- Keys of the default storage are addressed bare, as in `silo.value("theme")`. Keys of every other storage are addressed as `storage.key`, as in `silo.value("journal.entries")`.
 
-| Member       | Does                                                                                           | Reads storage |
-| ------------ | ---------------------------------------------------------------------------------------------- | ------------- |
-| `get()`      | The current snapshot, synchronously, on every adapter. The stored reference, not a copy.       | no            |
-| `subscribe`  | Calls a listener on each later change. Never calls it initially. Returns the unsubscribe.      | no            |
-| `set(value)` | Commits the snapshot now and queues the write. Adapter failures go to `status`, never thrown.  | no            |
-| `remove()`   | Back to the fallback, deletion queued. `set(undefined)` does the same.                         | no            |
-| `fallback`   | What `get()` reads while nothing is stored.                                                    | no            |
-| `status`     | `ObservableValue<ValueStatus>`: `hydrating`, `ready`, or `error` with `phase` and `cause`.     | no            |
-| `hydrated()` | Resolves when the first read completed, including a failed one.                                | no            |
-| `flush()`    | Resolves when every write accepted before the call reached the adapter; rejects if one failed. | no            |
-| `reload()`   | Reads storage again after pending writes; rejects on failure.                                  | yes           |
+| Member       | What it does                                                                                                                                                                                                                | Reads storage |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| `get()`      | Returns the current snapshot synchronously, on every adapter. It is the stored reference, not a copy.                                                                                                                       | No            |
+| `subscribe`  | Calls a listener on each later change, never initially, and returns the unsubscribe.                                                                                                                                        | No            |
+| `set(value)` | Commits the snapshot now and queues the write. Adapter failures go to the status, never thrown.                                                                                                                             | No            |
+| `remove()`   | Returns to the fallback and queues the deletion. `set(undefined)` does the same.                                                                                                                                            | No            |
+| `fallback`   | What `get()` reads while nothing is stored.                                                                                                                                                                                 | No            |
+| `status`     | The value's status, an `ObservableValue<ValueStatus>`: hydrating, ready, or error with a phase and a cause.                                                                                                                 | No            |
+| `hydrated()` | Resolves when the first read completed, including a failed one. Rejects only when disposal or a scope release cancels the read. Already settled on a synchronous storage, where the read happened inside `silo.value(key)`. | No            |
+| `flush()`    | Resolves when every write accepted before the call reached the adapter, and rejects if one failed.                                                                                                                          | No            |
+| `reload()`   | Reads storage again after pending writes, and rejects on failure.                                                                                                                                                           | Yes           |
 
-`silo.value(key)` itself starts the read. Handles are memoized per physical key until their scope is released or the store is disposed, so calling `silo.value("theme")` in ten modules returns one object with one read and one set of subscribers. `silo.status`, `silo.flush()` and `silo.diagnostics` read nothing.
+`silo.value(key)` itself starts the read. Handles are memoized per physical key until their scope is released or the store is disposed. Calling `silo.value("theme")` in ten modules returns one object, with one read and one set of subscribers. `silo.status`, `silo.flush()` and `silo.diagnostics` read nothing.
 
 ## Core Patterns
 
-### Observe a value with a subscription
+### Act on a change with a subscription
+
+Use this when plain code outside a component reacts to a value, such as applying the theme to the document.
 
 ```ts
 import { silo } from "src/silo";
@@ -97,9 +101,14 @@ applyTheme();
 export const stopTheme = theme.subscribe(applyTheme);
 ```
 
-Listeners take no arguments: read `get()` inside, so a listener never sees a stale snapshot. Read once before subscribing when the current value matters. The listener runs for local writes, hydration landing, expiry and changes another tab or device made, if the adapter observes them. A listener that throws is reported in a microtask and the others still run. Whoever subscribes outside a component keeps the unsubscribe and calls it. In components, use the framework binding; it subscribes for you, and its `onChange` callback is how a component acts on a change, never an effect that watches the hook's value.
+- Listeners take no arguments. Read `get()` inside, so a listener never sees a stale snapshot, and read once before subscribing when the current value matters.
+- The listener runs for local writes, for hydration landing, on expiry, and for changes another tab or device made when the adapter observes them. A listener that throws is reported in a microtask, and the other listeners still run.
+- Whoever subscribes outside a component keeps the unsubscribe and calls it.
+- In a component, use the framework binding: it subscribes for you. Its `onChange` callback is how a component acts on a change, never an effect that watches the hook's value.
 
 ### Read at the moment of the decision
+
+Use this when a handler, a router guard or an API client needs the current value once.
 
 ```ts
 import { silo } from "src/silo";
@@ -111,9 +120,11 @@ export const authorizationHeader = () => {
 };
 ```
 
-`get()` in a handler, a router guard or an API client always returns the current snapshot. Code that renders or caches derived state must subscribe, because nothing re-runs it when the value changes.
+- `get()` always returns the current snapshot. Code that renders or caches derived state must subscribe instead, because nothing re-runs it when the value changes.
 
 ### Replace values, never mutate them
+
+Use this when the next value depends on the current one.
 
 ```ts
 import { silo } from "src/silo";
@@ -136,9 +147,13 @@ export const addEntry = (entry: string) => {
 };
 ```
 
-`get()` returns the stored reference and `set(next)` stores `next` by reference. Snapshots are compared with `Object.is`, so only a new reference notifies. Reading the latest snapshot and writing a new one composes when called several times in a row.
+- `get()` returns the stored reference, and `set(next)` stores `next` by reference.
+- Snapshots are compared with `Object.is`, so only a new reference notifies.
+- Reading the latest snapshot and writing a new one composes when it runs several times in a row.
 
 ### Confirm a save with `flush()`
+
+Use this when the user must learn whether a save reached storage.
 
 ```ts
 import { silo } from "src/silo";
@@ -164,29 +179,14 @@ export const retryDraft = async () => {
 };
 ```
 
-`set()` updates the snapshot and returns without reporting the outcome: on a synchronous storage the adapter wrote inside the call, on an asynchronous one the write is still pending. Await `flush()` before telling the user something was saved, before navigating away from an editor on an asynchronous storage, in tests, and before `dispose()`. On a synchronous storage it is already resolved, so it costs nothing in portable code. A failed write keeps the value on screen, reports `{ phase: "write" }` and makes every later `flush()` reject with the same error until a newer write is accepted. Nothing retries on its own: retry with `set()`. Writes coalesce: while one is in flight, later `set()` calls replace the queued value, and `flush()` waits for the newest. `await silo.flush()` covers every value the store touched.
+- `set()` updates the snapshot and returns without reporting the outcome. A synchronous storage wrote inside the call; on an asynchronous one the write is still pending.
+- Await `flush()` before telling the user something was saved, before leaving an editor on an asynchronous storage, in tests, and before `dispose()`. On a synchronous storage it is already resolved, so it costs nothing in portable code.
+- A failed write keeps the value on screen and reports `{ phase: "write" }`. Every later `flush()` rejects with the same error until a newer write is accepted. Nothing retries on its own: retry with `set()`, as `retryDraft` does.
+- Writes coalesce: while one is in flight, later `set()` calls replace the queued value, and `flush()` waits for the newest. `await silo.flush()` covers every value the store touched.
 
-### Wait for the first read before read-modify-write
+### Show read and write failures from `status`
 
-```ts
-import { silo } from "src/silo";
-
-export const appendEntry = async (entry: string) => {
-  const entries = silo.value("journal.entries");
-
-  await entries.hydrated();
-
-  if (entries.status.get().state === "error") {
-    throw new Error("Entries could not be loaded");
-  }
-
-  entries.set([...entries.get(), entry]);
-};
-```
-
-On an asynchronous storage the first `get()` is the fallback, and a write issued before the read lands supersedes it: the stored list would be replaced by `[entry]`. `hydrated()` resolves when the first read completed, including when it failed, so check `status` for the outcome. It rejects only when disposal or a scope release cancels the read. On a synchronous storage the read already happened inside `silo.value(key)` and the promise is already settled.
-
-### Watch status for failures
+Use this when the UI or a log must know that a value could not be read or saved.
 
 ```ts
 import { silo } from "src/silo";
@@ -204,47 +204,14 @@ export const stopDraftStatus = draft.status.subscribe(() => {
 });
 ```
 
-`hydrate`: the stored raw could not be read or decoded; the snapshot is the fallback and the raw data is untouched. `read`: a reload or an observed change failed; the current value is kept. `write`: the adapter refused the write; the snapshot keeps what was set. A newer accepted write or a later successful read clears the error. Read [errors and recovery](references/errors.md) before writing retry logic or a repair path.
-
-### Reload when the backend changed behind the store
-
-```ts
-import { silo } from "src/silo";
-
-export const refreshUser = async () => {
-  const user = silo.value("user");
-
-  await user.reload();
-
-  return user.get();
-};
-```
-
-Adapters without `observe` (`memory`, `cookie`, `http`, `asyncStorage`, `redis` and others; see configure-storages) never tell the store about writes made elsewhere. `reload()` reads again after pending writes, keeps the current value if the read fails (status `read`), and rejects with the failure. A newer local write or observed change supersedes it.
-
-### Gate on migrations with `silo.status`
-
-```ts
-import { silo } from "src/silo";
-
-export const start = async () => {
-  await silo.ready();
-
-  return silo.value("theme").get();
-};
-
-export const stopStoreStatus = silo.status.subscribe(() => {
-  const status = silo.status.get();
-
-  if (status.state === "error") {
-    console.error("Stored data needs repair", status.error.cause);
-  }
-});
-```
-
-`silo.status` is `migrating`, `ready`, or `error` with `phase: "migrate"`. While it is `migrating`, every read and write waits. After a failure every write is refused, so a value set anyway keeps the edit with a `write` error, and the values not written read their fallback with a `hydrate` error. When every storage is synchronous, migrations finish inside the constructor and `ready()` is already settled. The write-migrations skill covers the steps.
+- The error's `phase` names what failed: `hydrate` for the first read, `read` for a reload or an observed change, and `write` for a refused write.
+- After a `hydrate` error the snapshot is the fallback and the stored raw data is untouched. After a `read` error the current value stays. After a `write` error the snapshot keeps what was set.
+- A newer accepted write, or a later successful read, clears the error.
+- Read [errors and recovery](references/errors.md) before writing retry logic or a repair path.
 
 ### Dispose where the store was created
+
+Use this in tests, on hot module replacement and at the end of a server request.
 
 ```ts
 import { silo } from "src/silo";
@@ -255,11 +222,56 @@ export const shutDown = async () => {
 };
 ```
 
-`dispose()` is synchronous, returns nothing and is idempotent. It stops notifications and observation, discards queued writes (an operation already sent to the adapter may still finish), rejects outstanding `hydrated()`, `flush()` and `ready()` promises, and disposes the chosen adapters. Afterwards `set()` on an old handle does nothing and `silo.value(key)` throws `This Silo was disposed.` Dispose in tests, on hot module replacement and at the end of a server request. Framework providers and components never dispose it.
+- `dispose()` is synchronous, returns nothing and is idempotent. It stops notifications and observation, and discards queued writes; an operation already sent to the adapter may still finish. It rejects outstanding promises from `hydrated()`, `flush()` and `ready()`, and disposes the chosen adapters.
+- Afterwards `set()` on an old handle does nothing, and `silo.value(key)` throws `This Silo was disposed.`
+- Framework providers and components never dispose the store.
 
 ## Common Mistakes
 
 ### CRITICAL: One store shared by server requests
+
+Wrong:
+
+```ts
+import { silo } from "src/silo";
+
+export const renderPage = () =>
+  `<html data-theme="${silo.value("theme").get()}"></html>`;
+```
+
+Correct:
+
+```ts
+import { Silo, value } from "@priemskiyyy/silo";
+import { localStorage } from "@priemskiyyy/silo-local-storage";
+import { memory } from "@priemskiyyy/silo-memory";
+import { z } from "zod";
+
+const createSilo = () =>
+  new Silo({
+    storages: {
+      default: {
+        adapters: [localStorage(), memory()],
+        schema: {
+          theme: value({
+            schema: z.enum(["light", "dark"]),
+            fallback: "light",
+          }),
+        },
+      },
+    },
+  });
+
+export const renderPage = () => {
+  const silo = createSilo();
+
+  try {
+    return `<html data-theme="${silo.value("theme").get()}"></html>`;
+  } finally {
+    silo.dispose();
+  }
+};
+```
 
 A module-level store used while rendering on a server holds every request's writes in one set of records, so one user's values can render for another. Browser adapters are unavailable there, so such a store runs on `memory()`, or throws from the constructor when its list has no other candidate. Create a store per request from a factory and dispose it when the response finishes. Read [server rendering](references/server-rendering.md) before rendering Silo values on a server. Source: docs/server-rendering.md.
 
@@ -277,7 +289,25 @@ export const appendEntry = (entry: string) => {
 };
 ```
 
-Correct: `await entries.hydrated()` and check `status` first, as in the pattern above. Right after `silo.value(key)` on IndexedDB, AsyncStorage or any async adapter, `get()` is the fallback `[]`, and the write supersedes the pending read: every stored entry is replaced by one. Source: docs/hydration-and-flush.md#hydrated.
+Correct:
+
+```ts
+import { silo } from "src/silo";
+
+export const appendEntry = async (entry: string) => {
+  const entries = silo.value("journal.entries");
+
+  await entries.hydrated();
+
+  if (entries.status.get().state === "error") {
+    throw new Error("Entries could not be loaded");
+  }
+
+  entries.set([...entries.get(), entry]);
+};
+```
+
+Right after `silo.value(key)` on IndexedDB, AsyncStorage or any asynchronous adapter, `get()` is the fallback `[]`, and a write issued before the read lands supersedes it: every stored entry is replaced by one. `hydrated()` also resolves after a failed read, so check `status` before writing. Source: docs/hydration-and-flush.md#hydrated.
 
 ### HIGH: Copying `get()` into a variable or polling it
 
@@ -301,19 +331,43 @@ Correct:
 import { silo } from "src/silo";
 
 const theme = silo.value("theme");
-
 export const currentTheme = () => theme.get();
+export const stopTheme = theme.subscribe(() => {
+  document.documentElement.dataset["theme"] = theme.get();
+});
+```
+
+A copy is stale the moment hydration lands, another tab writes or the value expires. Polling misses changes between ticks and never stops. Source: docs/reactive-values.md.
+
+### HIGH: Expecting `subscribe` to replay or pass the value
+
+Wrong:
+
+```ts
+import { silo } from "src/silo";
+
+const theme = silo.value("theme");
 
 export const stopTheme = theme.subscribe(() => {
   document.documentElement.dataset["theme"] = theme.get();
 });
 ```
 
-A copy is stale the moment hydration lands, another tab writes or the value expires; polling misses changes between ticks and never stops. Hold the handle and call `get()` when needed, or subscribe. Source: docs/reactive-values.md.
+Correct: read once, then subscribe, as in Act on a change with a subscription.
 
-### HIGH: Expecting `subscribe` to replay or pass the value
+```ts
+import { silo } from "src/silo";
 
-`subscribe(listener)` does not call the listener on subscription, and the listener receives no argument. `theme.subscribe((next) => apply(next))` does not compile; code that only initializes inside the listener stays empty until the first change. Read `get()`, then subscribe. Source: src/types/ObservableValue.ts.
+const theme = silo.value("theme");
+const applyTheme = () => {
+  document.documentElement.dataset["theme"] = theme.get();
+};
+
+applyTheme();
+export const stopTheme = theme.subscribe(applyTheme);
+```
+
+`subscribe(listener)` does not call the listener on subscription, so code that only initializes inside it stays empty until the first change. The listener receives no argument either: `theme.subscribe((next) => apply(next))` does not compile. Source: src/types/ObservableValue.ts.
 
 ### HIGH: Mutating a stored value
 
@@ -323,37 +377,123 @@ Wrong:
 import { silo } from "src/silo";
 
 const entries = silo.value("journal.entries");
-
 entries.get().push("new entry");
 entries.set(entries.get());
 ```
 
-Correct: `entries.set([...entries.get(), "new entry"])`. The mutation changes the shared snapshot for every reader, notifies nobody, and setting the same reference again is deduplicated, so subscribers and framework hooks never re-render. The same applies to an object passed to `set()` and mutated later, and to object fallbacks. Source: docs/reactive-values.md#stored-values-are-immutable.
+Correct:
+
+```ts
+import { silo } from "src/silo";
+
+const entries = silo.value("journal.entries");
+entries.set([...entries.get(), "new entry"]);
+```
+
+The mutation changes the shared snapshot for every reader and notifies nobody. Setting the same reference again is deduplicated, so subscribers and framework hooks never re-render. The same applies to an object passed to `set()` and mutated later, and to object fallbacks. Source: docs/reactive-values.md#stored-values-are-immutable.
 
 ### HIGH: Catching errors around `set()`
 
-Wrong: `try { draft.set(text) } catch { showError() }`. An adapter that refuses the write (quota, blocked storage, a 5xx) never throws from `set()`; only the codec's `encode` does. Await `draft.flush()` in the `try`, or observe `status` for `{ state: "error", error: { phase: "write" } }`. Source: docs/errors-and-recovery.md.
+Wrong:
+
+```ts
+import { silo } from "src/silo";
+
+export const saveDraft = (text: string) => {
+  try {
+    silo.value("draft").set(text);
+  } catch {
+    console.error("The draft was not saved");
+  }
+};
+```
+
+Correct:
+
+```ts
+import { silo } from "src/silo";
+
+export const saveDraft = async (text: string) => {
+  const draft = silo.value("draft");
+
+  draft.set(text);
+  await draft.flush();
+};
+```
+
+An adapter that refuses the write (quota, blocked storage, a 5xx) never throws from `set()`; only the codec's `encode` does. Await `flush()`, which rejects with the write error, or observe `status` for `{ state: "error", error: { phase: "write" } }`. Source: docs/errors-and-recovery.md.
 
 ### HIGH: Treating `hydrated()` as success
 
-`await value.hydrated()` resolves after a failed read too: the adapter threw or the stored data failed the schema, and the value reads its fallback. Check `value.status.get()` before treating the fallback as "nothing stored". Source: docs/hydration-and-flush.md#hydrated.
+Wrong:
+
+```ts
+import { silo } from "src/silo";
+
+export const isFirstVisit = async () => {
+  await silo.value("user").hydrated();
+  return silo.value("user").get() === undefined;
+};
+```
+
+Correct:
+
+```ts
+import { silo } from "src/silo";
+
+export const isFirstVisit = async () => {
+  const user = silo.value("user");
+
+  await user.hydrated();
+
+  if (user.status.get().state === "error") {
+    throw new Error("The stored user could not be read");
+  }
+
+  return user.get() === undefined;
+};
+```
+
+`hydrated()` resolves after a failed read too: the adapter threw or the stored data failed the schema, and the value reads its fallback. Check the status before treating the fallback as "nothing stored". Source: docs/hydration-and-flush.md#hydrated.
 
 ### HIGH: Constructing the store more than once
+
+Wrong:
+
+```ts
+import { Silo } from "@priemskiyyy/silo";
+import { memory } from "@priemskiyyy/silo-memory";
+
+export const getSilo = () =>
+  new Silo({ storages: { default: { adapters: [memory()], schema: {} } } });
+```
+
+Correct:
+
+```ts
+import { Silo } from "@priemskiyyy/silo";
+import { memory } from "@priemskiyyy/silo-memory";
+
+export const silo = new Silo({
+  storages: { default: { adapters: [memory()], schema: {} } },
+});
+```
 
 A `new Silo(...)` inside a function called from several modules, or inside a component, creates stores whose records and write queues do not know about each other over the same keys, and none of them is disposed. Export one instance; pass a factory only where a store per request or per test is the point. Source: docs/silo.md#one-store-per-application.
 
 ### MEDIUM: Disposing without flushing
 
-`dispose()` cannot wait. Writes queued behind the one in flight are discarded, and whether the in-flight write lands depends on the adapter, so on an asynchronous storage the last edit can be lost. `await silo.flush()` first. Source: docs/hydration-and-flush.md#before-disposing.
+`dispose()` cannot wait. Writes queued behind the one in flight are discarded, and whether the in-flight write lands depends on the adapter, so on an asynchronous storage the last edit can be lost. Call `await silo.flush()` first. Source: docs/hydration-and-flush.md#before-disposing.
 
 ## Completion
 
-- Every subscription created outside a component has an owner that calls its unsubscribe.
-- Code that saves user data awaits `flush()` or observes `status` and tells the user when a write failed.
-- Read-modify-write on an asynchronous storage awaits `hydrated()` and checks `status` first.
-- The store is constructed once per application (or per request or test) and disposed only by that code.
+- Every `subscribe(` call outside a component stores its unsubscribe in a variable that some teardown calls. If one does not, give the subscription an owner that calls the unsubscribe.
+- Make a write fail (the test-silo skill's mock adapter refuses writes) and check that the code awaiting `flush()`, or watching `status`, tells the user. If nothing is shown, await `flush()` or observe `status` and report the failure.
+- Every read-modify-write on an asynchronous storage awaits `hydrated()` and checks `status` before `set()`. If one does not, add both before the write.
+- `grep -rn "new Silo(" src` finds one construction per application, or one inside a factory used per request or per test, and a `dispose()` only in that code. If there are more, export the single instance.
 
 ## References
 
+- Read [reloading and waiting for migrations](references/reload-and-migrations.md) when an adapter does not report writes made elsewhere, or when startup must wait for migrations or report a failed one.
 - Read [errors and recovery](references/errors.md) before mapping error phases, retrying reads or writes, or handling quota and blocked storage.
 - Read [server rendering](references/server-rendering.md) before rendering Silo values on a server or hydrating them in the browser.

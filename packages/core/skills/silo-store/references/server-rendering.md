@@ -45,7 +45,10 @@ export const renderPage = async (
 };
 ```
 
-The same factory runs in the browser entry, once. Browser adapters can be imported and constructed on a server: their default probes answer `false` when the platform API is absent, so `[localStorage(), memory()]` selects memory there. A lone browser adapter with nothing after it makes `new Silo()` throw an `AggregateError`, because every candidate failed. For streaming, keep the store until the stream finishes or is cancelled; await `flush()` before disposing if the request wrote anything.
+- The same factory runs in the browser entry, once.
+- Browser adapters can be imported and constructed on a server. Their default probes answer `false` when the platform API is absent, so `[localStorage(), memory()]` selects memory there.
+- A lone browser adapter with nothing after it makes `new Silo()` throw an `AggregateError`, because every candidate failed.
+- For streaming, keep the store until the stream finishes or is cancelled. Await `flush()` before disposing if the request wrote anything.
 
 ## Matching markup during hydration
 
@@ -55,7 +58,12 @@ The same factory runs in the browser entry, once. Browser adapters can be import
 
 ## A theme before first paint
 
-A placeholder still flashes a page background. Either read a preference from the request's cookie header and render it into the HTML (the `cookie()` adapter writes `document.cookie` but never reads request headers for you; the server sees the URI-encoded text of the format, such as `%22dark%22`), or run an inline script before rendering that reads the same localStorage key (`silo:theme` with the default namespace, JSON text) and sets the document's theme. Keep the key, format and validation the same as the store's.
+A placeholder still flashes a page background. Avoid it in one of two ways:
+
+- Read the preference from the request's cookie header and render it into the HTML. The `cookie()` adapter writes `document.cookie` but never reads request headers for you. The server sees the URI-encoded text of the format, such as `%22dark%22`.
+- Run an inline script before rendering that reads the same localStorage key and sets the document's theme. With the default namespace the key is `silo:theme`, and its text is JSON.
+
+Keep the key, the format and the validation the same as the store's.
 
 ## React Server Components
 

@@ -4,7 +4,7 @@ Every failure the store reports is `{ phase, cause }`. A value's status carries 
 
 | Phase     | Where          | Cause                                                           | The snapshot then holds                | Recovery                                                               |
 | --------- | -------------- | --------------------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------- |
-| `hydrate` | `value.status` | `adapter.get` threw or rejected                                 | the fallback                           | `reload()` once the backend works, or `set()` / `remove()`             |
+| `hydrate` | `value.status` | `adapter.get` threw or rejected                                 | the fallback                           | `reload()` once the backend works, or `set()` or `remove()`            |
 | `hydrate` | `value.status` | the codec or schema rejected the stored raw value               | the fallback                           | `set()` or `remove()`, or a migration that rewrites the old shape      |
 | `read`    | `value.status` | a `reload()` or an observed change could not be read or decoded | the current value                      | fix the cause, then `reload()`                                         |
 | `write`   | `value.status` | `adapter.set` or `adapter.remove` threw or rejected             | the value you set                      | `set()` again, or reconcile against `get()`                            |
@@ -17,8 +17,17 @@ A newer accepted write clears a value's error, and so does a later successful re
 
 - `encode` from a codec, inside `set()`. Nothing is written and the snapshot is unchanged.
 - An updater passed to a framework setter that throws.
-- Construction: a namespace with `:`, an empty schema key or one with `:` or `.`, a storage name with `.`, no `default` storage, an empty adapter list, a list where no candidate initializes (an `AggregateError` with each candidate's failure), or migrations keyed by anything but positive integers.
-- `scope("")`, a key no storage declares, and `silo.value(key)` after `dispose()`.
+- Construction, for any of these:
+  - a namespace that contains `:`;
+  - an empty schema key, or one that contains `:` or `.`;
+  - a storage name that contains `.`;
+  - no `default` storage;
+  - an empty adapter list;
+  - a candidate list where no candidate initializes, as an `AggregateError` carrying each candidate's failure;
+  - migrations keyed by anything but positive integers.
+- `scope("")`.
+- A key that no storage declares.
+- `silo.value(key)` after `dispose()`.
 
 ## What rejects a barrier
 
@@ -75,5 +84,5 @@ export const isUnsaved = () => {
 | Value reads its fallback on a device that had data   | `hydrate` | the raw value would not decode, or the adapter threw | read `error.cause`; ship a migration or a lenient codec                           |
 | Screen shows the new value, reload shows the old one | `write`   | the adapter refused the write                        | watch status, tell the user, retry with `set()`                                   |
 | Values read their fallbacks, nothing persists        | `migrate` | a migration step failed and closed the store         | read `silo.status`, fix the step                                                  |
-| `flush()` keeps rejecting                            | `write`   | nothing newer was accepted since the failure         | intended; `set()` again                                                           |
-| Nothing persists and no error anywhere               |           | the store selected `memory()`                        | an earlier candidate's probe failed or it threw while starting; check diagnostics |
+| `flush()` keeps rejecting                            | `write`   | nothing newer was accepted since the failure         | this is intended; call `set()` again                                              |
+| Nothing persists and no error anywhere               | none      | the store selected `memory()`                        | an earlier candidate's probe failed or it threw while starting; check diagnostics |

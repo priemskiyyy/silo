@@ -1,15 +1,6 @@
 ---
 name: test-silo
-description:
-  "Use when writing tests for code that uses Silo (@priemskiyyy/silo):
-  a fresh store per test over memory() or createMockAdapter from
-  @priemskiyyy/silo/mock, seeding persisted data under physical keys like
-  silo:theme, holding asynchronous reads open to test loading states,
-  refused writes and quota errors with onCall, changes from another tab with
-  emit, expiry with the now option instead of fake timers, flush() instead of
-  sleeps, candidate lists, migrations, and disposing stores between tests.
-  Not for testing an adapter implementation (write-adapter) or rendering
-  components (the framework skills)."
+description: "Use when testing code that uses @priemskiyyy/silo: building a fresh store per test, seeding persisted data, testing loading states, refused writes and quota errors, simulating another tab's change, testing expiry without fake timers, waiting for writes without sleeps, testing candidate lists and migrations, and disposing stores between tests. Not for testing an adapter implementation (write-adapter) or rendering components (react-values, vue-values, solid-values, svelte-values)."
 metadata:
   purpose: "Teach how to test application code against a real Silo store over memory() or the mock adapter, seeded under physical keys, driven deterministically through held calls, emitted changes, an injected clock and flush barriers, and disposed after every test, instead of mocking Silo, sleeping or sharing the application's store."
   type: core
@@ -28,7 +19,14 @@ requires:
 
 Read silo-store first: tests drive the same handles, barriers and status.
 
-Test against a real store. Swap only the adapters: `memory()` when the test needs stored values, `createMockAdapter()` when it needs to control when operations finish, fail them, or report changes from another tab.
+## Rules
+
+- Build a fresh store per test from the application's schema, and dispose it (see Dispose every store).
+- Seed and assert adapter contents under physical keys such as `silo:theme` (see Create a store per test, seeded under physical keys).
+- Use the mock adapter to hold reads, refuse writes and emit outside changes (see Hold an asynchronous read to test the loading state).
+- Await `flush()` or `hydrated()` and move the injected clock, never sleep or fake timers (see Move the clock, not the timers).
+
+Test against a real store, and swap only the adapters. Use `memory()` when the test needs stored values. Use `createMockAdapter()` when it needs to control when operations finish, fail them, or report changes from another tab.
 
 ## Setup
 
@@ -48,7 +46,8 @@ export const AppSchema = {
 } satisfies SiloSchema;
 ```
 
-Export the schema constants from the application, so tests build stores from the same declarations with different adapters. `createMockAdapter` ships in `@priemskiyyy/silo/mock`; it needs no extra package.
+- Export the schema constants from the application, so tests build stores from the same declarations with different adapters.
+- `createMockAdapter` ships in `@priemskiyyy/silo/mock` and needs no extra package.
 
 | `createMockAdapter` option | Effect                                                                                           |
 | -------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -59,11 +58,18 @@ Export the schema constants from the application, so tests build stores from the
 | `keys: false`              | Drops `keys`, so a migration that enumerates fails.                                              |
 | `available: false`         | The probe answers `false`, to test a candidate list falling through.                             |
 
-The controls carry `adapter` (list it in a storage), `store` (the backing `Map`, keyed by physical key), `calls` (every `get`, `set` and `remove` with `settle()` and `fail(error)`), `emit(change)` and `disposeCount()`.
+The controls that `createMockAdapter` returns carry:
+
+- `adapter`, to list in a storage;
+- `store`, the backing `Map`, keyed by physical key;
+- `calls`, every recorded read, write and removal, each with `settle()` and `fail(error)`;
+- `emit(change)` and `disposeCount()`.
 
 ## Core Patterns
 
-### A store per test, seeded under physical keys
+### Create a store per test, seeded under physical keys
+
+Use this when the code under test reads values a returning user already has.
 
 ```ts
 import { Silo } from "@priemskiyyy/silo";
@@ -87,9 +93,13 @@ test("a returning user sees the stored theme", () => {
 });
 ```
 
-Persisted data lives at `${namespace}:${...scopeSegments}:${key}`: `silo:theme` with the default namespace, `acme:theme` with `namespace: "acme"`, and the migration version at `silo::version`. A synchronous store with no pending migration reads seeded values on the first `get()`, so there is nothing to await.
+- Persisted data lives at `${namespace}:${...scopeSegments}:${key}`. With the default namespace that is `silo:theme`, and with `namespace: "acme"` it is `acme:theme`.
+- The migration version lives at `silo::version`.
+- A synchronous store with no pending migration reads seeded values on the first `get()`, so there is nothing to await.
 
 ### Hold an asynchronous read to test the loading state
+
+Use this when the test must see the state before an asynchronous read lands.
 
 ```ts
 import { Silo } from "@priemskiyyy/silo";
@@ -124,9 +134,13 @@ test("the theme is hydrating until the read settles", async () => {
 });
 ```
 
-`settle()` applies the operation to `mock.store` and resolves it; `fail(error)` rejects it and leaves the store alone. The explicit guard matters: `mock.calls[0]?.settle()` skips silently when nothing was read and the test still passes. When the store declares migrations, the version record (`silo::version`) is read before any value, so find calls by operation and key rather than by index.
+- `settle()` applies the operation to `mock.store` and resolves it. `fail(error)` rejects it and leaves the store alone.
+- The explicit guard matters: `mock.calls[0]?.settle()` skips silently when nothing was read, and the test still passes.
+- When the store declares migrations, the version record `silo::version` is read before any value. Find calls by operation and key rather than by index.
 
 ### Refuse a write
+
+Use this when the test covers a quota error or another refused write.
 
 ```ts
 import { Silo } from "@priemskiyyy/silo";
@@ -160,7 +174,11 @@ test("a refused write is reported, not thrown", async () => {
 });
 ```
 
+- The snapshot keeps the value, the status reports the `write` phase, and `flush()` rejects with the cause.
+
 ### Report a change from another tab
+
+Use this when the code under test reacts to writes made elsewhere.
 
 ```ts
 import { Silo } from "@priemskiyyy/silo";
@@ -186,9 +204,12 @@ test("subscribers hear another tab's write", () => {
 });
 ```
 
-`emit` reports a change without touching `mock.store`; `{ key: null }` means "everything changed" and makes the store re-read. A change that arrives while a local write is in flight or queued is dropped: the local write wins.
+- `emit` reports a change without touching `mock.store`. A change with `{ key: null }` means everything changed and makes the store read again.
+- A change that arrives while a local write is in flight or queued is dropped: the local write wins.
 
 ### Move the clock, not the timers
+
+Use this when the test covers expiry or waits for writes.
 
 ```ts
 import { Silo, value } from "@priemskiyyy/silo";
@@ -225,9 +246,13 @@ test("a dismissal expires after a week", async () => {
 });
 ```
 
-Expiry reads the clock passed as `now` and is checked when a raw value arrives, so the test advances the clock and calls `reload()` to read the stored envelope again. A second store over the same adapter would not work: disposing a store disposes its adapters, and a disposed `memory()` is empty and refuses reads. `await silo.flush()` replaces every sleep: it resolves when accepted writes reached the adapter and rejects if one failed.
+- Expiry reads the clock passed as `now` and is checked when a raw value arrives. The test advances the clock and calls `reload()` to read the stored envelope again.
+- A second store over the same adapter would not work. Disposing a store disposes its adapters, and a disposed `memory()` is empty and refuses reads.
+- `await silo.flush()` replaces every sleep: it resolves when accepted writes reached the adapter, and rejects if one failed.
 
 ### Dispose every store
+
+Use this in every test file that builds stores.
 
 ```ts
 import { Silo } from "@priemskiyyy/silo";
@@ -257,7 +282,8 @@ test("drafts start empty", () => {
 });
 ```
 
-Disposal stops observers, rejects pending barriers and disposes adapters. `mock.disposeCount()` proves teardown ran; a candidate that lost its list is disposed at construction, so it reports one disposal before the test does anything.
+- Disposal stops observers, rejects pending barriers and disposes adapters.
+- `mock.disposeCount()` proves teardown ran. A candidate that lost its list is disposed at construction, so it reports one disposal before the test does anything.
 
 ## Common Mistakes
 
@@ -268,39 +294,136 @@ Wrong:
 ```ts
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
 
-const mock = createMockAdapter();
+export const mock = createMockAdapter();
 mock.store.set("theme", "dark");
 ```
 
-Correct: `mock.store.set("silo:theme", "dark")`. The store reads `silo:theme`, so the test sees the fallback and either fails confusingly or, worse, passes for the wrong reason when the fallback equals the expected value. Source: docs/testing.md#the-controls.
+Correct:
+
+```ts
+import { createMockAdapter } from "@priemskiyyy/silo/mock";
+
+export const mock = createMockAdapter();
+mock.store.set("silo:theme", "dark");
+```
+
+The store reads `silo:theme`, so the test sees the fallback. It either fails confusingly or, worse, passes for the wrong reason when the fallback equals the expected value. Source: docs/testing.md#the-controls.
 
 ### HIGH: Importing the application's store into tests
 
-The application's module-level store keeps its records, write queues and adapter between tests, so one test's writes leak into the next and test order changes results. Over `localStorage()` in jsdom the data also persists across tests in a file. Build a fresh store per test from the exported schema over `memory()` or the mock adapter, and dispose it. Source: docs/testing.md.
+Wrong:
+
+```ts
+import { expect, test } from "vitest";
+import { silo } from "src/silo";
+
+test("drafts start empty", () => {
+  expect(silo.value("draft").get()).toBe("");
+});
+```
+
+Correct:
+
+```ts
+import { Silo } from "@priemskiyyy/silo";
+import { memory } from "@priemskiyyy/silo-memory";
+import { expect, test } from "vitest";
+import { AppSchema } from "src/schema";
+
+test("drafts start empty", () => {
+  const silo = new Silo({
+    storages: { default: { adapters: [memory()], schema: AppSchema } },
+  });
+
+  expect(silo.value("draft").get()).toBe("");
+  silo.dispose();
+});
+```
+
+The application's module-level store keeps its records, write queues and adapter between tests. One test's writes leak into the next, and test order changes results. Over `localStorage()` in jsdom the data also persists across the tests in a file. Source: docs/testing.md.
 
 ### HIGH: Asserting an asynchronous store right after construction
 
-`expect(silo.value("theme").get()).toBe("dark")` on a `mode: "async"` mock or an IndexedDB store reads the fallback: the stored value arrives after the read settles. Await `hydrated()` (or settle the held call first), then assert. Source: docs/testing.md#read-what-was-persisted.
+Wrong:
+
+```ts
+import { Silo } from "@priemskiyyy/silo";
+import { createMockAdapter } from "@priemskiyyy/silo/mock";
+import { expect, test } from "vitest";
+import { AppSchema } from "src/schema";
+
+test("the stored theme is read", () => {
+  const mock = createMockAdapter({ mode: "async" });
+  mock.store.set("silo:theme", "dark");
+  const silo = new Silo({
+    storages: { default: { adapters: [mock.adapter], schema: AppSchema } },
+  });
+
+  expect(silo.value("theme").get()).toBe("dark");
+  silo.dispose();
+});
+```
+
+Correct:
+
+```ts
+import { Silo } from "@priemskiyyy/silo";
+import { createMockAdapter } from "@priemskiyyy/silo/mock";
+import { expect, test } from "vitest";
+import { AppSchema } from "src/schema";
+
+test("the stored theme is read", async () => {
+  const mock = createMockAdapter({ mode: "async" });
+  mock.store.set("silo:theme", "dark");
+  const silo = new Silo({
+    storages: { default: { adapters: [mock.adapter], schema: AppSchema } },
+  });
+  const theme = silo.value("theme");
+
+  await theme.hydrated();
+
+  expect(theme.get()).toBe("dark");
+  silo.dispose();
+});
+```
+
+On an asynchronous mock or an IndexedDB store, the first `get()` reads the fallback: the stored value arrives after the read settles. Await `hydrated()`, or settle the held call first, then assert. Source: docs/testing.md#read-what-was-persisted.
 
 ### HIGH: Sleeping until a write lands
 
-`await new Promise((resolve) => setTimeout(resolve, 50))` before checking `mock.store` is slow and flaky, and passes even when the write failed. `await handle.flush()` or `await silo.flush()` resolves exactly when the writes reached the adapter and rejects when one failed. Source: docs/hydration-and-flush.md.
+Wrong:
+
+```ts no-check
+draft.set("saved");
+await new Promise((resolve) => setTimeout(resolve, 50));
+expect(mock.store.get("silo:draft")).toBe("saved");
+```
+
+Correct:
+
+```ts no-check
+draft.set("saved");
+await draft.flush();
+expect(mock.store.get("silo:draft")).toBe("saved");
+```
+
+The sleep is slow and flaky, and the test passes even when the write failed. `await handle.flush()` or `await silo.flush()` resolves exactly when the writes reached the adapter, and rejects when one failed. Source: docs/hydration-and-flush.md.
 
 ### MEDIUM: Mocking Silo or the framework hooks
 
-`vi.mock("@priemskiyyy/silo-react")` returning a canned tuple tests none of hydration, status, coalescing or external changes, and drifts from the real hook signatures. A real store over `memory()` is as cheap as a mock and behaves like production. Source: docs/testing.md#choose-the-right-layer.
+`vi.mock("@priemskiyyy/silo-react")` returning a canned tuple tests none of hydration, status, coalescing or external changes. It also drifts from the real hook signatures. A real store over `memory()` is as cheap as a mock and behaves like production. Source: docs/testing.md#choose-the-right-layer.
 
 ### MEDIUM: Expecting `memory()` to prove text encoding
 
-`memory()` keeps structured clones, so a `Date` or a `Map` round-trips in a test that will fail against `localStorage()`, where JSON turns them into a string and `{}`. Test codecs and formats against the real text adapter in jsdom (clearing storage between tests), or against the codec directly. Source: docs/testing.md#choose-the-right-layer.
+`memory()` keeps structured clones, so a `Date` or a `Map` round-trips in a test. The same test fails against `localStorage()`, where JSON turns them into a string and `{}`. Test codecs and formats against the real text adapter in jsdom, clearing storage between tests, or against the codec directly. Source: docs/testing.md#choose-the-right-layer.
 
 ### MEDIUM: A mock-adapter store under a typed `SiloProvider`
 
-When the application augments `Register`, `SiloProvider` accepts only stores whose storages match the registered ones. A test store over `memory()` fits when every candidate list in the application ends in `memory()`; a `createMockAdapter()` store does not, because its `native` is the mock's controls, and `tsc` rejects it. Use `memory()` stores for provider-based component tests, and pass handles from a mock store straight to the hooks when a component test needs held reads or refused writes. Source: src/mock/createMockAdapter.ts.
+When the application augments `Register`, `SiloProvider` accepts only stores whose storages match the registered ones. A test store over `memory()` fits when every candidate list in the application ends in `memory()`. A `createMockAdapter()` store does not, because its `native` is the mock's controls, and `tsc` rejects it. Use `memory()` stores for provider-based component tests. When a component test needs held reads or refused writes, pass handles from a mock store straight to the hooks. Source: src/mock/createMockAdapter.ts.
 
 ## Completion
 
-- Every test builds its own store and disposes it; no test imports the application's store instance.
-- Seeds and assertions on adapter contents use physical keys.
-- No test sleeps or uses fake timers to wait for Silo; it awaits `flush()`, `hydrated()` or `ready()`, settles held calls, or moves `now`.
-- Loading, refused-write and other-tab paths each have a test that drives them through the mock adapter.
+- Every test builds its own store and disposes it, and no test imports the application's store instance. If one does, build the store from the exported schema as in Dispose every store.
+- Seeds and assertions on adapter contents use physical keys. If one uses a schema key, prefix it with the namespace.
+- No test sleeps or uses fake timers to wait for Silo. If one does, await `flush()`, `hydrated()` or `ready()` instead. Settle held calls, or move `now` where the test needs time to pass.
+- The loading, refused-write and other-tab paths each have a test that drives them through the mock adapter. If one is missing, add it from the matching pattern.
