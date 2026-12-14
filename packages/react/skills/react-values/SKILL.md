@@ -161,7 +161,9 @@ export const DraftEditor = ({ onSaveFailed }: DraftEditorProps) => {
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
       />
-      {status.state === "error" ? <span>Not saved</span> : null}
+      {status.state === "error" && status.error.phase === "write" ? (
+        <span>Not saved</span>
+      ) : null}
     </label>
   );
 };
@@ -187,6 +189,10 @@ Use this when a value lives on an asynchronous storage, or the page is rendered 
 ```tsx
 import { useValue, useValueStatus } from "@priemskiyyy/silo-react";
 
+const assertNever = (value: { state: never }): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
+
 export const Entries = () => {
   const [entries] = useValue("journal.entries");
   const status = useValueStatus("journal.entries");
@@ -199,63 +205,24 @@ export const Entries = () => {
     return <p>Saved entries could not be read.</p>;
   }
 
-  return (
-    <ul>
-      {entries.map((entry) => (
-        <li key={entry}>{entry}</li>
-      ))}
-    </ul>
-  );
+  if (status.state === "ready" || status.state === "error") {
+    return (
+      <ul>
+        {entries.map((entry) => (
+          <li key={entry}>{entry}</li>
+        ))}
+      </ul>
+    );
+  }
+
+  return assertNever(status);
 };
 ```
 
-- On an asynchronous storage the first render shows the fallback, and the stored value arrives when hydration lands.
+- On an asynchronous storage the first render shows the fallback, and the stored value arrives when hydration lands. Only a `hydrate` error leaves nothing stored to show. A `read` or `write` error keeps a real value, so the list still renders.
 - `useValueStatus` returns `{ state: "hydrating" }` on the server and on the hydrating render in the browser, so gating on it renders the same markup on both sides. After hydration it reports the real status.
 - A component that only watches status does not re-render when the value changes.
-- `useSiloStatus()` reads `migrating` on the server and on the hydrating render, then the store's real status. Gate the tree on it to show a repair message when its state is `error`.
-
-### Scope a subtree, or pass handles
-
-Use this when a subtree reads one user's values, or a component reads a value from a scope of its own.
-
-```tsx
-import { SiloProvider, useScope, useValue } from "@priemskiyyy/silo-react";
-import { silo } from "src/silo";
-
-const AccountTheme = () => {
-  const [theme] = useValue("theme");
-  const account = useScope();
-
-  return (
-    <button onClick={() => account.clear().catch(() => {})}>
-      Reset {theme}
-    </button>
-  );
-};
-
-type AccountProps = { userId: string };
-
-export const Account = ({ userId }: AccountProps) => (
-  <SiloProvider silo={silo} scope={`users:${encodeURIComponent(userId)}`}>
-    <AccountTheme />
-  </SiloProvider>
-);
-
-type WorkspaceThemeProps = { workspaceId: string };
-
-export const WorkspaceTheme = ({ workspaceId }: WorkspaceThemeProps) => {
-  const [theme, setTheme] = useValue(
-    silo.scope(`workspaces:${encodeURIComponent(workspaceId)}`).value("theme"),
-  );
-
-  return <button onClick={() => setTheme("dark")}>{theme}</button>;
-};
-```
-
-- Key-based hooks read under the nearest provider's `scope`. Changing it re-points them without remounting.
-- A handle passed to `useValue` or `useValueStatus` selects that exact value and ignores the provider's scope. It needs neither a provider nor `Register`, and changing the handle retargets the subscription.
-- Hooks only unsubscribe. Releasing a scope is the application's job (scope-values).
-- The reset handler drops the rejection of `clear()`, because a failed removal is already reported as a `write` error on each value's status.
+- `useSiloStatus()` reads `migrating` on the server and on the hydrating render, then the store's real status. Gate the tree on it: a placeholder while it is `migrating`, a repair message when it is `error`, and the tree when it is `ready`.
 
 ## Common Mistakes
 
@@ -311,7 +278,9 @@ export const DraftStatus = ({ onSaveFailed }: DraftStatusProps) => {
     }
   }, [status, onSaveFailed]);
 
-  return status.state === "error" ? <span>Not saved</span> : null;
+  return status.state === "error" && status.error.phase === "write" ? (
+    <span>Not saved</span>
+  ) : null;
 };
 ```
 
@@ -329,7 +298,9 @@ export const DraftStatus = ({ onSaveFailed }: DraftStatusProps) => {
     }
   });
 
-  return status.state === "error" ? <span>Not saved</span> : null;
+  return status.state === "error" && status.error.phase === "write" ? (
+    <span>Not saved</span>
+  ) : null;
 };
 ```
 
@@ -495,4 +466,5 @@ Without the augmentation, key-based hooks accept any string and return `unknown`
 
 ## References
 
+- Read [scopes and handles](references/scopes.md) when a subtree reads one user's values, or a component reads a value from a scope of its own.
 - Read [testing components](references/testing.md) when writing a component test that reads and writes through Silo.

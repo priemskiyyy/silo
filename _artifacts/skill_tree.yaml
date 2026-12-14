@@ -249,6 +249,7 @@ skills:
       components over memory(). Not for the store's own lifecycle (silo-store)
       or scopes and sign-out (scope-values)."
     references:
+      - references/scopes.md
       - references/testing.md
     sources:
       - src/context/SiloProvider.tsx
