@@ -110,7 +110,7 @@ Use this when a component renders a stored value and changes it.
 </select>
 <textarea bind:value={draft.current}></textarea>
 <button onclick={() => count.current++}>{count.current}</button>
-{#if status.current.state === "error"}
+{#if status.current.state === "error" && status.current.error.phase === "write"}
   <p>The draft could not be saved.</p>
 {/if}
 ```
@@ -143,7 +143,7 @@ Use this when a component must act on a change, such as telling its parent that 
 
 <textarea bind:value={draft.current}></textarea>
 <p>{characters} characters</p>
-{#if status.current.state === "error"}
+{#if status.current.state === "error" && status.current.error.phase === "write"}
   <p>Not saved</p>
 {/if}
 ```
@@ -263,7 +263,7 @@ Wrong:
   });
 </script>
 
-{#if status.current.state === "error"}
+{#if status.current.state === "error" && status.current.error.phase === "write"}
   <p>Not saved</p>
 {/if}
 ```
@@ -285,7 +285,7 @@ Correct:
   });
 </script>
 
-{#if status.current.state === "error"}
+{#if status.current.state === "error" && status.current.error.phase === "write"}
   <p>Not saved</p>
 {/if}
 ```
