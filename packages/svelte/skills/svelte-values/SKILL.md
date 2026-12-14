@@ -112,26 +112,35 @@ The `Register` augmentation types every key and value. The provider follows its 
 
 Assigning `current` calls `set` on the handle; assigning `undefined` on a key without a fallback removes it. Each read sees the latest store snapshot, so consecutive assignments compose before the next render. There are no updater functions: `callback.current = handler` stores the function. A refused write shows on `useValueStatus`, never as a throw. Snapshots are the stored references and are not deeply proxied; assign a new object or array instead of mutating one.
 
-### Derive in a rune module
+### Render a value, react to its changes, or both
 
-```ts
-// src/theme.svelte.ts
-import { useValue } from "@priemskiyyy/silo-svelte";
+```svelte
+<script lang="ts">
+  import { useValue, useValueStatus } from "@priemskiyyy/silo-svelte";
 
-export const useThemeClass = () => {
-  const theme = useValue("theme", (next) => {
-    document.documentElement.classList.toggle("dark", next === "dark");
+  type DraftEditorProps = { onSaveFailed: (cause: unknown) => void };
+
+  const { onSaveFailed }: DraftEditorProps = $props();
+
+  const draft = useValue("draft");
+  const status = useValueStatus("draft", (next) => {
+    if (next.state === "error" && next.error.phase === "write") {
+      onSaveFailed(next.error.cause);
+    }
   });
+  const characters = $derived(draft.current.length);
+</script>
 
-  return {
-    get current() {
-      return `theme-${theme.current}`;
-    },
-  };
-};
+<textarea bind:value={draft.current}></textarea>
+<p>{characters} characters</p>
+{#if status.current.state === "error"}
+  <p>Not saved</p>
+{/if}
 ```
 
-Wrap reads in a getter (or `$derived` in a component) so they stay reactive. `onChange` runs for each later change, local or from another tab, never for the current value. Call such helpers during component initialization, like the utilities themselves.
+`useValue`, `useValueStatus` and `useSiloStatus` each take an optional last argument, `onChange`, so every one of them has two forms: `const status = useValueStatus("draft")` reads, `useValueStatus("draft", (status) => notify(status))` reacts, and keeping the object of the second form does both. Derive with `$derived` in a component; a helper in a rune module (`.svelte.ts`) returns a getter instead, so reads stay reactive, and is called during component initialization like the utilities themselves.
+
+`onChange` subscribes in an effect once the component has mounted and runs for each later change, local or from another tab, never for the current value and never during server rendering. It is not tracked, and it reads the current props. It may return a promise; a throw or a rejection is reported as an uncaught error in a microtask and other listeners still run. `current` keeps updating. When a getter key or handle changes, the callback moves to the new value without firing for its current one. A reaction that belongs to the whole application (applying the theme to the document, logging) subscribes once to the handle outside components instead (silo-store).
 
 ### Follow props with getters
 
@@ -140,7 +149,9 @@ Wrap reads in a getter (or `$derived` in a component) so they stay reactive. `on
   import { useValue } from "@priemskiyyy/silo-svelte";
   import { silo } from "./silo";
 
-  let { workspaceId }: { workspaceId: string } = $props();
+  type WorkspaceThemeProps = { workspaceId: string };
+
+  const { workspaceId }: WorkspaceThemeProps = $props();
 
   const theme = useValue(() =>
     silo.scope(`workspaces:${encodeURIComponent(workspaceId)}`).value("theme"),
@@ -154,22 +165,22 @@ Keys and handles accept a getter, which tracks props and moves the subscription 
 
 ### Reach the store and scope through `current`
 
-```ts
-// src/account.svelte.ts
-import { useScope, useSilo } from "@priemskiyyy/silo-svelte";
+```svelte
+<script lang="ts">
+  import { useScope, useSilo } from "@priemskiyyy/silo-svelte";
 
-export const useAccountActions = () => {
   const silo = useSilo();
   const scope = useScope();
 
-  return {
-    save: () => silo.current.flush(),
-    reset: () => scope.current.clear(),
-  };
-};
+  const handleSave = () => silo.current.flush().catch(() => {});
+  const handleReset = () => scope.current.clear().catch(() => {});
+</script>
+
+<button onclick={handleSave}>Save</button>
+<button onclick={handleReset}>Reset</button>
 ```
 
-`useSilo()` and `useScope()` follow the provider's props through `current`: `useSilo().current.flush()`, not `useSilo().flush()`.
+`useSilo()` and `useScope()` follow the provider's props through `current`: `useSilo().current.flush()`, not `useSilo().flush()`. The handlers drop the rejections because a failed write or removal is already reported as a `write` error on each value's status.
 
 ## Common Mistakes
 
@@ -189,6 +200,58 @@ Wrong:
 
 Correct: keep the object, `const theme = useValue("theme")`, and read `theme.current` in markup. Destructuring reads the snapshot once during initialization, which on an asynchronous storage is the fallback, and never updates; assigning the destructured variable writes nothing. Source: docs/svelte.md#read-and-write.
 
+### HIGH: Watching `current` with `$effect`
+
+Wrong:
+
+```svelte
+<script lang="ts">
+  import { useValueStatus } from "@priemskiyyy/silo-svelte";
+
+  type DraftStatusProps = { onSaveFailed: (cause: unknown) => void };
+
+  const { onSaveFailed }: DraftStatusProps = $props();
+
+  const status = useValueStatus("draft");
+
+  $effect(() => {
+    const current = status.current;
+
+    if (current.state === "error" && current.error.phase === "write") {
+      onSaveFailed(current.error.cause);
+    }
+  });
+</script>
+
+{#if status.current.state === "error"}
+  <p>Not saved</p>
+{/if}
+```
+
+Correct:
+
+```svelte
+<script lang="ts">
+  import { useValueStatus } from "@priemskiyyy/silo-svelte";
+
+  type DraftStatusProps = { onSaveFailed: (cause: unknown) => void };
+
+  const { onSaveFailed }: DraftStatusProps = $props();
+
+  const status = useValueStatus("draft", (next) => {
+    if (next.state === "error" && next.error.phase === "write") {
+      onSaveFailed(next.error.cause);
+    }
+  });
+</script>
+
+{#if status.current.state === "error"}
+  <p>Not saved</p>
+{/if}
+```
+
+The effect runs once after mount, so it fires for an error that was already there; it re-runs whenever anything else it reads changes, `onSaveFailed` included; and changes between two runs collapse into one. The callback form runs once per change from the store's own subscription and tracks nothing. Source: docs/svelte.md#shared-api.
+
 ### HIGH: Copying a value into `$state`
 
 Wrong: `let theme = $state(silo.value("theme").get())` with an `$effect` that calls `silo.value("theme").set(theme)`. The copy never hears another tab, another component or hydration, and the effect writes the stale copy back over the stored value. Use `useValue("theme")` and bind `theme.current`. Source: docs/svelte.md#read-and-write.
@@ -203,7 +266,7 @@ The server store renders fallbacks; a synchronous browser adapter can already ho
 
 ### MEDIUM: A key captured from a prop at initialization
 
-`useValue(preferenceKey)` with `let { preferenceKey } = $props()` binds the key the component was created with; a later prop change keeps reading the old key. Pass a getter: `useValue(() => preferenceKey)`. Source: docs/svelte.md#read-and-write.
+`useValue(preferenceKey)` with `const { preferenceKey } = $props()` binds the key the component was created with; a later prop change keeps reading the old key. Pass a getter: `useValue(() => preferenceKey)`. Source: docs/svelte.md#read-and-write.
 
 ### MEDIUM: Treating `useSilo()` or `useScope()` as the store
 
@@ -216,6 +279,6 @@ The server store renders fallbacks; a synchronous browser adapter can already ho
 ## Completion
 
 - No `useValue` result is destructured; markup reads `.current` on the object.
-- `grep` finds no `$state` seeded from a Silo value.
+- `grep` finds no `$state` seeded from a Silo value, and no `$effect` that reacts to a Silo `current`; reactions use the utility's `onChange`.
 - Every utility call sits in component initialization or a helper called from it.
 - A server-rendered page hydrates without mismatches when the browser holds a stored value.
