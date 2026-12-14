@@ -3,98 +3,103 @@
   "baseline": "91b16c402f88a62a7b0bebde113e131abf603424",
   "items": {
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "564e6debc8a8f75a09ba1017dcfc5d6257f24d5c6c7b566c3a357f97e0beeaed",
+      "fingerprint": "721fc4e9e0d0d294c87e27b60b1e3cfbec0fd3e48f15069799303bac237a7837",
       "snapshot": {
-        "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
+        "docs/adapters.md": "9e55a86a0030158fb12481de088c055904a08458c81ee469594728209ac8bb5f",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "8c655af923690fa06306e8b716ea4d5f9b185e37b0c9e03258a6575fbc8ece23",
         "packages/adapters/http/src/http.ts": "996d3b8586bffea15ceeede81e01ce17fc2f811c1c653a295c34d1fc03a87b39",
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "a7b35243c4950551598bb454f1d77a43a9a8a8c8327ac850f6b2c9c27bf77ded",
         "packages/adapters/http/src/types/HttpHandle.ts": "c187029bc8fd072fc6df2dc3b58e1b222a256eccbd8a3add5302f02cdbb6cd4d"
       },
-      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
-      "outcome": "updated",
-      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
       "evidence": [
-        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/adapters.md"
       ]
     },
     "skill:packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": {
-      "fingerprint": "7a37d39f2a96d20a0fa599ef316fe89c33b6ed88fa95f974533039f06b0695ff",
+      "fingerprint": "f7e5b981e3ae2dd9d3b0d7a1e863cc8e85562983f0ea64e2a22cf09623068acd",
       "snapshot": {
-        "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
-        "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
+        "docs/adapters.md": "9e55a86a0030158fb12481de088c055904a08458c81ee469594728209ac8bb5f",
+        "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": "56cab7530d9e689d3bf991118034946bab64f9e6372c9f9e03154e6230fd1e5c",
         "packages/adapters/indexeddb/src/indexedDb.ts": "92f819ca9ecd48620b692d0a12e5644329705bfa332424c895599e8d59256693",
         "packages/adapters/indexeddb/src/types/IndexedDbAdapterOptions.ts": "ca70151c7b8e14756fabb1f3418c27322855a989eb218c834b48149e814ed97c",
         "packages/adapters/indexeddb/src/types/IndexedDbHandle.ts": "45765d7a11096ff1b4aba975352501d45bd5af7b35d85ab0bbdf9a58d0963984"
       },
-      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
-      "outcome": "updated",
-      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
       "evidence": [
-        "Changed: packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/adapters.md, docs/recipes.md"
       ]
     },
     "skill:packages/adapters/search-params/skills/search-params-adapter/SKILL.md": {
-      "fingerprint": "2ebd9fc7befd47922f8545188e14106f4c465a2625097e5be634043554100c02",
+      "fingerprint": "7c30ffccce301c7e0910c6d4ddb3bcda3538055e15773b4fd79eaa211b64a7af",
       "snapshot": {
-        "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
-        "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
+        "docs/adapters.md": "9e55a86a0030158fb12481de088c055904a08458c81ee469594728209ac8bb5f",
+        "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "packages/adapters/search-params/skills/search-params-adapter/SKILL.md": "c766e8e50cdb3cb781f80bbfcf1f9ef252a76dfd2ad501d5b071d8c41f0f668c",
         "packages/adapters/search-params/src/searchParams.ts": "e1c648b450876b8f7208a0128b34bc84d3e4b78a87b12ffe9e8573f958edcac5",
         "packages/adapters/search-params/src/types/SearchParamsAdapterOptions.ts": "6dfb1c235a43e35f55feed8c757007574da978a9dfad59284f2b39fe70e70b03"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
-      "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
       "evidence": [
-        "Changed: packages/adapters/search-params/skills/search-params-adapter/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/adapters.md, docs/recipes.md"
       ]
     },
     "skill:packages/adapters/simulcast/skills/simulcast-adapter/SKILL.md": {
-      "fingerprint": "e080066973bb24b18ec7aa8a45cfbfb1172b5988307be2db3d909992618a1505",
+      "fingerprint": "ab2bd4658f1646d6626ba0b0066a4302fc7caba5d34950653e923fe46c1810f8",
       "snapshot": {
-        "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
-        "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
+        "docs/adapters.md": "9e55a86a0030158fb12481de088c055904a08458c81ee469594728209ac8bb5f",
+        "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "packages/adapters/simulcast/skills/simulcast-adapter/SKILL.md": "1881a28c9a0b311049d9edf2595d37ee5e4ff0eb1a468468f2fe268deb2c50b7",
         "packages/adapters/simulcast/src/readChange.ts": "929d0f06c557589ae5c7eff28ff11b153caaa0cbf8b852abdd746b1f8c7e4823",
         "packages/adapters/simulcast/src/simulcast.ts": "c56f6757a6adda72b96361f64975014d1cd63721e6c822bd5d2ee256851aae76",
         "packages/adapters/simulcast/src/types/SimulcastAdapterOptions.ts": "e5e5d0f248c86a51be24fc850227026de72021ad4a649379762bb489a62290c0",
         "packages/adapters/simulcast/src/types/SimulcastChannel.ts": "24768215be9c9bac9fee512355913718c5effcad53f051092d3c04bfefa6e7d0"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
-      "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
       "evidence": [
-        "Changed: packages/adapters/simulcast/skills/simulcast-adapter/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/adapters.md, docs/recipes.md"
       ]
     },
     "skill:packages/core/skills/configure-storages/SKILL.md": {
-      "fingerprint": "09117ca53136ba14754af53b7d7551753254ea12091e27e1ca879d2b519f2276",
+      "fingerprint": "edc9b66c11306a6410f738bc948462512460ec97e4ac67000d74277cc568b926",
       "snapshot": {
-        "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
+        "docs/adapters.md": "9e55a86a0030158fb12481de088c055904a08458c81ee469594728209ac8bb5f",
         "docs/external-observation.md": "1944957f3b6b2339935b740eb6466f4cbfb98ce047dfd9a2dfb11be7eadbc29c",
         "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
-        "docs/storages.md": "5831f16e0ca3f08ff50786ed6011ca19686b69fe08e6dab878f929ec856dfecc",
-        "docs/sync-vs-async.md": "d8600ce3a462c42be23b708c0b506160dba11b0c5948e9c153068554e29b060f",
-        "packages/core/skills/configure-storages/SKILL.md": "baf2b49e7409cb77f7cf69c96fb7852057aa835fbfc26e423387afa39c151742",
+        "docs/storages.md": "9e421eacad25850e3973f2a75caeacb7402842b2bee1857ad9b6f293909e1856",
+        "docs/sync-vs-async.md": "ee18f9cf4e697b5f3714f24c4fd6b61b754c05bb40daf765ffe8c79d330fc93b",
+        "packages/core/skills/configure-storages/SKILL.md": "da4f5834ca40faefa80539ebb3737d437ab70ddcd6bfc2e96c0f905d7fd94316",
         "packages/core/src/types/SiloOptions.ts": "6ad7020dba71e37609963d17ddd04486bf866394b17a222516b9cf6ee847cc8c",
         "packages/core/src/types/Storages.ts": "eaa482450f3a9a6d7f44799e07d4bb5c0ac130788d584d50162d2f4e3d34c94e",
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/adapter/AcquiredStorages.ts": "5fce0719e2889012327a903b01185e63552369d7c15fa521921e6976cff25ff0"
       },
-      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
       "outcome": "updated",
-      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
+      "reason": "Marked the example Intent misreads as `<!-- snippet: check -->` so verify-snippets compiles it against the built types: the raw storage read must fail with TS2339, and the entries gate now ends with a plain never check",
       "evidence": [
-        "Changed: packages/core/skills/configure-storages/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/adapters.md, docs/storages.md, docs/sync-vs-async.md, packages/core/skills/configure-storages/SKILL.md"
       ]
     },
     "skill:packages/core/skills/declare-values/SKILL.md": {
-      "fingerprint": "f53e6e47eab18c71f966c75f2d18578a250caf3d59f2728fe3361daf1d94d9dc",
+      "fingerprint": "fcad911c0cddcefe575a28287bb016e6dc559ae1c5bc274a0d0cfe865a107b01",
       "snapshot": {
         "docs/defaults-and-removal.md": "47950ebfe0b2799a7813e9caa50b87ca8e5f8f03baa93093566f9435a6d81991",
-        "docs/schema-and-codecs.md": "3a81359645aac1a46cd0c0a4744cac523ddd6c0f2afcafd97fa2caab231c8f00",
+        "docs/schema-and-codecs.md": "d3c985f9fd173593974f2018d7a06f61e9eea9f0b8340da34052b15461e80b09",
         "docs/ttl.md": "2970f32687a49cdeaab064d8b0b7b3dcf50a8de018bfa37bdce9dbea8ebf3c97",
         "packages/core/skills/declare-values/SKILL.md": "467fe50c80092f6e51d8d144f40e28dac37b51cd8814170bd73708421a52b661",
         "packages/core/src/types/Expiration.ts": "83743ab6d9697b88b172a8e02e53106ddd987eb935ce12e8a2bbba1296e260d1",
@@ -102,57 +107,60 @@
         "packages/core/src/utils/internal/values/ValueCodec.ts": "2c8f7d84a22566d63b90bc099b1e724ca8641fb8c662bf9d9e22e7968a13293c",
         "packages/core/src/utils/value.ts": "3246013f5ce42392357b2f3cf4d0cba2c384c42a1f547012cdaaf9fa0c54a293"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
-      "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
       "evidence": [
-        "Changed: packages/core/skills/declare-values/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/schema-and-codecs.md"
       ]
     },
     "skill:packages/core/skills/migrate-to-silo/SKILL.md": {
-      "fingerprint": "4daa21e60602cf3384fc250789f10ef56ecdefb238fb0732c301aac9ee5a1f8f",
+      "fingerprint": "3a9aeadf61d73e3c140655fb67425c84cf455abd0c3cbc5fbf00cd00e00a5420",
       "snapshot": {
-        "docs/migrations.md": "5997a444d351187f00746c58ceca9cf675e0ef16f5ffe3b7c3941268d51aef64",
+        "docs/migrations.md": "574d9796901f482c659a090390a16d239174df60f5254214c896ee2ac09c2acc",
         "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
-        "docs/storages.md": "5831f16e0ca3f08ff50786ed6011ca19686b69fe08e6dab878f929ec856dfecc",
+        "docs/storages.md": "9e421eacad25850e3973f2a75caeacb7402842b2bee1857ad9b6f293909e1856",
         "packages/core/skills/migrate-to-silo/SKILL.md": "ea311631a10f53656dd132083e913408b38b1187a54ea70ffe66ac310db2be29",
         "packages/core/src/generators/createTextStorageAdapter.ts": "68c61246dbc2b635acabdd7dd437b03275c9afc20ce2a078ce49b081e98d2d6f",
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/migrations/MigrationStore.ts": "a24c3f9d7efe463f5380a0e326de5fb22f93b0edaa1664128a15c7dee15f3bfd"
       },
-      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
-      "outcome": "updated",
-      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
       "evidence": [
-        "Changed: packages/core/skills/migrate-to-silo/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/migrations.md, docs/storages.md"
       ]
     },
     "skill:packages/core/skills/scope-values/SKILL.md": {
-      "fingerprint": "44371d789b590b2d2733a400299fa12681cd38149cd3d091fc071ce7ef462273",
+      "fingerprint": "2137bbd2efa16390cc9461962e27bb8f34d2fb533dbefee703e5936d09959301",
       "snapshot": {
-        "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
-        "docs/scopes.md": "d3cbd91bb05f0cf734a278cc7828ccad17dc06dda56f52ee342e605a93c4c917",
+        "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
+        "docs/scopes.md": "19e111923c93c504f58cafdf7ca7c18174e4537dfb535a704bc378c837fb9bbf",
         "packages/core/skills/scope-values/SKILL.md": "400063ebccb55c473ed9cc28afd4b8863386ece57dfc693c8141fefbe4f27365",
         "packages/core/src/types/SiloScope.ts": "8802bacad89fe935eaef473ae71d16016442dbf472c0a32ad1aed655318f5268",
         "packages/core/src/utils/Silo.ts": "8b66a6647d0378d449ea99b8ce44e2e7b2d8f22279c0d23e58e71aa149e06df2",
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189"
       },
-      "head": "bdc048e24cd4bd8d867a90222bf8e09735069149",
-      "outcome": "updated",
-      "reason": "Restructured every skill around a Rules section, Use-this-when patterns, fenced Wrong and Correct blocks and checkable Completion items; moved reload and migrations into a silo-store reference and component tests into a react-values reference",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
       "evidence": [
-        "Changed: docs/scopes.md, packages/core/skills/scope-values/SKILL.md at bdc048e24cd4bd8d867a90222bf8e09735069149"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/recipes.md, docs/scopes.md"
       ]
     },
     "skill:packages/core/skills/silo-store/SKILL.md": {
-      "fingerprint": "8b169b9882b2382f0f5d4108ad0dd2cdae6f1be7afec59ebcf0958d944f1f0bb",
+      "fingerprint": "748dc525d7aae182a94d3a203b8f87749aa54fd0c730a98555e6eaf053c2178e",
       "snapshot": {
-        "docs/errors-and-recovery.md": "ccc0ab0dc79bddf28f78de8d8db874f9a6f9a36efbbc4768764ff0add85814ff",
+        "docs/errors-and-recovery.md": "e6b6a978c45fe0401c5edeac0aa2d64de3c661eeeb954e5a023800862c53157a",
         "docs/hydration-and-flush.md": "ff92c747a8bd14f7073b1106306890c070c91e15e0a2371d28b2d39cdd8ac2f7",
         "docs/reactive-values.md": "78a3b14854c48f78e9dd1aaf8d261bf4be9c20ccac2dfc259cc17c9a1618758a",
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
-        "docs/silo.md": "8fb46f5088ce4e19d3f66e067eb7278fa4a3e152711e681d9de62773162c117d",
+        "docs/silo.md": "1776b826430de087d53cf5d0ce9f04b844f2c466d2d1a9f7665c5bcd1504e207",
         "packages/core/skills/silo-store/SKILL.md": "8ccba76f0e955df0085941be80c08928e3d933bf33f52bb696b14402b03a82ab",
         "packages/core/skills/silo-store/references/errors.md": "240ceee12e9951719b4e187a63dee7a1b3552c36fe7ffd24eefd9201dd74ad51",
         "packages/core/skills/silo-store/references/reload-and-migrations.md": "0ee2ba0265a28101bc02af87e639f00df8abdc195b99241460cb639f97b23f7b",
@@ -163,11 +171,12 @@
         "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189",
         "packages/core/src/utils/internal/values/ValueRecord.ts": "f05db2cc8c2fa69c1e25911dfc862b314c98d8c6c761ab8280d3ef755d1e273b"
       },
-      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
-      "outcome": "updated",
-      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
       "evidence": [
-        "Changed: packages/core/skills/silo-store/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/errors-and-recovery.md, docs/silo.md"
       ]
     },
     "skill:packages/core/skills/test-silo/SKILL.md": {
@@ -187,10 +196,10 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "ba07e7420ef9037778a6c4573d46beefa1179e78d0e21b25277c9c379e7dd9b4",
+      "fingerprint": "e441074629f06242935cae871a42c64cdf31c4dd778a2ed1a9b79ead2abd66a5",
       "snapshot": {
-        "docs/testing-adapters.md": "40c46bea781df9cf678e316ab4ea3c9e9f9da79218cdd70ff00eb81c3d8e26ef",
-        "docs/writing-an-adapter.md": "e53ebf7ec35ff75edba089be951c1fbfdddc466c263d96cf9ba77a73f1dfbc77",
+        "docs/testing-adapters.md": "c8c8e5493a9d3f0c042c40289787e6c417cff6d4b98190ccbb1eac9dff031580",
+        "docs/writing-an-adapter.md": "2a447c91c0744e6a002ac785ce97b948789b3b33332bfaaad608c55ee5d9d20d",
         "packages/core/skills/write-adapter/SKILL.md": "8314d949657279e1fee5a75affd40b07a99b0a1584983b3bc66496fb72be0ea4",
         "packages/core/skills/write-adapter/references/structured-backend.md": "a2e9e726dcfc1d1ae97e5f706ccbd0d7144cf6861d81eaa8263dfcca00828ba4",
         "packages/core/src/generators/createStorageAdapter.ts": "37d66ad6e39bad23643ce9f7273211408a77326534247034da5586f1fd367a0b",
@@ -201,18 +210,19 @@
         "packages/core/src/types/StorageChange.ts": "45ce1c3717379370d294ce359172a65c55bd81b83530c6553d23e6485cb1d569",
         "packages/core/src/types/TextStorageChange.ts": "ddf9598cc16f3be8ff166136545d26c47a44e9db3c673edcf154e54a066ce89f"
       },
-      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
-      "outcome": "updated",
-      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/structured-backend.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/testing-adapters.md, docs/writing-an-adapter.md"
       ]
     },
     "skill:packages/core/skills/write-migrations/SKILL.md": {
-      "fingerprint": "10a41103c58be0bb905461ad129130e0a31ea2c67d718216ba015c64e4c8e3bb",
+      "fingerprint": "aa55f3a3d756ab3acdf93b56aeb1dfbe601109706c03ea2ddf293cb146b1317e",
       "snapshot": {
-        "docs/migrations.md": "5997a444d351187f00746c58ceca9cf675e0ef16f5ffe3b7c3941268d51aef64",
-        "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
+        "docs/migrations.md": "574d9796901f482c659a090390a16d239174df60f5254214c896ee2ac09c2acc",
+        "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "packages/core/skills/write-migrations/SKILL.md": "db0e8bbd4a2b850d69345e8adb1fcf043249023a7a120983dd81b53dcd93310a",
         "packages/core/src/types/AsyncMigrationStore.ts": "cd0cc4e34597597d1a34fdf5906180ed0b0eed33dd4eed87f57989809d2b933f",
         "packages/core/src/types/SiloOptions.ts": "6ad7020dba71e37609963d17ddd04486bf866394b17a222516b9cf6ee847cc8c",
@@ -220,11 +230,12 @@
         "packages/core/src/utils/internal/migrations/MigrationStore.ts": "a24c3f9d7efe463f5380a0e326de5fb22f93b0edaa1664128a15c7dee15f3bfd",
         "packages/core/src/utils/internal/migrations/Migrations.ts": "10c25ba0a1411822d8e4541e23bb8cf6b70887602ddc9a542b0319ce9829e038"
       },
-      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
-      "outcome": "updated",
-      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
       "evidence": [
-        "Changed: packages/core/skills/write-migrations/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/migrations.md, docs/recipes.md"
       ]
     },
     "skill:packages/devtools/skills/silo-devtools/SKILL.md": {
@@ -245,11 +256,11 @@
       ]
     },
     "skill:packages/react/skills/react-values/SKILL.md": {
-      "fingerprint": "b27c8714d45f521e000214e0d308b8b560f0881e44ee79aa02c5c8aec9652a85",
+      "fingerprint": "9c1c01f69af5f23dd104582b1c975259cd569ffc11e422d9dd1f54e5973a79d3",
       "snapshot": {
-        "docs/react.md": "d157eeb279975746d056184a78a69ef8cfc6fbd84ae965cafad8dcff0d94f8be",
+        "docs/react.md": "f91bc2198e9bc7f76ee88206c648eb75f171b857053e3aea7867e1fd068abdd7",
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
-        "packages/react/skills/react-values/SKILL.md": "caae6ec837551ccecd2f55ac2b80a2f496c444af5ec7f2c1b241e2191c2d3a12",
+        "packages/react/skills/react-values/SKILL.md": "e7eba14642ea19271ee7cc0936311c59e11d021864f5b3f6cd66dfa23379ac4f",
         "packages/react/skills/react-values/references/scopes.md": "24a596f5db9bb6567a89777e681fa052ee43d2ef9f96f1272f64fe92c4dabe01",
         "packages/react/skills/react-values/references/testing.md": "cd34765e1b1cafb8e212260692067722d1f205946793caefb42066161c23137a",
         "packages/react/src/context/SiloProvider.tsx": "f49127beac01b539437d23c08267fd52b522627a2482bb590a2d1a466461f44a",
@@ -259,11 +270,12 @@
         "packages/react/src/hooks/useValueStatus.ts": "334aadf276fdbca0153748154dcf5a65bf672c7856416bec434f1312101d3729",
         "packages/react/src/types/Register.ts": "adff8d322ca2f9879f0290d04cac91fefad48c1ca14b8348d86f22c05a26106e"
       },
-      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
       "outcome": "updated",
-      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
+      "reason": "Marked the example Intent misreads as `<!-- snippet: check -->` so verify-snippets compiles it against the built types: the raw storage read must fail with TS2339, and the entries gate now ends with a plain never check",
       "evidence": [
-        "Changed: packages/react/skills/react-values/SKILL.md, packages/react/skills/react-values/references/scopes.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/react.md, packages/react/skills/react-values/SKILL.md"
       ]
     },
     "skill:packages/solid/skills/solid-values/SKILL.md": {
@@ -287,10 +299,10 @@
       ]
     },
     "skill:packages/svelte/skills/svelte-values/SKILL.md": {
-      "fingerprint": "42e8bb2ad988ee0c91fc3accba22b0dda757990ee27b76b588c8d4b91c548d15",
+      "fingerprint": "eee6996e6fba4902a40f38f946165fce0cd18062dd185b3570f5c4761532317d",
       "snapshot": {
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
-        "docs/svelte.md": "524fa1fac1f167083208e897b8631640bfe5ea0462b6072d7703ae4cf8740082",
+        "docs/svelte.md": "bbd6bdbb237f69e29c971e5a0aade13011c2989176fe006a7793e7ac2b78ef2c",
         "packages/svelte/skills/svelte-values/SKILL.md": "c7cb05bd0a0fa5569ace3425fa2ab440b2bb5d6553c435a2f94fbc6eacad14e8",
         "packages/svelte/src/context/SiloProvider.svelte": "f30be6968f6ef02cf083817eaeb100792190b766d37a6338200061b419aa6429",
         "packages/svelte/src/types/Register.ts": "d7546e77196262af62e0c485207e6e02e537abe0b9debba1201c2b4c6ea46013",
@@ -298,18 +310,19 @@
         "packages/svelte/src/utilities/useSilo.ts": "db6ea9e00b452e41e0e36bf7c42aaa3eb91efab785ec74b5d3fdff315dc749e7",
         "packages/svelte/src/utilities/useValue.svelte.ts": "77d1f364373f000000534d455b74be4852a25db4160b2dc3edd8424f79018024"
       },
-      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
-      "outcome": "updated",
-      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
       "evidence": [
-        "Changed: packages/svelte/skills/svelte-values/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/svelte.md"
       ]
     },
     "skill:packages/vue/skills/vue-values/SKILL.md": {
-      "fingerprint": "ca12b5883fed627bbe7cdedbdfd227b40e209715f06d5afd3ece3b36ee9ab14f",
+      "fingerprint": "1956834eae65ce5698bf75f6d196ad2dcadaf1a54492b4a7591324ba7f4a5807",
       "snapshot": {
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
-        "docs/vue.md": "bb3dd0718167d02ed828702d8afd61f1b7711b71f2f4e31873bb0030c2b173e4",
+        "docs/vue.md": "83c8757f30dba796cc59361f750dea719db8865f65b756c6107766baa00455e6",
         "packages/vue/skills/vue-values/SKILL.md": "cc0b64f5f5e22d22338ee23acdea928a2b4301f1805734c7959072482817f46f",
         "packages/vue/src/composables/internal/useObservableValue.ts": "ee21bedbff9914f27bf4abfb38a6a385ab6093f42f93b618d2d74e75c826269b",
         "packages/vue/src/composables/useSilo.ts": "e13256413660aa1deff6a6e19fa31a053a48a53065473ada57f47fe57ea0f9c4",
@@ -318,43 +331,44 @@
         "packages/vue/src/context/SiloProvider.ts": "7692700fe7ab877a21d72c79061732c956a0589189c651f44bfac32a54958130",
         "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
       },
-      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
-      "outcome": "updated",
-      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
       "evidence": [
-        "Changed: docs/vue.md, packages/vue/skills/vue-values/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/vue.md"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "629bcb569b65e9663c481d8bcb951a34ef123d1582014e7586dbb1645630fc6e",
+      "fingerprint": "94b7ebb6880091881656696e043357f529043d067569fed8144e5714aea3a5e5",
       "snapshot": {
         "_artifacts/domain_map.yaml": "084e633271f4cc370534b698ba3d314159d943daa4d44981b295d88430f05b23",
         "_artifacts/skill_spec.md": "9e276dd73b5960d0c3a4550f53208f1a45576ed20a0c3a3c4f237ccb3d9f7d5f",
         "_artifacts/skill_tree.yaml": "298a6f0578ec1122ed5ab48040a24a86325c0b85229243fbccd3a6f873dd1ee2",
-        "docs/adapters.md": "9f7045b466e83185ce9a8e6913031dbafefac04b550c212cf5e8ff7d93842c8b",
+        "docs/adapters.md": "9e55a86a0030158fb12481de088c055904a08458c81ee469594728209ac8bb5f",
         "docs/defaults-and-removal.md": "47950ebfe0b2799a7813e9caa50b87ca8e5f8f03baa93093566f9435a6d81991",
         "docs/devtools.md": "13856adcc035dad715518043cb4d6863c689c415908d8cb939b3aa2e72056912",
-        "docs/errors-and-recovery.md": "ccc0ab0dc79bddf28f78de8d8db874f9a6f9a36efbbc4768764ff0add85814ff",
+        "docs/errors-and-recovery.md": "e6b6a978c45fe0401c5edeac0aa2d64de3c661eeeb954e5a023800862c53157a",
         "docs/external-observation.md": "1944957f3b6b2339935b740eb6466f4cbfb98ce047dfd9a2dfb11be7eadbc29c",
         "docs/hydration-and-flush.md": "ff92c747a8bd14f7073b1106306890c070c91e15e0a2371d28b2d39cdd8ac2f7",
-        "docs/migrations.md": "5997a444d351187f00746c58ceca9cf675e0ef16f5ffe3b7c3941268d51aef64",
+        "docs/migrations.md": "574d9796901f482c659a090390a16d239174df60f5254214c896ee2ac09c2acc",
         "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
-        "docs/react.md": "d157eeb279975746d056184a78a69ef8cfc6fbd84ae965cafad8dcff0d94f8be",
+        "docs/react.md": "f91bc2198e9bc7f76ee88206c648eb75f171b857053e3aea7867e1fd068abdd7",
         "docs/reactive-values.md": "78a3b14854c48f78e9dd1aaf8d261bf4be9c20ccac2dfc259cc17c9a1618758a",
-        "docs/recipes.md": "b271aa0f6fdb73e8989b93779281b0d45506082256d22b8c574327b928838740",
-        "docs/schema-and-codecs.md": "3a81359645aac1a46cd0c0a4744cac523ddd6c0f2afcafd97fa2caab231c8f00",
-        "docs/scopes.md": "d3cbd91bb05f0cf734a278cc7828ccad17dc06dda56f52ee342e605a93c4c917",
+        "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
+        "docs/schema-and-codecs.md": "d3c985f9fd173593974f2018d7a06f61e9eea9f0b8340da34052b15461e80b09",
+        "docs/scopes.md": "19e111923c93c504f58cafdf7ca7c18174e4537dfb535a704bc378c837fb9bbf",
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
-        "docs/silo.md": "8fb46f5088ce4e19d3f66e067eb7278fa4a3e152711e681d9de62773162c117d",
+        "docs/silo.md": "1776b826430de087d53cf5d0ce9f04b844f2c466d2d1a9f7665c5bcd1504e207",
         "docs/solid.md": "7ce0aaf903a515403ca3a8079901d9903697132ebf7e2cef1aee007c3bb3805a",
-        "docs/storages.md": "5831f16e0ca3f08ff50786ed6011ca19686b69fe08e6dab878f929ec856dfecc",
-        "docs/svelte.md": "524fa1fac1f167083208e897b8631640bfe5ea0462b6072d7703ae4cf8740082",
-        "docs/sync-vs-async.md": "d8600ce3a462c42be23b708c0b506160dba11b0c5948e9c153068554e29b060f",
-        "docs/testing-adapters.md": "40c46bea781df9cf678e316ab4ea3c9e9f9da79218cdd70ff00eb81c3d8e26ef",
+        "docs/storages.md": "9e421eacad25850e3973f2a75caeacb7402842b2bee1857ad9b6f293909e1856",
+        "docs/svelte.md": "bbd6bdbb237f69e29c971e5a0aade13011c2989176fe006a7793e7ac2b78ef2c",
+        "docs/sync-vs-async.md": "ee18f9cf4e697b5f3714f24c4fd6b61b754c05bb40daf765ffe8c79d330fc93b",
+        "docs/testing-adapters.md": "c8c8e5493a9d3f0c042c40289787e6c417cff6d4b98190ccbb1eac9dff031580",
         "docs/testing.md": "368ec829d44516d086aeec0eeb758c69354b7c7245182e5d04a07c2013365e70",
         "docs/ttl.md": "2970f32687a49cdeaab064d8b0b7b3dcf50a8de018bfa37bdce9dbea8ebf3c97",
-        "docs/vue.md": "bb3dd0718167d02ed828702d8afd61f1b7711b71f2f4e31873bb0030c2b173e4",
-        "docs/writing-an-adapter.md": "e53ebf7ec35ff75edba089be951c1fbfdddc466c263d96cf9ba77a73f1dfbc77",
+        "docs/vue.md": "83c8757f30dba796cc59361f750dea719db8865f65b756c6107766baa00455e6",
+        "docs/writing-an-adapter.md": "2a447c91c0744e6a002ac785ce97b948789b3b33332bfaaad608c55ee5d9d20d",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "8c655af923690fa06306e8b716ea4d5f9b185e37b0c9e03258a6575fbc8ece23",
         "packages/adapters/http/src/http.ts": "996d3b8586bffea15ceeede81e01ce17fc2f811c1c653a295c34d1fc03a87b39",
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "a7b35243c4950551598bb454f1d77a43a9a8a8c8327ac850f6b2c9c27bf77ded",
@@ -371,7 +385,7 @@
         "packages/adapters/simulcast/src/simulcast.ts": "c56f6757a6adda72b96361f64975014d1cd63721e6c822bd5d2ee256851aae76",
         "packages/adapters/simulcast/src/types/SimulcastAdapterOptions.ts": "e5e5d0f248c86a51be24fc850227026de72021ad4a649379762bb489a62290c0",
         "packages/adapters/simulcast/src/types/SimulcastChannel.ts": "24768215be9c9bac9fee512355913718c5effcad53f051092d3c04bfefa6e7d0",
-        "packages/core/skills/configure-storages/SKILL.md": "baf2b49e7409cb77f7cf69c96fb7852057aa835fbfc26e423387afa39c151742",
+        "packages/core/skills/configure-storages/SKILL.md": "da4f5834ca40faefa80539ebb3737d437ab70ddcd6bfc2e96c0f905d7fd94316",
         "packages/core/skills/declare-values/SKILL.md": "467fe50c80092f6e51d8d144f40e28dac37b51cd8814170bd73708421a52b661",
         "packages/core/skills/migrate-to-silo/SKILL.md": "ea311631a10f53656dd132083e913408b38b1187a54ea70ffe66ac310db2be29",
         "packages/core/skills/scope-values/SKILL.md": "400063ebccb55c473ed9cc28afd4b8863386ece57dfc693c8141fefbe4f27365",
@@ -415,7 +429,7 @@
         "packages/devtools/src/SiloDevtoolsPanel.ts": "b9ca146586a244eee2b43a01896694f1d6177d1c4a6021ac11eac2a5194e1488",
         "packages/devtools/src/react.ts": "af4804697c00a1ae061926d0adfa4213a5ee6256145cd9a3e7bbf6df3691c20d",
         "packages/devtools/src/siloDevtoolsPlugin.ts": "af12d84dd439e58ac3213bc8c5b88e676c86fb30be4a41bb9156d94193be108e",
-        "packages/react/skills/react-values/SKILL.md": "caae6ec837551ccecd2f55ac2b80a2f496c444af5ec7f2c1b241e2191c2d3a12",
+        "packages/react/skills/react-values/SKILL.md": "e7eba14642ea19271ee7cc0936311c59e11d021864f5b3f6cd66dfa23379ac4f",
         "packages/react/skills/react-values/references/scopes.md": "24a596f5db9bb6567a89777e681fa052ee43d2ef9f96f1272f64fe92c4dabe01",
         "packages/react/skills/react-values/references/testing.md": "cd34765e1b1cafb8e212260692067722d1f205946793caefb42066161c23137a",
         "packages/react/src/context/SiloProvider.tsx": "f49127beac01b539437d23c08267fd52b522627a2482bb590a2d1a466461f44a",
@@ -445,11 +459,12 @@
         "packages/vue/src/context/SiloProvider.ts": "7692700fe7ab877a21d72c79061732c956a0589189c651f44bfac32a54958130",
         "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
       },
-      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
-      "outcome": "updated",
-      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "No skill was added, split or moved; the planning records still describe the skills",
       "evidence": [
-        "Changed: _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/vue.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md, packages/core/skills/configure-storages/SKILL.md, packages/core/skills/migrate-to-silo/SKILL.md, packages/core/skills/silo-store/SKILL.md, packages/core/skills/test-silo/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/structured-backend.md, packages/core/skills/write-migrations/SKILL.md, packages/react/skills/react-values/SKILL.md, packages/react/skills/react-values/references/scopes.md, packages/solid/skills/solid-values/SKILL.md, packages/svelte/skills/svelte-values/SKILL.md, packages/vue/skills/vue-values/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: docs/adapters.md, docs/errors-and-recovery.md, docs/migrations.md, docs/react.md, docs/recipes.md, docs/schema-and-codecs.md, docs/scopes.md, docs/silo.md, docs/storages.md, docs/svelte.md, docs/sync-vs-async.md, docs/testing-adapters.md, docs/vue.md, docs/writing-an-adapter.md, packages/core/skills/configure-storages/SKILL.md, packages/react/skills/react-values/SKILL.md"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -462,6 +477,110 @@
       "reason": "Contributor guide and check script only; no skill teaches them",
       "evidence": [
         "Changed: CONTRIBUTING.md at a8a72453b4767ce3f2ffe8839c15f717e43a2b20"
+      ]
+    },
+    "source:README.md": {
+      "fingerprint": "5f3997107277652a5432307fca41a819d221e528516d798891b2243adfa531a2",
+      "snapshot": {
+        "README.md": "6d48e70161671290fe903c07e64a2f16c11dd82f1331b9e389df79b2d6cf241f"
+      },
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "README examples fixed or marked as fragments so verify-snippets compiles them; no guidance changed",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: README.md"
+      ]
+    },
+    "source:packages/adapters/redis/README.md": {
+      "fingerprint": "3837ea93d05649c4c64250e46fbba4ae380530ea818182415c4ec3ba0eda8688",
+      "snapshot": {
+        "packages/adapters/redis/README.md": "07c45d3395e968f2839ff03ab999818acba77705c6fb4714fe1c190f494b39f0"
+      },
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "README examples fixed or marked as fragments so verify-snippets compiles them; no guidance changed",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: packages/adapters/redis/README.md"
+      ]
+    },
+    "source:packages/adapters/simulcast/README.md": {
+      "fingerprint": "982d609e181ebf3d696382962e996575a0b279ab34820bf26e1be8fefda88e40",
+      "snapshot": {
+        "packages/adapters/simulcast/README.md": "9b3aebd7c5373ccb81979a957743c8d5d4f07b29fba8b2cfaec53e4605ef89d0"
+      },
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "README examples fixed or marked as fragments so verify-snippets compiles them; no guidance changed",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: packages/adapters/simulcast/README.md"
+      ]
+    },
+    "source:packages/adapters/sqlite/README.md": {
+      "fingerprint": "405616a251ee787f9a73aaf3ace01378633a68923455f2d7c9479ac30eba54b0",
+      "snapshot": {
+        "packages/adapters/sqlite/README.md": "0dde2834198c74b3cd5cf11fe1536d7409af8343bc9b5ea029e6cf4b21655d7b"
+      },
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "README examples fixed or marked as fragments so verify-snippets compiles them; no guidance changed",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: packages/adapters/sqlite/README.md"
+      ]
+    },
+    "source:scripts/snippets.ambient.d.ts": {
+      "fingerprint": "138a615fa4e5dd68be89e71ab1498fa8a9736471d699c8ee599e8e3208818e3c",
+      "snapshot": {
+        "scripts/snippets.ambient.d.ts": "f22aac339e15a17cb972bd27d216d4673ca6e31ba68a224049baf30b1e3c518c"
+      },
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "New snippet verifier and its declarations; tooling, not guidance",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: scripts/snippets.ambient.d.ts"
+      ]
+    },
+    "source:scripts/snippets.modules.d.ts": {
+      "fingerprint": "676a6e88ca0456121e4fa4ffaba1b9297eb46790ca1a58fd68ff539914c3d523",
+      "snapshot": {
+        "scripts/snippets.modules.d.ts": "3ef0b961990f66e45d0fd6a1f2372ae304a2c53fc9b60124a2640c848b892ab4"
+      },
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "New snippet verifier and its declarations; tooling, not guidance",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: scripts/snippets.modules.d.ts"
+      ]
+    },
+    "source:scripts/snippets.silo.ts": {
+      "fingerprint": "27b5b968bf2c929db7d0d8a773ec19d96fbdc6ebbf1f423d885b25ab0a451f5e",
+      "snapshot": {
+        "scripts/snippets.silo.ts": "bfd06ea67fcca234eeb3815cc6d767ed394fedb476421b7c5a730a403a756fd5"
+      },
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "New snippet verifier and its declarations; tooling, not guidance",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: scripts/snippets.silo.ts"
+      ]
+    },
+    "source:scripts/verify-snippets.mjs": {
+      "fingerprint": "78f586fabaf487c562fee47269663e5956a32093991d4899eeee4ea8652ccb50",
+      "snapshot": {
+        "scripts/verify-snippets.mjs": "a98497591cd8573d422ff1ca1c8bbeba3f4e2a7548372de63bcfc108bfadecd4"
+      },
+      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "outcome": "no-change",
+      "reason": "New snippet verifier and its declarations; tooling, not guidance",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
+        "Changed: scripts/verify-snippets.mjs"
       ]
     }
   }
