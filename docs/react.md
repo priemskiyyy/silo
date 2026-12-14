@@ -194,15 +194,26 @@ throw inside it cannot disturb React's snapshot updates:
 
 ```tsx
 import { useValue } from "@priemskiyyy/silo-react";
+import type { RegisteredValue } from "@priemskiyyy/silo-react";
 
-export const ThemeSync = () => {
-  const [theme] = useValue("theme", (next) => {
-    document.documentElement.dataset["theme"] = next;
-  });
+type ThemeToggleProps = {
+  onThemeChange: (theme: RegisteredValue<"theme">) => void;
+};
 
-  return <span>{theme}</span>;
+export const ThemeToggle = ({ onThemeChange }: ThemeToggleProps) => {
+  const [theme, setTheme] = useValue("theme", onThemeChange);
+
+  return (
+    <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+      {theme}
+    </button>
+  );
 };
 ```
+
+A reaction that belongs to the whole application, such as applying the theme to
+the document, subscribes once to the handle outside React instead; see
+[Reactive values](reactive-values.md).
 
 What the first render carries depends on the storage's adapter. A synchronous
 adapter such as `localStorage()` has the persisted value on the very first

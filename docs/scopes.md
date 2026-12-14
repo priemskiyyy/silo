@@ -202,15 +202,19 @@ Silo rejects any value address that would equal this reserved physical key.
 
 ## Patterns
 
-**Per user.** Scope on the account once, after sign-in, and release it on
-sign-out:
+**Per user.** Derive the account's scope from the signed-in user's ID. On
+sign-out, delete the account's data with `clear()`, then free its records with
+`release()`; the next user signs in to a scope of their own:
 
 ```ts
-let account = silo.scope(`users:${session.userId}`);
+const accountScope = (userId: string) =>
+  silo.scope(`users:${encodeURIComponent(userId)}`);
 
-const handleSignOut = async () => {
+const handleSignOut = async (userId: string) => {
+  const account = accountScope(userId);
+
+  await account.clear();
   await account.release();
-  account = silo.scope(`users:${nextUserId}`);
 };
 ```
 
@@ -218,7 +222,9 @@ const handleSignOut = async () => {
 can be released together, and release the document's scope when its editor closes:
 
 ```ts
-const document = account.scope(`docs:${documentId}`);
+const document = accountScope(userId).scope(
+  `docs:${encodeURIComponent(documentId)}`,
+);
 
 document.value("draft").set(text);
 await document.release(); // when the editor unmounts
