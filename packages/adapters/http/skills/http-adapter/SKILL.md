@@ -170,7 +170,9 @@ export const enableDigest = async () => {
 
   await settings.hydrated();
 
-  if (settings.status.get().state === "error") {
+  const status = settings.status.get();
+
+  if (status.state === "error" && status.error.phase === "hydrate") {
     throw new Error("Settings could not be loaded");
   }
 
@@ -180,6 +182,7 @@ export const enableDigest = async () => {
 ```
 
 - The first `get()` is the fallback until the `GET` answers. A write issued before that supersedes the read.
+- Only a `hydrate` error leaves the fallback in place of the stored settings. After a `read` or `write` error the snapshot is a real value, and writing again is how a refused write is retried.
 - A refused `PUT` keeps the value on screen and reports `{ phase: "write" }`. Being offline, a `401` or a `5xx` all refuse it.
 - `flush()` then rejects until a newer write is accepted. Nothing retries on its own, so retry with `set()`.
 
