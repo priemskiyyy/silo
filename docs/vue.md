@@ -54,7 +54,9 @@ const status = useValueStatus("theme");
     <option value="light">Light</option>
     <option value="dark">Dark</option>
   </select>
-  <p v-if="status.state === 'error'">The preference could not be saved.</p>
+  <p v-if="status.state === 'error' && status.error.phase === 'write'">
+    The preference could not be saved.
+  </p>
 </template>
 ```
 
