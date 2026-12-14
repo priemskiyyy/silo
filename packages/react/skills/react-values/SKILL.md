@@ -1,14 +1,6 @@
 ---
 name: react-values
-description: "Use when reading or writing Silo values in React components
-  (@priemskiyyy/silo-react): SiloProvider with an optional scope, useValue
-  with value or updater setters and onChange, useValueStatus for loading,
-  error and server-rendered placeholders, useSiloStatus for migrations,
-  useScope, useSilo, useNativeStorage, typing every hook through the Register
-  interface, value handles passed to hooks, React Server Components and
-  hydration mismatches, StrictMode, and component tests over memory(). Not
-  for the store's own lifecycle (silo-store) or scopes and sign-out
-  (scope-values)."
+description: "Use when reading or writing Silo values in React components with @priemskiyyy/silo-react: rendering a stored value, reacting to its changes from a component, showing loading, error and server-rendered placeholders, waiting for migrations, scoping a subtree, typing keys once, and testing components over memory(). Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
 metadata:
   purpose: "Teach React code to read Silo values through useValue and useValueStatus instead of copying them into component state, to type the hooks once through Register, to gate first-frame and server-rendered markup on status, and to leave the store's construction and disposal outside components."
   type: framework
@@ -32,7 +24,16 @@ requires:
 
 This skill builds on `@priemskiyyy/silo#silo-store`: the hooks subscribe to the same handles. Requires React 19.2 or later.
 
-The hooks are `useSyncExternalStore` subscriptions to Silo value handles. The value lives in the store; a component renders the current snapshot and calls the setter, and every component reading the key, in every tab the adapter observes, updates together.
+## Rules
+
+- Render a value with `useValue(key)` and write it with its setter, never through a copy in component state (see Read and write with `useValue`).
+- React to a change with the hook's `onChange` callback, never with `useEffect` watching the hook's value (see Render a value, react to its changes, or both).
+- Gate server-rendered and first-frame markup on `useValueStatus`, never on `useValue` alone (see Gate first-frame and server-rendered markup on status).
+- Declare the `Register` augmentation once next to the store (see Setup).
+- Construct and dispose the store outside components (see Common Mistakes: Constructing or disposing the store in a component).
+- Return a new value from updaters, never the mutated previous one (see Common Mistakes: Mutating the previous value in an updater).
+
+The hooks are `useSyncExternalStore` subscriptions to Silo value handles. The value lives in the store. A component renders the current snapshot and calls the setter, and every component reading the key, in every tab the adapter observes, updates together.
 
 ## Setup
 
@@ -81,20 +82,23 @@ export const Providers = ({ children }: PropsWithChildren) => (
 );
 ```
 
-The `Register` augmentation, once next to the store, types every key and value the hooks accept. The provider only puts the store (and an optional scope) in context: mounting or unmounting it never disposes the store or releases scopes.
+- The `Register` augmentation, declared once next to the store, types every key and value the hooks accept.
+- The provider only puts the store and an optional scope in context. Mounting or unmounting it never disposes the store or releases scopes.
 
-| Hook                            | Returns                                     | Starts a read |
-| ------------------------------- | ------------------------------------------- | ------------- |
-| `useValue(key \| handle)`       | `[value, setValue]`                         | key: yes      |
-| `useValueStatus(key \| handle)` | `ValueStatus`                               | key: yes      |
-| `useSiloStatus()`               | `SiloStatus` (migrations)                   | no            |
-| `useScope()`                    | the provider's scope, for `clear`/`release` | no            |
-| `useSilo()`                     | the store, for `flush()` or `scope()`       | no            |
-| `useNativeStorage()`            | `silo.native`                               | no            |
+| Hook               | Returns                                      | Starts a read    |
+| ------------------ | -------------------------------------------- | ---------------- |
+| `useValue`         | `[value, setValue]`                          | When given a key |
+| `useValueStatus`   | The value's status, a `ValueStatus`          | When given a key |
+| `useSiloStatus`    | The store's migration status, a `SiloStatus` | No               |
+| `useScope`         | The provider's scope, to clear or release it | No               |
+| `useSilo`          | The store, to flush it or open a scope       | No               |
+| `useNativeStorage` | `silo.native`                                | No               |
 
 ## Core Patterns
 
 ### Read and write with `useValue`
+
+Use this when a component renders a stored value and changes it.
 
 ```tsx
 import { useValue } from "@priemskiyyy/silo-react";
@@ -129,9 +133,14 @@ export const Composer = () => {
 };
 ```
 
-The value is typed from the schema: `TValue` with a fallback, `TValue | undefined` without. Default-storage keys are bare, others `storage.key`. Updaters run synchronously against the latest store snapshot, so consecutive calls compose before React rerenders. The setter is stable for the same handle and belongs in dependency arrays as is. A refused write never throws from the setter; it shows on `useValueStatus`, and the value set stays on screen.
+- The value is typed from the schema: `TValue` with a fallback, and `TValue | undefined` without one. Default-storage keys are bare, and keys of other storages are written `storage.key`.
+- Updaters run synchronously against the latest store snapshot, so consecutive calls compose before React re-renders.
+- The setter is stable for the same handle and belongs in dependency arrays as is.
+- A refused write never throws from the setter. It shows on `useValueStatus`, and the value set stays on screen.
 
 ### Render a value, react to its changes, or both
+
+Use this when a component must act on a change, such as telling its parent that a save failed.
 
 ```tsx
 import { useValue, useValueStatus } from "@priemskiyyy/silo-react";
@@ -158,17 +167,22 @@ export const DraftEditor = ({ onSaveFailed }: DraftEditorProps) => {
 };
 ```
 
-`useValue`, `useValueStatus` and `useSiloStatus` each take an optional last argument, `onChange`, so every one of them has two forms:
+`useValue`, `useValueStatus` and `useSiloStatus` each take an optional last argument. It is the `onChange` callback, so every one of them has two forms:
 
-| Form  | Call                                               | Use it to                    |
-| ----- | -------------------------------------------------- | ---------------------------- |
-| Read  | `const status = useValueStatus("draft")`           | render the current value     |
-| React | `useValueStatus("draft", (status) => ...)`         | act on each later change     |
-| Both  | `const status = useValueStatus("draft", onChange)` | render it and act on changes |
+| Form  | Call                                               | Use it to                        |
+| ----- | -------------------------------------------------- | -------------------------------- |
+| Read  | `const status = useValueStatus("draft")`           | Render the current value         |
+| React | `useValueStatus("draft", onChange)`                | Act on each later change         |
+| Both  | `const status = useValueStatus("draft", onChange)` | Render it and act on its changes |
 
-`onChange` runs for each change after the component mounted, from this tab or another, and never for the value it mounted with; read the value in render when the reaction needs it then. It always sees the current render's props and state, so it needs no `useCallback`, and it may return a promise. It runs from its own listener: a throw or a rejection is reported as an uncaught error in a microtask, other listeners still run, and rendering is unaffected. The component still re-renders on every change, because the hook also reads the value. When the key or handle changes, the callback follows the new value without firing for its current one. A reaction that belongs to the whole application (applying the theme to the document, logging, analytics) subscribes once to the handle outside React instead (silo-store).
+- `onChange` runs for each change after the component mounted, from this tab or another. It never runs for the value the component mounted with, so read that value in render when the reaction needs it.
+- It always sees the current render's props and state, so it needs no `useCallback`. It may return a promise. It runs from its own listener: a throw or a rejection is reported as an uncaught error in a microtask, other listeners still run, and rendering is unaffected.
+- The component still re-renders on every change, because the hook also reads the value. When the key or handle changes, the callback follows the new value without firing for its current one.
+- A reaction that belongs to the whole application, such as applying the theme to the document, logging or analytics, subscribes once to the handle outside React instead (silo-store).
 
 ### Gate first-frame and server-rendered markup on status
+
+Use this when a value lives on an asynchronous storage, or the page is rendered on a server.
 
 ```tsx
 import { useValue, useValueStatus } from "@priemskiyyy/silo-react";
@@ -195,9 +209,14 @@ export const Entries = () => {
 };
 ```
 
-On an asynchronous storage the first render shows the fallback, and the stored value arrives when hydration lands. `useValueStatus` returns `{ state: "hydrating" }` on the server and on the hydrating render in the browser, so gating on it renders the same markup on both sides; after hydration it reports the real status. A component that only watches status does not rerender when the value changes. `useSiloStatus()` reads `migrating` on the server and on the hydrating render, then the store's real status; gate the tree on it to show a repair message when `state` is `error`.
+- On an asynchronous storage the first render shows the fallback, and the stored value arrives when hydration lands.
+- `useValueStatus` returns `{ state: "hydrating" }` on the server and on the hydrating render in the browser, so gating on it renders the same markup on both sides. After hydration it reports the real status.
+- A component that only watches status does not re-render when the value changes.
+- `useSiloStatus()` reads `migrating` on the server and on the hydrating render, then the store's real status. Gate the tree on it to show a repair message when its state is `error`.
 
 ### Scope a subtree, or pass handles
+
+Use this when a subtree reads one user's values, or a component reads a value from a scope of its own.
 
 ```tsx
 import { SiloProvider, useScope, useValue } from "@priemskiyyy/silo-react";
@@ -233,51 +252,10 @@ export const WorkspaceTheme = ({ workspaceId }: WorkspaceThemeProps) => {
 };
 ```
 
-Key-based hooks read under the nearest provider's `scope`; changing it re-points them without remounting. A handle passed to `useValue` or `useValueStatus` selects that exact value, ignores the provider's scope and needs neither a provider nor `Register`; changing the handle retargets the subscription. Hooks only unsubscribe; releasing a scope is the application's job (scope-values). The reset handler drops the rejection of `clear()` because a failed removal is already reported as a `write` error on each value's status.
-
-### Test components against a real store
-
-```tsx
-import { Silo } from "@priemskiyyy/silo";
-import { memory } from "@priemskiyyy/silo-memory";
-import { SiloProvider, useValue } from "@priemskiyyy/silo-react";
-import { fireEvent, render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
-import { AppSchema, JournalSchema } from "src/silo";
-
-const Theme = () => {
-  const [theme, setTheme] = useValue("theme");
-
-  return <button onClick={() => setTheme("dark")}>{theme}</button>;
-};
-
-test("the theme toggles and persists", async () => {
-  const preferences = memory();
-  preferences.native.set("silo:theme", "light");
-  const silo = new Silo({
-    storages: {
-      default: { adapters: [preferences], schema: AppSchema },
-      journal: { adapters: [memory()], schema: JournalSchema },
-    },
-  });
-
-  render(
-    <SiloProvider silo={silo}>
-      <Theme />
-    </SiloProvider>,
-  );
-
-  fireEvent.click(screen.getByRole("button", { name: "light" }));
-  await silo.flush();
-
-  expect(screen.getByRole("button").textContent).toBe("dark");
-  expect(preferences.native.get("silo:theme")).toBe("dark");
-
-  silo.dispose();
-});
-```
-
-Build the test store from the application's exported schemas over `memory()`. With `Register` augmented, `SiloProvider` accepts it when every candidate list in the application ends in `memory()`. The test-silo skill covers the mock adapter for held reads and refused writes.
+- Key-based hooks read under the nearest provider's `scope`. Changing it re-points them without remounting.
+- A handle passed to `useValue` or `useValueStatus` selects that exact value and ignores the provider's scope. It needs neither a provider nor `Register`, and changing the handle retargets the subscription.
+- Hooks only unsubscribe. Releasing a scope is the application's job (scope-values).
+- The reset handler drops the rejection of `clear()`, because a failed removal is already reported as a `write` error on each value's status.
 
 ## Common Mistakes
 
@@ -359,19 +337,141 @@ The effect acts one render and commit late, fires on mount for an error that was
 
 ### HIGH: Constructing or disposing the store in a component
 
-Wrong: `const silo = useMemo(() => new Silo({ ... }), [])` with `useEffect(() => () => silo.dispose(), [])`. A render that is thrown away builds a store nobody disposes, and in StrictMode development React runs the cleanup once right after mounting, disposing the store while the tree still uses it: writes stop and `silo.value()` throws `This Silo was disposed.` Construct the store at module scope (or per request on a server) and dispose it where it was constructed. Source: docs/react.md#siloprovider.
+Wrong:
+
+```tsx
+import { SiloProvider } from "@priemskiyyy/silo-react";
+import { useEffect, useMemo, type PropsWithChildren } from "react";
+import type { silo } from "src/silo";
+
+declare const createSilo: () => typeof silo;
+
+export const Providers = ({ children }: PropsWithChildren) => {
+  const store = useMemo(createSilo, []);
+
+  useEffect(() => () => store.dispose(), [store]);
+
+  return <SiloProvider silo={store}>{children}</SiloProvider>;
+};
+```
+
+Correct:
+
+```tsx
+import { SiloProvider } from "@priemskiyyy/silo-react";
+import type { PropsWithChildren } from "react";
+import { silo } from "src/silo";
+
+export const Providers = ({ children }: PropsWithChildren) => (
+  <SiloProvider silo={silo}>{children}</SiloProvider>
+);
+```
+
+A render that is thrown away builds a store nobody disposes. In StrictMode development React runs the cleanup once right after mounting, disposing the store while the tree still uses it: writes stop, and `silo.value()` throws `This Silo was disposed.` Construct the store at module scope, or per request on a server, and dispose it where it was constructed. Source: docs/react.md#siloprovider.
 
 ### HIGH: Mutating the previous value in an updater
 
-Wrong: `setEntries((entries) => { entries.push(entry); return entries; })`. The snapshot is the stored reference and is compared with `Object.is`, so returning the mutated array changes the shared value without notifying anyone and nothing rerenders. Return a new value: `setEntries((entries) => [...entries, entry])`. Source: docs/react.md#usevalue.
+Wrong:
+
+```tsx
+import { useValue } from "@priemskiyyy/silo-react";
+
+export const AddEntry = () => {
+  const [, setEntries] = useValue("journal.entries");
+
+  return (
+    <button
+      onClick={() =>
+        setEntries((entries) => {
+          entries.push("New entry");
+          return entries;
+        })
+      }
+    >
+      Add
+    </button>
+  );
+};
+```
+
+Correct:
+
+```tsx
+import { useValue } from "@priemskiyyy/silo-react";
+
+export const AddEntry = () => {
+  const [, setEntries] = useValue("journal.entries");
+
+  return (
+    <button onClick={() => setEntries((entries) => [...entries, "New entry"])}>
+      Add
+    </button>
+  );
+};
+```
+
+The snapshot is the stored reference and is compared with `Object.is`. Returning the mutated array changes the shared value without notifying anyone, and nothing re-renders. Source: docs/react.md#usevalue.
 
 ### HIGH: Gating server-rendered markup on `useValue` alone
 
-Wrong: rendering `theme === "dark" ? <Moon /> : <Sun />` from `useValue("theme")` in a server-rendered page. The server store has no browser storage and renders the fallback; the browser's synchronous `localStorage` already holds the stored value during hydration, so React reports a hydration mismatch. Gate on `useValueStatus("theme")`, which is `hydrating` on both sides, or render the fallback (`silo.value("theme").fallback`) until it is `ready`. Source: docs/server-rendering.md.
+Wrong:
+
+```tsx
+import { useValue } from "@priemskiyyy/silo-react";
+
+export const ThemeIcon = () => {
+  const [theme] = useValue("theme");
+
+  return <span>{theme === "dark" ? "Moon" : "Sun"}</span>;
+};
+```
+
+Correct:
+
+```tsx
+import { useValue, useValueStatus } from "@priemskiyyy/silo-react";
+
+export const ThemeIcon = () => {
+  const [theme] = useValue("theme");
+  const status = useValueStatus("theme");
+
+  if (status.state === "hydrating") {
+    return null;
+  }
+
+  return <span>{theme === "dark" ? "Moon" : "Sun"}</span>;
+};
+```
+
+The server store has no browser storage and renders the fallback. The browser's synchronous `localStorage` already holds the stored value during hydration, so React reports a hydration mismatch. `useValueStatus("theme")` is `hydrating` on both sides. Rendering the fallback, `silo.value("theme").fallback`, until the status is `ready` works too. Source: docs/server-rendering.md.
 
 ### HIGH: Missing the `Register` augmentation
 
-Without `declare module "@priemskiyyy/silo-react" { interface Register { silo: typeof silo } }`, key-based hooks accept any string and return `unknown`, so a typo compiles and every value needs a cast. Declare it once next to the store; handles passed to hooks are typed without it. Source: src/types/Register.ts.
+Wrong:
+
+```tsx
+import { useValue } from "@priemskiyyy/silo-react";
+
+export const ThemeLabel = () => {
+  const [theme] = useValue("theme");
+
+  return <span>{theme as string}</span>;
+};
+```
+
+Correct:
+
+```ts
+import type { silo } from "src/silo";
+
+declare module "@priemskiyyy/silo-react" {
+  interface Register {
+    silo: typeof silo;
+  }
+}
+```
+
+Without the augmentation, key-based hooks accept any string and return `unknown`, so a typo compiles and every value needs a cast. Declare it once next to the store. Handles passed to hooks are typed without it. Source: src/types/Register.ts.
 
 ### MEDIUM: Storing a function through the setter
 
@@ -379,7 +479,7 @@ Without `declare module "@priemskiyyy/silo-react" { interface Register { silo: t
 
 ### MEDIUM: Key-based hooks outside a provider
 
-`useValue("theme")` without a `SiloProvider` above throws `Silo hooks must be used within a SiloProvider.` Wrap the tree once at the root, or pass a handle (`useValue(silo.value("theme"))`), which needs no provider. Source: src/hooks/useValue.ts.
+`useValue("theme")` throws `Silo hooks must be used within a SiloProvider.` when no provider is above it. Wrap the tree once at the root, or pass a handle such as `useValue(silo.value("theme"))`, which needs no provider. Source: src/hooks/useValue.ts.
 
 ### MEDIUM: Passing the store from a Server Component
 
@@ -387,8 +487,12 @@ Without `declare module "@priemskiyyy/silo-react" { interface Register { silo: t
 
 ## Completion
 
-- `grep` finds no `useState` or `useEffect` that copies a Silo value or writes one back.
-- No `useEffect` lists a value returned by `useValue`, `useValueStatus` or `useSiloStatus` in its dependencies; reactions to a change use the hook's `onChange`.
-- Hovering `useValue("key")` shows the schema type, and a misspelled key fails `tsc`.
-- A server-rendered page hydrates without warnings when the browser holds a stored value that differs from the fallback.
-- The store is constructed outside components and disposed only by the code that created it.
+- `grep` finds no `useState` or `useEffect` that copies a Silo value or writes one back. If one does, replace it with `useValue`.
+- No `useEffect` lists a value returned by a Silo hook in its dependencies. If one does, move the reaction into the hook's `onChange`.
+- Hovering `useValue("key")` shows the schema type, and a misspelled key fails `tsc`. If it does not, add the `Register` augmentation next to the store.
+- A server-rendered page hydrates without warnings when the browser holds a stored value that differs from the fallback. If React warns, gate the markup on `useValueStatus`.
+- The store is constructed outside components and disposed only by the code that created it. If a component constructs or disposes it, move both to the module that owns the store.
+
+## References
+
+- Read [testing components](references/testing.md) when writing a component test that reads and writes through Silo.
