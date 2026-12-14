@@ -72,6 +72,8 @@ The wrapped adapter's own `observe`, when it has one, keeps working alongside th
 
 A publication's `data` is one of:
 
+<!-- snippet: fragment -->
+
 ```ts
 { key: "silo:theme", value: "dark" }   // a write, with the physical key and the decoded value
 { key: "silo:theme" }                   // a removal; JSON has no undefined, so value is absent
