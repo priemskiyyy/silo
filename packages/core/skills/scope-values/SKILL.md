@@ -92,6 +92,7 @@ Scope names are validated only for being non-empty. An ID containing `:` adds se
 ### Sign out: delete the data, then free the records
 
 ```ts
+// src/signOut.ts
 import { silo } from "src/silo";
 
 export const signOut = async (userId: string) => {
@@ -102,7 +103,7 @@ export const signOut = async (userId: string) => {
 };
 ```
 
-Run it after the signed-out user's screens have unmounted. `clear()` removes what the current schema declares at exactly that scope across every storage and resolves when the deletions reached every backend; it does not read values first. It does not touch child scopes (`users:42:docs:7`) or keys an older schema wrote there: remove those with their own `clear()` or in a migration. `release()` then frees the records of the scope and all its descendants.
+Run it after the signed-out user's screens have unmounted: call it from the sign-out handler, or, when a session can also end elsewhere (expiry, another tab), from the auth client's own sign-out event, subscribed once at the app entry (see Common Mistakes). `clear()` removes what the current schema declares at exactly that scope across every storage and resolves when the deletions reached every backend; it does not read values first. It does not touch child scopes (`users:42:docs:7`) or keys an older schema wrote there: remove those with their own `clear()` or in a migration. `release()` then frees the records of the scope and all its descendants.
 
 ### Release a scope when its consumers are gone
 
@@ -120,16 +121,12 @@ Records are cached until released, and unsubscribing does not release them, so a
 
 ```tsx
 import { SiloProvider } from "@priemskiyyy/silo-react";
-import type { ReactNode } from "react";
+import type { PropsWithChildren } from "react";
 import { silo } from "src/silo";
 
-export const Workspace = ({
-  userId,
-  children,
-}: {
-  userId: string;
-  children: ReactNode;
-}) => (
+type WorkspaceProps = PropsWithChildren<{ userId: string }>;
+
+export const Workspace = ({ userId, children }: WorkspaceProps) => (
   <SiloProvider silo={silo} scope={`users:${encodeURIComponent(userId)}`}>
     {children}
   </SiloProvider>
@@ -171,6 +168,48 @@ Wrong: `<SiloProvider silo={silo} scope={user === undefined ? undefined : \`user
 ### HIGH: Sign-out that only releases
 
 `release()` frees memory and leaves every stored value on the device: the signed-out user's drafts and tokens stay readable to the next person using it. Call `clear()` for the data, then `release()` for the records. `clear()` covers only the current schema at exactly that scope; child scopes need their own `clear()`, and keys from older schemas need a migration. Source: docs/scopes.md#clear.
+
+### HIGH: Clearing or releasing a scope from an effect
+
+Wrong:
+
+```tsx
+import { useValue } from "@priemskiyyy/silo-react";
+import { useEffect } from "react";
+import { signOut } from "src/signOut";
+
+type SignOutCleanupProps = { userId: string };
+
+export const SignOutCleanup = ({ userId }: SignOutCleanupProps) => {
+  const [user] = useValue("user");
+
+  useEffect(() => {
+    if (user === undefined) {
+      signOut(userId).catch(console.error);
+    }
+  }, [user, userId]);
+
+  return null;
+};
+```
+
+Correct:
+
+```ts
+import { signOut } from "src/signOut";
+
+declare const auth: {
+  onSignOut: (listener: (userId: string) => void) => () => void;
+};
+
+export const stopSignOutCleanup = auth.onSignOut((userId) => {
+  signOut(userId).catch((cause: unknown) => {
+    console.error("The signed-out account could not be cleared", cause);
+  });
+});
+```
+
+The effect acts one render and commit after the change, runs once per mounted copy, and never runs when the component unmounted together with the signed-in screens, which is exactly what a sign-out does. An effect cleanup that releases a workspace's scope has the same flaw, and in StrictMode development, or when an `<Activity>` boundary hides the tree, it releases a scope whose consumers are still mounted. Subscribe once at the app entry to the source that knows the session ended, or call `signOut` from the handler that ends it; release a workspace's scope in the navigation handler that leaves it. Source: docs/scopes.md#release.
 
 ### HIGH: Releasing while components still use the handles
 

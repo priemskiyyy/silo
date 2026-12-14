@@ -56,7 +56,7 @@ import { z } from "zod";
 const legacyText = {
   stringify: (value: unknown) =>
     typeof value === "string" ? value : JSON.stringify(value),
-  parse: (text: string) => {
+  parse: (text: string): unknown => {
     try {
       return JSON.parse(text);
     } catch {
@@ -108,7 +108,7 @@ import { z } from "zod";
 const plainText = {
   stringify: (value: unknown) =>
     typeof value === "string" ? value : JSON.stringify(value),
-  parse: (text: string) => {
+  parse: (text: string): unknown => {
     try {
       return JSON.parse(text);
     } catch {

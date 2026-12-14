@@ -231,9 +231,11 @@ export const addTag: SyncMigration = (store) => {
   const tags = store.get("tags");
   const list = Array.isArray(tags) ? tags : [];
 
-  if (!list.includes("imported")) {
-    store.set("tags", [...list, "imported"]);
+  if (list.includes("imported")) {
+    return;
   }
+
+  store.set("tags", [...list, "imported"]);
 };
 ```
 

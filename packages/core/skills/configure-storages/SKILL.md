@@ -142,7 +142,7 @@ import type { TextFormat } from "@priemskiyyy/silo";
 const plainText = {
   stringify: (value: unknown) =>
     typeof value === "string" ? value : JSON.stringify(value),
-  parse: (text: string) => {
+  parse: (text: string): unknown => {
     try {
       return JSON.parse(text);
     } catch {

@@ -97,7 +97,7 @@ applyTheme();
 export const stopTheme = theme.subscribe(applyTheme);
 ```
 
-Listeners take no arguments: read `get()` inside, so a listener never sees a stale snapshot. Read once before subscribing when the current value matters. The listener runs for local writes, hydration landing, expiry and changes another tab or device made, if the adapter observes them. A listener that throws is reported in a microtask and the others still run. Whoever subscribes outside a component keeps the unsubscribe and calls it. In components, use the framework binding; it subscribes for you.
+Listeners take no arguments: read `get()` inside, so a listener never sees a stale snapshot. Read once before subscribing when the current value matters. The listener runs for local writes, hydration landing, expiry and changes another tab or device made, if the adapter observes them. A listener that throws is reported in a microtask and the others still run. Whoever subscribes outside a component keeps the unsubscribe and calls it. In components, use the framework binding; it subscribes for you, and its `onChange` callback is how a component acts on a change, never an effect that watches the hook's value.
 
 ### Read at the moment of the decision
 

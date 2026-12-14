@@ -52,7 +52,7 @@ A package mirrors the closest shipped adapter: `src/index.ts` exports the factor
 ```ts
 // src/nativeKeyValue.ts
 import { createTextStorageAdapter } from "@priemskiyyy/silo";
-import type { TextFormat } from "@priemskiyyy/silo";
+import type { TextFormat, TextStorageChange } from "@priemskiyyy/silo";
 
 export type NativeStore = {
   getString(key: string): string | undefined;
@@ -79,6 +79,13 @@ export const nativeKeyValue = ({
   format,
 }: NativeKeyValueAdapterOptions) => {
   const stops = new Set<() => void>();
+  const readChange = (key: string): TextStorageChange => {
+    try {
+      return { key, text: storage.getString(key) };
+    } catch (cause) {
+      return { key, error: { cause } };
+    }
+  };
 
   return createTextStorageAdapter({
     mode: "sync",
@@ -96,18 +103,9 @@ export const nativeKeyValue = ({
       }
     },
     observe: (listener) => {
-      const subscription = storage.addOnValueChangedListener((key) => {
-        let text: string | undefined;
-
-        try {
-          text = storage.getString(key);
-        } catch (cause) {
-          listener({ key, error: { cause } });
-          return;
-        }
-
-        listener({ key, text });
-      });
+      const subscription = storage.addOnValueChangedListener((key) =>
+        listener(readChange(key)),
+      );
       const stop = () => {
         stops.delete(stop);
         subscription.remove();
