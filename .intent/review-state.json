@@ -460,9 +460,7 @@
       "head": "32ef7dd9ae700ea8d2c75b7c50adb5eedd009f2e",
       "outcome": "no-change",
       "reason": "Example fixes only; the planning records still describe the skills.",
-      "evidence": [
-        "No skill was added, removed or renamed."
-      ]
+      "evidence": ["No skill was added, removed or renamed."]
     },
     "source:CONTRIBUTING.md": {
       "fingerprint": "c6bf6fb207f23761d13452e6d5087acdd4d468a80754632c9f325586b5e62481",
