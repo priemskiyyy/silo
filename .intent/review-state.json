@@ -589,6 +589,18 @@
       "evidence": [
         "Changed: .github/workflows/docs.test.yml at e19de5eece592ef00032ff60bf711fd5d9a05783"
       ]
+    },
+    "source:CHANGELOG.md": {
+      "fingerprint": "f924f1a462e6fc4641e62774c4050d220d15085186f1e254f69e58a384bb0e0a",
+      "snapshot": {
+        "CHANGELOG.md": "b4a06f8d74e96f6aa550af59f57b7df67159759deb9b39a10bacd74f841be8a4"
+      },
+      "head": "d8860de6b78822c18fef6127f501b6e6aca83814",
+      "outcome": "no-change",
+      "reason": "Release preparation: versions and changelog only",
+      "evidence": [
+        "Changed: CHANGELOG.md at d8860de6b78822c18fef6127f501b6e6aca83814"
+      ]
     }
   }
 }

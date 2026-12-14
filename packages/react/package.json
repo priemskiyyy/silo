@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React bindings for silo: a provider that owns the store and hooks for typed stored values, per-value status, and the adapter's native storage.",
   "type": "module",
   "license": "MIT",

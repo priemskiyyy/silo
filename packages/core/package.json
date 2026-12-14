@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Provider-independent typed reactive persistence runtime: schema-declared stored values, synchronous reads, coalesced writes, migrations, and cross-tab updates behind a small storage adapter contract.",
   "type": "module",
   "license": "MIT",
