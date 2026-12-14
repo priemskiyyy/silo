@@ -50,7 +50,7 @@ const client = await createClient({ url: process.env.REDIS_URL }).connect();
 
 ```ts
 import { Redis } from "@upstash/redis";
-const client = new Redis({ url, token, automaticDeserialization: false });
+const client = Redis.fromEnv({ automaticDeserialization: false });
 ```
 
 ## Options
