@@ -13,17 +13,21 @@ import { Silo, value } from "@priemskiyyy/silo";
 import { localStorage } from "@priemskiyyy/silo-local-storage";
 import { memory } from "@priemskiyyy/silo-memory";
 
-export const silo = new Silo({
-  storages: {
-    default: {
-      adapters: [localStorage(), memory()],
-      schema: {
-        theme: value<"light" | "dark">({ fallback: "light" }),
-        draft: value<string>(),
-      },
+const storages = {
+  default: {
+    adapters: [localStorage(), memory()],
+    schema: {
+      theme: value<"light" | "dark">({ fallback: "light" }),
+      draft: value<string>(),
     },
   },
-});
+  secure: {
+    adapters: [memory()],
+    schema: { token: value<string>() },
+  },
+};
+
+export const silo = new Silo({ storages });
 ```
 
 | Option       | Meaning                                                                                                                                                                                |
@@ -206,8 +210,8 @@ exported helpers read the same information back out of it:
 ```ts
 import type { InferSchema, KeyOf } from "@priemskiyyy/silo";
 
-type Address = KeyOf<typeof storages>; // "theme" | "draft"
-type Values = InferSchema<typeof storages>; // { theme: "light" | "dark"; draft: string | undefined }
+type Address = KeyOf<typeof storages>; // "theme" | "draft" | "secure.token"
+type Values = InferSchema<typeof storages>; // { theme: "light" | "dark"; draft: string | undefined; "secure.token": string | undefined }
 ```
 
 Framework bindings register the store once, so their hooks carry these types

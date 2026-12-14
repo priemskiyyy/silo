@@ -1514,6 +1514,8 @@ devtools show it.
 
 A publication's `data` is one of:
 
+<!-- snippet: fragment -->
+
 ```ts
 { key: "silo:theme", value: "dark" }   // a write: the physical key and the adapter-level value
 { key: "silo:theme" }                   // a removal; JSON has no undefined, so value is absent

@@ -95,6 +95,8 @@ storage whose list contains any asynchronous adapter runs asynchronously
 even on a device where a synchronous candidate won.
 
 ```ts
+import { memory } from "@priemskiyyy/silo-memory";
+
 const silo = new Silo({
   storages: {
     default: { adapters: [localStorage(), memory()], schema: Schema }, // synchronous

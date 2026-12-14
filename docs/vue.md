@@ -83,6 +83,8 @@ unwrapping. Pass a ref or getter for reactive keys, such as
 
 Updates use the writable property directly. For a numeric schema value:
 
+<!-- snippet: fragment -->
+
 ```ts
 const count = useValue("count");
 count.value++;
@@ -101,6 +103,8 @@ Handles infer their types without `Register` and work without a provider. Use a
 getter for a handle that changes with an ID (Vue also accepts refs):
 
 ```ts
+import { useValue, useValueStatus } from "@priemskiyyy/silo-vue";
+
 const theme = useValue(() =>
   silo.scope(`workspaces:${props.workspaceId}`).value("theme"),
 );

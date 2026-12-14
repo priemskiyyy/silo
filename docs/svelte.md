@@ -81,6 +81,8 @@ plugin. The binding uses [Svelte's external subscription API](https://svelte.dev
 
 Updates use the writable property directly. For a numeric schema value:
 
+<!-- snippet: fragment -->
+
 ```ts
 const count = useValue("count");
 count.current++;
@@ -99,6 +101,8 @@ Handles infer their types without `Register` and work without a provider. Use a
 getter for a handle that changes with an ID:
 
 ```ts
+import { useValue, useValueStatus } from "@priemskiyyy/silo-svelte";
+
 const theme = useValue(() =>
   silo.scope(`workspaces:${workspaceId}`).value("theme"),
 );

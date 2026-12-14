@@ -127,6 +127,8 @@ A migration receives a store for raw values and logical, namespace-relative keys
 It can access keys removed from the current schema. Its methods are synchronous
 or asynchronous according to the configured storages:
 
+<!-- snippet: fragment -->
+
 ```ts
 type SyncMigrationStore = {
   get(key: string): unknown;
@@ -160,6 +162,8 @@ another file.
 The target of `copy` and `move` uses the **target storage's** namespace and mapping, so moving a key from `localStorage` into a storage whose namespace is
 `""` writes it bare, which is how a value crosses into the URL:
 
+<!-- snippet: fragment -->
+
 ```ts
 migrations: {
   2: (store) => {
@@ -182,9 +186,9 @@ const migrate: AsyncMigration = async (store) => {
   await store.remove("legacyTheme");
 };
 
-// @ts-expect-error an asynchronous migration needs an asynchronous storage.
 export const silo = new Silo({
   storages: { default: { adapters: [memory()], schema: Schema } },
+  // @ts-expect-error an asynchronous migration needs an asynchronous storage.
   migrations: { 2: migrate },
 });
 ```

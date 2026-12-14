@@ -244,6 +244,8 @@ later.
 Each adapter is its own Vitest project in the root `vitest.config.ts`, with a
 `src` alias onto its own source and the environment its backend needs:
 
+<!-- snippet: fragment -->
+
 ```ts
 project("packages/adapters", "memory"),
 // Web storage needs a document, and the `storage` event is synthesized in jsdom.

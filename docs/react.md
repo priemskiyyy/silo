@@ -142,6 +142,8 @@ constructed per request rather than once.
 
 ## useValue
 
+<!-- snippet: fragment -->
+
 ```ts
 import type { Dispatch, SetStateAction } from "react";
 import type { RegisteredKey, RegisteredValue } from "@priemskiyyy/silo-react";
@@ -163,6 +165,8 @@ The value's type is the schema's answer: `TValue` for a key with a `fallback`,
 a fallback is a removal, because `undefined` means absent and nothing else.
 
 The setter accepts a value or an updater, the way `useState` does:
+
+<!-- snippet: fragment -->
 
 ```ts
 const [count, setCount] = useValue("count");
@@ -249,6 +253,8 @@ scope, which selects root storage. [Scopes](scopes.md#in-react) covers this patt
 
 ## useValueStatus
 
+<!-- snippet: fragment -->
+
 ```ts
 import type { SiloValue, ValueStatus } from "@priemskiyyy/silo";
 import type { RegisteredKey } from "@priemskiyyy/silo-react";
@@ -288,6 +294,8 @@ On the server and on the hydrating render this hook returns
 safe thing to gate on. See [Server rendering](server-rendering.md).
 
 ## useSiloStatus
+
+<!-- snippet: fragment -->
 
 ```ts
 import type { SiloStatus } from "@priemskiyyy/silo";
@@ -332,6 +340,8 @@ export const StorageGate = ({ children }: PropsWithChildren) => {
 
 ## useScope
 
+<!-- snippet: fragment -->
+
 ```ts
 import type { RegisteredScope } from "@priemskiyyy/silo-react";
 
@@ -360,6 +370,8 @@ scope reads nothing.
 
 ## useSilo
 
+<!-- snippet: fragment -->
+
 ```ts
 import type { RegisteredSilo } from "@priemskiyyy/silo-react";
 
@@ -385,6 +397,8 @@ export const SignOut = ({ userId }: { userId: string }) => {
 
 ## useNativeStorage
 
+<!-- snippet: fragment -->
+
 ```ts
 import type { RegisteredNativeStorage } from "@priemskiyyy/silo-react";
 
@@ -400,6 +414,8 @@ causes a rerender and there is nothing to subscribe to. It is `unknown` until
 [`Register`](#register) is augmented. See [Native access](native-access.md).
 
 ```tsx
+import { useNativeStorage } from "@priemskiyyy/silo-react";
+
 const native = useNativeStorage();
 const raw =
   native.default instanceof Storage

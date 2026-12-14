@@ -248,12 +248,14 @@ take a `namespace` option to flip it.
 Because the declaration belongs to the adapter that won, a list is safe to
 mix:
 
+<!-- snippet: fragment -->
+
 ```ts
 url: {
   // If the URL is unavailable, memory wins and keys carry the prefix; if the
   // URL wins, its declaration hides it. Either way the link stays clean.
   adapters: [searchParams(), memory()],
-  Schema: { filter: value<"all" | "starred">({ fallback: "all" }) },
+  schema: { filter: value<"all" | "starred">({ fallback: "all" }) },
 },
 ```
 

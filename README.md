@@ -124,6 +124,8 @@ shows the key layout and how to preserve existing keys.
 
 Add versioned steps to the same store's options:
 
+<!-- snippet: fragment -->
+
 ```ts
 migrations: {
   1: (store) => store.rename("legacyTheme", "theme"),

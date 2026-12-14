@@ -178,6 +178,7 @@ The mapping is separate from the values and scope helpers:
 ::: details keys.ts: preserve the existing physical keys
 
 ```ts
+// keys.ts
 import type { Storages } from "@priemskiyyy/silo";
 
 export const keys = {
@@ -387,7 +388,7 @@ storages. It does not delete descendant scopes. After consumers unmount,
 `release()` frees cached records in the scope and its descendants:
 
 ```ts
-const account = silo.scope(`users:${user.id}`);
+const account = silo.scope(`users:${userId}`);
 
 await account.clear();
 await account.release();

@@ -17,7 +17,14 @@ const silo = new Silo({
   storages: {
     default: {
       adapters: [localStorage(), memory()],
-      schema: { theme: value<"light" | "dark">({ fallback: "light" }) },
+      schema: {
+        theme: value<"light" | "dark">({ fallback: "light" }),
+        draft: value<string>(),
+      },
+    },
+    secure: {
+      adapters: [memory()],
+      schema: { token: value<string>() },
     },
   },
 });
@@ -67,6 +74,8 @@ restrict which schema keys are available.
 Framework bindings accept these handles directly. In React:
 
 ```tsx
+import { useValue } from "@priemskiyyy/silo-react";
+
 const [globalTheme] = useValue(silo.value("theme"));
 const [workspaceTheme] = useValue(workspace.value("theme"));
 const [userTheme] = useValue(user.value("theme"));
@@ -239,6 +248,8 @@ notebook" is one `clear()` on it.
 One component can observe several scopes by passing value handles directly:
 
 ```tsx
+import { useValue } from "@priemskiyyy/silo-react";
+
 const workspace = silo.scope(`workspaces:${workspaceId}`);
 const user = workspace.scope(`users:${userId}`);
 const [globalTheme] = useValue(silo.value("theme"));

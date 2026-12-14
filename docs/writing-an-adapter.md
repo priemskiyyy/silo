@@ -155,6 +155,7 @@ observation connection failure. Catch backend errors separately from invoking
 the listener so a consumer exception is not mistaken for corrupt storage.
 
 ```ts
+// src/nativeKeyValue.ts
 import { createTextStorageAdapter } from "@priemskiyyy/silo";
 import type { TextFormat } from "@priemskiyyy/silo";
 

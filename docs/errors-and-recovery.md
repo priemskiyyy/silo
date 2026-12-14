@@ -206,7 +206,7 @@ unless you do. Watch the status of anything that must be durable:
 import { useValueStatus } from "@priemskiyyy/silo-react";
 
 const SaveState = () => {
-  const status = useValueStatus("draft");
+  const status = useValueStatus(draft);
 
   if (status.state === "error" && status.error.phase === "write") {
     return <p role="alert">Not saved. Storage is full or unavailable.</p>;

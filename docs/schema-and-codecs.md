@@ -231,6 +231,8 @@ over a text medium (web storage, cookies, the URL, MMKV, secure stores, KV
 stores, Redis, SQLite, HTTP) turns the raw value into text with `JSON` and back,
 and every one of them takes a `format` option to replace it:
 
+<!-- snippet: fragment -->
+
 ```ts
 import superjson from "superjson";
 
