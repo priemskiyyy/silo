@@ -579,6 +579,18 @@
         "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
         "Changed: scripts/verify-snippets.mjs"
       ]
+    },
+    "source:.github/workflows/docs.test.yml": {
+      "fingerprint": "ae1a0fb4e7e42204051b9b7b8c6e040a94c4b7c2184368c692b0e3a6a10d718e",
+      "snapshot": {
+        ".github/workflows/docs.test.yml": "0a24d161edea06437ecafb2b6e0156cd865bf38229ff8c313c94f1b815f8347e"
+      },
+      "head": "3e4223f32e50f606ee6dbcd05fddca70e2e98e41",
+      "outcome": "no-change",
+      "reason": "CI now builds the packages and runs verify:snippets; no skill guidance changed",
+      "evidence": [
+        "Changed: .github/workflows/docs.test.yml at 3e4223f32e50f606ee6dbcd05fddca70e2e98e41"
+      ]
     }
   }
 }

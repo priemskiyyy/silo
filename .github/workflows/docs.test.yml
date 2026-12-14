@@ -13,7 +13,10 @@ on:
       - "docs/**"
       - "examples/react-web/**"
       - "packages/**"
+      - "README.md"
       - "scripts/verify-docs.mjs"
+      - "scripts/verify-snippets.mjs"
+      - "scripts/snippets.*"
 
 permissions:
   contents: read
@@ -32,8 +35,12 @@ jobs:
       - name: Setup workspace
         uses: ./.github/actions/setup
 
-      - name: Build packages for the hosted demo
+      # The examples are typechecked against the declarations the packages ship.
+      - name: Build packages
         run: pnpm build
+
+      - name: Typecheck every documented example
+        run: pnpm verify:snippets
 
       # VitePress fails the build on dead internal links, so this doubles as a
       # link check for every page.
