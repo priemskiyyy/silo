@@ -107,7 +107,6 @@ Records appear only for keys this store reached through `silo.value(key)`, a fra
 ### Report failures from `silo.diagnostics`
 
 ```ts
-import type { SiloDiagnosticEvent } from "@priemskiyyy/silo";
 import { silo } from "src/silo";
 
 const reported = new Set([
@@ -116,13 +115,13 @@ const reported = new Set([
   "observation failed",
 ]);
 
-export const stopReporting = silo.diagnostics.events.subscribe(
-  (event: SiloDiagnosticEvent) => {
-    if (reported.has(event.type)) {
-      console.error(event.type, event.storage, event.key, event.context);
-    }
-  },
-);
+export const stopReporting = silo.diagnostics.events.subscribe((event) => {
+  if (!reported.has(event.type)) {
+    return;
+  }
+
+  console.error(event.type, event.storage, event.key, event.context);
+});
 ```
 
 `silo.diagnostics.get()` returns `{ status, version, storages, records }`; `events.subscribe` receives each event with `source`, `type`, `storage`, `key`, `timestamp` and `context`. Events are assembled only while someone listens. Event types are plain strings: treat an unknown one as informational. Contexts can carry error causes with application or SDK data, so scrub them before sending them anywhere.
