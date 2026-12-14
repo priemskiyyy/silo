@@ -111,7 +111,9 @@ const status = useValueStatus("theme");
     <option value="dark">Dark</option>
   </select>
   <button @click="count++">{{ count }}</button>
-  <p v-if="status.state === 'error'">The preference could not be saved.</p>
+  <p v-if="status.state === 'error' && status.error.phase === 'write'">
+    The preference could not be saved.
+  </p>
 </template>
 ```
 
@@ -143,7 +145,9 @@ const characters = computed(() => draft.value.length);
 <template>
   <textarea v-model="draft"></textarea>
   <p>{{ characters }} characters</p>
-  <p v-if="status.state === 'error'">Not saved</p>
+  <p v-if="status.state === 'error' && status.error.phase === 'write'">
+    Not saved
+  </p>
 </template>
 ```
 
@@ -185,7 +189,9 @@ const status = useValueStatus(handle);
 
 <template>
   <button @click="theme = 'dark'">{{ theme }}</button>
-  <p v-if="status.state === 'error'">The theme could not be saved.</p>
+  <p v-if="status.state === 'error' && status.error.phase === 'write'">
+    The theme could not be saved.
+  </p>
 </template>
 ```
 
@@ -268,7 +274,9 @@ watch(status, (next) => {
 </script>
 
 <template>
-  <p v-if="status.state === 'error'">Not saved</p>
+  <p v-if="status.state === 'error' && status.error.phase === 'write'">
+    Not saved
+  </p>
 </template>
 ```
 
@@ -288,7 +296,9 @@ const status = useValueStatus("draft", (next) => {
 </script>
 
 <template>
-  <p v-if="status.state === 'error'">Not saved</p>
+  <p v-if="status.state === 'error' && status.error.phase === 'write'">
+    Not saved
+  </p>
 </template>
 ```
 
