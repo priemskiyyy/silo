@@ -1,13 +1,6 @@
 ---
 name: search-params-adapter
-description:
-  "Use when keeping Silo values in the URL (@priemskiyyy/silo-search-params):
-  searchParams({ hash, sharing, namespace, format }) for filters, sort
-  orders, pages and search queries in a shareable link, a named url storage,
-  validating parameters as untrusted input, readable links with a plain-text
-  format and z.coerce, replaceState writes, back and forward, client-side
-  router navigations, cross-tab sharing, and server rendering. Not for
-  choosing between adapters in general (configure-storages)."
+description: "Use when keeping Silo values in the URL with @priemskiyyy/silo-search-params: filters, sort orders, pages and search queries in a shareable link, validating parameters that anyone can edit, readable links without quoted strings, back and forward, client-side router navigations, sharing a filter across tabs, and server rendering. Not for choosing between adapters in general (configure-storages)."
 metadata:
   purpose: "Teach how to keep shareable UI state in the query string through Silo: a named storage with a schema and fallback for every parameter, a plain-text format for readable links, and an explicit reload after client-side navigations the adapter cannot observe."
   type: core
@@ -25,9 +18,17 @@ requires:
 
 # URL storage
 
-This skill builds on `@priemskiyyy/silo#configure-storages` and `@priemskiyyy/silo#declare-values`.
+Read `@priemskiyyy/silo#configure-storages` and `@priemskiyyy/silo#declare-values` first: URL values are declared like any other, in a storage of their own.
 
-`searchParams()` stores one query parameter per key, so a value is part of the link and survives a reload. It is synchronous, writes with `history.replaceState` (no navigation, no history entry), leaves parameters it did not write untouched, and hides the store's namespace by default, so the link reads `?filter=...`, not `?silo%3Afilter=...`.
+## Rules
+
+- Give every URL key a schema and a fallback (see Common Mistakes: URL parameters without a schema and fallback).
+- Keep URL values in a named storage, next to a default storage on `localStorage()` or `memory()` (see Common Mistakes: The URL as the default storage).
+- Use a plain-text format, and coerce schemas that are not strings (see Make links readable with a plain-text format).
+- Call `reload()` on the URL handles after every router navigation (see Re-read after client-side navigation).
+- Let one owner, Silo or the router, read and write each parameter (see Re-read after client-side navigation).
+
+`searchParams()` stores one query parameter per key, so a value is part of the link and survives a reload. It is synchronous. It writes with `history.replaceState`, which neither navigates nor adds a history entry, and it leaves parameters it did not write untouched. It hides the store's namespace by default, so the link reads `?filter=open`, not `?silo%3Afilter=open`.
 
 ## Setup
 
@@ -91,17 +92,49 @@ silo.value("url.page").set(2); // ?filter=open&page=2
 
 ### Treat every parameter as untrusted input
 
-Anyone can edit or share a link, and links outlive releases. Give every URL key a `schema` and a `fallback`. A parameter that fails validation on the first read gives the fallback with a `hydrate` error on its status; one that fails after back or forward keeps the current value with a `read` error. Neither throws.
+Use this when you declare or read any value that lives in the URL.
+
+```ts
+import { silo } from "src/silo";
+
+const filter = silo.value("url.filter");
+
+export const stopFilterWarnings = filter.status.subscribe(() => {
+  const status = filter.status.get();
+
+  if (status.state !== "error") {
+    return;
+  }
+
+  console.warn(`Ignored an invalid filter (${status.error.phase})`);
+});
+```
+
+- Anyone can edit or share a link, and links outlive releases, so every URL key gets a `schema` and a `fallback`.
+- A parameter that fails validation on the first read gives the fallback, with a `hydrate` error on its status.
+- One that fails after back or forward keeps the current value, with a `read` error. Neither throws.
 
 ### Make links readable with a plain-text format
 
-Under the default `JSON` format strings are quoted: `set("open")` writes `?filter=%22open%22`. The `plainText` format above writes `?filter=open`. Text parameters then reach the schema as strings, so numbers need coercion (`z.coerce.number()`), and a `z.boolean()` needs a codec or `z.enum(["true", "false"])`. Use `JSON` only for values that are objects or arrays, and keep those small: URL length limits vary across browsers, servers and proxies.
+Use this when people read, type or share the links.
 
-### Keep the URL in a named storage
+```ts
+import { value } from "@priemskiyyy/silo";
+import { z } from "zod";
 
-The migration version record lives in the default storage, and a fresh or shared link carries no version, so a `searchParams()` default storage would run every migration on every visit. Keep URL values in a storage like `url` above, next to a default storage on `localStorage()` or `memory()`.
+export const UrlSchema = {
+  page: value({ schema: z.coerce.number().int().positive(), fallback: 1 }),
+  compact: value({ schema: z.enum(["true", "false"]), fallback: "false" }),
+};
+```
+
+- Under the default `JSON` format strings are quoted: `set("open")` writes `?filter=%22open%22`. The `plainText` format in Setup writes `?filter=open`.
+- Text parameters then reach the schema as strings. Numbers need `z.coerce.number()`, and a boolean needs a codec or an enum of `"true"` and `"false"`.
+- Use `JSON` only for objects or arrays, and keep them small. URL length limits vary across browsers, servers and proxies.
 
 ### Re-read after client-side navigation
+
+Use this when a client-side router changes the URL.
 
 ```ts
 import { silo } from "src/silo";
@@ -115,11 +148,25 @@ export const syncFromLocation = async () => {
 };
 ```
 
-The adapter observes `popstate` (or `hashchange` with `hash: true`) and re-reads every URL value after back and forward. A router's own navigation (`history.pushState` from a link component or `router.push`) fires neither, so values keep the previous URL's snapshot. Call `reload()` on the URL handles from the router's navigation hook. Read a parameter through one owner, Silo or the router: the store does not observe the router's navigations, and not every router observes `history.replaceState`.
+- The adapter observes `popstate`, or `hashchange` with `hash: true`, and re-reads every URL value after back and forward.
+- A router's own navigation fires neither, so values keep the previous URL's snapshot. That covers `history.pushState` from a link component and `router.push`.
+- Call `syncFromLocation` from the router's navigation hook.
+- Read each parameter through one owner, Silo or the router. The store does not observe the router's navigations, and not every router observes `history.replaceState`.
 
 ### Share a filter across tabs
 
-`searchParams({ sharing: "cross-tab" })` announces each write over a `BroadcastChannel` named by the path when the channel first opens; other tabs on that path write it into their own URL and update their values. The channel does not follow client-side navigation: after the router moves to another path, the tab still talks to the first path's channel. The default `single-tab` keeps each tab's URL its own.
+Use this when several tabs on the same page should show the same URL values.
+
+```ts
+import { searchParams } from "@priemskiyyy/silo-search-params";
+
+export const sharedUrl = searchParams({ sharing: "cross-tab" });
+```
+
+- Each write is announced over a `BroadcastChannel` named by the path when the channel first opens.
+- Other tabs on that path write it into their own URL and update their values.
+- The channel does not follow client-side navigation. After the router moves to another path, the tab still talks to the first path's channel.
+- The default `single-tab` keeps each tab's URL its own.
 
 ## Common Mistakes
 
@@ -150,15 +197,82 @@ export const UrlSchema = {
 
 ### HIGH: The URL as the default storage
 
-`default: { adapters: [searchParams()] }` stores the migration version in the URL, which a shared link does not carry, so every visit runs every migration step against the URL. Keep it a named storage. Source: docs/adapters.md#search-params.
+Wrong:
+
+```ts
+import { Silo, value } from "@priemskiyyy/silo";
+import { searchParams } from "@priemskiyyy/silo-search-params";
+import { z } from "zod";
+
+export const silo = new Silo({
+  storages: {
+    default: {
+      adapters: [searchParams()],
+      schema: {
+        filter: value({ schema: z.enum(["all", "open"]), fallback: "all" }),
+      },
+    },
+  },
+});
+```
+
+Correct:
+
+```ts
+import { Silo, value } from "@priemskiyyy/silo";
+import { memory } from "@priemskiyyy/silo-memory";
+import { searchParams } from "@priemskiyyy/silo-search-params";
+import { z } from "zod";
+
+export const silo = new Silo({
+  storages: {
+    default: { adapters: [memory()], schema: {} },
+    url: {
+      adapters: [searchParams(), memory()],
+      schema: {
+        filter: value({ schema: z.enum(["all", "open"]), fallback: "all" }),
+      },
+    },
+  },
+});
+```
+
+The migration version record lives in the default storage, and a fresh or shared link carries no version. So a `searchParams()` default storage runs every migration step against the URL on every visit. Source: docs/adapters.md#search-params.
 
 ### HIGH: Expecting router navigations to update values
 
-After `router.push("/list?filter=done")`, `silo.value("url.filter").get()` still returns the previous value: `pushState` fires no event the adapter hears. Reload the URL handles after each navigation, as above. Source: src/searchParams.ts.
+Wrong:
+
+```ts
+import { silo } from "src/silo";
+
+declare const router: { push: (path: string) => Promise<void> };
+
+export const showDone = async () => {
+  await router.push("/list?filter=done");
+  return silo.value("url.filter").get();
+};
+```
+
+Correct:
+
+```ts
+import { silo } from "src/silo";
+
+declare const router: { push: (path: string) => Promise<void> };
+
+export const showDone = async () => {
+  await router.push("/list?filter=done");
+  await silo.value("url.filter").reload();
+  return silo.value("url.filter").get();
+};
+```
+
+After the push, `get()` still returns the previous value, because `pushState` fires no event the adapter hears. Reload the URL handles after each navigation. Source: src/searchParams.ts.
 
 ### MEDIUM: Quoted strings in hand-read links
 
-Under `JSON`, `?filter=%22open%22` is what a person sees and has to type. Pass a plain-text `format` and coerce non-string schemas. Source: docs/adapters.md#text-formats.
+Under `JSON`, `?filter=%22open%22` is what a person sees and has to type. Pass a plain-text `format` and coerce schemas that are not strings. Source: docs/adapters.md#text-formats.
 
 ### MEDIUM: A router that rewrites the whole query string
 
@@ -166,11 +280,11 @@ A router that replaces `location.search` with only the parameters it manages dro
 
 ### MEDIUM: Expecting server-rendered URL values
 
-On a server there is no `location`, so the probe fails and `[searchParams(), memory()]` selects memory: every URL value renders its fallback, and the browser then shows the link's values. Parse the request URL yourself for server-rendered markup, or render URL-dependent markup after hydration. A lone `searchParams()` on the server makes `new Silo()` throw. Source: src/searchParams.ts.
+On a server there is no `location`, so the probe fails and `[searchParams(), memory()]` selects memory. Every URL value renders its fallback, and the browser then shows the link's values. Parse the request URL yourself for server-rendered markup, or render URL-dependent markup after hydration. A lone `searchParams()` on the server makes `new Silo()` throw. Source: src/searchParams.ts.
 
 ## Completion
 
-- Every key in the URL storage has a `schema` and a `fallback`; a hand-edited link with garbage values renders fallbacks without exceptions.
-- Links read as intended (`?filter=open&page=2`), and reloading the page restores the same state.
-- Back and forward update the UI; so do the router's own navigations, through `reload()`.
-- The default storage is not `searchParams()`.
+- Open a link with garbage values, such as `?filter=nope&page=-1`. If anything throws or shows an invalid value, give that key a `schema` and a `fallback`.
+- Set a few values and read the address bar. It shows readable links such as `?filter=open&page=2`, and reloading the page restores the same state. If strings are quoted, pass a plain-text `format`.
+- Press back and forward, then follow a router link. If the UI keeps the old values after the router link, call `reload()` on the URL handles from the router's navigation hook.
+- The default storage's adapter list does not contain `searchParams()`. If it does, move the URL keys to a named storage.
