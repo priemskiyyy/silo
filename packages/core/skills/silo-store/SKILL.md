@@ -32,7 +32,7 @@ Read declare-values first: the store is built from those declarations.
 - Act on a change with `subscribe`, and read `get()` once first when the current value matters (see Act on a change with a subscription).
 - Await `hydrated()` and check `status` for a `hydrate` error before a read-modify-write on an asynchronous storage (see Common Mistakes: Read-modify-write before hydration on an asynchronous storage).
 - Await `flush()` before telling the user something was saved (see Confirm a save with `flush()`).
-- Write a new reference for every change, never a mutated snapshot (see Replace values, never mutate them).
+- Write a new reference for every change, never a mutated snapshot (see Common Mistakes: Mutating a stored value).
 - Dispose only where the store was created, after `flush()` (see Dispose where the store was created).
 
 A `Silo` owns the chosen adapters, one cached record per stored key, the write queues and the migrations. `silo.value(key)` returns that key's value handle: an observable snapshot plus writes and barriers. Code observes handles. Only the code that constructs the store disposes it.
@@ -121,29 +121,6 @@ export const authorizationHeader = () => {
 ```
 
 - `get()` always returns the current snapshot. Code that renders or caches derived state must subscribe instead, because nothing re-runs it when the value changes.
-
-### Replace values, never mutate them
-
-Use this when the next value depends on the current one.
-
-```ts
-import { silo } from "src/silo";
-
-export const rename = (name: string) => {
-  const user = silo.value("user");
-  const current = user.get();
-
-  if (current === undefined) {
-    return;
-  }
-
-  user.set({ ...current, name });
-};
-```
-
-- `get()` returns the stored reference, and `set(next)` stores `next` by reference.
-- Snapshots are compared with `Object.is`, so only a new reference notifies.
-- Reading the latest snapshot and writing a new one composes when it runs several times in a row.
 
 ### Confirm a save with `flush()`
 
@@ -372,9 +349,17 @@ Wrong:
 ```ts
 import { silo } from "src/silo";
 
-const entries = silo.value("journal.entries");
-entries.get().push("new entry");
-entries.set(entries.get());
+export const renameUser = (name: string) => {
+  const user = silo.value("user");
+  const current = user.get();
+
+  if (current === undefined) {
+    return;
+  }
+
+  current.name = name;
+  user.set(current);
+};
 ```
 
 Correct:
@@ -382,11 +367,19 @@ Correct:
 ```ts
 import { silo } from "src/silo";
 
-const entries = silo.value("journal.entries");
-entries.set([...entries.get(), "new entry"]);
+export const renameUser = (name: string) => {
+  const user = silo.value("user");
+  const current = user.get();
+
+  if (current === undefined) {
+    return;
+  }
+
+  user.set({ ...current, name });
+};
 ```
 
-The mutation changes the shared snapshot for every reader and notifies nobody. Setting the same reference again is deduplicated, so subscribers and framework hooks never re-render. The same applies to an object passed to `set()` and mutated later, and to object fallbacks. Source: docs/reactive-values.md#stored-values-are-immutable.
+`get()` returns the stored reference, and `set(next)` stores `next` by reference. The mutation changes the shared snapshot for every reader and notifies nobody. Snapshots are compared with `Object.is`, so setting the same reference again is deduplicated, and subscribers and framework hooks never re-render. The same applies to an object passed to `set()` and mutated later, and to object fallbacks. Reading the latest snapshot and writing a new one composes when it runs several times in a row. Source: docs/reactive-values.md#stored-values-are-immutable.
 
 ### HIGH: Catching errors around `set()`
 

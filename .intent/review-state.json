@@ -154,14 +154,14 @@
       ]
     },
     "skill:packages/core/skills/silo-store/SKILL.md": {
-      "fingerprint": "748dc525d7aae182a94d3a203b8f87749aa54fd0c730a98555e6eaf053c2178e",
+      "fingerprint": "52ba2a2c06029bde3e7bb3481dccfdcaaee86a882d6aecc53d0b5fa1444847cf",
       "snapshot": {
         "docs/errors-and-recovery.md": "e6b6a978c45fe0401c5edeac0aa2d64de3c661eeeb954e5a023800862c53157a",
         "docs/hydration-and-flush.md": "ff92c747a8bd14f7073b1106306890c070c91e15e0a2371d28b2d39cdd8ac2f7",
         "docs/reactive-values.md": "78a3b14854c48f78e9dd1aaf8d261bf4be9c20ccac2dfc259cc17c9a1618758a",
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
         "docs/silo.md": "1776b826430de087d53cf5d0ce9f04b844f2c466d2d1a9f7665c5bcd1504e207",
-        "packages/core/skills/silo-store/SKILL.md": "8ccba76f0e955df0085941be80c08928e3d933bf33f52bb696b14402b03a82ab",
+        "packages/core/skills/silo-store/SKILL.md": "ce0edc49e1508b6a76d095db4d63aff9cb379dcd192973a1c5fc89e985e3f443",
         "packages/core/skills/silo-store/references/errors.md": "240ceee12e9951719b4e187a63dee7a1b3552c36fe7ffd24eefd9201dd74ad51",
         "packages/core/skills/silo-store/references/reload-and-migrations.md": "0ee2ba0265a28101bc02af87e639f00df8abdc195b99241460cb639f97b23f7b",
         "packages/core/skills/silo-store/references/server-rendering.md": "25148783902c2b3dee6a7ef1a86b402062308ed1b8e7a9d74f0cf000eeb6ab4f",
@@ -171,12 +171,11 @@
         "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189",
         "packages/core/src/utils/internal/values/ValueRecord.ts": "f05db2cc8c2fa69c1e25911dfc862b314c98d8c6c761ab8280d3ef755d1e273b"
       },
-      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
-      "outcome": "no-change",
-      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
+      "head": "32ef7dd9ae700ea8d2c75b7c50adb5eedd009f2e",
+      "outcome": "updated",
+      "reason": "The mutation mistake uses the synchronous user key, so its Correct no longer repeats the unguarded asynchronous read-modify-write; the replace pattern merged into it.",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
-        "Changed: docs/errors-and-recovery.md, docs/silo.md"
+        "verify:snippets compiles both fences; silo-store is 490 lines."
       ]
     },
     "skill:packages/core/skills/test-silo/SKILL.md": {
@@ -256,9 +255,9 @@
       ]
     },
     "skill:packages/react/skills/react-values/SKILL.md": {
-      "fingerprint": "9c1c01f69af5f23dd104582b1c975259cd569ffc11e422d9dd1f54e5973a79d3",
+      "fingerprint": "2d5cb441262a62e7ad24900df751b868a8a5315d493715f9ca816a0d4949107a",
       "snapshot": {
-        "docs/react.md": "f91bc2198e9bc7f76ee88206c648eb75f171b857053e3aea7867e1fd068abdd7",
+        "docs/react.md": "d33af3cdd7122d2dbe413ba12824e4783878a5c37f0009a41aabae0cfd2ba018",
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
         "packages/react/skills/react-values/SKILL.md": "e7eba14642ea19271ee7cc0936311c59e11d021864f5b3f6cd66dfa23379ac4f",
         "packages/react/skills/react-values/references/scopes.md": "24a596f5db9bb6567a89777e681fa052ee43d2ef9f96f1272f64fe92c4dabe01",
@@ -270,12 +269,11 @@
         "packages/react/src/hooks/useValueStatus.ts": "334aadf276fdbca0153748154dcf5a65bf672c7856416bec434f1312101d3729",
         "packages/react/src/types/Register.ts": "adff8d322ca2f9879f0290d04cac91fefad48c1ca14b8348d86f22c05a26106e"
       },
-      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
-      "outcome": "updated",
-      "reason": "Marked the example Intent misreads as `<!-- snippet: check -->` so verify-snippets compiles it against the built types: the raw storage read must fail with TS2339, and the entries gate now ends with a plain never check",
+      "head": "32ef7dd9ae700ea8d2c75b7c50adb5eedd009f2e",
+      "outcome": "no-change",
+      "reason": "docs/react.md now gates StorageGate on every SiloStatus; the skill already describes that gate.",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
-        "Changed: docs/react.md, packages/react/skills/react-values/SKILL.md"
+        "react-values SKILL.md line 227 states placeholder, repair message and tree per state."
       ]
     },
     "skill:packages/solid/skills/solid-values/SKILL.md": {
@@ -340,7 +338,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "94b7ebb6880091881656696e043357f529043d067569fed8144e5714aea3a5e5",
+      "fingerprint": "cf172ca6535eac9d7262606e61b63b218f2e4550f3b781bda96399bb00c86d57",
       "snapshot": {
         "_artifacts/domain_map.yaml": "084e633271f4cc370534b698ba3d314159d943daa4d44981b295d88430f05b23",
         "_artifacts/skill_spec.md": "9e276dd73b5960d0c3a4550f53208f1a45576ed20a0c3a3c4f237ccb3d9f7d5f",
@@ -353,7 +351,7 @@
         "docs/hydration-and-flush.md": "ff92c747a8bd14f7073b1106306890c070c91e15e0a2371d28b2d39cdd8ac2f7",
         "docs/migrations.md": "574d9796901f482c659a090390a16d239174df60f5254214c896ee2ac09c2acc",
         "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
-        "docs/react.md": "f91bc2198e9bc7f76ee88206c648eb75f171b857053e3aea7867e1fd068abdd7",
+        "docs/react.md": "d33af3cdd7122d2dbe413ba12824e4783878a5c37f0009a41aabae0cfd2ba018",
         "docs/reactive-values.md": "78a3b14854c48f78e9dd1aaf8d261bf4be9c20ccac2dfc259cc17c9a1618758a",
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "docs/schema-and-codecs.md": "d3c985f9fd173593974f2018d7a06f61e9eea9f0b8340da34052b15461e80b09",
@@ -389,7 +387,7 @@
         "packages/core/skills/declare-values/SKILL.md": "467fe50c80092f6e51d8d144f40e28dac37b51cd8814170bd73708421a52b661",
         "packages/core/skills/migrate-to-silo/SKILL.md": "ea311631a10f53656dd132083e913408b38b1187a54ea70ffe66ac310db2be29",
         "packages/core/skills/scope-values/SKILL.md": "400063ebccb55c473ed9cc28afd4b8863386ece57dfc693c8141fefbe4f27365",
-        "packages/core/skills/silo-store/SKILL.md": "8ccba76f0e955df0085941be80c08928e3d933bf33f52bb696b14402b03a82ab",
+        "packages/core/skills/silo-store/SKILL.md": "ce0edc49e1508b6a76d095db4d63aff9cb379dcd192973a1c5fc89e985e3f443",
         "packages/core/skills/silo-store/references/errors.md": "240ceee12e9951719b4e187a63dee7a1b3552c36fe7ffd24eefd9201dd74ad51",
         "packages/core/skills/silo-store/references/reload-and-migrations.md": "0ee2ba0265a28101bc02af87e639f00df8abdc195b99241460cb639f97b23f7b",
         "packages/core/skills/silo-store/references/server-rendering.md": "25148783902c2b3dee6a7ef1a86b402062308ed1b8e7a9d74f0cf000eeb6ab4f",
@@ -459,12 +457,11 @@
         "packages/vue/src/context/SiloProvider.ts": "7692700fe7ab877a21d72c79061732c956a0589189c651f44bfac32a54958130",
         "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
       },
-      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "head": "32ef7dd9ae700ea8d2c75b7c50adb5eedd009f2e",
       "outcome": "no-change",
-      "reason": "No skill was added, split or moved; the planning records still describe the skills",
+      "reason": "Example fixes only; the planning records still describe the skills.",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
-        "Changed: docs/adapters.md, docs/errors-and-recovery.md, docs/migrations.md, docs/react.md, docs/recipes.md, docs/schema-and-codecs.md, docs/scopes.md, docs/silo.md, docs/storages.md, docs/svelte.md, docs/sync-vs-async.md, docs/testing-adapters.md, docs/vue.md, docs/writing-an-adapter.md, packages/core/skills/configure-storages/SKILL.md, packages/react/skills/react-values/SKILL.md"
+        "No skill was added, removed or renamed."
       ]
     },
     "source:CONTRIBUTING.md": {
