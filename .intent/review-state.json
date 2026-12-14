@@ -597,6 +597,18 @@
       "evidence": [
         "Changed: CHANGELOG.md at d8860de6b78822c18fef6127f501b6e6aca83814"
       ]
+    },
+    "source:scripts/verify-release.mjs": {
+      "fingerprint": "1e2f8cc6624a89dc3e013c3c2f111299c2cfeb69e596264d19d1eb4c108f8064",
+      "snapshot": {
+        "scripts/verify-release.mjs": "2b01c3fb641103234aa9d39a62b7244f0ff6670593ac1c7a38978c64cf87abf7"
+      },
+      "head": "d7943aa398d71a39aceaad2ba2209c2af8376d09",
+      "outcome": "no-change",
+      "reason": "Release tooling: the tag parser strips only a whole version. No skill covers releasing.",
+      "evidence": [
+        "Changed: scripts/verify-release.mjs at d7943aa398d71a39aceaad2ba2209c2af8376d09"
+      ]
     }
   }
 }
