@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "91b16c402f88a62a7b0bebde113e131abf603424",
+  "baseline": "a7df646882851301c0cd972c850dc7030c5fc1ee",
   "items": {
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
       "fingerprint": "721fc4e9e0d0d294c87e27b60b1e3cfbec0fd3e48f15069799303bac237a7837",
@@ -87,7 +87,7 @@
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/adapter/AcquiredStorages.ts": "5fce0719e2889012327a903b01185e63552369d7c15fa521921e6976cff25ff0"
       },
-      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
+      "head": "9b63df579d5a3886a239c39739eee7d998d4c901",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -106,7 +106,7 @@
         "packages/core/src/utils/internal/values/ValueCodec.ts": "2c8f7d84a22566d63b90bc099b1e724ca8641fb8c662bf9d9e22e7968a13293c",
         "packages/core/src/utils/value.ts": "3246013f5ce42392357b2f3cf4d0cba2c384c42a1f547012cdaaf9fa0c54a293"
       },
-      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
+      "head": "9b63df579d5a3886a239c39739eee7d998d4c901",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -124,7 +124,7 @@
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/migrations/MigrationStore.ts": "a24c3f9d7efe463f5380a0e326de5fb22f93b0edaa1664128a15c7dee15f3bfd"
       },
-      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
+      "head": "9b63df579d5a3886a239c39739eee7d998d4c901",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -142,7 +142,7 @@
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189"
       },
-      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
+      "head": "9b63df579d5a3886a239c39739eee7d998d4c901",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -167,7 +167,7 @@
         "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189",
         "packages/core/src/utils/internal/values/ValueRecord.ts": "f05db2cc8c2fa69c1e25911dfc862b314c98d8c6c761ab8280d3ef755d1e273b"
       },
-      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
+      "head": "9b63df579d5a3886a239c39739eee7d998d4c901",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -183,7 +183,7 @@
         "packages/core/src/mock/createMockAdapter.ts": "d105f6dcaaaa8a5edefeea510b213d7e866c6412f1b8aa146368d716454165f5",
         "packages/core/src/utils/Silo.ts": "8b66a6647d0378d449ea99b8ce44e2e7b2d8f22279c0d23e58e71aa149e06df2"
       },
-      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
+      "head": "9b63df579d5a3886a239c39739eee7d998d4c901",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -205,7 +205,7 @@
         "packages/core/src/types/StorageChange.ts": "45ce1c3717379370d294ce359172a65c55bd81b83530c6553d23e6485cb1d569",
         "packages/core/src/types/TextStorageChange.ts": "ddf9598cc16f3be8ff166136545d26c47a44e9db3c673edcf154e54a066ce89f"
       },
-      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
+      "head": "9b63df579d5a3886a239c39739eee7d998d4c901",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -224,7 +224,7 @@
         "packages/core/src/utils/internal/migrations/MigrationStore.ts": "a24c3f9d7efe463f5380a0e326de5fb22f93b0edaa1664128a15c7dee15f3bfd",
         "packages/core/src/utils/internal/migrations/Migrations.ts": "10c25ba0a1411822d8e4541e23bb8cf6b70887602ddc9a542b0319ce9829e038"
       },
-      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
+      "head": "9b63df579d5a3886a239c39739eee7d998d4c901",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -263,7 +263,7 @@
         "packages/react/src/hooks/useValueStatus.ts": "334aadf276fdbca0153748154dcf5a65bf672c7856416bec434f1312101d3729",
         "packages/react/src/types/Register.ts": "adff8d322ca2f9879f0290d04cac91fefad48c1ca14b8348d86f22c05a26106e"
       },
-      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
+      "head": "9b63df579d5a3886a239c39739eee7d998d4c901",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -451,7 +451,7 @@
         "packages/vue/src/context/SiloProvider.ts": "7692700fe7ab877a21d72c79061732c956a0589189c651f44bfac32a54958130",
         "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
       },
-      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
+      "head": "9b63df579d5a3886a239c39739eee7d998d4c901",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -579,7 +579,7 @@
       "snapshot": {
         ".github/workflows/docs.test.yml": "d922881dbcf7ea21d31b27588a4494d9dd4780d22b87e2a3cea74944eda81c61"
       },
-      "head": "e19de5eece592ef00032ff60bf711fd5d9a05783",
+      "head": "26f2c2e75077a616e9f838e897e4dbd66ebdd875",
       "outcome": "no-change",
       "reason": "CI trigger only: the docs workflow also runs on pushes to main",
       "evidence": [
@@ -591,7 +591,7 @@
       "snapshot": {
         "CHANGELOG.md": "b4a06f8d74e96f6aa550af59f57b7df67159759deb9b39a10bacd74f841be8a4"
       },
-      "head": "d8860de6b78822c18fef6127f501b6e6aca83814",
+      "head": "d23aa8d9bfeeaabf908454e025141c79939cae5d",
       "outcome": "no-change",
       "reason": "Release preparation: versions and changelog only",
       "evidence": [
