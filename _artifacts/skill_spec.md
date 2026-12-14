@@ -265,6 +265,7 @@ Silo declares stored values once with a schema and a fallback, reads them synchr
 | react-values       | hooks, provider, component tests                | testing components (references/testing.md)                                                                                                    |
 | configure-storages | every shipped adapter (one table row each)      | one reference per adapter once the planned adapter skills exist                                                                               |
 | test-silo          | memory adapter, mock adapter, conformance suite | none                                                                                                                                          |
+| write-adapter      | text and structured generators, conformance     | structured backends (references/structured-backend.md)                                                                                        |
 
 ## Remaining Gaps
 

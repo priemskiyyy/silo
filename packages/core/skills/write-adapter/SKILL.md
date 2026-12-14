@@ -42,6 +42,7 @@ An adapter reads and writes adapter-level values at opaque physical keys, says w
 | Strings: web storage, MMKV, a KV service, a file | `createTextStorageAdapter` | the adapter (`JSON` or `format`) |
 | Structured values: IndexedDB, a `Map`, a table   | `createStorageAdapter`     | the backend                      |
 
+- Read [structured backends](references/structured-backend.md) when the backend stores structured values, such as IndexedDB, a `Map` or a table.
 - Both generators are exported from `@priemskiyyy/silo`. They return a `SyncStorageAdapter` or an `AsyncStorageAdapter` from the mapping's `mode`.
 - Use them rather than writing the object by hand. They make `dispose()` idempotent, silence observers after disposal, and refuse operations after disposal with an error naming the adapter and key. They also keep absent `keys` and `observe` absent.
 - Pick the mode from the slowest operation. `mode: "sync"` promises that every operation settles in the calling frame, and `"async"` promises that every operation returns a promise.
@@ -130,47 +131,6 @@ export const nativeKeyValue = ({
 - `read` may answer `null` or `undefined` for an absent key.
 - Observed text is decoded the same way. Text that does not decode is reported as `{ key, error }` instead of replacing the snapshot. The backend read is guarded on its own, so an exception thrown by a consumer of `listener` is never reported as corrupt storage.
 - Taking the store as an option and importing nothing from the platform package lets the module load anywhere.
-
-### Wrap a structured backend with `createStorageAdapter`
-
-Use this when the backend stores structured values, such as IndexedDB, a `Map` or a table.
-
-```ts
-import { createStorageAdapter } from "@priemskiyyy/silo";
-
-type Table = {
-  read(key: string): Promise<unknown>;
-  write(key: string, value: unknown): Promise<void>;
-  drop(key: string): Promise<void>;
-  list(): Promise<string[]>;
-};
-
-export type RemoteTableAdapterOptions = {
-  table: Table;
-  available?: () => boolean;
-};
-
-export const remoteTable = ({
-  table,
-  available = () => true,
-}: RemoteTableAdapterOptions) =>
-  createStorageAdapter({
-    mode: "async",
-    name: "remote-table",
-    native: table,
-    get: (key) => table.read(key),
-    set: (key, value) => table.write(key, value),
-    remove: (key) => table.drop(key),
-    keys: () => table.list(),
-    available,
-    dispose: () => {},
-  });
-```
-
-- `set` receives the adapter-level value: the codec's output, wrapped in `{ value, expires: { at } }` for an expiring key.
-- `get` returns that same shape, and `undefined` for an absent key. `null` is a stored value.
-- Resolve `set` when the write is durable, because `flush()` resolving is what the application relies on.
-- `dispose` is synchronous on both modes. Here the table belongs to the application, so disposing releases nothing.
 
 ### Probe cheaply, open lazily
 
@@ -337,18 +297,44 @@ The core takes the promise object as the raw value, and conformance fails with `
 
 Wrong:
 
-```ts no-check
-write: (key, text) => {
-  try {
-    storage.set(key, text);
-  } catch {}
-},
+```ts
+import { createTextStorageAdapter } from "@priemskiyyy/silo";
+import type { NativeStore } from "src/nativeKeyValue";
+
+export const nativeKeyValue = (storage: NativeStore) =>
+  createTextStorageAdapter({
+    mode: "sync",
+    name: "native-key-value",
+    native: storage,
+    read: (key) => storage.getString(key),
+    write: (key, text) => {
+      try {
+        storage.set(key, text);
+      } catch {}
+    },
+    remove: (key) => storage.delete(key),
+    available: () => true,
+    dispose: () => {},
+  });
 ```
 
 Correct:
 
-```ts no-check
-write: (key, text) => storage.set(key, text),
+```ts
+import { createTextStorageAdapter } from "@priemskiyyy/silo";
+import type { NativeStore } from "src/nativeKeyValue";
+
+export const nativeKeyValue = (storage: NativeStore) =>
+  createTextStorageAdapter({
+    mode: "sync",
+    name: "native-key-value",
+    native: storage,
+    read: (key) => storage.getString(key),
+    write: (key, text) => storage.set(key, text),
+    remove: (key) => storage.delete(key),
+    available: () => true,
+    dispose: () => {},
+  });
 ```
 
 The core catches a thrown or rejected `set`, keeps the optimistic snapshot and reports the `write` phase, and `flush()` rejects. A swallowed failure makes a full disk look like a successful save. Source: docs/writing-an-adapter.md#rules.
@@ -381,21 +367,50 @@ Reading `localStorage` at module scope, or as the factory's first line, throws w
 
 Wrong:
 
-```ts no-check
-write: (key, text) => {
-  if (lastWritten.get(key) === text) {
-    return;
-  }
+```ts
+import { createTextStorageAdapter } from "@priemskiyyy/silo";
+import type { NativeStore } from "src/nativeKeyValue";
 
-  lastWritten.set(key, text);
-  storage.set(key, text);
-},
+export const nativeKeyValue = (storage: NativeStore) => {
+  const lastWritten = new Map<string, string>();
+
+  return createTextStorageAdapter({
+    mode: "sync",
+    name: "native-key-value",
+    native: storage,
+    read: (key) => storage.getString(key),
+    write: (key, text) => {
+      if (lastWritten.get(key) === text) {
+        return;
+      }
+
+      lastWritten.set(key, text);
+      storage.set(key, text);
+    },
+    remove: (key) => storage.delete(key),
+    available: () => true,
+    dispose: () => {},
+  });
+};
 ```
 
 Correct:
 
-```ts no-check
-write: (key, text) => storage.set(key, text),
+```ts
+import { createTextStorageAdapter } from "@priemskiyyy/silo";
+import type { NativeStore } from "src/nativeKeyValue";
+
+export const nativeKeyValue = (storage: NativeStore) =>
+  createTextStorageAdapter({
+    mode: "sync",
+    name: "native-key-value",
+    native: storage,
+    read: (key) => storage.getString(key),
+    write: (key, text) => storage.set(key, text),
+    remove: (key) => storage.delete(key),
+    available: () => true,
+    dispose: () => {},
+  });
 ```
 
 The core already keeps one write in flight with a latest-wins pending slot per key. An adapter that batches, debounces or skips unchanged writes reorders them under the core, or resolves `flush()` before data is durable. It can also drop a write that was meant to overwrite another client's value. Source: docs/writing-an-adapter.md#rules.
@@ -404,23 +419,57 @@ The core already keeps one write in flight with a latest-wins pending slot per k
 
 Wrong:
 
-```ts no-check
-dispose: () => {
-  client.quit();
-},
+```ts
+import { createStorageAdapter } from "@priemskiyyy/silo";
+
+type Client = {
+  get(key: string): Promise<unknown>;
+  set(key: string, value: unknown): Promise<void>;
+  del(key: string): Promise<void>;
+  quit(): Promise<void>;
+};
+
+export const remote = (client: Client) =>
+  createStorageAdapter({
+    mode: "async",
+    name: "remote",
+    native: client,
+    get: (key) => client.get(key),
+    set: (key, value) => client.set(key, value),
+    remove: (key) => client.del(key),
+    available: () => true,
+    dispose: () => {
+      client.quit();
+    },
+  });
 ```
 
 Correct:
 
-```ts no-check
-dispose: () => {
-  for (const stop of [...stops]) {
-    stop();
-  }
-},
+```ts
+import { createStorageAdapter } from "@priemskiyyy/silo";
+
+type Client = {
+  get(key: string): Promise<unknown>;
+  set(key: string, value: unknown): Promise<void>;
+  del(key: string): Promise<void>;
+  quit(): Promise<void>;
+};
+
+export const remote = (client: Client) =>
+  createStorageAdapter({
+    mode: "async",
+    name: "remote",
+    native: client,
+    get: (key) => client.get(key),
+    set: (key, value) => client.set(key, value),
+    remove: (key) => client.del(key),
+    available: () => true,
+    dispose: () => {},
+  });
 ```
 
-Quitting a Redis client, or closing a database the application handed over, breaks every other user of that client when one store is disposed. Stores are disposed in tests, on hot module replacement and per request. Release only listeners and connections the adapter itself created. Source: docs/writing-an-adapter.md#rules.
+Quitting a Redis client, or closing a database the application handed over, breaks every other user of that client when one store is disposed. Stores are disposed in tests, on hot module replacement and per request. Release only listeners and connections the adapter itself created, as `nativeKeyValue` stops its `observe` subscriptions in `dispose`. Source: docs/writing-an-adapter.md#rules.
 
 ### MEDIUM: Rewriting keys
 

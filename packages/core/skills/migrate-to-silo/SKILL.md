@@ -256,25 +256,45 @@ The store reads `silo:theme`, finds nothing and renders `light` for every existi
 
 Wrong:
 
-```ts no-check
-legacy: {
+```ts
+import type { Storages } from "@priemskiyyy/silo";
+import { localStorage as localStorageAdapter } from "@priemskiyyy/silo-local-storage";
+import { memory } from "@priemskiyyy/silo-memory";
+
+export const legacy = {
   namespace: "",
   adapters: [localStorageAdapter(), memory()],
   schema: {},
-},
+} satisfies Storages[string];
 ```
 
 Correct:
 
-```ts no-check
-legacy: {
+```ts
+import type { Storages, TextFormat } from "@priemskiyyy/silo";
+import { localStorage as localStorageAdapter } from "@priemskiyyy/silo-local-storage";
+import { memory } from "@priemskiyyy/silo-memory";
+
+const legacyText = {
+  stringify: (value: unknown) =>
+    typeof value === "string" ? value : JSON.stringify(value),
+  parse: (text: string): unknown => {
+    try {
+      return JSON.parse(text);
+    } catch {
+      return text;
+    }
+  },
+} satisfies TextFormat;
+
+export const legacy = {
   namespace: "",
   adapters: [localStorageAdapter({ format: legacyText }), memory()],
   schema: {},
-},
+} satisfies Storages[string];
 ```
 
-`localStorage` holding `dark`, written by `setItem("theme", "dark")`, is not JSON. The adapter's `JSON.parse` throws on it. Inside a migration, `store.get` or `move` on that key throws, the migration fails and the whole store closes: values read their fallbacks and every write is refused. Without a migration, the value reports a `hydrate` error. Give the storage that reads old text a lenient format such as `legacyText`. Source: src/generators/createTextStorageAdapter.ts, docs/migrations.md#failure-semantics.
+`legacy` is the storage the first migration moves keys out of, listed as `storages.legacy`. `localStorage` holding `dark`, written by `setItem("theme", "dark")`, is not JSON. The adapter's `JSON.parse` throws on it. Inside a migration, `store.get` or `move` on that key throws, the migration fails and the whole store closes: values read their fallbacks and every write is refused. Without a migration, the value reports a `hydrate` error. Give the storage that reads old text a lenient format such as `legacyText`. Source: src/generators/createTextStorageAdapter.ts, docs/migrations.md#failure-semantics.
 
 ### HIGH: Keeping `setItem` calls next to the store
 

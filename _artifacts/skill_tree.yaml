@@ -205,6 +205,8 @@ skills:
       - priemskiyyy/silo:docs/testing-adapters.md
     requires:
       - configure-storages
+    references:
+      - references/structured-backend.md
     purpose: "Teach how to map a storage backend onto the adapter contract and
       nothing more: pick the generator and the mode, report failures and outside
       changes faithfully, keep keys and values opaque, leave ordering,

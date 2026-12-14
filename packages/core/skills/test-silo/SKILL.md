@@ -393,18 +393,48 @@ On an asynchronous mock or an IndexedDB store, the first `get()` reads the fallb
 
 Wrong:
 
-```ts no-check
-draft.set("saved");
-await new Promise((resolve) => setTimeout(resolve, 50));
-expect(mock.store.get("silo:draft")).toBe("saved");
+```ts
+import { Silo } from "@priemskiyyy/silo";
+import { createMockAdapter } from "@priemskiyyy/silo/mock";
+import { expect, test } from "vitest";
+import { AppSchema } from "src/schema";
+
+test("the draft is saved", async () => {
+  const mock = createMockAdapter({ mode: "async" });
+  const silo = new Silo({
+    storages: { default: { adapters: [mock.adapter], schema: AppSchema } },
+  });
+  const draft = silo.value("draft");
+
+  draft.set("saved");
+  await new Promise((resolve) => setTimeout(resolve, 50));
+
+  expect(mock.store.get("silo:draft")).toBe("saved");
+  silo.dispose();
+});
 ```
 
 Correct:
 
-```ts no-check
-draft.set("saved");
-await draft.flush();
-expect(mock.store.get("silo:draft")).toBe("saved");
+```ts
+import { Silo } from "@priemskiyyy/silo";
+import { createMockAdapter } from "@priemskiyyy/silo/mock";
+import { expect, test } from "vitest";
+import { AppSchema } from "src/schema";
+
+test("the draft is saved", async () => {
+  const mock = createMockAdapter({ mode: "async" });
+  const silo = new Silo({
+    storages: { default: { adapters: [mock.adapter], schema: AppSchema } },
+  });
+  const draft = silo.value("draft");
+
+  draft.set("saved");
+  await draft.flush();
+
+  expect(mock.store.get("silo:draft")).toBe("saved");
+  silo.dispose();
+});
 ```
 
 The sleep is slow and flaky, and the test passes even when the write failed. `await handle.flush()` or `await silo.flush()` resolves exactly when the writes reached the adapter, and rejects when one failed. Source: docs/hydration-and-flush.md.

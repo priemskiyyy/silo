@@ -317,19 +317,43 @@ TypeScript accepts a function returning a promise where `void` is expected, so t
 
 Wrong:
 
-```ts no-check
-migrations: {
+```ts
+import type { SyncMigration } from "@priemskiyyy/silo";
+
+const reshapeSidebar: SyncMigration = (store) => {
+  const sidebar = store.get("sidebar");
+
+  if (typeof sidebar === "boolean") {
+    store.set("sidebar", { open: sidebar, width: 240 });
+  }
+};
+
+export const migrations = {
   3: reshapeSidebar,
-},
+};
 ```
 
 Correct:
 
-```ts no-check
-migrations: {
+```ts
+import type { SyncMigration } from "@priemskiyyy/silo";
+
+const renameTheme: SyncMigration = (store) => {
+  store.rename("legacyTheme", "theme");
+};
+
+const reshapeSidebar: SyncMigration = (store) => {
+  const sidebar = store.get("sidebar");
+
+  if (typeof sidebar === "boolean") {
+    store.set("sidebar", { open: sidebar, width: 240 });
+  }
+};
+
+export const migrations = {
   2: renameTheme,
   3: reshapeSidebar,
-},
+};
 ```
 
 Once step 3 ships without step 2, a user still on version 1 runs only step 3. Their version-1 data then fails the schema. Delete a step only when upgrades from before it are no longer supported. Source: docs/migrations.md.

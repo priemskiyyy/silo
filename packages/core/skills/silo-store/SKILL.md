@@ -30,7 +30,7 @@ Read declare-values first: the store is built from those declarations.
 - Create the store once at module scope in a browser or mobile application, and one per request on a server (see Common Mistakes: One store shared by server requests).
 - Hold the value handle and call `get()` when the decision happens, never a copy of the value (see Read at the moment of the decision).
 - Act on a change with `subscribe`, and read `get()` once first when the current value matters (see Act on a change with a subscription).
-- Await `hydrated()` and check `status` before a read-modify-write on an asynchronous storage (see Common Mistakes: Read-modify-write before hydration on an asynchronous storage).
+- Await `hydrated()` and check `status` for a `hydrate` error before a read-modify-write on an asynchronous storage (see Common Mistakes: Read-modify-write before hydration on an asynchronous storage).
 - Await `flush()` before telling the user something was saved (see Confirm a save with `flush()`).
 - Write a new reference for every change, never a mutated snapshot (see Replace values, never mutate them).
 - Dispose only where the store was created, after `flush()` (see Dispose where the store was created).
@@ -138,12 +138,6 @@ export const rename = (name: string) => {
   }
 
   user.set({ ...current, name });
-};
-
-export const addEntry = (entry: string) => {
-  const entries = silo.value("journal.entries");
-
-  entries.set([...entries.get(), entry]);
 };
 ```
 
@@ -299,7 +293,9 @@ export const appendEntry = async (entry: string) => {
 
   await entries.hydrated();
 
-  if (entries.status.get().state === "error") {
+  const status = entries.status.get();
+
+  if (status.state === "error" && status.error.phase === "hydrate") {
     throw new Error("Entries could not be loaded");
   }
 
@@ -307,7 +303,7 @@ export const appendEntry = async (entry: string) => {
 };
 ```
 
-Right after `silo.value(key)` on IndexedDB, AsyncStorage or any asynchronous adapter, `get()` is the fallback `[]`, and a write issued before the read lands supersedes it: every stored entry is replaced by one. `hydrated()` also resolves after a failed read, so check `status` before writing. Source: docs/hydration-and-flush.md#hydrated.
+Right after `silo.value(key)` on IndexedDB, AsyncStorage or any asynchronous adapter, `get()` is the fallback `[]`, and a write issued before the read lands supersedes it: every stored entry is replaced by one. `hydrated()` also resolves after a failed read, so check `status` before writing. Only a `hydrate` error leaves the fallback in place of the stored list. After a `read` or `write` error the snapshot is a real value, and writing again is how a refused write is retried. Source: docs/hydration-and-flush.md#hydrated.
 
 ### HIGH: Copying `get()` into a variable or polling it
 
@@ -446,7 +442,9 @@ export const isFirstVisit = async () => {
 
   await user.hydrated();
 
-  if (user.status.get().state === "error") {
+  const status = user.status.get();
+
+  if (status.state === "error" && status.error.phase === "hydrate") {
     throw new Error("The stored user could not be read");
   }
 
@@ -454,7 +452,7 @@ export const isFirstVisit = async () => {
 };
 ```
 
-`hydrated()` resolves after a failed read too: the adapter threw or the stored data failed the schema, and the value reads its fallback. Check the status before treating the fallback as "nothing stored". Source: docs/hydration-and-flush.md#hydrated.
+`hydrated()` resolves after a failed read too: the adapter threw or the stored data failed the schema, and the value reads its fallback. Check for a `hydrate` error before treating the fallback as "nothing stored". A `read` or `write` error keeps a real value, so it does not hide stored data. Source: docs/hydration-and-flush.md#hydrated.
 
 ### HIGH: Constructing the store more than once
 
@@ -489,7 +487,7 @@ A `new Silo(...)` inside a function called from several modules, or inside a com
 
 - Every `subscribe(` call outside a component stores its unsubscribe in a variable that some teardown calls. If one does not, give the subscription an owner that calls the unsubscribe.
 - Make a write fail (the test-silo skill's mock adapter refuses writes) and check that the code awaiting `flush()`, or watching `status`, tells the user. If nothing is shown, await `flush()` or observe `status` and report the failure.
-- Every read-modify-write on an asynchronous storage awaits `hydrated()` and checks `status` before `set()`. If one does not, add both before the write.
+- Every read-modify-write on an asynchronous storage awaits `hydrated()` and checks `status` for a `hydrate` error before `set()`. If one does not, add both before the write.
 - `grep -rn "new Silo(" src` finds one construction per application, or one inside a factory used per request or per test, and a `dispose()` only in that code. If there are more, export the single instance.
 
 ## References

@@ -247,16 +247,18 @@ import { silo } from "src/silo";
 export const persistentKeys = () => {
   const storage = silo.native.default;
 
-  if (storage instanceof Map) {
-    return [...storage.keys()];
+  if (storage === null || storage instanceof Map) {
+    return [];
   }
 
-  return [];
+  return Array.from({ length: storage.length }, (_, index) =>
+    storage.key(index),
+  );
 };
 ```
 
 - `silo.native.<storage>` is the winning adapter's own handle, typed as the union of the list's candidates and stable for the store's life.
-- It is a `Map` for `memory()` and `Storage | null` for web storage. IndexedDB gives a `{ name, version, database() }` handle, and MMKV or Redis give back the client you passed.
+- It is a `Map` for `memory()` and `Storage | null` for web storage. `null` means site data is blocked or there is no DOM, and a `Map` means the list fell through to `memory()`, so neither holds persistent keys. IndexedDB gives a `{ name, version, database() }` handle, and MMKV or Redis give back the client you passed.
 - Reading is raw: physical keys, text as stored, and expiry envelopes.
 - Writing through it bypasses the codec and `flush()`. The store hears about it only when the adapter observes its own backend, so a native `localStorage.setItem` in the same tab stays invisible until the next hydration.
 
@@ -366,9 +368,24 @@ export const silo = new Silo({
 
 Correct: give each storage its own `namespace`, as in Give storages on one medium their own namespace.
 
-```ts no-check
-default: { namespace: "acme-preferences", adapters: [localStorageAdapter()], schema: { id: value<string>() } },
-account: { namespace: "acme-account", adapters: [localStorageAdapter()], schema: { id: value<string>() } },
+```ts
+import { Silo, value } from "@priemskiyyy/silo";
+import { localStorage as localStorageAdapter } from "@priemskiyyy/silo-local-storage";
+
+export const silo = new Silo({
+  storages: {
+    default: {
+      namespace: "acme-preferences",
+      adapters: [localStorageAdapter()],
+      schema: { id: value<string>() },
+    },
+    account: {
+      namespace: "acme-account",
+      adapters: [localStorageAdapter()],
+      schema: { id: value<string>() },
+    },
+  },
+});
 ```
 
 Both storages store `id` at `silo:id`, so writing one overwrites the other with no error. Source: docs/storages.md#isolate-storages-that-share-a-backend.
