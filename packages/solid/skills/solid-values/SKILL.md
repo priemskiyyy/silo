@@ -125,22 +125,35 @@ export const Journal = () => {
 
 Call accessors inside JSX, a derived function, `createMemo` or `createEffect`; that is what tracks them. The setter accepts a value or an updater, runs updaters against the latest store snapshot without tracking, and returns the value it wrote, so consecutive updates compose. Return a new array or object from updaters; snapshots are the stored references. `undefined` removes a key without a fallback. A refused write shows on `useValueStatus`, never as a throw.
 
-### React to changes with `onChange`
+### Render a value, react to its changes, or both
 
 ```tsx
 /** @jsxImportSource solid-js */
-import { useValue } from "@priemskiyyy/silo-solid";
+import { useValue, useValueStatus } from "@priemskiyyy/silo-solid";
+import { Show } from "solid-js";
 
-export const ThemeSync = () => {
-  const [theme] = useValue("theme", (next) => {
-    document.documentElement.dataset["theme"] = next;
+type JournalStatusProps = { onSaveFailed: (cause: unknown) => void };
+
+export const JournalStatus = (props: JournalStatusProps) => {
+  const [entries] = useValue("entries");
+  const status = useValueStatus("entries", (next) => {
+    if (next.state === "error" && next.error.phase === "write") {
+      props.onSaveFailed(next.error.cause);
+    }
   });
 
-  return <span>{theme()}</span>;
+  return (
+    <p>
+      {entries().length} entries
+      <Show when={status().state === "error"}> (not saved)</Show>
+    </p>
+  );
 };
 ```
 
-`onChange` runs after each later change, local or from another tab, never for the current value.
+`useValue`, `useValueStatus` and `useSiloStatus` each take an optional last argument, `onChange`, so every one of them has two forms: `const status = useValueStatus("entries")` reads, `useValueStatus("entries", (status) => notify(status))` reacts, and keeping the accessor of the second form does both.
+
+`onChange` subscribes once the component has rendered and runs for each later change, local or from another tab, never for the current value and never during server rendering. It runs outside any tracking scope, so the accessors it reads create no dependencies, and it reads the current `props`. It may return a promise; a throw or a rejection is reported as an uncaught error in a microtask and other listeners still run. The accessor keeps updating. When a getter key or handle changes, the callback moves to the new value without firing for its current one. A reaction that belongs to the whole application (applying the theme to the document, logging) subscribes once to the handle outside components instead (silo-store).
 
 ### Follow props with getters
 
@@ -149,7 +162,9 @@ export const ThemeSync = () => {
 import { useValue } from "@priemskiyyy/silo-solid";
 import { silo } from "src/silo";
 
-export const WorkspaceTheme = (props: { workspaceId: string }) => {
+type WorkspaceThemeProps = { workspaceId: string };
+
+export const WorkspaceTheme = (props: WorkspaceThemeProps) => {
   const [theme, setTheme] = useValue(() =>
     silo
       .scope(`workspaces:${encodeURIComponent(props.workspaceId)}`)
@@ -174,14 +189,30 @@ export const AccountActions = () => {
 
   return (
     <>
-      <button onClick={() => silo().flush()}>Save</button>
-      <button onClick={() => scope().clear()}>Reset</button>
+      <button
+        onClick={() =>
+          silo()
+            .flush()
+            .catch(() => {})
+        }
+      >
+        Save
+      </button>
+      <button
+        onClick={() =>
+          scope()
+            .clear()
+            .catch(() => {})
+        }
+      >
+        Reset
+      </button>
     </>
   );
 };
 ```
 
-`useSilo()` and `useScope()` return accessors that follow the provider's props: `useSilo()().flush()`, not `useSilo().flush()`.
+`useSilo()` and `useScope()` return accessors that follow the provider's props: `useSilo()().flush()`, not `useSilo().flush()`. The handlers drop the rejections because a failed write or removal is already reported as a `write` error on each value's status.
 
 ## Common Mistakes
 
@@ -216,6 +247,62 @@ export const ThemeLabel = () => {
 
 A Solid component body runs once. `theme()` read there captures the first snapshot, which on an asynchronous storage is the fallback, and never updates after hydration or another tab's write. Source: src/primitives/internal/useObservableValue.ts.
 
+### HIGH: Watching the accessor with `createEffect`
+
+Wrong:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useValueStatus } from "@priemskiyyy/silo-solid";
+import { createEffect, Show } from "solid-js";
+
+type JournalStatusProps = { onSaveFailed: (cause: unknown) => void };
+
+export const JournalStatus = (props: JournalStatusProps) => {
+  const status = useValueStatus("entries");
+
+  createEffect(() => {
+    const current = status();
+
+    if (current.state === "error" && current.error.phase === "write") {
+      props.onSaveFailed(current.error.cause);
+    }
+  });
+
+  return (
+    <Show when={status().state === "error"}>
+      <p>Not saved</p>
+    </Show>
+  );
+};
+```
+
+Correct:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useValueStatus } from "@priemskiyyy/silo-solid";
+import { Show } from "solid-js";
+
+type JournalStatusProps = { onSaveFailed: (cause: unknown) => void };
+
+export const JournalStatus = (props: JournalStatusProps) => {
+  const status = useValueStatus("entries", (next) => {
+    if (next.state === "error" && next.error.phase === "write") {
+      props.onSaveFailed(next.error.cause);
+    }
+  });
+
+  return (
+    <Show when={status().state === "error"}>
+      <p>Not saved</p>
+    </Show>
+  );
+};
+```
+
+The effect runs once on mount, so it fires for an error that was already there; it re-runs whenever anything else it reads changes, including `props.onSaveFailed`; and changes batched into one run lose the statuses in between. The callback form runs once per change from the store's own subscription and tracks nothing. Source: docs/solid.md#shared-api.
+
 ### HIGH: Copying a value into a signal
 
 Wrong: `const [theme, setTheme] = createSignal(silo.value("theme").get())` with an effect that writes it back. The signal never hears another tab, another component or hydration, and the effect writes the stale copy over the stored value. Use `useValue("theme")`. Source: docs/solid.md#read-and-write.
@@ -243,6 +330,6 @@ The server store renders fallbacks, and a synchronous browser adapter can alread
 ## Completion
 
 - Every accessor is called inside JSX, a derived function, a memo or an effect, never captured once in the component body.
-- `grep` finds no `createSignal` seeded from a Silo value.
+- `grep` finds no `createSignal` seeded from a Silo value, and no `createEffect` that reacts to a Silo accessor; reactions use the primitive's `onChange`.
 - Keys and handles that depend on props are passed as getters.
 - A server-rendered page hydrates without mismatches when the browser holds a stored value.
