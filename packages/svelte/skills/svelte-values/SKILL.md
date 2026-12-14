@@ -1,13 +1,6 @@
 ---
 name: svelte-values
-description: "Use when reading or writing Silo values in Svelte 5 components
-  (@priemskiyyy/silo-svelte): SiloProvider with an optional scope, useValue
-  returning an object with a writable current for bind:value, keys and
-  handles from getters, onChange, useValueStatus and useSiloStatus, useSilo
-  and useScope as current getters, typing through the Register interface,
-  calling utilities during component initialization, not destructuring
-  current, server rendering and hydration in SvelteKit. Not for the store's
-  own lifecycle (silo-store) or scopes and sign-out (scope-values)."
+description: "Use when reading or writing Silo values in Svelte 5 components with @priemskiyyy/silo-svelte: binding a stored value through current, reacting to its changes from a component, following props with getter keys, calling utilities during component initialization, reaching the store and its scope, typing keys once, and server rendering in SvelteKit. Not for the store's own lifecycle (silo-store) or scopes and sign-out (scope-values)."
 metadata:
   purpose: "Teach Svelte 5 code to read Silo values through the object useValue returns instead of copying or destructuring its current snapshot, to call utilities during component initialization, to pass reactive keys as getters, and to keep the store's construction and disposal outside components."
   type: framework
@@ -28,9 +21,18 @@ requires:
 
 # Silo in Svelte
 
-This skill builds on `@priemskiyyy/silo#silo-store`: the utilities subscribe to the same handles. Requires Svelte 5.7 or later and a Svelte-aware bundler (SvelteKit, or Vite with the Svelte plugin): the package ships components and rune modules through the `svelte` export condition.
+This skill builds on `@priemskiyyy/silo#silo-store`: the utilities subscribe to the same handles. Requires Svelte 5.7 or later and a Svelte-aware bundler, such as SvelteKit or Vite with the Svelte plugin. The package ships components and rune modules through the `svelte` export condition.
 
-`useValue` returns an object whose `current` property reads the store's snapshot and writes to the store when assigned. Reading `current` in markup or a rune subscribes through Svelte's `createSubscriber`, so every component bound to the key updates together, including when another tab changed it.
+## Rules
+
+- Keep the object `useValue(key)` returns, read its `current` in markup or a rune, and write it by assignment or `bind:value`. Never destructure it or copy it into `$state` (see Bind and assign `current`).
+- React to a change with the utility's `onChange` callback, never with `$effect` watching `current` (see Render a value, react to its changes, or both).
+- Call utilities during component initialization (see Common Mistakes: Utilities outside component initialization).
+- Pass keys and handles that depend on props as getters (see Follow props with getters).
+- Render storage-dependent markup after mount on server-rendered pages (see Common Mistakes: Storage-dependent markup in server-rendered HTML).
+- Construct and dispose the store outside components (see Common Mistakes: Constructing or disposing the store in a component).
+
+`useValue` returns an object whose `current` property reads the store's snapshot and writes to the store when assigned. Reading `current` in markup or a rune subscribes through Svelte's `createSubscriber`. So every component bound to the key updates together, including when another tab changed it.
 
 ## Setup
 
@@ -74,20 +76,23 @@ declare module "@priemskiyyy/silo-svelte" {
 </SiloProvider>
 ```
 
-The `Register` augmentation types every key and value. The provider follows its `silo` and `scope` props and never disposes the store.
+- The `Register` augmentation types every key and value.
+- The provider follows its `silo` and `scope` props and never disposes the store.
 
-| Utility                         | Returns                                 |
-| ------------------------------- | --------------------------------------- |
-| `useValue(key \| handle)`       | `{ current }`, readable and writable    |
-| `useValueStatus(key \| handle)` | `{ current: ValueStatus }`              |
-| `useSiloStatus()`               | `{ current: SiloStatus }` (migrations)  |
-| `useScope()`                    | `{ current }` with the provider's scope |
-| `useSilo()`                     | `{ current }` with the store            |
-| `useNativeStorage()`            | `{ current }` with `silo.native`        |
+| Utility            | Returns                                                 |
+| ------------------ | ------------------------------------------------------- |
+| `useValue`         | `{ current }`, readable and writable                    |
+| `useValueStatus`   | `{ current: ValueStatus }`, the value's status          |
+| `useSiloStatus`    | `{ current: SiloStatus }`, the store's migration status |
+| `useScope`         | `{ current }` with the provider's scope                 |
+| `useSilo`          | `{ current }` with the store                            |
+| `useNativeStorage` | `{ current }` with `silo.native`                        |
 
 ## Core Patterns
 
 ### Bind and assign `current`
+
+Use this when a component renders a stored value and changes it.
 
 ```svelte
 <script lang="ts">
@@ -110,9 +115,14 @@ The `Register` augmentation types every key and value. The provider follows its 
 {/if}
 ```
 
-Assigning `current` calls `set` on the handle; assigning `undefined` on a key without a fallback removes it. Each read sees the latest store snapshot, so consecutive assignments compose before the next render. There are no updater functions: `callback.current = handler` stores the function. A refused write shows on `useValueStatus`, never as a throw. Snapshots are the stored references and are not deeply proxied; assign a new object or array instead of mutating one.
+- Assigning `current` calls `set` on the handle. Assigning `undefined` on a key without a fallback removes it.
+- Each read sees the latest store snapshot, so consecutive assignments compose before the next render.
+- There are no updater functions: `callback.current = handler` stores the function. Snapshots are the stored references and are not deeply proxied, so assign a new object or array instead of mutating one.
+- A refused write shows on `useValueStatus`, never as a throw.
 
 ### Render a value, react to its changes, or both
+
+Use this when a component must act on a change, such as telling its parent that a save failed.
 
 ```svelte
 <script lang="ts">
@@ -138,11 +148,24 @@ Assigning `current` calls `set` on the handle; assigning `undefined` on a key wi
 {/if}
 ```
 
-`useValue`, `useValueStatus` and `useSiloStatus` each take an optional last argument, `onChange`, so every one of them has two forms: `const status = useValueStatus("draft")` reads, `useValueStatus("draft", (status) => notify(status))` reacts, and keeping the object of the second form does both. Derive with `$derived` in a component; a helper in a rune module (`.svelte.ts`) returns a getter instead, so reads stay reactive, and is called during component initialization like the utilities themselves.
+`useValue`, `useValueStatus` and `useSiloStatus` each take an optional last argument. It is the `onChange` callback, so every one of them has two forms:
 
-`onChange` subscribes in an effect once the component has mounted and runs for each later change, local or from another tab, never for the current value and never during server rendering. It is not tracked, and it reads the current props. It may return a promise; a throw or a rejection is reported as an uncaught error in a microtask and other listeners still run. `current` keeps updating. When a getter key or handle changes, the callback moves to the new value without firing for its current one. A reaction that belongs to the whole application (applying the theme to the document, logging) subscribes once to the handle outside components instead (silo-store).
+| Form  | Call                                               | Use it to                        |
+| ----- | -------------------------------------------------- | -------------------------------- |
+| Read  | `const status = useValueStatus("draft")`           | Render the current value         |
+| React | `useValueStatus("draft", onChange)`                | Act on each later change         |
+| Both  | `const status = useValueStatus("draft", onChange)` | Render it and act on its changes |
+
+Derive with `$derived` in a component. A helper in a rune module (`.svelte.ts`) returns a getter instead, so reads stay reactive, and is called during component initialization like the utilities themselves.
+
+- `onChange` subscribes in an effect once the component has mounted and runs for each later change, local or from another tab. It never runs for the current value, and never during server rendering.
+- It is not tracked, and it reads the current props. It may return a promise: a throw or a rejection is reported as an uncaught error in a microtask, and other listeners still run.
+- `current` keeps updating. When a getter key or handle changes, the callback moves to the new value without firing for its current one.
+- A reaction that belongs to the whole application, such as applying the theme to the document or logging, subscribes once to the handle outside components instead (silo-store).
 
 ### Follow props with getters
+
+Use this when the key or the handle depends on a prop.
 
 ```svelte
 <script lang="ts">
@@ -161,9 +184,13 @@ Assigning `current` calls `set` on the handle; assigning `undefined` on a key wi
 <button onclick={() => (theme.current = "dark")}>{theme.current}</button>
 ```
 
-Keys and handles accept a getter, which tracks props and moves the subscription and writes to the new value. Handles ignore the provider's scope and need neither a provider nor `Register`. The binding unsubscribes when the handle changes or the component is destroyed; releasing the scope is the application's job (scope-values).
+- Keys and handles accept a getter, which tracks props and moves the subscription and writes to the new value.
+- Handles ignore the provider's scope and need neither a provider nor `Register`.
+- The binding unsubscribes when the handle changes or the component is destroyed. Releasing the scope is the application's job (scope-values).
 
 ### Reach the store and scope through `current`
+
+Use this when a component flushes the store or clears the provider's scope.
 
 ```svelte
 <script lang="ts">
@@ -180,7 +207,8 @@ Keys and handles accept a getter, which tracks props and moves the subscription 
 <button onclick={handleReset}>Reset</button>
 ```
 
-`useSilo()` and `useScope()` follow the provider's props through `current`: `useSilo().current.flush()`, not `useSilo().flush()`. The handlers drop the rejections because a failed write or removal is already reported as a `write` error on each value's status.
+- `useSilo()` and `useScope()` follow the provider's props through `current`. Call `useSilo().current.flush()`, not `useSilo().flush()`.
+- The handlers drop the rejections, because a failed write or removal is already reported as a `write` error on each value's status.
 
 ## Common Mistakes
 
@@ -198,7 +226,19 @@ Wrong:
 <p>{theme}</p>
 ```
 
-Correct: keep the object, `const theme = useValue("theme")`, and read `theme.current` in markup. Destructuring reads the snapshot once during initialization, which on an asynchronous storage is the fallback, and never updates; assigning the destructured variable writes nothing. Source: docs/svelte.md#read-and-write.
+Correct:
+
+```svelte
+<script lang="ts">
+  import { useValue } from "@priemskiyyy/silo-svelte";
+
+  const theme = useValue("theme");
+</script>
+
+<p>{theme.current}</p>
+```
+
+Destructuring reads the snapshot once during initialization, which on an asynchronous storage is the fallback, and never updates. Assigning the destructured variable writes nothing. Source: docs/svelte.md#read-and-write.
 
 ### HIGH: Watching `current` with `$effect`
 
@@ -254,15 +294,109 @@ The effect runs once after mount, so it fires for an error that was already ther
 
 ### HIGH: Copying a value into `$state`
 
-Wrong: `let theme = $state(silo.value("theme").get())` with an `$effect` that calls `silo.value("theme").set(theme)`. The copy never hears another tab, another component or hydration, and the effect writes the stale copy back over the stored value. Use `useValue("theme")` and bind `theme.current`. Source: docs/svelte.md#read-and-write.
+Wrong:
+
+```svelte
+<script lang="ts">
+  import { silo } from "./silo";
+
+  let theme = $state(silo.value("theme").get());
+
+  $effect(() => {
+    silo.value("theme").set(theme);
+  });
+</script>
+
+<select bind:value={theme}>
+  <option value="light">Light</option>
+  <option value="dark">Dark</option>
+</select>
+```
+
+Correct:
+
+```svelte
+<script lang="ts">
+  import { useValue } from "@priemskiyyy/silo-svelte";
+
+  const theme = useValue("theme");
+</script>
+
+<select bind:value={theme.current}>
+  <option value="light">Light</option>
+  <option value="dark">Dark</option>
+</select>
+```
+
+The copy never hears another tab, another component or hydration, and the effect writes the stale copy back over the stored value. Source: docs/svelte.md#read-and-write.
 
 ### HIGH: Utilities outside component initialization
 
-Calling `useValue("theme")` in an event handler, a timeout or a plain module fails: `getContext` and `$effect` only work while a component initializes, so Svelte throws its own initialization error. Call utilities at the top level of `<script>` or in a rune-module helper called from there, and use the returned object in handlers. Source: src/utilities/useValue.svelte.ts.
+Wrong:
+
+```ts
+import { useValue } from "@priemskiyyy/silo-svelte";
+
+export const toggleTheme = () => {
+  const theme = useValue("theme");
+
+  theme.current = theme.current === "dark" ? "light" : "dark";
+};
+```
+
+Correct:
+
+```svelte
+<script lang="ts">
+  import { useValue } from "@priemskiyyy/silo-svelte";
+
+  const theme = useValue("theme");
+
+  const handleToggle = () => {
+    theme.current = theme.current === "dark" ? "light" : "dark";
+  };
+</script>
+
+<button onclick={handleToggle}>{theme.current}</button>
+```
+
+An event handler, a timeout or a plain module runs outside component initialization. `getContext` and `$effect` only work while a component initializes, so Svelte throws its own initialization error. Call utilities at the top level of `<script>` or in a rune-module helper called from there, and use the returned object in handlers. Source: src/utilities/useValue.svelte.ts.
 
 ### HIGH: Storage-dependent markup in server-rendered HTML
 
-The server store renders fallbacks; a synchronous browser adapter can already hold another value during hydration, and the hydrated DOM does not match. `useValueStatus` reflects the store's real status on the server and is not a hydration boundary. Render storage-dependent markup after mount (a flag set in `$effect` or `onMount`), and create one store per request in SvelteKit server code. Source: docs/svelte.md#server-rendering.
+Wrong:
+
+```svelte
+<script lang="ts">
+  import { useValue } from "@priemskiyyy/silo-svelte";
+
+  const theme = useValue("theme");
+</script>
+
+<span>{theme.current === "dark" ? "Moon" : "Sun"}</span>
+```
+
+Correct:
+
+```svelte
+<script lang="ts">
+  import { useValue } from "@priemskiyyy/silo-svelte";
+  import { onMount } from "svelte";
+
+  const theme = useValue("theme");
+  let isMounted = $state(false);
+
+  onMount(() => {
+    isMounted = true;
+  });
+</script>
+
+{#if isMounted}
+  <span>{theme.current === "dark" ? "Moon" : "Sun"}</span>
+{/if}
+```
+
+The server store renders fallbacks. A synchronous browser adapter can already hold another value during hydration, and the hydrated DOM does not match. `useValueStatus` reflects the store's real status on the server and is not a hydration boundary. Render storage-dependent markup after mount, with a flag set in `$effect` or `onMount`, and create one store per request in SvelteKit server code. Source: docs/svelte.md#server-rendering.
 
 ### MEDIUM: A key captured from a prop at initialization
 
@@ -278,7 +412,8 @@ The server store renders fallbacks; a synchronous browser adapter can already ho
 
 ## Completion
 
-- No `useValue` result is destructured; markup reads `.current` on the object.
-- `grep` finds no `$state` seeded from a Silo value, and no `$effect` that reacts to a Silo `current`; reactions use the utility's `onChange`.
-- Every utility call sits in component initialization or a helper called from it.
-- A server-rendered page hydrates without mismatches when the browser holds a stored value.
+- No `useValue` result is destructured, and markup reads `.current` on the object. If one is destructured, keep the object instead.
+- `grep` finds no `$state` seeded from a Silo value. If one is, replace it with `useValue`.
+- No `$effect` reacts to a Silo `current`. If one does, move the reaction into the utility's `onChange`.
+- Every utility call sits in component initialization or in a helper called from it. If one does not, move it there and use the returned object in the handler.
+- A server-rendered page hydrates without mismatches when the browser holds a stored value. If it does not, render that markup after mount.
