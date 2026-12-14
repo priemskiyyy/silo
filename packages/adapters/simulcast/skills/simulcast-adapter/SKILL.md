@@ -98,7 +98,7 @@ import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { broadcastChannel } from "@priemskiyyy/simulcast-broadcast-channel";
 
 const realtime = new RealtimeClient({ adapter: broadcastChannel() });
-realtime.connect();
+export const disconnect = realtime.connect();
 
 const announcements = new BroadcastChannel("silo:preferences");
 
@@ -146,23 +146,19 @@ export const announceEverything = (): Publication => ({ key: null });
 ```ts
 import { realtime, silo } from "src/silo";
 
-let previous = realtime.connection.get();
-
 export const stopRecovery = realtime.connection.subscribe(() => {
-  const next = realtime.connection.get();
-
-  if (previous !== "connected" && next === "connected") {
-    silo
-      .value("remote.settings")
-      .reload()
-      .catch(() => undefined);
+  if (realtime.connection.get() !== "connected") {
+    return;
   }
 
-  previous = next;
+  silo
+    .value("remote.settings")
+    .reload()
+    .catch(() => {});
 });
 ```
 
-The bridge never re-reads on reconnect, so a change published while the connection was down is missed for good. Reload the values that matter when the connection comes back, configure replay in the transport where it has one, or release the affected scopes and acquire fresh handles once their consumers stopped.
+`realtime.connection` notifies only when the state changes, so `connected` inside the listener means the connection just came back. The handler drops the rejection of `reload()` because a failed read is already reported as a `read` error on the value's status. The bridge never re-reads on reconnect, so a change published while the connection was down is missed for good. Reload the values that matter when the connection comes back, configure replay in the transport where it has one, or release the affected scopes and acquire fresh handles once their consumers stopped.
 
 ### Own the realtime client outside the store
 
