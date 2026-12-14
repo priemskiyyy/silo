@@ -327,14 +327,26 @@ migration, the status can already be `ready`.
 import { useSiloStatus } from "@priemskiyyy/silo-react";
 import type { PropsWithChildren } from "react";
 
+const assertNever = (value: never): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
+
 export const StorageGate = ({ children }: PropsWithChildren) => {
   const status = useSiloStatus();
+
+  if (status.state === "migrating") {
+    return <p>Loading saved data</p>;
+  }
 
   if (status.state === "error") {
     return <p>Stored data needs attention: {String(status.error.cause)}</p>;
   }
 
-  return children;
+  if (status.state === "ready") {
+    return children;
+  }
+
+  return assertNever(status);
 };
 ```
 
