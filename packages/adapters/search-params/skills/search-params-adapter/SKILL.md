@@ -44,10 +44,11 @@ import { memory } from "@priemskiyyy/silo-memory";
 import { searchParams } from "@priemskiyyy/silo-search-params";
 import { z } from "zod";
 
-const plainText: TextFormat = {
-  stringify: (value) => (value === undefined ? undefined : String(value)),
-  parse: (text) => text,
-};
+const plainText = {
+  stringify: (value: unknown) =>
+    value === undefined ? undefined : String(value),
+  parse: (text: string) => text,
+} satisfies TextFormat;
 
 export const silo = new Silo({
   storages: {
