@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to adopt Silo over data that is already on users' devices without resetting it: inventory the existing keys and their text, move them under Silo's namespace in a first migration or keep their names deliberately, and replace every direct read, write and storage listener with handles, so Silo becomes the only writer."
   type: core
   library: "@priemskiyyy/silo"
-  library_version: "0.1.1"
+  library_version: "0.1.2"
 sources:
   - src/utils/internal/Keyspace.ts
   - src/utils/internal/migrations/MigrationStore.ts

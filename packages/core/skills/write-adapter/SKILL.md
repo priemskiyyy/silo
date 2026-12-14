@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to map a storage backend onto the adapter contract and nothing more: pick the generator and the mode, report failures and outside changes faithfully, keep keys and values opaque, leave ordering, coalescing and decoding to the core, release only what the adapter opened, and prove it with the conformance suite."
   type: core
   library: "@priemskiyyy/silo"
-  library_version: "0.1.1"
+  library_version: "0.1.2"
 sources:
   - src/generators/createTextStorageAdapter.ts
   - src/generators/createStorageAdapter.ts

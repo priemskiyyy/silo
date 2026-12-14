@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach React code to read Silo values through useValue and useValueStatus instead of copying them into component state, to type the hooks once through Register, to gate first-frame and server-rendered markup on status, and to leave the store's construction and disposal outside components."
   type: framework
   library: "@priemskiyyy/silo-react"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: react
 sources:
   - src/context/SiloProvider.tsx

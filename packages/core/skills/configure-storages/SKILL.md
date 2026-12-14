@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to split a store into named storages, order each candidate adapter list so construction succeeds where persistence is optional, keep the first frame synchronous where it matters, keep storages that share a medium from colliding, and know which backends report outside changes and what a native write bypasses."
   type: core
   library: "@priemskiyyy/silo"
-  library_version: "0.1.1"
+  library_version: "0.1.2"
 sources:
   - src/types/Storages.ts
   - src/types/SiloOptions.ts

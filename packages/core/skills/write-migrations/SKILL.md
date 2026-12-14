@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to write versioned migration steps that read raw stored data, change it only when it has the old shape, survive reruns and concurrent tabs, run in the mode the storages allow, and are tested against planted old data, so a schema change never turns existing users' values into fallbacks."
   type: core
   library: "@priemskiyyy/silo"
-  library_version: "0.1.1"
+  library_version: "0.1.2"
 sources:
   - src/utils/internal/migrations/Migrations.ts
   - src/utils/internal/migrations/MigrationStore.ts

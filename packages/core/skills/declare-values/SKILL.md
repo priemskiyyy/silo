@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to declare each stored key once, with a validator or codec, a fallback and an optional expiry, so read types, validation of data written by older releases or other clients, and expiry come from the declaration instead of casts, startup writes and hand-written checks."
   type: core
   library: "@priemskiyyy/silo"
-  library_version: "0.1.1"
+  library_version: "0.1.2"
 sources:
   - src/utils/value.ts
   - src/types/ValueDefinition.ts

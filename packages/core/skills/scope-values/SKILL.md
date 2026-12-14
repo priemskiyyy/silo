@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to address the same schema under per-user, per-workspace or per-document prefixes, encode untrusted segments, delete a scope's data and free its cached records at the right moment, and avoid writing scoped data to the root before an ID exists."
   type: core
   library: "@priemskiyyy/silo"
-  library_version: "0.1.1"
+  library_version: "0.1.2"
 sources:
   - src/utils/Silo.ts
   - src/types/SiloScope.ts

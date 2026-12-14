@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to test application code against a real Silo store over memory() or the mock adapter, seeded under physical keys, driven deterministically through held calls, emitted changes, an injected clock and flush barriers, and disposed after every test, instead of mocking Silo, sleeping or sharing the application's store."
   type: core
   library: "@priemskiyyy/silo"
-  library_version: "0.1.1"
+  library_version: "0.1.2"
 sources:
   - src/mock.ts
   - src/mock/createMockAdapter.ts

@@ -74,94 +74,90 @@
       ]
     },
     "skill:packages/core/skills/configure-storages/SKILL.md": {
-      "fingerprint": "edc9b66c11306a6410f738bc948462512460ec97e4ac67000d74277cc568b926",
+      "fingerprint": "5a7d60e5545381a1405142f283d050562ebc5ca046495863affeedbb9600cbc4",
       "snapshot": {
         "docs/adapters.md": "9e55a86a0030158fb12481de088c055904a08458c81ee469594728209ac8bb5f",
         "docs/external-observation.md": "1944957f3b6b2339935b740eb6466f4cbfb98ce047dfd9a2dfb11be7eadbc29c",
         "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
         "docs/storages.md": "9e421eacad25850e3973f2a75caeacb7402842b2bee1857ad9b6f293909e1856",
         "docs/sync-vs-async.md": "ee18f9cf4e697b5f3714f24c4fd6b61b754c05bb40daf765ffe8c79d330fc93b",
-        "packages/core/skills/configure-storages/SKILL.md": "da4f5834ca40faefa80539ebb3737d437ab70ddcd6bfc2e96c0f905d7fd94316",
+        "packages/core/skills/configure-storages/SKILL.md": "341c3fb11a57b00b12cee5b0bdaac641e336bd47b311cd79e0694e415c9a22ed",
         "packages/core/src/types/SiloOptions.ts": "6ad7020dba71e37609963d17ddd04486bf866394b17a222516b9cf6ee847cc8c",
         "packages/core/src/types/Storages.ts": "eaa482450f3a9a6d7f44799e07d4bb5c0ac130788d584d50162d2f4e3d34c94e",
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/adapter/AcquiredStorages.ts": "5fce0719e2889012327a903b01185e63552369d7c15fa521921e6976cff25ff0"
       },
-      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
-      "outcome": "updated",
-      "reason": "Marked the example Intent misreads as `<!-- snippet: check -->` so verify-snippets compiles it against the built types: the raw storage read must fail with TS2339, and the entries gate now ends with a plain never check",
+      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
-        "Changed: docs/adapters.md, docs/storages.md, docs/sync-vs-async.md, packages/core/skills/configure-storages/SKILL.md"
+        "Changed: packages/core/skills/configure-storages/SKILL.md at 91cd13611aee111ac7a6991325f8d36494b1055a"
       ]
     },
     "skill:packages/core/skills/declare-values/SKILL.md": {
-      "fingerprint": "fcad911c0cddcefe575a28287bb016e6dc559ae1c5bc274a0d0cfe865a107b01",
+      "fingerprint": "e327fbd2d7a39026bbeb3cce6def83871cba1039522d294b5c49c2c4ef9b19e2",
       "snapshot": {
         "docs/defaults-and-removal.md": "47950ebfe0b2799a7813e9caa50b87ca8e5f8f03baa93093566f9435a6d81991",
         "docs/schema-and-codecs.md": "d3c985f9fd173593974f2018d7a06f61e9eea9f0b8340da34052b15461e80b09",
         "docs/ttl.md": "2970f32687a49cdeaab064d8b0b7b3dcf50a8de018bfa37bdce9dbea8ebf3c97",
-        "packages/core/skills/declare-values/SKILL.md": "467fe50c80092f6e51d8d144f40e28dac37b51cd8814170bd73708421a52b661",
+        "packages/core/skills/declare-values/SKILL.md": "e4e146be5230193b64b9797194ce44e4cfa471240cf1fb194938e76eb4d7d7ca",
         "packages/core/src/types/Expiration.ts": "83743ab6d9697b88b172a8e02e53106ddd987eb935ce12e8a2bbba1296e260d1",
         "packages/core/src/types/ValueDefinition.ts": "d938b68a7fd6aa87a28491a008f4d0701cabb74f20eee858734fe41ce9f86e11",
         "packages/core/src/utils/internal/values/ValueCodec.ts": "2c8f7d84a22566d63b90bc099b1e724ca8641fb8c662bf9d9e22e7968a13293c",
         "packages/core/src/utils/value.ts": "3246013f5ce42392357b2f3cf4d0cba2c384c42a1f547012cdaaf9fa0c54a293"
       },
-      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
       "outcome": "no-change",
-      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
-        "Changed: docs/schema-and-codecs.md"
+        "Changed: packages/core/skills/declare-values/SKILL.md at 91cd13611aee111ac7a6991325f8d36494b1055a"
       ]
     },
     "skill:packages/core/skills/migrate-to-silo/SKILL.md": {
-      "fingerprint": "3a9aeadf61d73e3c140655fb67425c84cf455abd0c3cbc5fbf00cd00e00a5420",
+      "fingerprint": "08306e0b8868a340cbc1d89326e0fab186374121fb664ae75e1382964ca2c139",
       "snapshot": {
         "docs/migrations.md": "574d9796901f482c659a090390a16d239174df60f5254214c896ee2ac09c2acc",
         "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
         "docs/storages.md": "9e421eacad25850e3973f2a75caeacb7402842b2bee1857ad9b6f293909e1856",
-        "packages/core/skills/migrate-to-silo/SKILL.md": "ea311631a10f53656dd132083e913408b38b1187a54ea70ffe66ac310db2be29",
+        "packages/core/skills/migrate-to-silo/SKILL.md": "b23920e52d00cbd74c534af7b613ea5fad732c88bb9fa74ae901581702d24874",
         "packages/core/src/generators/createTextStorageAdapter.ts": "68c61246dbc2b635acabdd7dd437b03275c9afc20ce2a078ce49b081e98d2d6f",
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/migrations/MigrationStore.ts": "a24c3f9d7efe463f5380a0e326de5fb22f93b0edaa1664128a15c7dee15f3bfd"
       },
-      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
       "outcome": "no-change",
-      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
-        "Changed: docs/migrations.md, docs/storages.md"
+        "Changed: packages/core/skills/migrate-to-silo/SKILL.md at 91cd13611aee111ac7a6991325f8d36494b1055a"
       ]
     },
     "skill:packages/core/skills/scope-values/SKILL.md": {
-      "fingerprint": "2137bbd2efa16390cc9461962e27bb8f34d2fb533dbefee703e5936d09959301",
+      "fingerprint": "36bc4aee0de28e392c4a16c12625bac11120b072c426804307208f1e2b06a1e9",
       "snapshot": {
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "docs/scopes.md": "19e111923c93c504f58cafdf7ca7c18174e4537dfb535a704bc378c837fb9bbf",
-        "packages/core/skills/scope-values/SKILL.md": "400063ebccb55c473ed9cc28afd4b8863386ece57dfc693c8141fefbe4f27365",
+        "packages/core/skills/scope-values/SKILL.md": "904b65514304b6e967c66c8ee8060c3a8822315cb1ceb9d6a92d3dca9092e8ca",
         "packages/core/src/types/SiloScope.ts": "8802bacad89fe935eaef473ae71d16016442dbf472c0a32ad1aed655318f5268",
         "packages/core/src/utils/Silo.ts": "8b66a6647d0378d449ea99b8ce44e2e7b2d8f22279c0d23e58e71aa149e06df2",
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189"
       },
-      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
       "outcome": "no-change",
-      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
-        "Changed: docs/recipes.md, docs/scopes.md"
+        "Changed: packages/core/skills/scope-values/SKILL.md at 91cd13611aee111ac7a6991325f8d36494b1055a"
       ]
     },
     "skill:packages/core/skills/silo-store/SKILL.md": {
-      "fingerprint": "52ba2a2c06029bde3e7bb3481dccfdcaaee86a882d6aecc53d0b5fa1444847cf",
+      "fingerprint": "33f991dbb15aa04745b2130dc031bac0a2ec1284a4a1d826fbec2d348dc584ca",
       "snapshot": {
         "docs/errors-and-recovery.md": "e6b6a978c45fe0401c5edeac0aa2d64de3c661eeeb954e5a023800862c53157a",
         "docs/hydration-and-flush.md": "ff92c747a8bd14f7073b1106306890c070c91e15e0a2371d28b2d39cdd8ac2f7",
         "docs/reactive-values.md": "78a3b14854c48f78e9dd1aaf8d261bf4be9c20ccac2dfc259cc17c9a1618758a",
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
         "docs/silo.md": "1776b826430de087d53cf5d0ce9f04b844f2c466d2d1a9f7665c5bcd1504e207",
-        "packages/core/skills/silo-store/SKILL.md": "ce0edc49e1508b6a76d095db4d63aff9cb379dcd192973a1c5fc89e985e3f443",
+        "packages/core/skills/silo-store/SKILL.md": "cb8e8ef5177cd93bb7ef9c4835707d3734d60791dd99474b2179c2ab0b46c26a",
         "packages/core/skills/silo-store/references/errors.md": "240ceee12e9951719b4e187a63dee7a1b3552c36fe7ffd24eefd9201dd74ad51",
         "packages/core/skills/silo-store/references/reload-and-migrations.md": "0ee2ba0265a28101bc02af87e639f00df8abdc195b99241460cb639f97b23f7b",
         "packages/core/skills/silo-store/references/server-rendering.md": "25148783902c2b3dee6a7ef1a86b402062308ed1b8e7a9d74f0cf000eeb6ab4f",
@@ -171,35 +167,35 @@
         "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189",
         "packages/core/src/utils/internal/values/ValueRecord.ts": "f05db2cc8c2fa69c1e25911dfc862b314c98d8c6c761ab8280d3ef755d1e273b"
       },
-      "head": "32ef7dd9ae700ea8d2c75b7c50adb5eedd009f2e",
-      "outcome": "updated",
-      "reason": "The mutation mistake uses the synchronous user key, so its Correct no longer repeats the unguarded asynchronous read-modify-write; the replace pattern merged into it.",
+      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "verify:snippets compiles both fences; silo-store is 490 lines."
+        "Changed: packages/core/skills/silo-store/SKILL.md at 91cd13611aee111ac7a6991325f8d36494b1055a"
       ]
     },
     "skill:packages/core/skills/test-silo/SKILL.md": {
-      "fingerprint": "498809439fe2e77bbede76150996fba399d765fc1c865acceb3a307068303407",
+      "fingerprint": "5a4cedf997548e05f81ac91080e2c15e8ce31950f91a38f7c978efcdb369031b",
       "snapshot": {
         "docs/testing.md": "368ec829d44516d086aeec0eeb758c69354b7c7245182e5d04a07c2013365e70",
-        "packages/core/skills/test-silo/SKILL.md": "f08fd37feb2011b0d15b245c155cbee712e6aad68e85245c6c7247d350d78e06",
+        "packages/core/skills/test-silo/SKILL.md": "3cba32f035e89d96df5a77df3b43d0169925b02a098c6ce54df5ba39aa79083a",
         "packages/core/src/mock.ts": "a0376e1fbd470c15ea43de5f3027fabe4649af1e75e90446e28edd888816d18e",
         "packages/core/src/mock/createMockAdapter.ts": "d105f6dcaaaa8a5edefeea510b213d7e866c6412f1b8aa146368d716454165f5",
         "packages/core/src/utils/Silo.ts": "8b66a6647d0378d449ea99b8ce44e2e7b2d8f22279c0d23e58e71aa149e06df2"
       },
-      "head": "781a10da995dd4f9588b5e0fb90a753b0b98c139",
-      "outcome": "updated",
-      "reason": "Removed no-check from recommended and Wrong examples and completed them so they compile; narrowed status checks by phase so save errors mean a failed write and read-modify-write stops only on a hydrate error; made the React entries gate exhaustive; moved the structured-backend pattern and React scopes into references",
+      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/core/skills/test-silo/SKILL.md at 781a10da995dd4f9588b5e0fb90a753b0b98c139"
+        "Changed: packages/core/skills/test-silo/SKILL.md at 91cd13611aee111ac7a6991325f8d36494b1055a"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "e441074629f06242935cae871a42c64cdf31c4dd778a2ed1a9b79ead2abd66a5",
+      "fingerprint": "81e09b91d3a0a10df00897d18d607e4495b2986018c0da696a8e4c34e431b7cb",
       "snapshot": {
         "docs/testing-adapters.md": "c8c8e5493a9d3f0c042c40289787e6c417cff6d4b98190ccbb1eac9dff031580",
         "docs/writing-an-adapter.md": "2a447c91c0744e6a002ac785ce97b948789b3b33332bfaaad608c55ee5d9d20d",
-        "packages/core/skills/write-adapter/SKILL.md": "8314d949657279e1fee5a75affd40b07a99b0a1584983b3bc66496fb72be0ea4",
+        "packages/core/skills/write-adapter/SKILL.md": "3a9f402ed190d8dd672277f9ef6d10e735f9851d2652a896bce3d4836d150f26",
         "packages/core/skills/write-adapter/references/structured-backend.md": "a2e9e726dcfc1d1ae97e5f706ccbd0d7144cf6861d81eaa8263dfcca00828ba4",
         "packages/core/src/generators/createStorageAdapter.ts": "37d66ad6e39bad23643ce9f7273211408a77326534247034da5586f1fd367a0b",
         "packages/core/src/generators/createTextStorageAdapter.ts": "68c61246dbc2b635acabdd7dd437b03275c9afc20ce2a078ce49b081e98d2d6f",
@@ -209,32 +205,30 @@
         "packages/core/src/types/StorageChange.ts": "45ce1c3717379370d294ce359172a65c55bd81b83530c6553d23e6485cb1d569",
         "packages/core/src/types/TextStorageChange.ts": "ddf9598cc16f3be8ff166136545d26c47a44e9db3c673edcf154e54a066ce89f"
       },
-      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
       "outcome": "no-change",
-      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
-        "Changed: docs/testing-adapters.md, docs/writing-an-adapter.md"
+        "Changed: packages/core/skills/write-adapter/SKILL.md at 91cd13611aee111ac7a6991325f8d36494b1055a"
       ]
     },
     "skill:packages/core/skills/write-migrations/SKILL.md": {
-      "fingerprint": "aa55f3a3d756ab3acdf93b56aeb1dfbe601109706c03ea2ddf293cb146b1317e",
+      "fingerprint": "4ca632b3be8bd0de0067db5dbb52efc99137e3e99a0ac1caa7b76d7d706389bd",
       "snapshot": {
         "docs/migrations.md": "574d9796901f482c659a090390a16d239174df60f5254214c896ee2ac09c2acc",
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
-        "packages/core/skills/write-migrations/SKILL.md": "db0e8bbd4a2b850d69345e8adb1fcf043249023a7a120983dd81b53dcd93310a",
+        "packages/core/skills/write-migrations/SKILL.md": "ea612a8aebaee6b091b92260c8113753fb81d6346f240f3f256020af9dc6f700",
         "packages/core/src/types/AsyncMigrationStore.ts": "cd0cc4e34597597d1a34fdf5906180ed0b0eed33dd4eed87f57989809d2b933f",
         "packages/core/src/types/SiloOptions.ts": "6ad7020dba71e37609963d17ddd04486bf866394b17a222516b9cf6ee847cc8c",
         "packages/core/src/types/SyncMigrationStore.ts": "3d9e49bb4dc6c1f3325db6797a8c57f5181a62e60fee81710aca17c7dec754cd",
         "packages/core/src/utils/internal/migrations/MigrationStore.ts": "a24c3f9d7efe463f5380a0e326de5fb22f93b0edaa1664128a15c7dee15f3bfd",
         "packages/core/src/utils/internal/migrations/Migrations.ts": "10c25ba0a1411822d8e4541e23bb8cf6b70887602ddc9a542b0319ce9829e038"
       },
-      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
       "outcome": "no-change",
-      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
-        "Changed: docs/migrations.md, docs/recipes.md"
+        "Changed: packages/core/skills/write-migrations/SKILL.md at 91cd13611aee111ac7a6991325f8d36494b1055a"
       ]
     },
     "skill:packages/devtools/skills/silo-devtools/SKILL.md": {
@@ -255,11 +249,11 @@
       ]
     },
     "skill:packages/react/skills/react-values/SKILL.md": {
-      "fingerprint": "2d5cb441262a62e7ad24900df751b868a8a5315d493715f9ca816a0d4949107a",
+      "fingerprint": "826029353ecc3b80599a5cfde852f3930881886ad7b23ffb380caba98e9631ec",
       "snapshot": {
         "docs/react.md": "d33af3cdd7122d2dbe413ba12824e4783878a5c37f0009a41aabae0cfd2ba018",
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
-        "packages/react/skills/react-values/SKILL.md": "e7eba14642ea19271ee7cc0936311c59e11d021864f5b3f6cd66dfa23379ac4f",
+        "packages/react/skills/react-values/SKILL.md": "a48f44f0122636053ffc80d6bf8bc0b2a34f4d2ba724446cc90fcaf5ad38f41a",
         "packages/react/skills/react-values/references/scopes.md": "24a596f5db9bb6567a89777e681fa052ee43d2ef9f96f1272f64fe92c4dabe01",
         "packages/react/skills/react-values/references/testing.md": "cd34765e1b1cafb8e212260692067722d1f205946793caefb42066161c23137a",
         "packages/react/src/context/SiloProvider.tsx": "f49127beac01b539437d23c08267fd52b522627a2482bb590a2d1a466461f44a",
@@ -269,11 +263,11 @@
         "packages/react/src/hooks/useValueStatus.ts": "334aadf276fdbca0153748154dcf5a65bf672c7856416bec434f1312101d3729",
         "packages/react/src/types/Register.ts": "adff8d322ca2f9879f0290d04cac91fefad48c1ca14b8348d86f22c05a26106e"
       },
-      "head": "32ef7dd9ae700ea8d2c75b7c50adb5eedd009f2e",
+      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
       "outcome": "no-change",
-      "reason": "docs/react.md now gates StorageGate on every SiloStatus; the skill already describes that gate.",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "react-values SKILL.md line 227 states placeholder, repair message and tree per state."
+        "Changed: packages/react/skills/react-values/SKILL.md at 91cd13611aee111ac7a6991325f8d36494b1055a"
       ]
     },
     "skill:packages/solid/skills/solid-values/SKILL.md": {
@@ -338,7 +332,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "cf172ca6535eac9d7262606e61b63b218f2e4550f3b781bda96399bb00c86d57",
+      "fingerprint": "e830e63724c807b80e330b8b88de07fb0b20ec51e1231361c0bc86659cb8b435",
       "snapshot": {
         "_artifacts/domain_map.yaml": "084e633271f4cc370534b698ba3d314159d943daa4d44981b295d88430f05b23",
         "_artifacts/skill_spec.md": "9e276dd73b5960d0c3a4550f53208f1a45576ed20a0c3a3c4f237ccb3d9f7d5f",
@@ -383,18 +377,18 @@
         "packages/adapters/simulcast/src/simulcast.ts": "c56f6757a6adda72b96361f64975014d1cd63721e6c822bd5d2ee256851aae76",
         "packages/adapters/simulcast/src/types/SimulcastAdapterOptions.ts": "e5e5d0f248c86a51be24fc850227026de72021ad4a649379762bb489a62290c0",
         "packages/adapters/simulcast/src/types/SimulcastChannel.ts": "24768215be9c9bac9fee512355913718c5effcad53f051092d3c04bfefa6e7d0",
-        "packages/core/skills/configure-storages/SKILL.md": "da4f5834ca40faefa80539ebb3737d437ab70ddcd6bfc2e96c0f905d7fd94316",
-        "packages/core/skills/declare-values/SKILL.md": "467fe50c80092f6e51d8d144f40e28dac37b51cd8814170bd73708421a52b661",
-        "packages/core/skills/migrate-to-silo/SKILL.md": "ea311631a10f53656dd132083e913408b38b1187a54ea70ffe66ac310db2be29",
-        "packages/core/skills/scope-values/SKILL.md": "400063ebccb55c473ed9cc28afd4b8863386ece57dfc693c8141fefbe4f27365",
-        "packages/core/skills/silo-store/SKILL.md": "ce0edc49e1508b6a76d095db4d63aff9cb379dcd192973a1c5fc89e985e3f443",
+        "packages/core/skills/configure-storages/SKILL.md": "341c3fb11a57b00b12cee5b0bdaac641e336bd47b311cd79e0694e415c9a22ed",
+        "packages/core/skills/declare-values/SKILL.md": "e4e146be5230193b64b9797194ce44e4cfa471240cf1fb194938e76eb4d7d7ca",
+        "packages/core/skills/migrate-to-silo/SKILL.md": "b23920e52d00cbd74c534af7b613ea5fad732c88bb9fa74ae901581702d24874",
+        "packages/core/skills/scope-values/SKILL.md": "904b65514304b6e967c66c8ee8060c3a8822315cb1ceb9d6a92d3dca9092e8ca",
+        "packages/core/skills/silo-store/SKILL.md": "cb8e8ef5177cd93bb7ef9c4835707d3734d60791dd99474b2179c2ab0b46c26a",
         "packages/core/skills/silo-store/references/errors.md": "240ceee12e9951719b4e187a63dee7a1b3552c36fe7ffd24eefd9201dd74ad51",
         "packages/core/skills/silo-store/references/reload-and-migrations.md": "0ee2ba0265a28101bc02af87e639f00df8abdc195b99241460cb639f97b23f7b",
         "packages/core/skills/silo-store/references/server-rendering.md": "25148783902c2b3dee6a7ef1a86b402062308ed1b8e7a9d74f0cf000eeb6ab4f",
-        "packages/core/skills/test-silo/SKILL.md": "f08fd37feb2011b0d15b245c155cbee712e6aad68e85245c6c7247d350d78e06",
-        "packages/core/skills/write-adapter/SKILL.md": "8314d949657279e1fee5a75affd40b07a99b0a1584983b3bc66496fb72be0ea4",
+        "packages/core/skills/test-silo/SKILL.md": "3cba32f035e89d96df5a77df3b43d0169925b02a098c6ce54df5ba39aa79083a",
+        "packages/core/skills/write-adapter/SKILL.md": "3a9f402ed190d8dd672277f9ef6d10e735f9851d2652a896bce3d4836d150f26",
         "packages/core/skills/write-adapter/references/structured-backend.md": "a2e9e726dcfc1d1ae97e5f706ccbd0d7144cf6861d81eaa8263dfcca00828ba4",
-        "packages/core/skills/write-migrations/SKILL.md": "db0e8bbd4a2b850d69345e8adb1fcf043249023a7a120983dd81b53dcd93310a",
+        "packages/core/skills/write-migrations/SKILL.md": "ea612a8aebaee6b091b92260c8113753fb81d6346f240f3f256020af9dc6f700",
         "packages/core/src/generators/createStorageAdapter.ts": "37d66ad6e39bad23643ce9f7273211408a77326534247034da5586f1fd367a0b",
         "packages/core/src/generators/createTextStorageAdapter.ts": "68c61246dbc2b635acabdd7dd437b03275c9afc20ce2a078ce49b081e98d2d6f",
         "packages/core/src/mock.ts": "a0376e1fbd470c15ea43de5f3027fabe4649af1e75e90446e28edd888816d18e",
@@ -427,7 +421,7 @@
         "packages/devtools/src/SiloDevtoolsPanel.ts": "b9ca146586a244eee2b43a01896694f1d6177d1c4a6021ac11eac2a5194e1488",
         "packages/devtools/src/react.ts": "af4804697c00a1ae061926d0adfa4213a5ee6256145cd9a3e7bbf6df3691c20d",
         "packages/devtools/src/siloDevtoolsPlugin.ts": "af12d84dd439e58ac3213bc8c5b88e676c86fb30be4a41bb9156d94193be108e",
-        "packages/react/skills/react-values/SKILL.md": "e7eba14642ea19271ee7cc0936311c59e11d021864f5b3f6cd66dfa23379ac4f",
+        "packages/react/skills/react-values/SKILL.md": "a48f44f0122636053ffc80d6bf8bc0b2a34f4d2ba724446cc90fcaf5ad38f41a",
         "packages/react/skills/react-values/references/scopes.md": "24a596f5db9bb6567a89777e681fa052ee43d2ef9f96f1272f64fe92c4dabe01",
         "packages/react/skills/react-values/references/testing.md": "cd34765e1b1cafb8e212260692067722d1f205946793caefb42066161c23137a",
         "packages/react/src/context/SiloProvider.tsx": "f49127beac01b539437d23c08267fd52b522627a2482bb590a2d1a466461f44a",
@@ -457,10 +451,12 @@
         "packages/vue/src/context/SiloProvider.ts": "7692700fe7ab877a21d72c79061732c956a0589189c651f44bfac32a54958130",
         "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
       },
-      "head": "32ef7dd9ae700ea8d2c75b7c50adb5eedd009f2e",
+      "head": "91cd13611aee111ac7a6991325f8d36494b1055a",
       "outcome": "no-change",
-      "reason": "Example fixes only; the planning records still describe the skills.",
-      "evidence": ["No skill was added, removed or renamed."]
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "evidence": [
+        "Changed: packages/core/skills/configure-storages/SKILL.md, packages/core/skills/declare-values/SKILL.md, packages/core/skills/migrate-to-silo/SKILL.md, packages/core/skills/scope-values/SKILL.md, packages/core/skills/silo-store/SKILL.md, packages/core/skills/test-silo/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-migrations/SKILL.md, packages/react/skills/react-values/SKILL.md at 91cd13611aee111ac7a6991325f8d36494b1055a"
+      ]
     },
     "source:CONTRIBUTING.md": {
       "fingerprint": "c6bf6fb207f23761d13452e6d5087acdd4d468a80754632c9f325586b5e62481",

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the lifecycle of one Silo store and its value handles: code outside components observes values through subscriptions instead of copies or polling, writes are optimistic and confirmed through flush and status, reads before hydration are not trusted, and only the code that constructs the store disposes it."
   type: core
   library: "@priemskiyyy/silo"
-  library_version: "0.1.1"
+  library_version: "0.1.2"
 sources:
   - src/utils/Silo.ts
   - src/types/SiloValue.ts
