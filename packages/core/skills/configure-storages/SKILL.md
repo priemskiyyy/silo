@@ -305,7 +305,9 @@ During server rendering, in tests without a DOM, or for users who block site dat
 
 Wrong:
 
-```ts no-check
+<!-- snippet: check -->
+
+```ts no-check expect-error=TS2339
 import { localStorage } from "@priemskiyyy/silo-local-storage";
 
 const raw = localStorage.getItem("acme:theme");
