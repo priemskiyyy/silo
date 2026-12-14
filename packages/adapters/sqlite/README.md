@@ -40,6 +40,8 @@ console.log(silo.value("theme").get()); // "dark", read synchronously
 
 The same two lines with the other libraries:
 
+<!-- snippet: fragment -->
+
 ```ts
 import Database from "better-sqlite3";
 sqlite({ database: new Database("state.db") });
