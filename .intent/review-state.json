@@ -611,51 +611,51 @@
       ]
     },
     "source:docs/examples.md": {
-      "fingerprint": "81663ea9f5f154676ffdb6664b39e130ea512e401f44a49a476381ef10ed2977",
+      "fingerprint": "3deb207970db5aca0c6828b7b0becd75c74ec05e33991ecd6cb58546849b57d0",
       "snapshot": {
-        "docs/examples.md": "6afee12a496dc9ace0dad069422c1c021664f0e8c3d10d8d9d0b8406ebe49b1a"
+        "docs/examples.md": "ceae93b455c0fdf5428005bc54580956962d6fc7c00903bef440c2f611fd518c"
       },
-      "head": "57c9c601aeae616a471866c8a680ecf8eff8c965",
+      "head": "24d3cdbff6f7f773396d83fb2d4b6dfd4346ab86",
       "outcome": "no-change",
-      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "reason": "The hosted demo shows the standalone Silo inspector beside TanStack Devtools; no skill guidance changes.",
       "evidence": [
-        "Changed: docs/examples.md at 57c9c601aeae616a471866c8a680ecf8eff8c965"
+        "Changed: docs/examples.md at 24d3cdbff6f7f773396d83fb2d4b6dfd4346ab86"
       ]
     },
     "source:examples/fieldbook.spec.ts": {
-      "fingerprint": "ddad65121bb60c7ff3a3e2f73fcef61d62abf0e25942d6cf7be1f9ce030bddcd",
+      "fingerprint": "99791a3231228a58c27cef11bf08ca813964419fb92bfb6db2f646e45ea07c86",
       "snapshot": {
-        "examples/fieldbook.spec.ts": "a23a2181d9166ace65af0048d637f6852dfbb988921621b2abc93644c68384f5"
+        "examples/fieldbook.spec.ts": "12013eb6e4edfe7fc7bdcd499318676e23efc2d30f32b914a5aa027d7b48bea0"
       },
-      "head": "57c9c601aeae616a471866c8a680ecf8eff8c965",
+      "head": "24d3cdbff6f7f773396d83fb2d4b6dfd4346ab86",
       "outcome": "no-change",
-      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "reason": "The hosted demo shows the standalone Silo inspector beside TanStack Devtools; no skill guidance changes.",
       "evidence": [
-        "Changed: examples/fieldbook.spec.ts at 57c9c601aeae616a471866c8a680ecf8eff8c965"
+        "Changed: examples/fieldbook.spec.ts at 24d3cdbff6f7f773396d83fb2d4b6dfd4346ab86"
       ]
     },
     "source:examples/react-web/src/Application.tsx": {
-      "fingerprint": "5dcf8204b617fd147d2258a9f65b16c9f7e11f91f4424ad24da8507ae04f7128",
+      "fingerprint": "c0d748cec797bb8b513b71ce323531c78ab56d7b75c6bcd594eb92f157f61a45",
       "snapshot": {
-        "examples/react-web/src/Application.tsx": "ec1d5e17b89819993e933f2e7eb2e2c961e66f375200c0cba045721957dade4a"
+        "examples/react-web/src/Application.tsx": "6dfa66ea8812cbeb6eeedbaa28583dadf7130b3e45edf3ed17ad580b46e7744d"
       },
-      "head": "57c9c601aeae616a471866c8a680ecf8eff8c965",
+      "head": "24d3cdbff6f7f773396d83fb2d4b6dfd4346ab86",
       "outcome": "no-change",
-      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "reason": "The hosted demo shows the standalone Silo inspector beside TanStack Devtools; no skill guidance changes.",
       "evidence": [
-        "Changed: examples/react-web/src/Application.tsx at 57c9c601aeae616a471866c8a680ecf8eff8c965"
+        "Changed: examples/react-web/src/Application.tsx at 24d3cdbff6f7f773396d83fb2d4b6dfd4346ab86"
       ]
     },
     "source:examples/react-web/src/components/Devtools/DevtoolsCard.tsx": {
-      "fingerprint": "c05cab1f17e85a9cce02835a589941286eefab1e9dabb7804cec3c1c4427c61a",
+      "fingerprint": "037e82cc5a84f813f5e5b43697ecc098dbb1e3d92030341857dd281f79229b4a",
       "snapshot": {
-        "examples/react-web/src/components/Devtools/DevtoolsCard.tsx": "bcaef418650acffdd7589dabe0c2696ec5b4892a55533cf4536c0fa377664809"
+        "examples/react-web/src/components/Devtools/DevtoolsCard.tsx": "4b36d7b6a7f4c5c497139941aa1027fc1a6fab9c43429206cb049acdeab07f35"
       },
-      "head": "57c9c601aeae616a471866c8a680ecf8eff8c965",
+      "head": "24d3cdbff6f7f773396d83fb2d4b6dfd4346ab86",
       "outcome": "no-change",
-      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "reason": "The hosted demo shows the standalone Silo inspector beside TanStack Devtools; no skill guidance changes.",
       "evidence": [
-        "Changed: examples/react-web/src/components/Devtools/DevtoolsCard.tsx at 57c9c601aeae616a471866c8a680ecf8eff8c965"
+        "Changed: examples/react-web/src/components/Devtools/DevtoolsCard.tsx at 24d3cdbff6f7f773396d83fb2d4b6dfd4346ab86"
       ]
     }
   }
