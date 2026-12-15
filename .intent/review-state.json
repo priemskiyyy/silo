@@ -609,6 +609,54 @@
       "evidence": [
         "Changed: scripts/verify-release.mjs at d7943aa398d71a39aceaad2ba2209c2af8376d09"
       ]
+    },
+    "source:docs/examples.md": {
+      "fingerprint": "81663ea9f5f154676ffdb6664b39e130ea512e401f44a49a476381ef10ed2977",
+      "snapshot": {
+        "docs/examples.md": "6afee12a496dc9ace0dad069422c1c021664f0e8c3d10d8d9d0b8406ebe49b1a"
+      },
+      "head": "57c9c601aeae616a471866c8a680ecf8eff8c965",
+      "outcome": "no-change",
+      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "evidence": [
+        "Changed: docs/examples.md at 57c9c601aeae616a471866c8a680ecf8eff8c965"
+      ]
+    },
+    "source:examples/fieldbook.spec.ts": {
+      "fingerprint": "ddad65121bb60c7ff3a3e2f73fcef61d62abf0e25942d6cf7be1f9ce030bddcd",
+      "snapshot": {
+        "examples/fieldbook.spec.ts": "a23a2181d9166ace65af0048d637f6852dfbb988921621b2abc93644c68384f5"
+      },
+      "head": "57c9c601aeae616a471866c8a680ecf8eff8c965",
+      "outcome": "no-change",
+      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "evidence": [
+        "Changed: examples/fieldbook.spec.ts at 57c9c601aeae616a471866c8a680ecf8eff8c965"
+      ]
+    },
+    "source:examples/react-web/src/Application.tsx": {
+      "fingerprint": "5dcf8204b617fd147d2258a9f65b16c9f7e11f91f4424ad24da8507ae04f7128",
+      "snapshot": {
+        "examples/react-web/src/Application.tsx": "ec1d5e17b89819993e933f2e7eb2e2c961e66f375200c0cba045721957dade4a"
+      },
+      "head": "57c9c601aeae616a471866c8a680ecf8eff8c965",
+      "outcome": "no-change",
+      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "evidence": [
+        "Changed: examples/react-web/src/Application.tsx at 57c9c601aeae616a471866c8a680ecf8eff8c965"
+      ]
+    },
+    "source:examples/react-web/src/components/Devtools/DevtoolsCard.tsx": {
+      "fingerprint": "c05cab1f17e85a9cce02835a589941286eefab1e9dabb7804cec3c1c4427c61a",
+      "snapshot": {
+        "examples/react-web/src/components/Devtools/DevtoolsCard.tsx": "bcaef418650acffdd7589dabe0c2696ec5b4892a55533cf4536c0fa377664809"
+      },
+      "head": "57c9c601aeae616a471866c8a680ecf8eff8c965",
+      "outcome": "no-change",
+      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "evidence": [
+        "Changed: examples/react-web/src/components/Devtools/DevtoolsCard.tsx at 57c9c601aeae616a471866c8a680ecf8eff8c965"
+      ]
     }
   }
 }
