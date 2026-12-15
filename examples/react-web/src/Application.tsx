@@ -1,6 +1,7 @@
 import type React from "react";
-import { SiloDevtools } from "@priemskiyyy/silo-devtools/react";
+import { siloDevtoolsPlugin } from "@priemskiyyy/silo-devtools/react";
 import { SiloProvider, useValue } from "@priemskiyyy/silo-react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
 import { useEffect, useMemo, useReducer, useRef } from "react";
 import { ComposerPanel } from "src/components/Composer/ComposerPanel";
 import { DevtoolsCard } from "src/components/Devtools/DevtoolsCard";
@@ -167,7 +168,14 @@ export const Application: React.FunctionComponent = () => {
       </main>
       <Footer />
       {/* Always rendered: this example is the hosted demo, where devtools are the point. */}
-      <SiloDevtools />
+      <TanStackDevtools
+        plugins={[
+          {
+            ...siloDevtoolsPlugin({ silo: fieldbook.silo }),
+            defaultOpen: true,
+          },
+        ]}
+      />
     </SiloProvider>
   );
 };

@@ -468,9 +468,9 @@ for (const width of WIDTHS) {
 
     // Playwright reaches into the shadow root by default.
     await page
-      .getByRole("button", { name: "Open Silo devtools", exact: true })
+      .getByRole("button", { name: "Open TanStack Devtools", exact: true })
       .click();
-    const devtools = page.getByRole("complementary", {
+    const devtools = page.getByRole("region", {
       name: "Silo devtools",
       exact: true,
     });
@@ -481,7 +481,11 @@ for (const width of WIDTHS) {
     await expect(
       devtools.getByRole("button", { name: "Errors 0", exact: true }),
     ).toBeVisible();
-    await page.keyboard.press("Escape");
+    // Closing the TanStack panel only hides it, so the inspector keeps
+    // recording the refused write below.
+    await page
+      .getByRole("button", { name: "Close TanStack Devtools", exact: true })
+      .click();
     await expect(devtools).toBeHidden();
 
     await page
@@ -496,7 +500,7 @@ for (const width of WIDTHS) {
     await expect(currentStep(page)).toHaveText("Refused");
 
     await page
-      .getByRole("button", { name: "Open Silo devtools", exact: true })
+      .getByRole("button", { name: "Open TanStack Devtools", exact: true })
       .click();
     await expect(
       devtools.getByRole("button", { name: "Errors 1", exact: true }),
