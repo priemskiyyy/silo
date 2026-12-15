@@ -24,8 +24,9 @@ Vue, Solid, and Svelte have setup examples in their binding guides.
 The example is hosted at <a :href="withBase('/demo/')" target="_blank" rel="noreferrer">priemskiyyy.github.io/silo/demo</a>
 with no backend, account, or credentials. Start by adding a notebook entry, then
 switch notebooks or reload. The storage playground, recovery controls, and
-inspector explain what happens underneath. The demo includes TanStack Devtools
-with the Silo plugin, which shows the store's records and events as they change.
+inspector explain what happens underneath. The demo includes both the standalone
+Silo inspector and TanStack Devtools with the Silo plugin, and each shows the
+store's records and events as they change.
 
 ## Run it without credentials
 
