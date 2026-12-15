@@ -1,5 +1,8 @@
 import type React from "react";
-import { siloDevtoolsPlugin } from "@priemskiyyy/silo-devtools/react";
+import {
+  SiloDevtools,
+  siloDevtoolsPlugin,
+} from "@priemskiyyy/silo-devtools/react";
 import { SiloProvider, useValue } from "@priemskiyyy/silo-react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { useEffect, useMemo, useReducer, useRef } from "react";
@@ -168,7 +171,10 @@ export const Application: React.FunctionComponent = () => {
       </main>
       <Footer />
       {/* Always rendered: this example is the hosted demo, where devtools are the point. */}
+      <SiloDevtools />
+      {/* The Silo launcher holds the bottom-right corner, so the TanStack trigger sits higher in the same right gutter. */}
       <TanStackDevtools
+        config={{ triggerMode: "fixed", position: "middle-right" }}
         plugins={[
           {
             ...siloDevtoolsPlugin({ silo: fieldbook.silo }),

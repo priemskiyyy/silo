@@ -468,6 +468,55 @@ for (const width of WIDTHS) {
 
     // Playwright reaches into the shadow root by default.
     await page
+      .getByRole("button", { name: "Open Silo devtools", exact: true })
+      .click();
+    const devtools = page.getByRole("complementary", {
+      name: "Silo devtools",
+      exact: true,
+    });
+    await expect(devtools).toBeVisible();
+    await expect(
+      devtools.getByRole("navigation", { name: "Silo records" }),
+    ).toContainText("theme");
+    await expect(
+      devtools.getByRole("button", { name: "Errors 0", exact: true }),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(devtools).toBeHidden();
+
+    await page
+      .getByRole("button", { name: "Fail next write", exact: true })
+      .click();
+    await page
+      .getByRole("textbox", { name: "Composer", exact: true })
+      .fill("Storm coming");
+    await page
+      .getByRole("button", { name: "Save as entry", exact: true })
+      .click();
+    await expect(currentStep(page)).toHaveText("Refused");
+
+    await page
+      .getByRole("button", { name: "Open Silo devtools", exact: true })
+      .click();
+    await expect(
+      devtools.getByRole("button", { name: "Errors 1", exact: true }),
+    ).toBeVisible();
+    await devtools
+      .getByRole("button", { name: "Errors 1", exact: true })
+      .click();
+    await expect(devtools.getByLabel("Event timeline")).toContainText(
+      "write refused",
+    );
+    expect(errors).toEqual([]);
+  });
+
+  test(`the TanStack Devtools plugin lists what the page reached and counts a refused write at ${width}px`, async ({
+    page,
+  }) => {
+    const errors = await open(page, width);
+
+    // Playwright reaches into the shadow root by default.
+    await page
       .getByRole("button", { name: "Open TanStack Devtools", exact: true })
       .click();
     const devtools = page.getByRole("region", {

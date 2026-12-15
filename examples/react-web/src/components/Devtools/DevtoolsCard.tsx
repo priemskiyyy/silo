@@ -13,7 +13,7 @@ export const DevtoolsCard: React.FunctionComponent = () => (
   <Panel
     title="Devtools"
     icon={MagnifyingGlass}
-    shows="The TanStack Devtools button in the bottom-right corner opens the Silo inspector, which reads the store's diagnostics only, so opening it never hydrates a value. Drag its top edge to resize it; it remembers its height and whether it was open."
+    shows="The launcher in the bottom-right corner opens an inspector that reads the store's diagnostics only, so opening it never hydrates a value. Escape closes it; it docks to any edge and remembers its size. The TanStack Devtools button halfway up the right edge opens the same inspector in a Silo tab."
   >
     <ul className="flex flex-wrap gap-2">
       <li title="Each of the eight with the adapter that won its list, its mode and its namespace.">
