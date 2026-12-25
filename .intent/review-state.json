@@ -657,6 +657,18 @@
       "evidence": [
         "Changed: examples/react-web/src/components/Devtools/DevtoolsCard.tsx at 24d3cdbff6f7f773396d83fb2d4b6dfd4346ab86"
       ]
+    },
+    "source:pnpm-workspace.yaml": {
+      "fingerprint": "1a38fcaa882eaf700d3687b901d8dafc0bd39afd3d256532cf54b290693252dd",
+      "snapshot": {
+        "pnpm-workspace.yaml": "6ae93b01ed2653cca820b5095f63b82fdbf41f8c3d337b467f3a3e1a11c64904"
+      },
+      "head": "a49604577ef11fed95ee5ffce9cd1ebac851a9a2",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: pnpm-workspace.yaml at a49604577ef11fed95ee5ffce9cd1ebac851a9a2"
+      ]
     }
   }
 }
