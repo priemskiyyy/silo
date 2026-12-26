@@ -1,7 +1,8 @@
 import type { ValueDefinition } from "src/types/ValueDefinition";
 import { assertUnreachable } from "src/utils/common/assertUnreachable";
 
-type Envelope = { value: unknown; expires: { at: number } };
+// JSON stores an endless deadline as null.
+type Envelope = { value: unknown; expires: { at: number | null } };
 
 type Inbound =
   | { kind: "absent" }
@@ -52,7 +53,7 @@ export class ValueCodec {
     try {
       // Bare values predate expiry support and remain readable without a deadline.
       if (definition.expires !== undefined && isEnvelope(raw)) {
-        if (raw.expires.at <= now()) {
+        if (raw.expires.at !== null && raw.expires.at <= now()) {
           return { kind: "expired" };
         }
         raw = raw.value;
@@ -80,5 +81,9 @@ const isEnvelope = (raw: unknown): raw is Envelope => {
     return false;
   }
 
-  return "at" in expires && typeof expires.at === "number";
+  if (!("at" in expires)) {
+    return false;
+  }
+
+  return typeof expires.at === "number" || expires.at === null;
 };

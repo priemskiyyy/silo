@@ -71,6 +71,9 @@ stored before the change   "abc"                                  -> read as "ab
 written after the change   { value: "abc", expires: { at: ... } }  -> expires
 ```
 
+An endless lifetime, `expires: { in: Infinity }`, never expires. JSON has no
+infinity and stores its deadline as `null`, which reads the same.
+
 So adding `expires` to a key that already has data in the field is safe. The
 values already out there keep working and pick up expiry the next time they are
 written.

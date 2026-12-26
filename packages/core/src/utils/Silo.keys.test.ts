@@ -1,3 +1,4 @@
+import { createTextStorageAdapter } from "src/generators/createTextStorageAdapter";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AsyncMigrationStore } from "src/types/AsyncMigrationStore";
 import type { SyncMigrationStore } from "src/types/SyncMigrationStore";
@@ -355,3 +356,36 @@ test.each<"sync" | "async">(["sync", "async"])(
     silo.dispose();
   },
 );
+
+test("an endless lifetime survives a backend that stores JSON", () => {
+  const texts = new Map<string, string>();
+  const create = () =>
+    new Silo({
+      storages: {
+        default: {
+          adapters: [
+            createTextStorageAdapter({
+              mode: "sync",
+              name: "text",
+              native: null,
+              read: (key) => texts.get(key),
+              write: (key, text) => {
+                texts.set(key, text);
+              },
+              remove: (key) => {
+                texts.delete(key);
+              },
+              available: () => true,
+              dispose: () => {},
+            }),
+          ],
+          schema: {
+            token: value<string>({ expires: { in: Number.POSITIVE_INFINITY } }),
+          },
+        },
+      },
+    });
+  create().value("token").set("abc");
+
+  expect(create().value("token").get()).toBe("abc");
+});
