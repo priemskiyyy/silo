@@ -239,7 +239,7 @@
       ]
     },
     "skill:packages/react/skills/react-values/SKILL.md": {
-      "fingerprint": "e7a980ff0a32204d15115f1a229d90b7da2ad43fba76f40d20926ace1f775d03",
+      "fingerprint": "09e6288b93d4bc644da8ae283b4244b3a898eabc7a339b14705e8ba281e1b9c6",
       "snapshot": {
         "docs/react.md": "d33af3cdd7122d2dbe413ba12824e4783878a5c37f0009a41aabae0cfd2ba018",
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
@@ -247,56 +247,54 @@
         "packages/react/skills/react-values/references/scopes.md": "24a596f5db9bb6567a89777e681fa052ee43d2ef9f96f1272f64fe92c4dabe01",
         "packages/react/skills/react-values/references/testing.md": "cd34765e1b1cafb8e212260692067722d1f205946793caefb42066161c23137a",
         "packages/react/src/context/SiloProvider.tsx": "f49127beac01b539437d23c08267fd52b522627a2482bb590a2d1a466461f44a",
-        "packages/react/src/hooks/internal/useObservableValue.ts": "6002e4a3caa3124d60fff7f1561c14617b397166799deb16f708e7567d8d4153",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "10ca7d1efe26588b03912c41924e40e6ee99cfcce8a78abdbcbfa4de777d6f11",
         "packages/react/src/hooks/useSiloStatus.ts": "59e2073efeb19bd65dd64f1a3e695589b3c4ee0f308073edc5ecf92c14709679",
         "packages/react/src/hooks/useValue.ts": "24ce0999f44e021bff07e0a9cf77e934980ef180ca86fa291d9a13049fce78de",
         "packages/react/src/hooks/useValueStatus.ts": "9ebf51785916dbdac5a66038bb686a3dc0a320e482c37ca83de33dfea1244d0d",
         "packages/react/src/types/Register.ts": "adff8d322ca2f9879f0290d04cac91fefad48c1ca14b8348d86f22c05a26106e"
       },
-      "head": "06b0605a42827c996d5e627006851a941ab50cef",
+      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
       "outcome": "no-change",
-      "reason": "A reload from a status listener shares the failed read and no skill teaches one; the other changes are fixes inside of search params, React and Svelte that keep what the skills say",
+      "reason": "onChange runs on updates of the value that is read, as the skill says. The code did not keep that after a switch.",
       "evidence": [
-        "Changed: packages/react/src/hooks/internal/useObservableValue.ts, packages/react/src/hooks/useValue.ts at 06b0605a42827c996d5e627006851a941ab50cef"
+        "packages/react/src/hooks/internal/useObservableValue.test.tsx"
       ]
     },
     "skill:packages/solid/skills/solid-values/SKILL.md": {
-      "fingerprint": "8be04d3ac3a7e9eaeef97f76bc59b609d3e8df3267d36180af92ef6a1f352e31",
+      "fingerprint": "646c6c368b183a91ef3ab0e7a6d0f78440df2dbf35b588dc13d3b490d85848c3",
       "snapshot": {
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
         "docs/solid.md": "7ce0aaf903a515403ca3a8079901d9903697132ebf7e2cef1aee007c3bb3805a",
         "packages/solid/skills/solid-values/SKILL.md": "4f17e3842381c468ddac337989df8eaa2ecdd2c38b0d0453e8285ec58fd03c51",
         "packages/solid/src/context/SiloProvider.ts": "72d53a39f1b405ea95af48f4d9746219286fdcecc20242b0feb7379568762d7c",
-        "packages/solid/src/primitives/internal/useObservableValue.ts": "b936b1639b6d8dbafb3a6bf473289ffdcff50dd6d3742b7d31d53e6a9cc9a36f",
+        "packages/solid/src/primitives/internal/useObservableValue.ts": "7a97ad2bfb9291d3d61a9a2145a6048254c137a0010444cc1ce3a30f7e845278",
         "packages/solid/src/primitives/useSilo.ts": "432092801eea520737eac53776e1fc605fa2d9495260f621d2ea578eda3ada29",
         "packages/solid/src/primitives/useValue.ts": "6454d2e81f36244ed62cdd7e1df5489bb33fec98c2c7442883047b9ddc934dfc",
         "packages/solid/src/primitives/useValueStatus.ts": "0a631724d1ff99eb8a4b4bc70304f855dd8988d43c50feaba4e1897db1a01a08",
         "packages/solid/src/types/Register.ts": "1db24a3dfa56711fa5a5d04d066f60eb621853c83328d596ba44e4a492d40253"
       },
-      "head": "10a6f23051c163a65e9e22be7a2a6ff86b75009d",
+      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
       "outcome": "no-change",
-      "reason": "Only the order of imports, the notation of array types and one return without effect changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
-      "evidence": [
-        "Changed: packages/solid/src/primitives/internal/useObservableValue.ts, packages/solid/src/primitives/useValue.ts, packages/solid/src/primitives/useValueStatus.ts at 10a6f23051c163a65e9e22be7a2a6ff86b75009d"
-      ]
+      "reason": "Only a handle that an application wrote is affected, and it is subscribed once now.",
+      "evidence": ["packages/solid/src/primitives/primitives.test.tsx"]
     },
     "skill:packages/svelte/skills/svelte-values/SKILL.md": {
-      "fingerprint": "1a7d218fd1c78231fbe410cb81cb3042cf1a4b4b15cca703cb93d99d9faa697e",
+      "fingerprint": "d8ad09ec0e7ff18be4c753428e07094b7293b595b25a13061211d4730573e571",
       "snapshot": {
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
-        "docs/svelte.md": "bbd6bdbb237f69e29c971e5a0aade13011c2989176fe006a7793e7ac2b78ef2c",
+        "docs/svelte.md": "bec01c9efcc4d956c95ecbfef184c72f0738558b8f71c3c002da85e86e12d68f",
         "packages/svelte/skills/svelte-values/SKILL.md": "c7cb05bd0a0fa5569ace3425fa2ab440b2bb5d6553c435a2f94fbc6eacad14e8",
         "packages/svelte/src/context/SiloProvider.svelte": "f30be6968f6ef02cf083817eaeb100792190b766d37a6338200061b419aa6429",
         "packages/svelte/src/types/Register.ts": "d7546e77196262af62e0c485207e6e02e537abe0b9debba1201c2b4c6ea46013",
-        "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "f3e0c82b9becff29963994fb1d8fc2fb1b0129f0b3104197af52d223e8c5f7f1",
+        "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "be94c46ac8dd431115aa1fef7c478c5550373c3ed9cd1beb18b4b7adfe4157ba",
         "packages/svelte/src/utilities/useSilo.ts": "db6ea9e00b452e41e0e36bf7c42aaa3eb91efab785ec74b5d3fdff315dc749e7",
         "packages/svelte/src/utilities/useValue.svelte.ts": "a7fdc894d15ad6f920035bbcbf820204c2417df463e1e458297c657ec374fea5"
       },
-      "head": "06b0605a42827c996d5e627006851a941ab50cef",
+      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
       "outcome": "no-change",
-      "reason": "A reload from a status listener shares the failed read and no skill teaches one; the other changes are fixes inside of search params, React and Svelte that keep what the skills say",
+      "reason": "A handle of an application is subscribed once now. The page shows how a diagnostics listener writes state, and diagnostics are not the task of this skill.",
       "evidence": [
-        "Changed: packages/svelte/src/utilities/internal/useObservableValue.svelte.ts at 06b0605a42827c996d5e627006851a941ab50cef"
+        "packages/svelte/src/utilities/utilities.test.ts and docs/svelte.md"
       ]
     },
     "skill:packages/vue/skills/vue-values/SKILL.md": {
@@ -320,7 +318,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "af05a4c31ab442c4457785881b1b873bfe4fdd9b5e23c0ac19e5a7d835efee58",
+      "fingerprint": "d4b733517a9b5081cf048f28991a8ba8c84a0185a172f78092023318b034a856",
       "snapshot": {
         "_artifacts/domain_map.yaml": "084e633271f4cc370534b698ba3d314159d943daa4d44981b295d88430f05b23",
         "_artifacts/skill_spec.md": "9e276dd73b5960d0c3a4550f53208f1a45576ed20a0c3a3c4f237ccb3d9f7d5f",
@@ -342,7 +340,7 @@
         "docs/silo.md": "1776b826430de087d53cf5d0ce9f04b844f2c466d2d1a9f7665c5bcd1504e207",
         "docs/solid.md": "7ce0aaf903a515403ca3a8079901d9903697132ebf7e2cef1aee007c3bb3805a",
         "docs/storages.md": "9e421eacad25850e3973f2a75caeacb7402842b2bee1857ad9b6f293909e1856",
-        "docs/svelte.md": "bbd6bdbb237f69e29c971e5a0aade13011c2989176fe006a7793e7ac2b78ef2c",
+        "docs/svelte.md": "bec01c9efcc4d956c95ecbfef184c72f0738558b8f71c3c002da85e86e12d68f",
         "docs/sync-vs-async.md": "ee18f9cf4e697b5f3714f24c4fd6b61b754c05bb40daf765ffe8c79d330fc93b",
         "docs/testing-adapters.md": "960405a32ac7c6ce565d69cb7bd214ecf4b261226b50025cea5b20fe25174b36",
         "docs/testing.md": "368ec829d44516d086aeec0eeb758c69354b7c7245182e5d04a07c2013365e70",
@@ -413,14 +411,14 @@
         "packages/react/skills/react-values/references/scopes.md": "24a596f5db9bb6567a89777e681fa052ee43d2ef9f96f1272f64fe92c4dabe01",
         "packages/react/skills/react-values/references/testing.md": "cd34765e1b1cafb8e212260692067722d1f205946793caefb42066161c23137a",
         "packages/react/src/context/SiloProvider.tsx": "f49127beac01b539437d23c08267fd52b522627a2482bb590a2d1a466461f44a",
-        "packages/react/src/hooks/internal/useObservableValue.ts": "6002e4a3caa3124d60fff7f1561c14617b397166799deb16f708e7567d8d4153",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "10ca7d1efe26588b03912c41924e40e6ee99cfcce8a78abdbcbfa4de777d6f11",
         "packages/react/src/hooks/useSiloStatus.ts": "59e2073efeb19bd65dd64f1a3e695589b3c4ee0f308073edc5ecf92c14709679",
         "packages/react/src/hooks/useValue.ts": "24ce0999f44e021bff07e0a9cf77e934980ef180ca86fa291d9a13049fce78de",
         "packages/react/src/hooks/useValueStatus.ts": "9ebf51785916dbdac5a66038bb686a3dc0a320e482c37ca83de33dfea1244d0d",
         "packages/react/src/types/Register.ts": "adff8d322ca2f9879f0290d04cac91fefad48c1ca14b8348d86f22c05a26106e",
         "packages/solid/skills/solid-values/SKILL.md": "4f17e3842381c468ddac337989df8eaa2ecdd2c38b0d0453e8285ec58fd03c51",
         "packages/solid/src/context/SiloProvider.ts": "72d53a39f1b405ea95af48f4d9746219286fdcecc20242b0feb7379568762d7c",
-        "packages/solid/src/primitives/internal/useObservableValue.ts": "b936b1639b6d8dbafb3a6bf473289ffdcff50dd6d3742b7d31d53e6a9cc9a36f",
+        "packages/solid/src/primitives/internal/useObservableValue.ts": "7a97ad2bfb9291d3d61a9a2145a6048254c137a0010444cc1ce3a30f7e845278",
         "packages/solid/src/primitives/useSilo.ts": "432092801eea520737eac53776e1fc605fa2d9495260f621d2ea578eda3ada29",
         "packages/solid/src/primitives/useValue.ts": "6454d2e81f36244ed62cdd7e1df5489bb33fec98c2c7442883047b9ddc934dfc",
         "packages/solid/src/primitives/useValueStatus.ts": "0a631724d1ff99eb8a4b4bc70304f855dd8988d43c50feaba4e1897db1a01a08",
@@ -428,7 +426,7 @@
         "packages/svelte/skills/svelte-values/SKILL.md": "c7cb05bd0a0fa5569ace3425fa2ab440b2bb5d6553c435a2f94fbc6eacad14e8",
         "packages/svelte/src/context/SiloProvider.svelte": "f30be6968f6ef02cf083817eaeb100792190b766d37a6338200061b419aa6429",
         "packages/svelte/src/types/Register.ts": "d7546e77196262af62e0c485207e6e02e537abe0b9debba1201c2b4c6ea46013",
-        "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "f3e0c82b9becff29963994fb1d8fc2fb1b0129f0b3104197af52d223e8c5f7f1",
+        "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "be94c46ac8dd431115aa1fef7c478c5550373c3ed9cd1beb18b4b7adfe4157ba",
         "packages/svelte/src/utilities/useSilo.ts": "db6ea9e00b452e41e0e36bf7c42aaa3eb91efab785ec74b5d3fdff315dc749e7",
         "packages/svelte/src/utilities/useValue.svelte.ts": "a7fdc894d15ad6f920035bbcbf820204c2417df463e1e458297c657ec374fea5",
         "packages/vue/skills/vue-values/SKILL.md": "cc0b64f5f5e22d22338ee23acdea928a2b4301f1805734c7959072482817f46f",
@@ -439,10 +437,10 @@
         "packages/vue/src/context/SiloProvider.ts": "5008bf32d4865ba767dc377c6c553ccaa8ccfd9ad97bfbb19a81eb91bf66e48e",
         "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
       },
-      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
       "outcome": "no-change",
-      "reason": "No skill was added, removed or given another task. Three got a sentence.",
-      "evidence": ["The diff of packages/core/skills"]
+      "reason": "No skill was added, removed or given another task.",
+      "evidence": ["The diff has no skill"]
     },
     "source:CONTRIBUTING.md": {
       "fingerprint": "2ab079dbf1b1c10e1d59080c93bc2367f0f56c9b05a060f6afa567fcc4b1a995",
@@ -569,16 +567,14 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "7a79ab74acbbbf6d95dac8bb78d9bce619c1a8cf6564a656d51dd72e76fd4f7a",
+      "fingerprint": "4cbf721ae9fb7b778369ab78447c8969ffccbf0a20353fc257ab78e8fc8bae65",
       "snapshot": {
-        "CHANGELOG.md": "c579905da1bd859d38fe1f9c7985769225702687007048476cec1d70ef83f848"
+        "CHANGELOG.md": "d86549f6d4b5f640c3844bbc245e740343e9df641ff4109e0c36487ca88880e9"
       },
-      "head": "06b0605a42827c996d5e627006851a941ab50cef",
-      "outcome": "no-change",
-      "reason": "A reload from a status listener shares the failed read and no skill teaches one; the other changes are fixes inside of search params, React and Svelte that keep what the skills say",
-      "evidence": [
-        "Changed: CHANGELOG.md at 06b0605a42827c996d5e627006851a941ab50cef"
-      ]
+      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
+      "outcome": "out-of-scope",
+      "reason": "It repeats what the fixes say.",
+      "evidence": ["CHANGELOG.md"]
     },
     "source:scripts/verify-release.mjs": {
       "fingerprint": "1e2f8cc6624a89dc3e013c3c2f111299c2cfeb69e596264d19d1eb4c108f8064",
@@ -2549,15 +2545,15 @@
       ]
     },
     "source:packages/react/src/hooks/internal/useObservableValue.test.tsx": {
-      "fingerprint": "78fb1870351d6f7dfcd8e7414696c7906cb7bcb16dcb4a4960db7f7c87837ca2",
+      "fingerprint": "25d70a6fc4df26d8280df69abc0e74188904d870b1ac006207052e2c963ee235",
       "snapshot": {
-        "packages/react/src/hooks/internal/useObservableValue.test.tsx": "f15cc63dd21e75e8ef18ffc347221c0cc1a8666374df402419a6ca12bee3f003"
+        "packages/react/src/hooks/internal/useObservableValue.test.tsx": "0b1b5a8fa00381cced11e90b2dec7af3d565a5a007dbec5d099c689a6dac662d"
       },
-      "head": "10a6f23051c163a65e9e22be7a2a6ff86b75009d",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, the notation of array types and one return without effect changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
+      "outcome": "out-of-scope",
+      "reason": "A test of the fix beside it.",
       "evidence": [
-        "Changed: packages/react/src/hooks/internal/useObservableValue.test.tsx at 10a6f23051c163a65e9e22be7a2a6ff86b75009d"
+        "packages/react/src/hooks/internal/useObservableValue.test.tsx"
       ]
     },
     "source:packages/react/src/index.test.ts": {
@@ -2597,16 +2593,14 @@
       ]
     },
     "source:packages/solid/src/primitives/primitives.test.tsx": {
-      "fingerprint": "0c0b33a973c76e6b44d72574043f7adc43a8e5c77cfbf3fd622a980a94b3ad13",
+      "fingerprint": "4f6006f038e190318f08e57b5cb131dc22cfd35f899847f9a1ff819835b4abab",
       "snapshot": {
-        "packages/solid/src/primitives/primitives.test.tsx": "c357540d28e9edf8624b7f1579174d12d6ed0aad15873fbfa2cc8666fc663952"
+        "packages/solid/src/primitives/primitives.test.tsx": "0a6bcaa90afc37d9eb553832b47895fb13587f9723343a3fe130a658e30cbd12"
       },
-      "head": "10a6f23051c163a65e9e22be7a2a6ff86b75009d",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, the notation of array types and one return without effect changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
-      "evidence": [
-        "Changed: packages/solid/src/primitives/primitives.test.tsx at 10a6f23051c163a65e9e22be7a2a6ff86b75009d"
-      ]
+      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
+      "outcome": "out-of-scope",
+      "reason": "A test of the fix beside it.",
+      "evidence": ["packages/solid/src/primitives/primitives.test.tsx"]
     },
     "source:packages/svelte/src/context/ssr.server.test.ts": {
       "fingerprint": "d1338b068e87c89ea72924b846b0cee15b9fb7cfeb93205878eb23119ba8f1da",
@@ -2645,28 +2639,24 @@
       ]
     },
     "source:packages/svelte/src/utilities/utilities.test.ts": {
-      "fingerprint": "f0d30bb98ba1cccf6cc074e53c8617a461382580e5634652f694e2293f51e0b2",
+      "fingerprint": "31a6b9e2bf19fe99668e479fa06f82c5084504de2bced4ae2b8e0f2a55cff326",
       "snapshot": {
-        "packages/svelte/src/utilities/utilities.test.ts": "62ea305b052e005d1bfae3ba695dd8a324319bc7302c57df19080a825e7fd3fb"
+        "packages/svelte/src/utilities/utilities.test.ts": "0e69c28dd5587e889fe5e2582125d3aa679fbd5be563e68c15fd925d1c051730"
       },
-      "head": "06b0605a42827c996d5e627006851a941ab50cef",
-      "outcome": "no-change",
-      "reason": "A reload from a status listener shares the failed read and no skill teaches one; the other changes are fixes inside of search params, React and Svelte that keep what the skills say",
-      "evidence": [
-        "Changed: packages/svelte/src/utilities/utilities.test.ts at 06b0605a42827c996d5e627006851a941ab50cef"
-      ]
+      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
+      "outcome": "out-of-scope",
+      "reason": "A test of the fix beside it.",
+      "evidence": ["packages/svelte/src/utilities/utilities.test.ts"]
     },
     "source:packages/vue/src/composables/composables.test.ts": {
-      "fingerprint": "ec7d018972390dd29946ddc412e2bf6355d1991333d2a1292e264ba0c2d27307",
+      "fingerprint": "2dbfa836fb1ece4c47e962933414155bafb876d70c49a84078a3a6666936acc3",
       "snapshot": {
-        "packages/vue/src/composables/composables.test.ts": "7e0e0c9eeb3529e3f338aeed24a0d7b0c5fa4349e3e892645d7d427661452952"
+        "packages/vue/src/composables/composables.test.ts": "c86aadc2ad4d13bc44b250adbc0ee898265b6bf5c447d1b730bacb8163e0eae9"
       },
-      "head": "10a6f23051c163a65e9e22be7a2a6ff86b75009d",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, the notation of array types and one return without effect changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
-      "evidence": [
-        "Changed: packages/vue/src/composables/composables.test.ts at 10a6f23051c163a65e9e22be7a2a6ff86b75009d"
-      ]
+      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
+      "outcome": "out-of-scope",
+      "reason": "A test of the fix beside it.",
+      "evidence": ["packages/vue/src/composables/composables.test.ts"]
     },
     "source:packages/vue/src/composables/internal/useObservableValue.test.ts": {
       "fingerprint": "0e98075774a9ac8f3ae088cc40e6fc2914f448e2807e96ea4d53e28108214133",
@@ -2741,11 +2731,11 @@
       ]
     },
     "source:scripts/lint-canon.mjs": {
-      "fingerprint": "9573be84aa23b33b0bee1785406d1a099b540fea8d467b1cafdaba942fdce155",
+      "fingerprint": "1f570214f431a22c0814040a67cc3a6140f3c84f3a5d461ab13b64dabcc99720",
       "snapshot": {
-        "scripts/lint-canon.mjs": "95de9c7fd8f503fd18aa4acf57630d14099c1ee590f33b678ee7df61a22a2915"
+        "scripts/lint-canon.mjs": "1a420b3ec7d36c3c323e14ff46c520a3e09ad3de486480496882eb9fe6a99c48"
       },
-      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
       "outcome": "out-of-scope",
       "reason": "Tools of this repository, which are in no package.",
       "evidence": ["scripts/lint-canon.mjs"]
@@ -3437,21 +3427,21 @@
       "evidence": ["packages/core/src/laws/value.oracle.property.test.ts"]
     },
     "source:scripts/attack.mjs": {
-      "fingerprint": "1a23c23da35a8173ea7a60eab6b9d3b506f64e7e89b16099d3beb96cb30030ef",
+      "fingerprint": "9f86424186bb7922584a71bd865971196877768ddbde5cbfaa7acbea0cae5d55",
       "snapshot": {
-        "scripts/attack.mjs": "13d52179782ffc0260b8354b594429c013647b6e817d3405ae9b6f2c48cfd059"
+        "scripts/attack.mjs": "b2b95e6ad7f505ca0f4818b372c9a1e549cd2231070af5bf99c414027b9d3920"
       },
-      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
       "outcome": "out-of-scope",
       "reason": "Tools of this repository, which are in no package.",
       "evidence": ["scripts/attack.mjs"]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "dc8fa0ef3c84e2e67beea3a82ee8626d4d86ec1b6c36934e2b32a061fc620031",
+      "fingerprint": "949f5c211e18d304726726f0f79d8abb98cfe61c749d7b741404062566cf640b",
       "snapshot": {
-        "scripts/mutants.mjs": "189968ebfcc90ea6b689af08f5d40cad4deb04605c8c2e70f6e6f52387dbb29b"
+        "scripts/mutants.mjs": "93eaec5648b1bbf747360320004b9c52176bd34c4677b183713788848483f8ff"
       },
-      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
       "outcome": "out-of-scope",
       "reason": "Tools of this repository, which are in no package.",
       "evidence": ["scripts/mutants.mjs"]
