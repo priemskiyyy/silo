@@ -1,4 +1,5 @@
 import type { ObservableValue } from "@priemskiyyy/silo";
+import { untrack } from "svelte";
 import { createSubscriber } from "svelte/reactivity";
 import type { ReadableValue } from "../../types/ReadableValue.js";
 
@@ -19,7 +20,8 @@ export const useObservableValue = <TValue>(
       return;
     }
     const value = current.value;
-    return value.subscribe(() => onChange(value.get()));
+    // A handle of the application may read state while it subscribes, which is no reason to subscribe again.
+    return untrack(() => value.subscribe(() => onChange(value.get())));
   });
   return {
     get current() {
