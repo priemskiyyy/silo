@@ -194,7 +194,9 @@ try {
 ```
 
 Nothing retries by itself. The snapshot still holds what you set, so a retry
-is another `set()`.
+is another `set()`. Do not call it from a status listener without a delay and a
+limit: each refused write calls the listener again, for as long as the storage
+fails.
 
 ## Symptoms
 

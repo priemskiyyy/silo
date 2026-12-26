@@ -373,3 +373,39 @@ test("unmount releases every value and status subscription", () => {
   view.unmount();
   expect(released).toHaveBeenCalledTimes(3);
 });
+
+test("what a handle reads while it is subscribed does not subscribe again", () => {
+  const { silo } = createHarness();
+  const inner = silo.value("count");
+  const [limit, setLimit] = createSignal(1);
+  const stopped = vi.fn();
+  const subscribe = vi.fn((listener: () => void) => {
+    limit();
+
+    const stop = inner.subscribe(listener);
+
+    return () => {
+      stopped();
+      stop();
+    };
+  });
+  const changed = vi.fn();
+  const { result } = renderHook(() =>
+    useValue({ ...inner, subscribe }, changed),
+  );
+  const [count] = result;
+
+  expect(count()).toBe(0);
+
+  const calls = subscribe.mock.calls.length;
+
+  setLimit(2);
+
+  expect(subscribe).toHaveBeenCalledTimes(calls);
+  expect(stopped).not.toHaveBeenCalled();
+
+  inner.set(1);
+
+  expect(count()).toBe(1);
+  expect(changed).toHaveBeenCalledExactlyOnceWith(1);
+});

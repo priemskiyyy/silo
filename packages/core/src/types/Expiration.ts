@@ -1,6 +1,9 @@
 /**
  * Expiry as a lifetime in milliseconds or an absolute Unix timestamp in milliseconds.
  *
+ * The deadline is checked when a stored value is loaded, and never by a timer. A
+ * value that is already loaded stays until it is read from storage again.
+ *
  * @example
  * ```ts
  * value<string>({ expires: { in: 60_000 } });

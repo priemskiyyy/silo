@@ -140,6 +140,19 @@ subscriptions on teardown; the application remains responsible for `silo.dispose
 Status subscriptions do not read or subscribe to value snapshots. Acquiring a
 key still follows [the core's hydration rules](hydration-and-flush.md).
 
+## State in a diagnostics listener
+
+A component that reads a key for the first time creates its record, and
+`silo.diagnostics.events` tells its listeners at once. Svelte refuses a change of
+`$state` at that moment with `state_unsafe_mutation`. Write it a moment later:
+
+```ts
+import { silo } from "./storage";
+
+export const countEvents = (add: () => void) =>
+  silo.diagnostics.events.subscribe(() => queueMicrotask(add));
+```
+
 ## Server rendering
 
 The binding renders the current snapshot without attaching value subscriptions.

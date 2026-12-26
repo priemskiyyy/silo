@@ -70,3 +70,21 @@ test("dispose keeps what the keychain holds, and the adapter neither lists nor o
   expect("keys" in adapter).toBe(false);
   expect("observe" in adapter).toBe(false);
 });
+
+test("reads, writes and removals all carry the options, on the same encoded key", async () => {
+  const { module } = createFakeSecureStore();
+  const options = { keychainService: "acme" };
+  const get = vi.spyOn(module, "getItemAsync");
+  const set = vi.spyOn(module, "setItemAsync");
+  const remove = vi.spyOn(module, "deleteItemAsync");
+  const adapter = secureStore({ store: module, options });
+  const key = "silo:users/7";
+
+  await adapter.set(key, "secret");
+  await adapter.get(key);
+  await adapter.remove(key);
+
+  expect(set).toHaveBeenCalledWith(encodeKey(key), '"secret"', options);
+  expect(get).toHaveBeenCalledWith(encodeKey(key), options);
+  expect(remove).toHaveBeenCalledWith(encodeKey(key), options);
+});

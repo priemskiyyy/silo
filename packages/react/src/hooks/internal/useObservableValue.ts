@@ -20,8 +20,9 @@ export const useObservableValue = <TValue>(
   getServerSnapshot: () => TValue,
   onChange?: (value: TValue) => void | Promise<unknown>,
 ) => {
-  const handleChange = useEffectEvent(() => {
-    if (typeof onChange !== "function") {
+  const handleChange = useEffectEvent((source: ObservableValue<TValue>) => {
+    // After a commit with another value, and until the effects ran, this already sees the new one while the old one is still followed.
+    if (source !== value || typeof onChange !== "function") {
       return;
     }
 
@@ -36,7 +37,7 @@ export const useObservableValue = <TValue>(
       return;
     }
 
-    return value.subscribe(() => handleChange());
+    return value.subscribe(() => handleChange(value));
   }, [value, hasOnChange]);
 
   // Called on the handle, because one that an application wrote may need its receiver.

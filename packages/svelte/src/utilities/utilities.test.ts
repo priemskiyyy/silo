@@ -3,6 +3,7 @@ import type { SiloValue } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { flushSync, tick } from "svelte";
+import { SvelteMap } from "svelte/reactivity";
 import { afterEach, expect, test, vi } from "vitest";
 import CounterHarness from "./CounterHarness.fixture.svelte";
 import HandleView from "./Handle.fixture.svelte";
@@ -289,4 +290,41 @@ test("a handle that needs its receiver is read and followed", async () => {
   await fireEvent.click(screen.getByRole("button"));
 
   expect(screen.getByRole("button").textContent?.trim()).toBe("1/1/ready");
+});
+
+test("what a handle reads while it is subscribed does not subscribe again", async () => {
+  const { silo } = createHarness();
+  const inner = silo.scope("own").value("count");
+  const limits = new SvelteMap([["limit", 1]]);
+  const stopped = vi.fn();
+  const subscribe = vi.fn((listener: () => void) => {
+    limits.get("limit");
+
+    const stop = inner.subscribe(listener);
+
+    return () => {
+      stopped();
+      stop();
+    };
+  });
+  const changed = vi.fn();
+  render(HandleView, {
+    root: silo.value("count"),
+    handle: { ...inner, subscribe },
+    onChange: changed,
+  });
+  flushSync();
+
+  const calls = subscribe.mock.calls.length;
+
+  limits.set("limit", 2);
+  flushSync();
+  await tick();
+
+  expect(subscribe).toHaveBeenCalledTimes(calls);
+  expect(stopped).not.toHaveBeenCalled();
+
+  inner.set(1);
+
+  expect(changed).toHaveBeenCalledExactlyOnceWith(1);
 });

@@ -129,7 +129,7 @@ export const nativeKeyValue = ({
 
 - The text generator stringifies on `write`. A `stringify` that answers `undefined` becomes `remove`. It parses on `read`, and throws from `get` when text does not parse, so the core reports a `hydrate` error.
 - `read` may answer `null` or `undefined` for an absent key.
-- Observed text is decoded the same way. Text that does not decode is reported as `{ key, error }` instead of replacing the snapshot. The backend read is guarded on its own, so an exception thrown by a consumer of `listener` is never reported as corrupt storage.
+- Observed text is decoded the same way. Text that does not decode is reported as `{ key, error }` instead of replacing the snapshot. The generator does not read the key again, so the mapping does it: `readChange` asks the backend, because a message can arrive after a newer write and its text is then too old. The backend read is guarded on its own, so an exception thrown by a consumer of `listener` is never reported as corrupt storage.
 - Taking the store as an option and importing nothing from the platform package lets the module load anywhere.
 
 ### Probe cheaply, open lazily

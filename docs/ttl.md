@@ -4,8 +4,9 @@ description: "Expiring values in Silo: expires.in lifetimes and expires.at deadl
 
 # Expiring values
 
-A key can declare a lifetime or a fixed deadline. After expiry, it reads as
-absent and is deleted when its stored value is next loaded.
+A key can declare a lifetime or a fixed deadline. When a stored value is loaded
+after its deadline, it reads as absent and is deleted. A value that is already
+loaded [does not expire while the page is open](#expiry-is-lazy).
 
 ```ts
 import { Silo, value } from "@priemskiyyy/silo";

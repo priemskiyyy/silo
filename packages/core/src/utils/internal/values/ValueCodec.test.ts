@@ -89,3 +89,12 @@ test.each(["expires", "at", "value", "has"])(
     expect(codec.decode(raw)).toEqual({ kind: "invalid", error: failure });
   },
 );
+
+test("a stored null is a value, and not an absent key", () => {
+  const codec = new ValueCodec({
+    definition: value<string | null>({ fallback: "none" }),
+    now,
+  });
+
+  expect(codec.decode(null)).toEqual({ kind: "value", value: null });
+});

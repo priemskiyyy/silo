@@ -66,3 +66,28 @@ jobs:
 
       - name: Released memory
         run: pnpm test:memory
+
+  # The night in small: the same command on a clean machine, so that it cannot be broken for a day without a sign.
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      # Tear runs under Bun, which the Node jobs do not have.
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Attack Silo
+        run: pnpm attack
+        env:
+          SILO_DEPTH: "3"
+          SILO_RUNS: "500"
+          SILO_STORIES: "150"

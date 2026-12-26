@@ -56,7 +56,7 @@ individual hook unmounts.
 
 Metro uses [Expo's monorepo support](https://docs.expo.dev/guides/monorepos/).
 SDK runtime dependencies are pinned to Expo's compatible versions. TypeScript
-stays at the workspace's 5.8.3 and is excluded from Expo's version suggestion;
+stays at the version of the workspace and is excluded from Expo's version suggestion;
 the app is checked by the same compiler as the library. The web example is
 separate; this app does not import DOM components or browser devtools.
 

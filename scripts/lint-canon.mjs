@@ -58,7 +58,7 @@ const eslint = new ESLint({
         "packages/core/src/{mock,testing}.ts",
       ],
     }),
-    ...node({ files: ["scripts/**/*.mjs", "*.config.js"] }),
+    ...node({ files: ["scripts/**/*.mjs", "evals/*.mjs", "*.config.js"] }),
     formatting,
     {
       // The ESLint of the repository owns these comments: AGENTS.md names each of them, and Canon has other rules for the same places.
@@ -67,7 +67,7 @@ const eslint = new ESLint({
     },
     {
       // They print what they found.
-      files: ["scripts/**/*.mjs"],
+      files: ["scripts/**/*.mjs", "evals/*.mjs"],
       // The scope of the packages is priemskiyyy, and a quantifier inside of it reads worse.
       rules: { "no-console": "off", "regexp/prefer-quantifier": "off" },
     },
@@ -141,6 +141,11 @@ const eslint = new ESLint({
       // Two guards, one for each reason, read better than a chain that compares undefined.
       files: ["packages/core/src/utils/internal/Keyspace.ts"],
       rules: { "@typescript-eslint/prefer-optional-chain": "off" },
+    },
+    {
+      // `svelte` and `svelte/reactivity` are two modules, and the types of both are in one file.
+      files: ["packages/svelte/src/**/*.ts"],
+      rules: { "import-x/no-duplicates": "off" },
     },
     {
       // Declaration merging needs an interface.

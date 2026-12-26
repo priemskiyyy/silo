@@ -7,7 +7,7 @@ Every failure the store reports is `{ phase, cause }`. A value's status carries 
 | `hydrate` | `value.status` | `adapter.get` threw or rejected                                 | the fallback                           | `reload()` once the backend works, or `set()` or `remove()`            |
 | `hydrate` | `value.status` | the codec or schema rejected the stored raw value               | the fallback                           | `set()` or `remove()`, or a migration that rewrites the old shape      |
 | `read`    | `value.status` | a `reload()` or an observed change could not be read or decoded | the current value                      | fix the cause, then `reload()`                                         |
-| `write`   | `value.status` | `adapter.set` or `adapter.remove` threw or rejected             | the value you set                      | `set()` again, or reconcile against `get()`                            |
+| `write`   | `value.status` | `adapter.set` or `adapter.remove` threw or rejected             | the value you set                      | `set()` again, with a delay and a limit, or reconcile against `get()`  |
 | `write`   | `value.status` | a migration failed, so the write was refused                    | the value you set                      | fix the migration and construct the store again                        |
 | `migrate` | `silo.status`  | a migration step threw or rejected                              | values not written since: the fallback | fix the step and construct the store again; the checkpoint picks steps |
 
