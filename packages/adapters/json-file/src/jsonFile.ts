@@ -1,4 +1,13 @@
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, resolve } from "node:path";
 import { createStorageAdapter } from "@priemskiyyy/silo";
 import type { JsonFileAdapterOptions } from "src/types/JsonFileAdapterOptions";
@@ -9,6 +18,21 @@ const isMissing = (error: unknown) =>
 
 const isEntry = (item: unknown): item is [string, unknown] =>
   Array.isArray(item) && item.length === 2 && typeof item[0] === "string";
+
+/** The file that a write replaces, behind a link if there is one, and its permissions. */
+const findTarget = (file: string) => {
+  try {
+    const target = realpathSync(file);
+
+    return { target, mode: statSync(target).mode & 0o777 };
+  } catch (error) {
+    if (!isMissing(error)) {
+      throw error;
+    }
+
+    return { target: file, mode: undefined };
+  }
+};
 
 const parse = (text: string, path: string): Map<string, unknown> => {
   if (text.trim() === "") {
@@ -73,9 +97,22 @@ export const jsonFile = ({
 
   const save = (current: Map<string, unknown>) => {
     mkdirSync(dirname(file), { recursive: true });
-    const temporary = `${file}.${process.pid}.tmp`;
-    writeFileSync(temporary, JSON.stringify([...current], null, 2));
-    renameSync(temporary, file);
+    const { target, mode } = findTarget(file);
+    const temporary = `${target}.${process.pid}.tmp`;
+    const text = JSON.stringify([...current], null, 2);
+
+    // One that a crash left behind would keep its own permissions.
+    rmSync(temporary, { force: true });
+
+    if (mode === undefined) {
+      writeFileSync(temporary, text);
+    } else {
+      // Private until it is written, so that nobody reads it who may not read the file.
+      writeFileSync(temporary, text, { mode: 0o600, flag: "wx" });
+      chmodSync(temporary, mode);
+    }
+
+    renameSync(temporary, target);
     entries = current;
   };
 
