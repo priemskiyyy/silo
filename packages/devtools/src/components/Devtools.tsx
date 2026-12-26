@@ -56,9 +56,14 @@ export const Devtools = (props: DevtoolsProps) => {
       return false;
     }
 
-    return events().some(
-      (event) => event.kind === "ERROR" && event.timestamp > current.closedAt,
-    );
+    // Read for its changes: the log itself is no signal.
+    if (events().length === 0) {
+      return false;
+    }
+
+    const { lastErrorAt } = props.log;
+
+    return lastErrorAt !== null && lastErrorAt > current.closedAt;
   });
 
   const dispatch = (action: DevtoolsAction) => {
