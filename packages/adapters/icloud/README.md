@@ -64,7 +64,7 @@ theme.subscribe(() => console.log(theme.get())); // "dark" once the iPad's write
 - `keys` lists every key the store holds, other libraries' included, so a migration can reach scoped data.
 - `observe` subscribes to the platform's remote change notification, which iCloud sends for changes received from other devices and never for this application's own writes. Each named key is read back and reported with its value; a change that names no keys, as on an account change or the first sync, is reported as `{ key: null }`, and every value re-reads. Changes arrive seconds to minutes after the other device wrote, and a remote change wins over a local one that had not synced yet.
 - Call `kvSync()` yourself on launch and when the app returns to the foreground; the adapter never does.
-- `dispose` releases the listeners and switches the native notification off. The data belongs to iCloud and stays.
+- `dispose` releases the listeners, and the last adapter over the module switches the native notification off. The data belongs to iCloud and stays.
 
 ## License
 

@@ -194,3 +194,28 @@ test("a failed remote read finishing after stop stays silent", async () => {
   expect(changes).toEqual([]);
   adapter.dispose();
 });
+
+test("disposing one adapter leaves the other one over the same module listening", async () => {
+  const fake = createFakeCloudStore();
+  const first = icloud({ store: fake.module });
+  const second = icloud({ store: fake.module });
+  const heard = vi.fn();
+  first.observe?.(() => undefined);
+  second.observe?.(heard);
+
+  first.dispose();
+  first.dispose();
+  fake.store.set("silo:theme", '"light"');
+  fake.remote({ reason: 0, changedKeys: ["silo:theme"] });
+  await vi.waitFor(() =>
+    expect(heard).toHaveBeenCalledWith({ key: "silo:theme", value: "light" }),
+  );
+
+  second.dispose();
+  expect(fake.registered()).toBe(false);
+
+  const third = icloud({ store: fake.module });
+  third.observe?.(() => undefined);
+  expect(fake.registered()).toBe(true);
+  third.dispose();
+});

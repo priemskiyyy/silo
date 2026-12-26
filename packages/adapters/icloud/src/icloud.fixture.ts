@@ -55,6 +55,11 @@ export const createFakeCloudStore = () => {
     registered: () => registered > 0,
     /** What iCloud does when another device wrote: the store changes, then the app is told which keys. */
     remote: (data: RemoteChange) => {
+      // Without its one registration the module sends no event to anyone.
+      if (registered === 0) {
+        return;
+      }
+
       for (const listener of [...listeners]) {
         listener(data);
       }
