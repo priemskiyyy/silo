@@ -28,7 +28,7 @@ export class ValueCodec {
     const { definition, now } = this.#options;
     const raw = definition.encode(value);
     const { expires } = definition;
-    if (expires === undefined) {
+    if (expires === undefined || raw === undefined) {
       return raw;
     }
     if (expires.in !== undefined) {

@@ -304,3 +304,54 @@ test("existing workspace and user keys can be kept byte for byte", () => {
   );
   silo.dispose();
 });
+
+test("a value that encodes to undefined is removed, and never stored as undefined", async () => {
+  const mock = createMockAdapter();
+  const codec = {
+    encode: (name: string) => (name === "" ? undefined : name),
+    decode: (raw: unknown) => String(raw),
+  };
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [mock.adapter],
+        schema: {
+          name: value({ codec, fallback: "none" }),
+          session: value({ codec, fallback: "none", expires: { in: 10 } }),
+        },
+      },
+    },
+  });
+  silo.value("name").set("ada");
+  silo.value("name").set("");
+  silo.value("session").set("");
+
+  expect(silo.value("name").get()).toBe("");
+  expect([...mock.store.keys()]).toEqual([]);
+  expect(mock.calls.at(-1)?.operation).toBe("remove");
+  silo.dispose();
+});
+
+test.each<"sync" | "async">(["sync", "async"])(
+  "a %s migration that sets undefined removes the key",
+  async (mode) => {
+    const mock =
+      mode === "sync"
+        ? createMockAdapter()
+        : createMockAdapter({ mode: "async" });
+    mock.store.set("silo:theme", "old");
+    const silo = new Silo({
+      storages: {
+        default: {
+          adapters: [mock.adapter],
+          schema: { theme: value<string>() },
+        },
+      },
+      migrations: { 1: (store) => store.set("theme", undefined) },
+    });
+    await silo.ready();
+
+    expect(mock.store.has("silo:theme")).toBe(false);
+    silo.dispose();
+  },
+);

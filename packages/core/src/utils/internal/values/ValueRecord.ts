@@ -138,7 +138,13 @@ export class ValueRecord {
       return;
     }
 
-    this.#mutate({ kind: "set", raw: resources.codec.encode(value) }, value);
+    const raw = resources.codec.encode(value);
+
+    // undefined means absent, also when a codec answers it.
+    this.#mutate(
+      raw === undefined ? { kind: "remove" } : { kind: "set", raw },
+      value,
+    );
   };
 
   remove = () => {

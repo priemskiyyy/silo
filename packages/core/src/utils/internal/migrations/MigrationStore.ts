@@ -21,7 +21,14 @@ export class MigrationStore {
     const { adapter, keyspace } = this.#synchronousStorage(name);
     const store: SyncMigrationStore = {
       get: (key) => adapter.get(this.#physical(keyspace, key)),
-      set: (key, raw) => adapter.set(this.#physical(keyspace, key), raw),
+      set: (key, raw) => {
+        // undefined means absent, and no adapter is asked to store it.
+        if (raw === undefined) {
+          return store.remove(key);
+        }
+
+        return adapter.set(this.#physical(keyspace, key), raw);
+      },
       remove: (key) => adapter.remove(this.#physical(keyspace, key)),
       keys: () => {
         this.#options.assertActive();
@@ -58,6 +65,11 @@ export class MigrationStore {
     const store: AsyncMigrationStore = {
       get: async (key) => adapter.get(this.#physical(keyspace, key)),
       set: async (key, raw) => {
+        if (raw === undefined) {
+          await store.remove(key);
+          return;
+        }
+
         await adapter.set(this.#physical(keyspace, key), raw);
       },
       remove: async (key) => {
