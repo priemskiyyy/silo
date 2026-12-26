@@ -1,7 +1,7 @@
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { collectComplaints } from "src/testing/collectComplaints.fixture";
-import type { SyncStorageAdapter } from "src/types/SyncStorageAdapter";
 import type { StorageChange } from "src/types/StorageChange";
+import type { SyncStorageAdapter } from "src/types/SyncStorageAdapter";
 import { expect, test } from "vitest";
 
 type Backend = SyncStorageAdapter<Map<string, unknown>>;

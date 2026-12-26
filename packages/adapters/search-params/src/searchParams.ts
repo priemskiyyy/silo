@@ -1,6 +1,6 @@
 import { createTextStorageAdapter } from "@priemskiyyy/silo";
-import type { SearchParamsAdapterOptions } from "src/types/SearchParamsAdapterOptions";
 import { replaceParameter } from "src/replaceParameter";
+import type { SearchParamsAdapterOptions } from "src/types/SearchParamsAdapterOptions";
 
 type Announcement = { key: string; text: string | null };
 
