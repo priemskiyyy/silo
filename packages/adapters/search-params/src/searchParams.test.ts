@@ -49,6 +49,47 @@ test("a value is one JSON parameter, and every other parameter and the fragment 
   adapter.dispose();
 });
 
+test.each([
+  ["?q=a%20b&debug&ids=1,2", "a space, a name without a value and a comma"],
+  ["?city=Orl%E9ans", "a parameter that is not UTF-8"],
+  ["?a=1&&b=2&?c=3", "an empty part and a question mark in a name"],
+])("a write and a removal leave %s as it is: %s", (foreign) => {
+  history.replaceState(null, "", `/${foreign}`);
+  const adapter = searchParams();
+
+  adapter.set("filter", "open");
+  expect(location.search).toBe(`${foreign}&filter=%22open%22`);
+  expect(adapter.get("filter")).toBe("open");
+
+  adapter.remove("filter");
+  expect(location.search).toBe(foreign);
+  adapter.dispose();
+});
+
+test("a fragment that is no parameter stays beside the ones that are", () => {
+  history.replaceState(null, "", "/#section");
+  const adapter = searchParams({ hash: true });
+
+  adapter.set(KEY, "dark");
+  expect(location.hash).toBe("#section&silo%3Atheme=%22dark%22");
+
+  adapter.remove(KEY);
+  expect(location.hash).toBe("#section");
+  adapter.dispose();
+});
+
+test("a write replaces its parameter in place, wherever and however often it stands", () => {
+  history.replaceState(null, "", "/?silo:theme=1&a=1&silo%3Atheme=2&b=2");
+  const adapter = searchParams();
+
+  adapter.set(KEY, "dark");
+  expect(location.search).toBe("?silo%3Atheme=%22dark%22&a=1&b=2");
+
+  adapter.remove(KEY);
+  expect(location.search).toBe("?a=1&b=2");
+  adapter.dispose();
+});
+
 test("with hash the parameters live in the fragment and the query stays", () => {
   history.replaceState(null, "", "/?foreign=1");
   const adapter = searchParams({ hash: true });
