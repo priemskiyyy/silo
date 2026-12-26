@@ -99,7 +99,8 @@ export const localStorage = ({
           return;
         }
 
-        listener({ key: event.key, text: event.newValue });
+        // The event is a task of its own, and this page can have written since. What the area holds now is the last write.
+        listener({ key: event.key, text: platform.getItem(event.key) });
       };
 
       const stop = () => {
