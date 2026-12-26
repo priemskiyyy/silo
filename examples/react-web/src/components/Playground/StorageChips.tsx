@@ -1,5 +1,5 @@
-import type React from "react";
 import clsx from "clsx";
+import type React from "react";
 import { IconTile } from "src/components/IconTile/IconTile";
 import { STORAGE_ICONS } from "src/components/Playground/storageIcons";
 import { PLAYGROUND_STORAGES, STORAGE_LABELS } from "src/silo/playground";

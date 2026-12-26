@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { Keyspace } from "src/utils/internal/Keyspace";
+import { expect, test } from "vitest";
 
 test("key mappings cover migration metadata and reject empty or irreversible output", () => {
   expect(

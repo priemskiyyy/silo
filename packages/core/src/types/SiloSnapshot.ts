@@ -16,13 +16,13 @@ export type SiloSnapshot = {
   status: SiloStatus;
   /** The highest declared migration step, and the stored version once the chain has read it. */
   version: { declared: number; stored: number | null };
-  storages: Array<{
+  storages: {
     name: string;
     adapter: string;
     mode: "sync" | "async";
     namespace: string;
-  }>;
-  records: Array<{
+  }[];
+  records: {
     storage: string;
     path: string;
     segments: string[];
@@ -30,5 +30,5 @@ export type SiloSnapshot = {
     status: ValueStatus;
     value: unknown;
     writes: { accepted: number; durable: number; inflight: boolean };
-  }>;
+  }[];
 };

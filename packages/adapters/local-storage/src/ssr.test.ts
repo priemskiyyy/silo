@@ -1,7 +1,7 @@
 // @vitest-environment node
 
-import { expect, test } from "vitest";
 import { localStorage } from "src/localStorage";
+import { expect, test } from "vitest";
 
 // This file runs with no DOM at all, which is the render this adapter has to
 // survive before the client ever mounts.

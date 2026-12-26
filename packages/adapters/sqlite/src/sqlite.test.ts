@@ -1,8 +1,8 @@
 import { DatabaseSync } from "node:sqlite";
 import { Silo, value } from "@priemskiyyy/silo";
-import { expect, test } from "vitest";
 import { sqlite } from "src/sqlite";
 import type { SqliteDatabase } from "src/types/SqliteDatabase";
+import { expect, test } from "vitest";
 
 const KEY = "silo:theme";
 

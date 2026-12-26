@@ -1,9 +1,9 @@
-import { createSSRApp, defineComponent, h } from "vue";
-import { renderToString } from "vue/server-renderer";
-import { expect, test, vi } from "vitest";
 import { Silo, value } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
 import { SiloProvider, useValue, useValueStatus } from "src/index";
+import { expect, test, vi } from "vitest";
+import { createSSRApp, defineComponent, h } from "vue";
+import { renderToString } from "vue/server-renderer";
 
 test("SSR accepts a scoped handle without a provider or subscriptions", async () => {
   const mock = createMockAdapter();

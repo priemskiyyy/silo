@@ -1,5 +1,5 @@
-import { createSignal } from "solid-js";
 import type { Silo } from "@priemskiyyy/silo";
+import { createSignal } from "solid-js";
 import { EventLog } from "src/utils/EventLog";
 
 /** What both presentations render from: the store and the event limit as signals, and a log that outlives each mount. */

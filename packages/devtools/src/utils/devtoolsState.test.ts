@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { devtoolsReducer, initialDevtoolsState } from "src/utils/devtoolsState";
+import { expect, test } from "vitest";
 
 test("the initial state opens only when asked and never moves focus on mount", () => {
   expect(initialDevtoolsState(true).panel).toEqual({

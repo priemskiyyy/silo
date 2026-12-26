@@ -1,6 +1,6 @@
 import { testStorageAdapter } from "@priemskiyyy/silo/testing";
-import { createFakeMmkv } from "src/mmkv.fixture";
 import { mmkv } from "src/mmkv";
+import { createFakeMmkv } from "src/mmkv.fixture";
 
 testStorageAdapter({
   name: "mmkv",

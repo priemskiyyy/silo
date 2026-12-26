@@ -1,9 +1,9 @@
-import { expect, test, vi } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AsyncMigrationStore } from "src/types/AsyncMigrationStore";
 import type { SyncMigrationStore } from "src/types/SyncMigrationStore";
 import { Silo } from "src/utils/Silo";
 import { value } from "src/utils/value";
+import { expect, test, vi } from "vitest";
 
 const reversedKeys = {
   encode: (key: string) =>

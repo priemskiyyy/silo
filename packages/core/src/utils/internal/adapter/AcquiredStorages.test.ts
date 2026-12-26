@@ -1,7 +1,7 @@
-import { expect, test, vi } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { StorageAdapter } from "src/types/StorageAdapter";
 import { AcquiredStorages } from "src/utils/internal/adapter/AcquiredStorages";
+import { expect, test, vi } from "vitest";
 
 const acquire = (adapters: StorageAdapter[]) =>
   new AcquiredStorages({ default: { adapters, schema: {} } });

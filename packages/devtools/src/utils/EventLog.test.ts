@@ -1,6 +1,6 @@
 import type { SiloDiagnosticEvent } from "@priemskiyyy/silo";
-import { expect, test } from "vitest";
 import { EventLog } from "src/utils/EventLog";
+import { expect, test } from "vitest";
 
 const event = (type: string, context: unknown = null): SiloDiagnosticEvent => ({
   source: "value",

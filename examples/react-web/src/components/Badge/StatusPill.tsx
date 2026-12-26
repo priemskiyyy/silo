@@ -1,5 +1,5 @@
-import type React from "react";
 import type { ValueStatus } from "@priemskiyyy/silo";
+import type React from "react";
 import { formatValueStatus } from "src/formatting/formatValueStatus";
 import { dotStyles } from "src/styles/dotStyles";
 

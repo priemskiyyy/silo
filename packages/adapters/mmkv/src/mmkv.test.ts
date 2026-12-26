@@ -1,7 +1,7 @@
-import { expect, test, vi } from "vitest";
 import type { StorageChange } from "@priemskiyyy/silo";
-import { createFakeMmkv } from "src/mmkv.fixture";
 import { mmkv } from "src/mmkv";
+import { createFakeMmkv } from "src/mmkv.fixture";
+import { expect, test, vi } from "vitest";
 
 const KEY = "silo:theme";
 

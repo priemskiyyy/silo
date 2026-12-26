@@ -3,7 +3,7 @@ import { segmentStyles } from "src/styles/segmentStyles";
 
 type SegmentedControlProps<TOption extends string | number> = {
   label: string;
-  options: ReadonlyArray<{ value: TOption; label: string }>;
+  options: readonly { value: TOption; label: string }[];
   value: TOption;
   onSelect: (option: TOption) => void;
 };

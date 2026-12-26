@@ -1,7 +1,7 @@
-import { useContext, useMemo } from "react";
 import type { SiloValue, ValueStatus } from "@priemskiyyy/silo";
-import { useObservableValue } from "src/hooks/internal/useObservableValue";
+import { useContext, useMemo } from "react";
 import { SiloContext } from "src/context/SiloContext";
+import { useObservableValue } from "src/hooks/internal/useObservableValue";
 import type { RegisteredKey } from "src/types/Register";
 
 // Interned so every call hands React the same reference, the way the core

@@ -1,4 +1,6 @@
+import { useSilo } from "@priemskiyyy/silo-react";
 import { createElement, useEffect, useState } from "react";
+import { getPluginPanel } from "src/utils/internal/getPluginPanel";
 import {
   SiloDevtools as Devtools,
   SiloDevtoolsPanel as Panel,
@@ -8,8 +10,6 @@ import type {
   SiloDevtoolsOptions,
   SiloDevtoolsPanelOptions,
 } from "@priemskiyyy/silo-devtools";
-import { useSilo } from "@priemskiyyy/silo-react";
-import { getPluginPanel } from "src/utils/internal/getPluginPanel";
 
 export type SiloDevtoolsProps = Omit<SiloDevtoolsOptions, "silo">;
 

@@ -1,6 +1,6 @@
-import { expect, test, vi } from "vitest";
-import { WriteQueue } from "src/utils/internal/values/WriteQueue";
 import type { Backend } from "src/utils/internal/adapter/Backend";
+import { WriteQueue } from "src/utils/internal/values/WriteQueue";
+import { expect, test, vi } from "vitest";
 type WriteObserver = Parameters<Backend["set"]>[2];
 
 type Sent = { kind: "set" | "remove"; raw: unknown; observer: WriteObserver };

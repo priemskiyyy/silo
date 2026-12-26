@@ -1,8 +1,8 @@
-import { expect, test, vi } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { deferred } from "src/utils/common/deferred";
 import { Silo } from "src/utils/Silo";
 import { value } from "src/utils/value";
+import { expect, test, vi } from "vitest";
 
 test("status listeners see the committed snapshot and can replace it", async () => {
   const mock = createMockAdapter({ mode: "async", hold: true });

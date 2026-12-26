@@ -1,5 +1,5 @@
-import { inject } from "vue";
 import { SILO_CONTEXT } from "src/context/SiloContext";
+import { inject } from "vue";
 
 export const useSiloContext = () => {
   const context = inject(SILO_CONTEXT);

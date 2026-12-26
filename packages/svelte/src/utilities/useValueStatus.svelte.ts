@@ -1,9 +1,9 @@
-import { getContext } from "svelte";
 import type { SiloValue, ValueStatus } from "@priemskiyyy/silo";
-import { useObservableValue } from "./internal/useObservableValue.svelte.js";
+import { getContext } from "svelte";
 import { SILO_CONTEXT } from "../context/SiloContext.js";
 import type { SiloContextValue } from "../context/SiloContext.js";
 import type { RegisteredKey } from "../types/Register.js";
+import { useObservableValue } from "./internal/useObservableValue.svelte.js";
 
 /** Observes status without subscribing to value snapshots. @example `const status = useValueStatus("theme");` */
 export const useValueStatus = (

@@ -1,14 +1,14 @@
-import type React from "react";
 import {
   ArrowClockwise,
   CheckCircle,
   CircleNotch,
   WarningCircle,
 } from "@phosphor-icons/react";
-import { match } from "ts-pattern";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import type { SaveState } from "src/hooks/useDurableValue";
 import { buttonStyles } from "src/styles/buttonStyles";
+import { match } from "ts-pattern";
 
 type SaveBadgeProps = {
   save: SaveState<unknown>;

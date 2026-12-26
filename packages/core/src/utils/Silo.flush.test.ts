@@ -1,7 +1,7 @@
-import { expect, test } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { Silo } from "src/utils/Silo";
 import { value } from "src/utils/value";
+import { expect, test } from "vitest";
 
 const Schema = { count: value({ fallback: 0 }) };
 

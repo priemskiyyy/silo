@@ -63,10 +63,10 @@ export const FACT_COLUMNS = [
   { key: "liveUpdates", label: "Live from other tabs" },
   { key: "sentToServer", label: "Sent to the server" },
   { key: "inTheLink", label: "In the link" },
-] as const satisfies ReadonlyArray<{
+] as const satisfies readonly {
   key: keyof Omit<StorageFacts, "hint">;
   label: string;
-}>;
+}[];
 
 // A data catalog, every cell spelled out: this is the mental model the page
 // opens with.

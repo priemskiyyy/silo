@@ -1,7 +1,7 @@
-import { expect, test } from "vitest";
+import { unstorage } from "src/unstorage";
 import { createStorage } from "unstorage";
 import memoryDriver from "unstorage/drivers/memory";
-import { unstorage } from "src/unstorage";
+import { expect, test } from "vitest";
 
 const list = (adapter: ReturnType<typeof unstorage>) => {
   if (typeof adapter.keys !== "function") {

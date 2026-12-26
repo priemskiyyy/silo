@@ -1,6 +1,6 @@
-import { useMemo, useSyncExternalStore } from "react";
 import type { RegisteredKey, RegisteredValue } from "@priemskiyyy/silo-react";
 import { useSilo } from "@priemskiyyy/silo-react";
+import { useMemo, useSyncExternalStore } from "react";
 
 /**
  * A value at the root scope from inside a scoped provider: the URL keys and

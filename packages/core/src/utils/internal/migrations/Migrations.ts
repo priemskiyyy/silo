@@ -1,7 +1,7 @@
 import type { AsyncMigration } from "src/types/AsyncMigration";
 import type { ObservableValue } from "src/types/ObservableValue";
-import type { SiloStatus } from "src/types/SiloStatus";
 import type { SiloSnapshot } from "src/types/SiloSnapshot";
+import type { SiloStatus } from "src/types/SiloStatus";
 import type { SyncMigration } from "src/types/SyncMigration";
 import { assertUnreachable } from "src/utils/common/assertUnreachable";
 import { deferred } from "src/utils/common/deferred";
@@ -12,8 +12,8 @@ import {
   READY_SILO_STATUS,
 } from "src/utils/constants/status";
 import type { AcquiredStorages } from "src/utils/internal/adapter/AcquiredStorages";
-import type { createKeyspaces } from "src/utils/internal/Keyspace";
 import type { Diagnostics } from "src/utils/internal/Diagnostics";
+import type { createKeyspaces } from "src/utils/internal/Keyspace";
 import { MigrationStore } from "src/utils/internal/migrations/MigrationStore";
 
 /** Runs migrations and gates reads and writes on their outcome. */

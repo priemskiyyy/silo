@@ -1,9 +1,9 @@
-import type React from "react";
 import { Check, CircleNotch, PencilLine } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
 import clsx from "clsx";
-import { match } from "ts-pattern";
+import type React from "react";
 import type { SaveState } from "src/hooks/useDurableValue";
+import { match } from "ts-pattern";
 
 type WritePipelineProps = {
   save: SaveState<unknown>;

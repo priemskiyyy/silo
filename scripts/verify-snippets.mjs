@@ -113,7 +113,7 @@ const installedElsewhere = Object.fromEntries(
 );
 
 const bindings = Object.keys(entries).filter((name) =>
-  /^@priemskiyyy\/silo-(react|vue|solid|svelte)$/.test(name),
+  /^@priemskiyyy\/silo-(?:react|vue|solid|svelte)$/.test(name),
 );
 
 const listMarkdown = (directory) =>
@@ -325,7 +325,7 @@ for (const source of sources) {
 
     const directory = path.join(
       output,
-      `${source.file.replace(/[^a-zA-Z0-9]+/g, "_")}__L${line}`,
+      `${source.file.replace(/[^a-z0-9]+/gi, "_")}__L${line}`,
     );
     const fenceFile = ownPath ?? `fence.${extension}`;
     const fence = path.join(directory, fenceFile);
@@ -435,7 +435,7 @@ for (const source of sources) {
       }
     }
 
-    const solid = /from "(solid-js|@priemskiyyy\/silo-solid)"/.test(code);
+    const solid = /from "(?:solid-js|@priemskiyyy\/silo-solid)"/.test(code);
     const program = ts.createProgram({
       rootNames: [
         fence,

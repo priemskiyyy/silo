@@ -1,9 +1,9 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll } from "vitest";
 import { testStorageAdapter } from "@priemskiyyy/silo/testing";
 import { jsonFile } from "src/jsonFile";
+import { afterAll } from "vitest";
 
 const directory = mkdtempSync(join(tmpdir(), "silo-json-file-"));
 let files = 0;

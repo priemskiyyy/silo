@@ -1,7 +1,7 @@
 // Inlined rather than depended on, even as types: core ships zero dependencies.
 type StandardSchemaResult<TValue> =
   | { value: TValue; issues?: undefined }
-  | { issues: ReadonlyArray<{ message: string }> };
+  | { issues: readonly { message: string }[] };
 
 /**
  * The part of the Standard Schema v1 contract a value definition reads: a

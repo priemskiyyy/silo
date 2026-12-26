@@ -42,7 +42,7 @@ export const useStoredValue = <TValue>(
     try {
       localStorage.setItem(key, JSON.stringify(next));
     } catch {
-      return;
+      // A full or refused storage keeps the panel's state for this page only.
     }
   };
 

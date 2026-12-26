@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
-import { defineComponent, h, nextTick, onMounted } from "vue";
-import { expect, test, vi } from "vitest";
 import { useObservableValue } from "src/composables/internal/useObservableValue";
+import { expect, test, vi } from "vitest";
+import { defineComponent, h, nextTick, onMounted } from "vue";
 
 test("mount catches a change after render and releases the subscription", async () => {
   let snapshot = 0;

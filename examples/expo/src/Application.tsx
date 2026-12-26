@@ -10,13 +10,13 @@ import {
   View,
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { Uniwind, withUniwind } from "uniwind";
 import { Choices } from "src/components/Choices";
 import { Navigation } from "src/components/Navigation";
 import { NotebookScreen } from "src/screens/NotebookScreen";
 import { PreferencesScreen } from "src/screens/PreferencesScreen";
 import { StorageScreen } from "src/screens/StorageScreen";
 import { silo } from "src/silo/silo";
+import { Uniwind, withUniwind } from "uniwind";
 import "src/global.css";
 
 const StyledSafeAreaView = withUniwind(SafeAreaView);

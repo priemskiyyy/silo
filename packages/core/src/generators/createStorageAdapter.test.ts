@@ -1,9 +1,9 @@
-import { expect, test, vi } from "vitest";
+import { createStorageAdapter } from "src/generators/createStorageAdapter";
+import { testStorageAdapter } from "src/testing/testStorageAdapter";
 import type { AsyncStorageAdapter } from "src/types/AsyncStorageAdapter";
 import type { StorageChange } from "src/types/StorageChange";
 import type { SyncStorageAdapter } from "src/types/SyncStorageAdapter";
-import { createStorageAdapter } from "src/generators/createStorageAdapter";
-import { testStorageAdapter } from "src/testing/testStorageAdapter";
+import { expect, test, vi } from "vitest";
 
 const mapping = () => {
   const store = new Map<string, unknown>();

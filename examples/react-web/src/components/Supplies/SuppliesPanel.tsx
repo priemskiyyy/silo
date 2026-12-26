@@ -1,6 +1,6 @@
-import type React from "react";
 import { Minus, Package, Plus } from "@phosphor-icons/react";
 import { useValue } from "@priemskiyyy/silo-react";
+import type React from "react";
 import { Panel } from "src/components/Panel/Panel";
 import { SUPPLY_ITEMS, formatQuantity } from "src/formatting/formatQuantity";
 import type { SupplyItem } from "src/formatting/formatQuantity";

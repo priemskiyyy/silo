@@ -1,6 +1,6 @@
-import { expect, test, vi } from "vitest";
 import { capacitorPreferences } from "src/capacitorPreferences";
 import { createFakePreferences } from "src/capacitorPreferences.fixture";
+import { expect, test, vi } from "vitest";
 
 const KEY = "silo:users:7:theme";
 

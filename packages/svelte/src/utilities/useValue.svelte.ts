@@ -1,9 +1,9 @@
-import { getContext } from "svelte";
 import type { SiloValue } from "@priemskiyyy/silo";
-import { useObservableValue } from "./internal/useObservableValue.svelte.js";
+import { getContext } from "svelte";
 import { SILO_CONTEXT } from "../context/SiloContext.js";
 import type { SiloContextValue } from "../context/SiloContext.js";
 import type { RegisteredKey, RegisteredValue } from "../types/Register.js";
+import { useObservableValue } from "./internal/useObservableValue.svelte.js";
 
 /**
  * Reads and writes through `.current`. Pass a getter for a changing key.

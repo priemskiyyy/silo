@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
 import { cloudflareDurableObjectStorage } from "src/cloudflareDurableObjectStorage";
 import { createFakeDurableStorage } from "src/cloudflareDurableObjectStorage.fixture";
+import { expect, test } from "vitest";
 
 const KEY = "silo:users:7:seen";
 

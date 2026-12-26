@@ -1,5 +1,5 @@
-import type { ParentProps } from "solid-js";
 import type { SiloSnapshot } from "@priemskiyyy/silo";
+import type { ParentProps } from "solid-js";
 import { SiloIcon } from "src/components/SiloIcon";
 import { formatVersion } from "src/formatting/formatVersion";
 

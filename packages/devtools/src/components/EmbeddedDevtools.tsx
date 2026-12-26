@@ -1,6 +1,6 @@
+import type { Silo } from "@priemskiyyy/silo";
 import { createMemo, createSignal } from "solid-js";
 import type { Accessor } from "solid-js";
-import type { Silo } from "@priemskiyyy/silo";
 import { PanelBody } from "src/components/Panel/PanelBody";
 import { PanelHeader } from "src/components/Panel/PanelHeader";
 import { useObservableValue } from "src/hooks/useObservableValue";

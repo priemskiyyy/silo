@@ -1,5 +1,5 @@
-import type React from "react";
 import type { Icon } from "@phosphor-icons/react";
+import type React from "react";
 import type { ReactNode } from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { IconTile } from "src/components/IconTile/IconTile";

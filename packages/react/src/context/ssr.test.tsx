@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
+import { Silo, value } from "@priemskiyyy/silo";
+import { createMockAdapter } from "@priemskiyyy/silo/mock";
 import { act } from "@testing-library/react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { Silo, value } from "@priemskiyyy/silo";
-import { createMockAdapter } from "@priemskiyyy/silo/mock";
-import { expect, test, vi } from "vitest";
 import { SiloProvider } from "src/context/SiloProvider";
 import { useSiloStatus } from "src/hooks/useSiloStatus";
 import { useValue } from "src/hooks/useValue";
 import { useValueStatus } from "src/hooks/useValueStatus";
+import { expect, test, vi } from "vitest";
 
 const Schema = {
   theme: value<"light" | "dark">({ fallback: "light" }),

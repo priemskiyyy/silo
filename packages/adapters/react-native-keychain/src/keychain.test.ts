@@ -1,8 +1,8 @@
-import { afterEach, expect, test, vi } from "vitest";
 import { decodeKey } from "src/decodeKey";
 import { encodeKey } from "src/encodeKey";
 import { keychain } from "src/keychain";
 import { createFakeKeychain } from "src/keychain.fixture";
+import { afterEach, expect, test, vi } from "vitest";
 
 const KEY = "silo:users:7:token";
 

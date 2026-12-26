@@ -1,4 +1,3 @@
-import { expect, test, vi } from "vitest";
 import { createTextStorageAdapter } from "src/generators/createTextStorageAdapter";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { StorageAdapter } from "src/types/StorageAdapter";
@@ -6,6 +5,7 @@ import type { StorageChange } from "src/types/StorageChange";
 import type { TextStorageChange } from "src/types/TextStorageChange";
 import { Silo } from "src/utils/Silo";
 import { value } from "src/utils/value";
+import { expect, test, vi } from "vitest";
 
 const Schema = { count: value({ fallback: 0 }) };
 const createSilo = (adapter: StorageAdapter) =>

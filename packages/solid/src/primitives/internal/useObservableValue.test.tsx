@@ -1,7 +1,7 @@
 import { render } from "@solidjs/testing-library";
 import { createEffect } from "solid-js";
-import { expect, test, vi } from "vitest";
 import { useObservableValue } from "src/primitives/internal/useObservableValue";
+import { expect, test, vi } from "vitest";
 
 test("subscription catches a change after render and releases the subscription", () => {
   let snapshot = 0;

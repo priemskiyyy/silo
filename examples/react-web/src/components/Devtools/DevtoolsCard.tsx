@@ -1,10 +1,10 @@
-import type React from "react";
 import {
   ClockCounterClockwise,
   Database,
   MagnifyingGlass,
   Rows,
 } from "@phosphor-icons/react";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { Panel } from "src/components/Panel/Panel";
 

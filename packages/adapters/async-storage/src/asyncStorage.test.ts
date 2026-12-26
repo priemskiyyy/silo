@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
 import { asyncStorage } from "src/asyncStorage";
 import { createFakeAsyncStorage } from "src/asyncStorage.fixture";
+import { expect, test } from "vitest";
 
 const KEY = "silo:theme";
 

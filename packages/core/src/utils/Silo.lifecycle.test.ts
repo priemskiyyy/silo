@@ -1,9 +1,9 @@
-import { expect, test, vi } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AsyncMigrationStore } from "src/types/AsyncMigrationStore";
 import type { SyncMigrationStore } from "src/types/SyncMigrationStore";
 import { Silo } from "src/utils/Silo";
 import { value } from "src/utils/value";
+import { expect, test, vi } from "vitest";
 
 test("an asynchronous failure after selection does not switch to another candidate", async () => {
   const failure = new Error("database open refused");
@@ -318,7 +318,7 @@ test.each(["sync", "async"])(
     const calls = mock.calls.length;
 
     for (const store of stores) {
-      const operations: Array<() => unknown> = [
+      const operations: (() => unknown)[] = [
         () => store.get("key"),
         () => store.set("key", 1),
         () => store.remove("key"),

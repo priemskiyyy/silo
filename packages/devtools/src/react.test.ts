@@ -1,13 +1,12 @@
-import { within } from "@testing-library/dom";
-import { act, cleanup, render } from "@testing-library/react";
-import { TanStackDevtools } from "@tanstack/react-devtools";
-import type { TanStackDevtoolsReactPlugin } from "@tanstack/react-devtools";
-import { Fragment, StrictMode, createElement } from "react";
-import { renderToString } from "react-dom/server";
 import { Silo, value } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
 import { SiloProvider } from "@priemskiyyy/silo-react";
-import { afterEach, expect, test, vi } from "vitest";
+import type { TanStackDevtoolsReactPlugin } from "@tanstack/react-devtools";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import { within } from "@testing-library/dom";
+import { act, cleanup, render } from "@testing-library/react";
+import { Fragment, StrictMode, createElement } from "react";
+import { renderToString } from "react-dom/server";
 import {
   createStore,
   getInspector,
@@ -18,6 +17,7 @@ import {
 } from "src/devtools.fixture";
 import { SiloDevtools, SiloDevtoolsPanel, siloDevtoolsPlugin } from "src/react";
 import type { DevtoolsTheme } from "src/types/DevtoolsTheme";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   cleanup();

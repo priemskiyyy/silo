@@ -1,6 +1,6 @@
-import type React from "react";
 import { BellSlash, SlidersHorizontal, Wrench } from "@phosphor-icons/react";
 import { useValue, useValueStatus } from "@priemskiyyy/silo-react";
+import type React from "react";
 import type { ReactNode } from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { Panel } from "src/components/Panel/Panel";

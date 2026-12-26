@@ -1,7 +1,7 @@
-import type { StorageChange } from "src/types/StorageChange";
 import type { MockNative } from "src/mock/createMockAdapter";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { testStorageAdapter } from "src/testing/testStorageAdapter";
+import type { StorageChange } from "src/types/StorageChange";
 
 // Another tab's write: the store changes and the change is reported, which is
 // exactly the pair a real backend's `observe` delivers.

@@ -1,6 +1,6 @@
-import { expect, test, vi } from "vitest";
 import { cloudflareKv } from "src/cloudflareKv";
 import { createFakeKvNamespace } from "src/cloudflareKv.fixture";
+import { expect, test, vi } from "vitest";
 
 const KEY = "silo:users:7:theme";
 

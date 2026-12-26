@@ -53,7 +53,7 @@ export const inspectContext = (context: unknown, showValues: boolean) => {
         continue;
       }
 
-      if (!showValues && /^(value|raw|data)$/i.test(key)) {
+      if (!showValues && /^(?:value|raw|data)$/i.test(key)) {
         result[key] = "[Values are hidden]";
         continue;
       }

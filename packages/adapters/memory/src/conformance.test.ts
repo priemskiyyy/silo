@@ -1,6 +1,6 @@
-import { afterEach, beforeEach, describe, vi } from "vitest";
 import { testStorageAdapter } from "@priemskiyyy/silo/testing";
 import { memory } from "src/memory";
+import { afterEach, beforeEach, describe, vi } from "vitest";
 
 const cycle: { name: string; self?: unknown } = { name: "cycle" };
 cycle.self = cycle;

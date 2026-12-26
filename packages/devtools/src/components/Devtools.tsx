@@ -1,6 +1,6 @@
+import type { Silo } from "@priemskiyyy/silo";
 import { createEffect, createMemo, createSignal, untrack } from "solid-js";
 import type { Accessor } from "solid-js";
-import type { Silo } from "@priemskiyyy/silo";
 import { Launcher } from "src/components/Launcher";
 import { DevtoolsPanel } from "src/components/Panel/DevtoolsPanel";
 import { useObservableValue } from "src/hooks/useObservableValue";

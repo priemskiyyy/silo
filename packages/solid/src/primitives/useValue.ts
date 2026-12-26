@@ -1,8 +1,8 @@
 import type { SiloValue } from "@priemskiyyy/silo";
 import { createMemo, untrack, useContext } from "solid-js";
 import type { Accessor, Setter } from "solid-js";
-import { useObservableValue } from "src/primitives/internal/useObservableValue";
 import { SiloContext } from "src/context/SiloContext";
+import { useObservableValue } from "src/primitives/internal/useObservableValue";
 import type { RegisteredKey, RegisteredValue } from "src/types/Register";
 
 const isUpdater = <TValue>(

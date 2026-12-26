@@ -1,10 +1,10 @@
-import { createSignal } from "solid-js";
 import type {
   Silo,
   SiloScope,
   SiloSnapshot,
   Storages,
 } from "@priemskiyyy/silo";
+import { createSignal } from "solid-js";
 import { CopyButton } from "src/components/Timeline/CopyButton";
 import { formatContextText } from "src/formatting/formatContextText";
 import { formatScope } from "src/formatting/formatScope";

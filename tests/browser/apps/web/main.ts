@@ -52,18 +52,18 @@ const onClick = (testId: string, run: () => Promise<void>) => {
 };
 
 const local = new Silo({
-  storages: { default: { adapters: [localStorageAdapter()], schema: schema } },
+  storages: { default: { adapters: [localStorageAdapter()], schema } },
 });
 const session = new Silo({
   storages: {
-    default: { adapters: [sessionStorageAdapter()], schema: schema },
+    default: { adapters: [sessionStorageAdapter()], schema },
   },
 });
 const database = new Silo({
   storages: {
     default: {
       adapters: [indexedDb({ name: DATABASE, store: STORE })],
-      schema: schema,
+      schema,
     },
   },
 });
@@ -199,7 +199,7 @@ const probeColdWrites = async () => {
         adapters: [
           indexedDb({ name: DATABASE, store: STORE, sharing: "single-tab" }),
         ],
-        schema: schema,
+        schema,
       },
     },
     namespace: "probe",
@@ -218,7 +218,7 @@ const probeColdWrites = async () => {
         adapters: [
           indexedDb({ name: DATABASE, store: STORE, sharing: "single-tab" }),
         ],
-        schema: schema,
+        schema,
       },
     },
     namespace: "probe",

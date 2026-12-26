@@ -1,8 +1,8 @@
 import type { SiloValue } from "@priemskiyyy/silo";
 import { useCallback, useContext, useMemo } from "react";
 import type { Dispatch, SetStateAction } from "react";
-import { useObservableValue } from "src/hooks/internal/useObservableValue";
 import { SiloContext } from "src/context/SiloContext";
+import { useObservableValue } from "src/hooks/internal/useObservableValue";
 import type { RegisteredKey, RegisteredValue } from "src/types/Register";
 
 const isUpdater = <TValue>(

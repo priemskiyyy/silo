@@ -1,6 +1,6 @@
-import type React from "react";
 import { Browsers, Minus, Plus } from "@phosphor-icons/react";
 import type { SiloStatus } from "@priemskiyyy/silo";
+import type React from "react";
 import { useId, useState } from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { SaveBadge } from "src/components/Badge/SaveBadge";

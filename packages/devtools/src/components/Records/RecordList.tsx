@@ -1,5 +1,5 @@
-import { For, Show, createMemo } from "solid-js";
 import type { SiloSnapshot } from "@priemskiyyy/silo";
+import { For, Show, createMemo } from "solid-js";
 import { formatScope } from "src/formatting/formatScope";
 import { formatWrites } from "src/formatting/formatWrites";
 import type { RecordSelection } from "src/types/RecordSelection";

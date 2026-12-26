@@ -1,6 +1,6 @@
 import type { SiloDiagnosticEvent } from "@priemskiyyy/silo";
-import { expect, test } from "vitest";
 import { describeContext } from "src/utils/describeContext";
+import { expect, test } from "vitest";
 
 const event = (
   type: string,

@@ -1,8 +1,8 @@
+import type { SiloValue, ValueStatus } from "@priemskiyyy/silo";
 import { useContext } from "solid-js";
 import type { Accessor } from "solid-js";
-import type { SiloValue, ValueStatus } from "@priemskiyyy/silo";
-import { useObservableValue } from "src/primitives/internal/useObservableValue";
 import { SiloContext } from "src/context/SiloContext";
+import { useObservableValue } from "src/primitives/internal/useObservableValue";
 import type { RegisteredKey } from "src/types/Register";
 
 /** Observes status without subscribing to value snapshots. @example `const status = useValueStatus("theme");` */

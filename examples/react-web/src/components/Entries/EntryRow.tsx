@@ -1,6 +1,6 @@
-import type React from "react";
 import { Star, Trash } from "@phosphor-icons/react";
 import clsx from "clsx";
+import type React from "react";
 import { formatRelativeTime } from "src/formatting/formatRelativeTime";
 import type { Entry } from "src/silo/Entry";
 import { buttonStyles } from "src/styles/buttonStyles";

@@ -3,6 +3,7 @@ import type { SiloValue } from "src/types/SiloValue";
 import { assertUnreachable } from "src/utils/common/assertUnreachable";
 import { deferred } from "src/utils/common/deferred";
 import { ValueStore } from "src/utils/common/ValueStore";
+import { KEY_SEPARATOR } from "src/utils/constants/keyspace";
 import {
   HYDRATING_VALUE_STATUS,
   READY_VALUE_STATUS,
@@ -12,7 +13,6 @@ import type { Diagnostics } from "src/utils/internal/Diagnostics";
 import type { Migrations } from "src/utils/internal/migrations/Migrations";
 import type { ValueCodec } from "src/utils/internal/values/ValueCodec";
 import { WriteQueue } from "src/utils/internal/values/WriteQueue";
-import { KEY_SEPARATOR } from "src/utils/constants/keyspace";
 
 type Snapshot = Pick<SiloSnapshot["records"][number], "value" | "status">;
 type ReadReservation = {

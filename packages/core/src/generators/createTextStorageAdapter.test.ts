@@ -1,9 +1,9 @@
-import { expect, test, vi } from "vitest";
+import { createTextStorageAdapter } from "src/generators/createTextStorageAdapter";
+import { testStorageAdapter } from "src/testing/testStorageAdapter";
 import type { AsyncTextStorageMapping } from "src/types/AsyncTextStorageMapping";
 import type { SyncTextStorageMapping } from "src/types/SyncTextStorageMapping";
 import type { TextStorageChange } from "src/types/TextStorageChange";
-import { createTextStorageAdapter } from "src/generators/createTextStorageAdapter";
-import { testStorageAdapter } from "src/testing/testStorageAdapter";
+import { expect, test, vi } from "vitest";
 
 // A text backend the way a platform exposes one: strings in a Map, absent as
 // `null`, and `emit` to play another writer. Both live on `native`, so a

@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { parsePreferences } from "src/utils/parsePreferences";
+import { expect, test } from "vitest";
 
 test("keeps well-formed fields and forgets the rest", () => {
   expect(

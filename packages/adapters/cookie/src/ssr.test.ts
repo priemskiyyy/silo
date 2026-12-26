@@ -1,7 +1,7 @@
 // @vitest-environment node
 
-import { expect, test } from "vitest";
 import { cookie } from "src/cookie";
+import { expect, test } from "vitest";
 
 // No DOM at all, which is the render this adapter has to survive before the
 // client ever mounts.
