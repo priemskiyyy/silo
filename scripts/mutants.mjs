@@ -714,7 +714,7 @@ export const mutants = [
   },
   {
     file: "packages/solid/src/primitives/internal/useObservableValue.ts",
-    find: "    onCleanup(value.subscribe(() => notify()));",
+    find: "    onCleanup(untrack(() => value.subscribe(() => notify())));",
     replace: "    value.subscribe(() => notify());",
     describes: "solid: a subscription that stays after the component",
   },
@@ -732,7 +732,7 @@ export const mutants = [
   },
   {
     file: "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts",
-    find: "    return value.subscribe(() => onChange(value.get()));",
+    find: "    return untrack(() => value.subscribe(() => onChange(value.get())));",
     replace: "    value.subscribe(() => onChange(value.get()));",
     describes: "svelte: onChange that is called after the component",
   },
