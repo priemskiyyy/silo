@@ -1,8 +1,8 @@
-import { fireEvent, within } from "@testing-library/dom";
 import { Silo, value } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
-import { afterEach, expect, test } from "vitest";
+import { fireEvent, within } from "@testing-library/dom";
 import { SiloDevtools } from "src/SiloDevtools";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   document.body.replaceChildren();

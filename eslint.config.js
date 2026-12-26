@@ -1,6 +1,6 @@
 import eslint from "@eslint/js";
-import svelte from "eslint-plugin-svelte";
 import reactHooks from "eslint-plugin-react-hooks";
+import svelte from "eslint-plugin-svelte";
 import tseslint from "typescript-eslint";
 
 const toRestrictions = (entries) =>

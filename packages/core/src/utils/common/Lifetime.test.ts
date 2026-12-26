@@ -1,5 +1,5 @@
-import { expect, test, vi } from "vitest";
 import { Lifetime } from "src/utils/common/Lifetime";
+import { expect, test, vi } from "vitest";
 
 test("cleanups run once, in reverse order of registration", () => {
   const lifetime = new Lifetime();

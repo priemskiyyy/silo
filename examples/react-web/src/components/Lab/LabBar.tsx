@@ -1,4 +1,3 @@
-import type React from "react";
 import {
   ArrowClockwise,
   Bug,
@@ -9,6 +8,7 @@ import {
   Wrench,
 } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
+import type React from "react";
 import { useId } from "react";
 import type { LabFlags } from "src/state/applicationReducer";
 import { buttonStyles } from "src/styles/buttonStyles";

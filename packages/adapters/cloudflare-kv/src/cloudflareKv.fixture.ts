@@ -6,7 +6,7 @@ const PAGE = 2;
 // two so the cursor loop runs however few keys there are.
 export const createFakeKvNamespace = () => {
   const store = new Map<string, string>();
-  const lists: Array<{ cursor?: string }> = [];
+  const lists: { cursor?: string }[] = [];
   const namespace: KvNamespace = {
     get: async (key) => store.get(key) ?? null,
     put: async (key, value) => {

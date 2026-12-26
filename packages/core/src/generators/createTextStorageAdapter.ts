@@ -1,3 +1,4 @@
+import { createStorageAdapter } from "src/generators/createStorageAdapter";
 import type { AsyncStorageAdapter } from "src/types/AsyncStorageAdapter";
 import type { AsyncTextStorageMapping } from "src/types/AsyncTextStorageMapping";
 import type { StorageAdapter } from "src/types/StorageAdapter";
@@ -6,7 +7,6 @@ import type { SyncStorageAdapter } from "src/types/SyncStorageAdapter";
 import type { SyncTextStorageMapping } from "src/types/SyncTextStorageMapping";
 import type { TextFormat } from "src/types/TextFormat";
 import { assertUnreachable } from "src/utils/common/assertUnreachable";
-import { createStorageAdapter } from "src/generators/createStorageAdapter";
 
 /**
  * Builds an adapter over string storage using JSON or a custom `format`.

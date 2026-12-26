@@ -1,9 +1,9 @@
 import type { SiloValue } from "@priemskiyyy/silo";
-import { computed, inject, toValue } from "vue";
-import type { MaybeRefOrGetter, WritableComputedRef } from "vue";
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { SILO_CONTEXT } from "src/context/SiloContext";
 import type { RegisteredKey, RegisteredValue } from "src/types/Register";
+import type { MaybeRefOrGetter, WritableComputedRef } from "vue";
+import { computed, inject, toValue } from "vue";
 
 /**
  * A writable ref over a stored value. Pass a ref or getter for a changing key.

@@ -1,5 +1,5 @@
-import { createSubscriber } from "svelte/reactivity";
 import type { ObservableValue } from "@priemskiyyy/silo";
+import { createSubscriber } from "svelte/reactivity";
 import type { ReadableValue } from "../../types/ReadableValue.js";
 
 export const useObservableValue = <TValue>(

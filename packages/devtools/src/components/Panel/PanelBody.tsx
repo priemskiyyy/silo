@@ -1,5 +1,5 @@
-import { Show, createMemo } from "solid-js";
 import type { Silo, SiloSnapshot } from "@priemskiyyy/silo";
+import { Show, createMemo } from "solid-js";
 import { RecordDetail } from "src/components/Records/RecordDetail";
 import { RecordList } from "src/components/Records/RecordList";
 import { Timeline } from "src/components/Timeline/Timeline";

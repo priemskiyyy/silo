@@ -1,6 +1,6 @@
 import { Pressable, Text, View } from "react-native";
-import { useUniwind } from "uniwind";
 import Svg, { Path } from "react-native-svg";
+import { useUniwind } from "uniwind";
 
 type NavigationProps = {
   screen: "notebook" | "preferences" | "storage";

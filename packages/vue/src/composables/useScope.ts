@@ -1,5 +1,5 @@
-import { computed } from "vue";
 import { useSiloContext } from "src/composables/internal/useSiloContext";
+import { computed } from "vue";
 
 /** Follows the provider's scope. @example `await useScope().value.clear();` */
 export const useScope = () => {

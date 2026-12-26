@@ -56,6 +56,9 @@ they are, and the tests beside the file you touch.
 - TypeScript 6 and 7 both have to accept the code, and no type may be `any`,
   also when nobody wrote it: `pnpm test:any` finds what TypeScript inferred. A
   new lint rule gets a wrong line in `scripts/verify-lint-rules.mjs`.
+- `ASSAY_CANON=<checkout> pnpm lint:canon` runs Canon, the ESLint preset of the
+  owner. A rule that does not fit is switched off in `scripts/lint-canon.mjs`
+  with its reason.
 - After an upgrade, look for a second copy of React, Vue, Svelte or Vitest in
   `pnpm-lock.yaml`: pnpm keeps the old one for peers that it installs by itself.
 - Name schema constants in PascalCase, for example `AppSchema` or `UserSchema`;

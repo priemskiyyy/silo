@@ -1,5 +1,5 @@
-import { customRef, onMounted, onWatcherCleanup, toRef, watch } from "vue";
 import type { ObservableValue } from "@priemskiyyy/silo";
+import { customRef, onMounted, onWatcherCleanup, toRef, watch } from "vue";
 
 export const useObservableValue = <TValue>(
   observable: () => ObservableValue<TValue>,

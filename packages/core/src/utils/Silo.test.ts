@@ -1,11 +1,11 @@
-import { expect, test, vi } from "vitest";
-import type { AsyncMigration } from "src/types/AsyncMigration";
-import type { MockNative } from "src/mock/createMockAdapter";
-import type { SyncMigration } from "src/types/SyncMigration";
-import { createMockAdapter } from "src/mock/createMockAdapter";
 import { createStorageAdapter } from "src/generators/createStorageAdapter";
+import type { MockNative } from "src/mock/createMockAdapter";
+import { createMockAdapter } from "src/mock/createMockAdapter";
+import type { AsyncMigration } from "src/types/AsyncMigration";
+import type { SyncMigration } from "src/types/SyncMigration";
 import { Silo } from "src/utils/Silo";
 import { value } from "src/utils/value";
+import { expect, test, vi } from "vitest";
 
 type Theme = "light" | "dark";
 

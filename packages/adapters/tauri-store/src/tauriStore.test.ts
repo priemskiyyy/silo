@@ -1,8 +1,8 @@
-import { expect, test, vi } from "vitest";
 import { Silo, value } from "@priemskiyyy/silo";
 import type { StorageChange } from "@priemskiyyy/silo";
 import { tauriStore } from "src/tauriStore";
 import { fakeTauriStore } from "src/tauriStore.fixture";
+import { expect, test, vi } from "vitest";
 
 const KEY = "silo:theme";
 

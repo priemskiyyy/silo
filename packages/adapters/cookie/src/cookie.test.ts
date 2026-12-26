@@ -1,6 +1,6 @@
-import { beforeEach, expect, test, vi } from "vitest";
 import { Silo, value } from "@priemskiyyy/silo";
 import { cookie } from "src/cookie";
+import { beforeEach, expect, test, vi } from "vitest";
 
 const KEY = "silo:theme";
 

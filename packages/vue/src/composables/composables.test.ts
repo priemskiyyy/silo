@@ -1,8 +1,6 @@
-import { mount } from "@vue/test-utils";
-import { computed, defineComponent, h, nextTick, shallowRef } from "vue";
-import { afterEach, expect, test, vi } from "vitest";
 import { Silo, value } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
+import { mount } from "@vue/test-utils";
 import {
   SiloProvider,
   useNativeStorage,
@@ -12,8 +10,10 @@ import {
   useValue,
   useValueStatus,
 } from "src/index";
+import { afterEach, expect, test, vi } from "vitest";
+import { computed, defineComponent, h, nextTick, shallowRef } from "vue";
 
-const disposals: Array<() => void> = [];
+const disposals: (() => void)[] = [];
 afterEach(() =>
   disposals
     .splice(0)

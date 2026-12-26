@@ -1,12 +1,12 @@
 import { fireEvent, within } from "@testing-library/dom";
-import { afterEach, expect, test } from "vitest";
-import { SiloDevtoolsPanel } from "src/SiloDevtoolsPanel";
 import {
   createStore,
   getInspector,
   getPanelHost,
   macrotask,
 } from "src/devtools.fixture";
+import { SiloDevtoolsPanel } from "src/SiloDevtoolsPanel";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   document.body.replaceChildren();

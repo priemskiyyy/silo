@@ -1,9 +1,8 @@
 // @vitest-environment jsdom
-import { act, cleanup, renderHook } from "@testing-library/react";
-import type { PropsWithChildren } from "react";
 import { Silo, value } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { act, cleanup, renderHook } from "@testing-library/react";
+import type { PropsWithChildren } from "react";
 import { SiloProvider } from "src/context/SiloProvider";
 import { useNativeStorage } from "src/hooks/useNativeStorage";
 import { useScope } from "src/hooks/useScope";
@@ -11,6 +10,7 @@ import { useSilo } from "src/hooks/useSilo";
 import { useSiloStatus } from "src/hooks/useSiloStatus";
 import { useValue } from "src/hooks/useValue";
 import { useValueStatus } from "src/hooks/useValueStatus";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 type Theme = "light" | "dark";
 type User = { id: string };
@@ -59,7 +59,7 @@ const asyncHarness = (stored: Record<string, unknown> = {}) => {
 };
 
 const reads = (mock: {
-  calls: ReadonlyArray<{ operation: string; key: string }>;
+  calls: readonly { operation: string; key: string }[];
 }) => mock.calls.filter((call) => call.operation === "get");
 
 afterEach(cleanup);

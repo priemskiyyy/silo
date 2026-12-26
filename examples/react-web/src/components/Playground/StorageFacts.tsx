@@ -1,5 +1,5 @@
-import type React from "react";
 import { Check, Minus } from "@phosphor-icons/react";
+import type React from "react";
 import { FACT_COLUMNS, STORAGE_FACTS } from "src/silo/playground";
 import type { PlaygroundStorage } from "src/silo/playground";
 import { factStyles } from "src/styles/factStyles";

@@ -1,9 +1,9 @@
-import { render } from "svelte/server";
-import { expect, test, vi } from "vitest";
 import { Silo, value } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
-import Harness from "../utilities/IdentityHarness.fixture.svelte";
+import { render } from "svelte/server";
+import { expect, test, vi } from "vitest";
 import HandleView from "../utilities/Handle.fixture.svelte";
+import Harness from "../utilities/IdentityHarness.fixture.svelte";
 
 test("SSR accepts a scoped handle without a provider or subscriptions", () => {
   const mock = createMockAdapter();

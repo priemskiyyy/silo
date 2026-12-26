@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
 import type { StandardSchema } from "src/types/StandardSchema";
 import { value } from "src/utils/value";
+import { expect, test } from "vitest";
 
 // A hand-rolled Standard Schema, so the test does not depend on a validator
 // library while proving the contract is the one Zod, Valibot and ArkType ship.

@@ -1,8 +1,8 @@
-import { P, match } from "ts-pattern";
 import type { FakeServer, ServerState } from "src/silo/server/FakeServer";
 import type { ServerLatency } from "src/silo/server/ServerLatency";
 import type { ServerRequest } from "src/silo/server/ServerRequest";
 import { sleep } from "src/utils/sleep";
+import { P, match } from "ts-pattern";
 
 type FakeServerOptions = {
   /** The BroadcastChannel name the page's realtime client listens on. */

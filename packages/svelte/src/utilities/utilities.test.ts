@@ -1,16 +1,16 @@
+import { Silo, value } from "@priemskiyyy/silo";
+import { createMockAdapter } from "@priemskiyyy/silo/mock";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { flushSync, tick } from "svelte";
 import { afterEach, expect, test, vi } from "vitest";
-import { Silo, value } from "@priemskiyyy/silo";
-import { createMockAdapter } from "@priemskiyyy/silo/mock";
-import Harness from "./Harness.fixture.svelte";
 import CounterHarness from "./CounterHarness.fixture.svelte";
-import StatusHarness from "./StatusHarness.fixture.svelte";
-import IdentityHarness from "./IdentityHarness.fixture.svelte";
-import View from "./Value.fixture.svelte";
 import HandleView from "./Handle.fixture.svelte";
+import Harness from "./Harness.fixture.svelte";
+import IdentityHarness from "./IdentityHarness.fixture.svelte";
+import StatusHarness from "./StatusHarness.fixture.svelte";
+import View from "./Value.fixture.svelte";
 
-const disposals: Array<() => void> = [];
+const disposals: (() => void)[] = [];
 afterEach(async () => {
   cleanup();
   await tick();

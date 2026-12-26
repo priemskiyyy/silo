@@ -1,7 +1,7 @@
-import { beforeEach, expect, test, vi } from "vitest";
 import { Silo, value } from "@priemskiyyy/silo";
-import { sessionStorage } from "src/sessionStorage";
 import type { StorageChange } from "@priemskiyyy/silo";
+import { sessionStorage } from "src/sessionStorage";
+import { beforeEach, expect, test, vi } from "vitest";
 
 const KEY = "silo:theme";
 

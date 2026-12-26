@@ -1,7 +1,7 @@
-import { expect, test, vi } from "vitest";
 import { Silo, value } from "@priemskiyyy/silo";
 import { fakeServer } from "src/fakeServer.fixture";
 import { http } from "src/http";
+import { expect, test, vi } from "vitest";
 
 const KEY = "silo:users:7?draft=1";
 

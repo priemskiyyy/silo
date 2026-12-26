@@ -1,6 +1,6 @@
-import { expect, test, vi } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { Backend } from "src/utils/internal/adapter/Backend";
+import { expect, test, vi } from "vitest";
 
 test("sync observers run inline and their exceptions are not storage failures", () => {
   const mock = createMockAdapter();

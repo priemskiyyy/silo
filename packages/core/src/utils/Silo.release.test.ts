@@ -1,8 +1,8 @@
-import { expect, test, vi } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { deferred } from "src/utils/common/deferred";
 import { Silo } from "src/utils/Silo";
 import { value } from "src/utils/value";
+import { expect, test, vi } from "vitest";
 
 const Schema = { count: value({ fallback: 0 }) };
 const macrotask = () => new Promise((resolve) => setTimeout(resolve, 0));

@@ -1,6 +1,6 @@
-import { describe, expect, test, vi } from "vitest";
 import type { StorageAdapter } from "src/types/StorageAdapter";
 import type { StorageChange } from "src/types/StorageChange";
+import { describe, expect, test, vi } from "vitest";
 
 export type StorageAdapterConformanceOptions<TAdapter extends StorageAdapter> =
   {

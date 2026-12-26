@@ -1,10 +1,10 @@
-import type React from "react";
 import {
   SiloDevtools,
   siloDevtoolsPlugin,
 } from "@priemskiyyy/silo-devtools/react";
 import { SiloProvider, useValue } from "@priemskiyyy/silo-react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
+import type React from "react";
 import { useEffect, useMemo, useReducer, useRef } from "react";
 import { ComposerPanel } from "src/components/Composer/ComposerPanel";
 import { DevtoolsCard } from "src/components/Devtools/DevtoolsCard";

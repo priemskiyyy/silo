@@ -15,6 +15,7 @@
     "verify:snippets": "node scripts/verify-snippets.mjs",
     "lint:typescript": "tsc --noEmit && pnpm -r --no-sort --workspace-concurrency=2 lint:typescript",
     "lint:eslint": "eslint .",
+    "lint:canon": "node scripts/lint-canon.mjs",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
     "benchmark:memory": "pnpm --filter @priemskiyyy/silo build && node --expose-gc scripts/benchmark-memory.mjs",

@@ -1,8 +1,8 @@
-import { renderToString } from "solid-js/web";
-import { expect, test, vi } from "vitest";
 import { Silo, value } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
+import { renderToString } from "solid-js/web";
 import { SiloProvider, useValue, useValueStatus } from "src/index";
+import { expect, test, vi } from "vitest";
 
 test("SSR accepts a scoped handle without a provider or subscriptions", () => {
   const mock = createMockAdapter();

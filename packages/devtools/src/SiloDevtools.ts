@@ -1,6 +1,6 @@
+import type { Silo } from "@priemskiyyy/silo";
 import { createComponent } from "solid-js";
 import { render } from "solid-js/web";
-import type { Silo } from "@priemskiyyy/silo";
 import { Devtools } from "src/components/Devtools";
 import { createDevtoolsSource } from "src/utils/createDevtoolsSource";
 import type { DevtoolsSource } from "src/utils/createDevtoolsSource";

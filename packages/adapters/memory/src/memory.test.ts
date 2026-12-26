@@ -1,5 +1,5 @@
-import { afterEach, expect, test, vi } from "vitest";
 import { memory } from "src/memory";
+import { afterEach, expect, test, vi } from "vitest";
 
 const KEY = "silo:user";
 

@@ -1,10 +1,10 @@
-import { expect, test } from "vitest";
+import type { MockNative } from "src/mock/createMockAdapter";
+import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AsyncStorageAdapter } from "src/types/AsyncStorageAdapter";
 import type { StorageAdapter } from "src/types/StorageAdapter";
 import type { StorageChange } from "src/types/StorageChange";
 import type { SyncStorageAdapter } from "src/types/SyncStorageAdapter";
-import type { MockNative } from "src/mock/createMockAdapter";
-import { createMockAdapter } from "src/mock/createMockAdapter";
+import { expect, test } from "vitest";
 
 const collect = (adapter: StorageAdapter<MockNative>) => {
   const changes: StorageChange[] = [];

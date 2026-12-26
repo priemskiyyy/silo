@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
 import type { RecordedEvent } from "src/utils/EventLog";
 import { filterEvents } from "src/utils/filterEvents";
+import { expect, test } from "vitest";
 
 const recorded = (
   overrides: Partial<RecordedEvent> & Pick<RecordedEvent, "id" | "type">,

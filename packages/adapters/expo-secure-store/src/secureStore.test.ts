@@ -1,7 +1,7 @@
-import { expect, test, vi } from "vitest";
-import { createFakeSecureStore } from "src/secureStore.fixture";
 import { encodeKey } from "src/encodeKey";
 import { secureStore } from "src/secureStore";
+import { createFakeSecureStore } from "src/secureStore.fixture";
+import { expect, test, vi } from "vitest";
 
 const KEY = "silo:users:7:token";
 

@@ -1,6 +1,6 @@
 import type { ValueStatus } from "@priemskiyyy/silo";
-import { match } from "ts-pattern";
 import type { Tone } from "src/utils/Tone";
+import { match } from "ts-pattern";
 
 /** A value status as a badge: the label, the tone, and the phase that failed when one did. */
 export const formatValueStatus = (status: ValueStatus) =>

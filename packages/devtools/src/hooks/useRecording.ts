@@ -1,6 +1,6 @@
+import type { Silo } from "@priemskiyyy/silo";
 import { createEffect, createMemo, onCleanup } from "solid-js";
 import type { Accessor } from "solid-js";
-import type { Silo } from "@priemskiyyy/silo";
 import type { DevtoolsState } from "src/utils/devtoolsState";
 import type { EventLog } from "src/utils/EventLog";
 

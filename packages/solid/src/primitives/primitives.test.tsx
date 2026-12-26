@@ -1,3 +1,5 @@
+import { Silo, value } from "@priemskiyyy/silo";
+import { createMockAdapter } from "@priemskiyyy/silo/mock";
 import {
   cleanup,
   fireEvent,
@@ -6,9 +8,6 @@ import {
   screen,
 } from "@solidjs/testing-library";
 import { createEffect, createSignal } from "solid-js";
-import { afterEach, expect, test, vi } from "vitest";
-import { Silo, value } from "@priemskiyyy/silo";
-import { createMockAdapter } from "@priemskiyyy/silo/mock";
 import {
   SiloProvider,
   useNativeStorage,
@@ -18,8 +17,9 @@ import {
   useValue,
   useValueStatus,
 } from "src/index";
+import { afterEach, expect, test, vi } from "vitest";
 
-const disposals: Array<() => void> = [];
+const disposals: (() => void)[] = [];
 afterEach(() => {
   cleanup();
   disposals

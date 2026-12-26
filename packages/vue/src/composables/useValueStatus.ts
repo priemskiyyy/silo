@@ -1,9 +1,9 @@
-import { inject, toValue } from "vue";
-import type { MaybeRefOrGetter } from "vue";
 import type { SiloValue, ValueStatus } from "@priemskiyyy/silo";
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { SILO_CONTEXT } from "src/context/SiloContext";
 import type { RegisteredKey } from "src/types/Register";
+import type { MaybeRefOrGetter } from "vue";
+import { inject, toValue } from "vue";
 
 /** Observes status without subscribing to value snapshots. @example `const status = useValueStatus("theme");` */
 export const useValueStatus = (

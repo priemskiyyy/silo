@@ -1,8 +1,8 @@
-import { expect, test, vi } from "vitest";
-import type { SiloDiagnosticEvent } from "src/types/SiloDiagnosticEvent";
 import { createMockAdapter } from "src/mock/createMockAdapter";
+import type { SiloDiagnosticEvent } from "src/types/SiloDiagnosticEvent";
 import { Silo } from "src/utils/Silo";
 import { value } from "src/utils/value";
+import { expect, test, vi } from "vitest";
 
 const Schema = { theme: value({ fallback: "light" }) };
 
@@ -455,7 +455,7 @@ test("a rejected diagnostics listener is reported without interrupting other lis
     storages: { default: { adapters: [mock.adapter], schema: Schema } },
   });
   const theme = silo.value("theme");
-  const errors: Array<() => void> = [];
+  const errors: (() => void)[] = [];
   vi.spyOn(globalThis, "queueMicrotask").mockImplementation((callback) => {
     errors.push(callback);
   });

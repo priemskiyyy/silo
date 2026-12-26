@@ -1,8 +1,8 @@
-import { expect, test, vi } from "vitest";
 import type { StorageChange } from "@priemskiyyy/silo";
 import { Silo, value } from "@priemskiyyy/silo";
 import { icloud } from "src/icloud";
 import { createFakeCloudStore } from "src/icloud.fixture";
+import { expect, test, vi } from "vitest";
 
 const KEY = "silo:theme";
 

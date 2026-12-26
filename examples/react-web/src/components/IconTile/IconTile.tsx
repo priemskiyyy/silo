@@ -1,7 +1,7 @@
-import type React from "react";
 import type { Icon } from "@phosphor-icons/react";
-import { match } from "ts-pattern";
+import type React from "react";
 import { iconTileStyles } from "src/styles/iconTileStyles";
+import { match } from "ts-pattern";
 
 type IconTileProps = {
   icon: Icon;

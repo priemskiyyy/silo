@@ -1,6 +1,6 @@
+import type { ObservableValue } from "@priemskiyyy/silo";
 import { createEffect, createMemo, createSignal, onCleanup } from "solid-js";
 import type { Accessor } from "solid-js";
-import type { ObservableValue } from "@priemskiyyy/silo";
 
 export const useObservableValue = <TValue>(
   observable: Accessor<ObservableValue<TValue>>,

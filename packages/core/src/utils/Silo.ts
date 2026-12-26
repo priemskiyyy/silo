@@ -12,8 +12,8 @@ import type { SiloValue } from "src/types/SiloValue";
 import type { Storages } from "src/types/Storages";
 import { Lifetime } from "src/utils/common/Lifetime";
 import { AcquiredStorages } from "src/utils/internal/adapter/AcquiredStorages";
-import { createKeyspaces, Keyspace } from "src/utils/internal/Keyspace";
 import { Diagnostics } from "src/utils/internal/Diagnostics";
+import { createKeyspaces, Keyspace } from "src/utils/internal/Keyspace";
 import { Migrations } from "src/utils/internal/migrations/Migrations";
 import { SiloValues } from "src/utils/internal/values/SiloValues";
 

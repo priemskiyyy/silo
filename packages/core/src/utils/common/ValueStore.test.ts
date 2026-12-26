@@ -1,5 +1,5 @@
-import { expect, test, vi } from "vitest";
 import { ValueStore } from "src/utils/common/ValueStore";
+import { expect, test, vi } from "vitest";
 
 test("value methods stay bound and unchanged snapshots do not notify", () => {
   const value = new ValueStore(0);
@@ -76,7 +76,7 @@ test.each([2, 0])(
 );
 
 test("snapshot listener failures leave later listeners and future updates intact", () => {
-  const errors: Array<() => void> = [];
+  const errors: (() => void)[] = [];
   vi.spyOn(globalThis, "queueMicrotask").mockImplementation((callback) => {
     errors.push(callback);
   });
@@ -125,7 +125,7 @@ test("disposal during a notification silences current and future subscriptions",
 test.each(["store", "projection"])(
   "asynchronous %s listener failures do not interrupt notification",
   async (source) => {
-    const errors: Array<() => void> = [];
+    const errors: (() => void)[] = [];
     vi.spyOn(globalThis, "queueMicrotask").mockImplementation((callback) => {
       errors.push(callback);
     });

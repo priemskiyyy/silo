@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
 import { ValueCodec } from "src/utils/internal/values/ValueCodec";
 import { value } from "src/utils/value";
+import { expect, test } from "vitest";
 
 const strings = value({
   codec: {

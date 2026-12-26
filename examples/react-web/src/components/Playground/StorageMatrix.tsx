@@ -1,5 +1,5 @@
-import type React from "react";
 import { Check, Minus } from "@phosphor-icons/react";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { IconTile } from "src/components/IconTile/IconTile";
 import { STORAGE_ICONS } from "src/components/Playground/storageIcons";

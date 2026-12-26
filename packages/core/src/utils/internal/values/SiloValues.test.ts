@@ -1,10 +1,10 @@
-import { expect, test, vi } from "vitest";
-import type { Codec } from "src/types/Codec";
+import { createStorageAdapter } from "src/generators/createStorageAdapter";
 import type { MockNative } from "src/mock/createMockAdapter";
 import { createMockAdapter } from "src/mock/createMockAdapter";
+import type { Codec } from "src/types/Codec";
 import { Silo } from "src/utils/Silo";
-import { createStorageAdapter } from "src/generators/createStorageAdapter";
 import { value } from "src/utils/value";
+import { expect, test, vi } from "vitest";
 
 type Theme = "light" | "dark";
 

@@ -1,15 +1,15 @@
-import type React from "react";
 import { Bug, CloudArrowUp, Eraser, Receipt } from "@phosphor-icons/react";
 import clsx from "clsx";
+import type React from "react";
 import { useSyncExternalStore } from "react";
-import { match } from "ts-pattern";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";
 import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";
 import { formatLatency } from "src/formatting/formatLatency";
-import { SERVER_LATENCIES } from "src/silo/server/ServerLatency";
 import { server } from "src/silo/server/server";
+import { SERVER_LATENCIES } from "src/silo/server/ServerLatency";
 import { buttonStyles } from "src/styles/buttonStyles";
+import { match } from "ts-pattern";
 
 const LATENCY_OPTIONS = SERVER_LATENCIES.map((latency) => ({
   value: latency,

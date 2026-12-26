@@ -1,8 +1,7 @@
-import type React from "react";
 import { NotePencil, Plus } from "@phosphor-icons/react";
 import { useValue } from "@priemskiyyy/silo-react";
+import type React from "react";
 import { useState } from "react";
-import { match } from "ts-pattern";
 import { SaveBadge } from "src/components/Badge/SaveBadge";
 import { StatusPill } from "src/components/Badge/StatusPill";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
@@ -12,13 +11,14 @@ import { Skeleton } from "src/components/Skeleton/Skeleton";
 import { useDurableValue } from "src/hooks/useDurableValue";
 import { useNow } from "src/hooks/useNow";
 import { useRootValue } from "src/hooks/useRootValue";
-import type { Entry } from "src/silo/Entry";
 import { FILTERS, SORTS } from "src/silo/createFieldbookSilo";
 import type { Filter, Sort } from "src/silo/createFieldbookSilo";
+import type { Entry } from "src/silo/Entry";
 import { buttonStyles } from "src/styles/buttonStyles";
 import { FIELD_CLASS_NAME } from "src/styles/fieldStyles";
 import { createEntry } from "src/utils/createEntry";
 import type { Place } from "src/utils/describeStorages";
+import { match } from "ts-pattern";
 
 type EntriesPanelProps = {
   livesIn: Place[];

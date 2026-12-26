@@ -1,6 +1,6 @@
-import { expect, test, vi } from "vitest";
 import type { StorageChange } from "@priemskiyyy/silo";
 import { indexedDb } from "src/indexedDb";
+import { expect, test, vi } from "vitest";
 
 const watchTransactions = (database: IDBDatabase) => {
   const created: IDBTransaction[] = [];

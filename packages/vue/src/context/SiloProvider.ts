@@ -1,6 +1,6 @@
-import { computed, defineComponent, provide } from "vue";
 import { SILO_CONTEXT } from "src/context/SiloContext";
 import type { RegisteredSilo } from "src/types/Register";
+import { computed, defineComponent, provide } from "vue";
 
 /** Provider inputs. @example `const props = { silo, scope: "account" } satisfies SiloProviderProps;` */
 export type SiloProviderProps = {

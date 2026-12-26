@@ -1,9 +1,9 @@
 import { Silo, value } from "@priemskiyyy/silo";
 import type { StorageChange } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
-import { expect, test, vi } from "vitest";
 import { createRealtime } from "src/realtime.fixture";
 import { simulcast } from "src/simulcast";
+import { expect, test, vi } from "vitest";
 
 const KEY = "silo:theme";
 

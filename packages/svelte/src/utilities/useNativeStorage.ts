@@ -1,6 +1,6 @@
-import { useSilo } from "./useSilo.js";
 import type { ReadableValue } from "../types/ReadableValue.js";
 import type { RegisteredNativeStorage } from "../types/Register.js";
+import { useSilo } from "./useSilo.js";
 
 /** Follows the provider's native storage handles. @example `const native = useNativeStorage();` */
 export const useNativeStorage = (): ReadableValue<RegisteredNativeStorage> => {

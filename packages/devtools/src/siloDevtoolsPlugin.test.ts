@@ -1,7 +1,6 @@
-import { fireEvent, getByTestId, within } from "@testing-library/dom";
 import { TanStackDevtoolsCore } from "@tanstack/devtools";
 import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { fireEvent, getByTestId, within } from "@testing-library/dom";
 import {
   createStore,
   getInspector,
@@ -11,6 +10,7 @@ import {
   waitForPluginPane,
 } from "src/devtools.fixture";
 import { siloDevtoolsPlugin } from "src/siloDevtoolsPlugin";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 beforeEach(stubResizeObserver);
 

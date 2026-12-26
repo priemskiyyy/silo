@@ -7,8 +7,8 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, expect, test } from "vitest";
 import { jsonFile } from "src/jsonFile";
+import { afterEach, beforeEach, expect, test } from "vitest";
 
 let directory = "";
 

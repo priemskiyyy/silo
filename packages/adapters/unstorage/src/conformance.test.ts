@@ -1,7 +1,7 @@
 import { testStorageAdapter } from "@priemskiyyy/silo/testing";
+import { unstorage } from "src/unstorage";
 import { createStorage } from "unstorage";
 import memoryDriver from "unstorage/drivers/memory";
-import { unstorage } from "src/unstorage";
 
 // The real library over its memory driver, so key normalization and value
 // parsing are the ones every driver goes through.

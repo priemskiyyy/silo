@@ -1,6 +1,6 @@
+import { fileURLToPath } from "node:url";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import solid from "vite-plugin-solid";
-import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 import type { TestProjectConfiguration } from "vitest/config";
 

@@ -1,9 +1,9 @@
 import { Silo, value } from "@priemskiyyy/silo";
 import type { StorageChange } from "@priemskiyyy/silo";
-import { expect, test, vi } from "vitest";
 import { electronStore } from "src/electronStore";
 import { createFakeStore } from "src/electronStore.fixture";
 import { encodeKey } from "src/encodeKey";
+import { expect, test, vi } from "vitest";
 
 const KEY = "silo:users:v1.2:theme";
 

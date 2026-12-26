@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
 import { redis } from "src/redis";
 import { createFakeRedis } from "src/redis.fixture";
+import { expect, test } from "vitest";
 
 const KEY = "silo:theme";
 

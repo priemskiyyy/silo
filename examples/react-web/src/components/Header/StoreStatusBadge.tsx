@@ -1,5 +1,5 @@
-import type React from "react";
 import { useSiloStatus } from "@priemskiyyy/silo-react";
+import type React from "react";
 import { formatSiloStatus } from "src/formatting/formatSiloStatus";
 import { dotStyles } from "src/styles/dotStyles";
 

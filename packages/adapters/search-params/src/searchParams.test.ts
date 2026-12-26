@@ -1,8 +1,8 @@
-import { beforeEach, expect, test, vi } from "vitest";
 import { Silo, value } from "@priemskiyyy/silo";
 import type { StorageChange } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
 import { searchParams } from "src/searchParams";
+import { beforeEach, expect, test, vi } from "vitest";
 
 const KEY = "silo:theme";
 

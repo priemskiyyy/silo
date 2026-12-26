@@ -6,10 +6,10 @@ import type { SiloValue } from "src/types/SiloValue";
 import type { StorageChange } from "src/types/StorageChange";
 import type { Storages } from "src/types/Storages";
 import { DEFAULT_STORAGE, PATH_SEPARATOR } from "src/utils/constants/keyspace";
-import type { Backend } from "src/utils/internal/adapter/Backend";
 import type { AcquiredStorages } from "src/utils/internal/adapter/AcquiredStorages";
-import type { Keyspace, createKeyspaces } from "src/utils/internal/Keyspace";
+import type { Backend } from "src/utils/internal/adapter/Backend";
 import type { Diagnostics } from "src/utils/internal/Diagnostics";
+import type { Keyspace, createKeyspaces } from "src/utils/internal/Keyspace";
 import type { Migrations } from "src/utils/internal/migrations/Migrations";
 import { ValueCodec } from "src/utils/internal/values/ValueCodec";
 import { ValueRecord } from "src/utils/internal/values/ValueRecord";
@@ -215,11 +215,11 @@ export class SiloValues<TStorages extends Storages> {
   }
 
   #select(segments: string[]) {
-    const selected: Array<{
+    const selected: {
       backing: Backing;
       key: string;
       record: ValueRecord;
-    }> = [];
+    }[] = [];
     for (const backing of this.#backings.values()) {
       for (const [key, record] of backing.records) {
         if (!record.isInScope(segments)) {

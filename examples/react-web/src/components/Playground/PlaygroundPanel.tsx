@@ -1,4 +1,3 @@
-import type React from "react";
 import {
   ArrowClockwise,
   Browsers,
@@ -6,6 +5,7 @@ import {
   Compass,
 } from "@phosphor-icons/react";
 import { useSiloStatus } from "@priemskiyyy/silo-react";
+import type React from "react";
 import { useState } from "react";
 import { Panel } from "src/components/Panel/Panel";
 import { PlaygroundField } from "src/components/Playground/PlaygroundField";
