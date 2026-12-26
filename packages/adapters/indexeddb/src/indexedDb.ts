@@ -186,6 +186,9 @@ export const indexedDb = ({
     openChannel()?.postMessage(change);
   };
 
+  const read = (key: string) =>
+    inspect((target): IDBRequest<unknown> => target.get(key));
+
   const native: IndexedDbHandle = {
     name: databaseName,
     version,
@@ -196,8 +199,7 @@ export const indexedDb = ({
     mode: "async",
     name: "indexeddb",
     native,
-    get: (key: string) =>
-      inspect((target): IDBRequest<unknown> => target.get(key)),
+    get: read,
     set: (key: string, value: unknown) =>
       mutate((target) => target.put(value, key), { key, value }),
     remove: (key: string) =>
@@ -226,12 +228,37 @@ export const indexedDb = ({
               return () => {};
             }
 
-            const handleMessage = (event: MessageEvent<StorageChange>) =>
-              listener(event.data);
+            let stopped = false;
+
+            // An announcement and a commit of this tab arrive in any order, so only the database knows which write was the last.
+            const handleMessage = ({ data }: MessageEvent<StorageChange>) => {
+              const { key } = data;
+
+              if (key === null) {
+                listener(data);
+                return;
+              }
+
+              const report = (change: StorageChange) => {
+                if (stopped) {
+                  return;
+                }
+
+                listener(change);
+              };
+
+              read(key).then(
+                (value) => report({ key, value }),
+                (cause: unknown) => report({ key, error: { cause } }),
+              );
+            };
 
             target.addEventListener("message", handleMessage);
 
-            return () => target.removeEventListener("message", handleMessage);
+            return () => {
+              stopped = true;
+              target.removeEventListener("message", handleMessage);
+            };
           },
         }
       : {}),

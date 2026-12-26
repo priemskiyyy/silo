@@ -443,6 +443,8 @@ lists every string key in the store.
 - **Observation is an announcement, not a change feed.** `observe` hears only
   what another Silo adapter on the same database and store announced after
   committing, over a `BroadcastChannel` named `silo:indexeddb:<name>:<store>`.
+  It then reads the announced key from the database, so a late announcement
+  cannot bring back an older value.
   A write from devtools, from another library, or a `deleteDatabase` goes
   unnoticed, and this adapter never reports `{ key: null }` itself.
 - **Private browsing and blocked site data.** `indexedDB` can be absent or refuse
