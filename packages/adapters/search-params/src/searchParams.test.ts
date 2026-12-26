@@ -1,4 +1,4 @@
-import { beforeEach, expect, test } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { Silo, value } from "@priemskiyyy/silo";
 import type { StorageChange } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
@@ -114,9 +114,6 @@ test("navigation reports { key: null }, a stopped observer is silent, and dispos
   expect(second.changes).toHaveLength(1);
 });
 
-// Node's BroadcastChannel delivers on a later turn, like a browser's.
-const delivered = () => new Promise((resolve) => setTimeout(resolve, 0));
-
 const channelFor = (pathname: string, part = "search") =>
   new BroadcastChannel(`silo:search-params:${part}:${pathname}`);
 
@@ -128,12 +125,14 @@ test("cross-tab sharing announces every write and removal to the other tabs on t
 
   adapter.set(KEY, "dark");
   adapter.remove(KEY);
-  await delivered();
 
-  expect(received).toEqual([
-    { key: KEY, text: '"dark"' },
-    { key: KEY, text: null },
-  ]);
+  // Nothing says on which turn a channel delivers, so the tests wait for the message itself.
+  await vi.waitFor(() =>
+    expect(received).toEqual([
+      { key: KEY, text: '"dark"' },
+      { key: KEY, text: null },
+    ]),
+  );
   otherTab.close();
   adapter.dispose();
 });
@@ -143,28 +142,36 @@ test("cross-tab sharing writes another tab's change into this URL before reporti
   const { changes, stop } = observe(adapter);
   const otherTab = channelFor(location.pathname);
 
-  otherTab.postMessage({ key: KEY, text: '"dark"' });
+  // A channel delivers in order, so the first real change proves that this one was ignored.
   otherTab.postMessage({ unrelated: true });
-  await delivered();
+  otherTab.postMessage({ key: KEY, text: '"dark"' });
+  await vi.waitFor(() =>
+    expect(changes).toEqual([{ key: KEY, value: "dark" }]),
+  );
 
   expect(location.search).toBe(`?${encodeURIComponent(KEY)}=%22dark%22`);
   expect(adapter.get(KEY)).toBe("dark");
-  expect(changes).toEqual([{ key: KEY, value: "dark" }]);
 
   otherTab.postMessage({ key: KEY, text: null });
-  await delivered();
+  await vi.waitFor(() =>
+    expect(changes).toEqual([
+      { key: KEY, value: "dark" },
+      { key: KEY, value: undefined },
+    ]),
+  );
 
   expect(location.search).toBe("");
-  expect(changes).toEqual([
-    { key: KEY, value: "dark" },
-    { key: KEY, value: undefined },
-  ]);
 
   stop();
+  // The adapter still holds its channel, so a second observer hears what the stopped one must not.
+  const witness = observe(adapter);
   otherTab.postMessage({ key: KEY, text: '"light"' });
-  await delivered();
+  await vi.waitFor(() =>
+    expect(witness.changes).toEqual([{ key: KEY, value: "light" }]),
+  );
 
   expect(changes).toHaveLength(2);
+  witness.stop();
   otherTab.close();
   adapter.dispose();
 });
@@ -176,14 +183,20 @@ test("cross-tab sharing keeps the fragment and the query on separate channels, a
   const fragmentTab = channelFor(location.pathname, "hash");
   const queryTab = channelFor(location.pathname);
   const heard: string[] = [];
-  fragmentTab.addEventListener("message", () => heard.push("fragment"));
-  queryTab.addEventListener("message", () => heard.push("query"));
+  fragmentTab.addEventListener("message", ({ data }) =>
+    heard.push(`fragment ${data.key}`),
+  );
+  queryTab.addEventListener("message", ({ data }) =>
+    heard.push(`query ${data.key}`),
+  );
 
   fragment.set(KEY, 1);
   quiet.set("other", 2);
-  await delivered();
+  query.set(KEY, 3);
+  await vi.waitFor(() => expect(heard).toHaveLength(2));
 
-  expect(heard).toEqual(["fragment"]);
+  // The quiet adapter's "other" would have been heard before the last message.
+  expect([...heard].sort()).toEqual([`fragment ${KEY}`, `query ${KEY}`]);
   expect(query.observe).toBeTypeOf("function");
   fragmentTab.close();
   queryTab.close();
