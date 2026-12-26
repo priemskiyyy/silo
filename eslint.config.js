@@ -137,6 +137,8 @@ export default tseslint.config(
         URL: "readonly",
         fetch: "readonly",
         AbortSignal: "readonly",
+        setTimeout: "readonly",
+        clearTimeout: "readonly",
         require: "readonly",
         module: "writable",
         __dirname: "readonly",

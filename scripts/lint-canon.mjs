@@ -58,7 +58,7 @@ const eslint = new ESLint({
         "packages/core/src/{mock,testing}.ts",
       ],
     }),
-    ...node({ files: ["scripts/**/*.mjs", "*.config.js"] }),
+    ...node({ files: ["scripts/**/*.mjs", "evals/*.mjs", "*.config.js"] }),
     formatting,
     {
       // The ESLint of the repository owns these comments: AGENTS.md names each of them, and Canon has other rules for the same places.
@@ -67,7 +67,7 @@ const eslint = new ESLint({
     },
     {
       // They print what they found.
-      files: ["scripts/**/*.mjs"],
+      files: ["scripts/**/*.mjs", "evals/*.mjs"],
       // The scope of the packages is priemskiyyy, and a quantifier inside of it reads worse.
       rules: { "no-console": "off", "regexp/prefer-quantifier": "off" },
     },
