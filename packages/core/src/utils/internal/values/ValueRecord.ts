@@ -394,10 +394,6 @@ export class ValueRecord {
       return;
     }
 
-    if (inbound.kind === "invalid") {
-      read.completion?.reject(inbound.error);
-    }
-
     if (read.source === "HYDRATION") {
       this.#trace("hydrate landed", () => ({
         outcome: inbound.kind,
@@ -406,11 +402,20 @@ export class ValueRecord {
       if (!this.#currentRead(read)) {
         return;
       }
+      if (inbound.kind === "invalid") {
+        // After the callbacks, so that a reload which joined from one of them fails with the read.
+        read.completion?.reject(inbound.error);
+      }
       this.#apply(read.revision, inbound);
       return;
     }
 
     if (read.source === "EXTERNAL") {
+      if (inbound.kind === "invalid") {
+        // Whoever hears of the failure may ask again, and must not join the read that just failed.
+        this.#read = null;
+        read.completion?.reject(inbound.error);
+      }
       this.#handleExternal(inbound);
       if (this.#read === read) {
         this.#read = null;
