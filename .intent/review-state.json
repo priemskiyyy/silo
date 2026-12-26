@@ -91,41 +91,37 @@
       ]
     },
     "skill:packages/core/skills/declare-values/SKILL.md": {
-      "fingerprint": "b0a6a3b828b87bc87e2679f12d9e1043df3f8ebfc53aae29d724f1a7cf7dfc77",
+      "fingerprint": "5bf59ba49cc9d3b45273b9f2f2ffc344b71d5df456ea9b15f61a9e00e11c01b0",
       "snapshot": {
         "docs/defaults-and-removal.md": "47950ebfe0b2799a7813e9caa50b87ca8e5f8f03baa93093566f9435a6d81991",
         "docs/schema-and-codecs.md": "d3c985f9fd173593974f2018d7a06f61e9eea9f0b8340da34052b15461e80b09",
-        "docs/ttl.md": "468ab3ff0922f9d25a75a540f084388c683114c4ad4a75b1b6357b5e46b9699e",
+        "docs/ttl.md": "f9e77896c39dc97eaef381fb0059086362c6f74616c1212bfaf1c19a65b3004f",
         "packages/core/skills/declare-values/SKILL.md": "e4e146be5230193b64b9797194ce44e4cfa471240cf1fb194938e76eb4d7d7ca",
-        "packages/core/src/types/Expiration.ts": "83743ab6d9697b88b172a8e02e53106ddd987eb935ce12e8a2bbba1296e260d1",
+        "packages/core/src/types/Expiration.ts": "67891f15c09c056762191d2ca740b82ae0cfe9d8e9a90c57c151c87f586cdfc5",
         "packages/core/src/types/ValueDefinition.ts": "d938b68a7fd6aa87a28491a008f4d0701cabb74f20eee858734fe41ce9f86e11",
         "packages/core/src/utils/internal/values/ValueCodec.ts": "ae6a6d128d89cdae8675c74e92d195a8cd8014c4cbc3f0125899ca4e8ce88952",
         "packages/core/src/utils/value.ts": "3246013f5ce42392357b2f3cf4d0cba2c384c42a1f547012cdaaf9fa0c54a293"
       },
-      "head": "1c7d1fc347e37e311c84f0a1ab14147153672cdb",
-      "outcome": "updated",
-      "reason": "The simulcast skill names the late echo of an older write. The other skills were read beside the fixes: what they teach about clear, undefined, observation, expiry, migrations and the inspector is what the code does now",
-      "evidence": [
-        "Changed: docs/ttl.md, packages/core/src/utils/internal/values/ValueCodec.ts at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
-      ]
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "no-change",
+      "reason": "The comment of Expiration and docs/ttl.md say earlier that a loaded value stays until it is loaded again. The skill says the same already.",
+      "evidence": ["The skill, Expire tokens and dismissals: Expiry is lazy"]
     },
     "skill:packages/core/skills/migrate-to-silo/SKILL.md": {
-      "fingerprint": "de305b20b77978097d3f85b9fee4bac60d2ee98e83db5755382522584cd27611",
+      "fingerprint": "558b02e16755aa31efe210c8f776bacc62d96015f28f79b27949fb2cce98aff1",
       "snapshot": {
         "docs/migrations.md": "b8256306cfff955494fad0f162d7c5b7129a321c38dd253ef2b383936b31ddf9",
         "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
         "docs/storages.md": "9e421eacad25850e3973f2a75caeacb7402842b2bee1857ad9b6f293909e1856",
-        "packages/core/skills/migrate-to-silo/SKILL.md": "b23920e52d00cbd74c534af7b613ea5fad732c88bb9fa74ae901581702d24874",
+        "packages/core/skills/migrate-to-silo/SKILL.md": "9608e10b858ba843ee29eaa75aae556dd3d2067c6deffdcd3bf580cf55edc6e3",
         "packages/core/src/generators/createTextStorageAdapter.ts": "c1e41765d7a56e8e8df309430ee6d27509a5fe77007d64f6faabd082e8acfb64",
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/migrations/MigrationStore.ts": "06accb2429eaa308196a344dd478ea4d13cb799bde005db5935af9df6d2a76da"
       },
-      "head": "1c7d1fc347e37e311c84f0a1ab14147153672cdb",
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
       "outcome": "updated",
-      "reason": "The simulcast skill names the late echo of an older write. The other skills were read beside the fixes: what they teach about clear, undefined, observation, expiry, migrations and the inspector is what the code does now",
-      "evidence": [
-        "Changed: docs/migrations.md, packages/core/src/utils/internal/migrations/MigrationStore.ts at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
-      ]
+      "reason": "Old texts that look like numbers came back as numbers. The skill names a format that keeps them strings.",
+      "evidence": ["evals/hidden/oldBadge.test.ts plays it with the parcel 42"]
     },
     "skill:packages/core/skills/scope-values/SKILL.md": {
       "fingerprint": "ef65e00c191c46ac9720962788ba998f69354cf1832865947000c2d7c0cae949",
@@ -146,15 +142,15 @@
       ]
     },
     "skill:packages/core/skills/silo-store/SKILL.md": {
-      "fingerprint": "d7d7215dc9defd0d548260d784089ffef8ce296b23ce76c56b24cc487a52eb96",
+      "fingerprint": "8a2e15468f26c59cc07c2ccc20bea87c386103ffbbac32dea3c551dcacd6cfd5",
       "snapshot": {
-        "docs/errors-and-recovery.md": "7f5633af3f7b5d80fadb06109a160b6dc8389964703969c8aebbbe0b888d774a",
+        "docs/errors-and-recovery.md": "d7843be6a2b58b257104b5eeb3651e9769a97836713ae8ff68f6d6cc00cc5dc5",
         "docs/hydration-and-flush.md": "ff92c747a8bd14f7073b1106306890c070c91e15e0a2371d28b2d39cdd8ac2f7",
         "docs/reactive-values.md": "78a3b14854c48f78e9dd1aaf8d261bf4be9c20ccac2dfc259cc17c9a1618758a",
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
         "docs/silo.md": "1776b826430de087d53cf5d0ce9f04b844f2c466d2d1a9f7665c5bcd1504e207",
         "packages/core/skills/silo-store/SKILL.md": "cb8e8ef5177cd93bb7ef9c4835707d3734d60791dd99474b2179c2ab0b46c26a",
-        "packages/core/skills/silo-store/references/errors.md": "240ceee12e9951719b4e187a63dee7a1b3552c36fe7ffd24eefd9201dd74ad51",
+        "packages/core/skills/silo-store/references/errors.md": "9864928a15cadbc04cf0a757b65202c34408d01f0a258984f5c65c4408b62e3b",
         "packages/core/skills/silo-store/references/reload-and-migrations.md": "0ee2ba0265a28101bc02af87e639f00df8abdc195b99241460cb639f97b23f7b",
         "packages/core/skills/silo-store/references/server-rendering.md": "25148783902c2b3dee6a7ef1a86b402062308ed1b8e7a9d74f0cf000eeb6ab4f",
         "packages/core/src/types/ObservableValue.ts": "c0346ca426bede6e6324d665ff58f251968885427acc26572b41b8c80d366a63",
@@ -163,12 +159,10 @@
         "packages/core/src/utils/internal/values/SiloValues.ts": "1eb84ba776f69cb7773c58c879b4a02ec6604c60234360893deeda4e56b59b28",
         "packages/core/src/utils/internal/values/ValueRecord.ts": "9d987186504c7ffdc019f1a52ad2fb50734de50d115c5ac2bfdbc418b83c732c"
       },
-      "head": "06b0605a42827c996d5e627006851a941ab50cef",
-      "outcome": "no-change",
-      "reason": "A reload from a status listener shares the failed read and no skill teaches one; the other changes are fixes inside of search params, React and Svelte that keep what the skills say",
-      "evidence": [
-        "Changed: docs/errors-and-recovery.md, packages/core/src/utils/internal/values/ValueRecord.ts at 06b0605a42827c996d5e627006851a941ab50cef"
-      ]
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "updated",
+      "reason": "A retry from a status listener without a delay goes on as long as the storage fails, and the table of errors says so.",
+      "evidence": ["packages/core/src/laws/bounded.test.ts measures it"]
     },
     "skill:packages/core/skills/test-silo/SKILL.md": {
       "fingerprint": "7947d94ff7686bfad9384997c88d5231ab58ff9906c2ffaf03cb15bb490a3129",
@@ -187,11 +181,11 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "7afd774b212d38dbe82de35496023977b27bbe44f6ee44f928eaa3485583b3dc",
+      "fingerprint": "f0845397990e9371bb6337718c0b7e882e152aa25f8671b8c50d6e3677ca22e0",
       "snapshot": {
         "docs/testing-adapters.md": "960405a32ac7c6ce565d69cb7bd214ecf4b261226b50025cea5b20fe25174b36",
-        "docs/writing-an-adapter.md": "258cc28648b5ff4f1c63bddd8594d29f8a3768ea55f6ae8f995b049194097264",
-        "packages/core/skills/write-adapter/SKILL.md": "3a9f402ed190d8dd672277f9ef6d10e735f9851d2652a896bce3d4836d150f26",
+        "docs/writing-an-adapter.md": "6e52a21ec3ef0ae5fabcaf6c42a015bc82ada601c1d8d8060186d2a11dcaad95",
+        "packages/core/skills/write-adapter/SKILL.md": "f909f2b11413f81fa1ae3688c7d018d4950bce7f266884e5e2aeb21e42c217d4",
         "packages/core/skills/write-adapter/references/structured-backend.md": "a2e9e726dcfc1d1ae97e5f706ccbd0d7144cf6861d81eaa8263dfcca00828ba4",
         "packages/core/src/generators/createStorageAdapter.ts": "37d66ad6e39bad23643ce9f7273211408a77326534247034da5586f1fd367a0b",
         "packages/core/src/generators/createTextStorageAdapter.ts": "c1e41765d7a56e8e8df309430ee6d27509a5fe77007d64f6faabd082e8acfb64",
@@ -201,11 +195,11 @@
         "packages/core/src/types/StorageChange.ts": "45ce1c3717379370d294ce359172a65c55bd81b83530c6553d23e6485cb1d569",
         "packages/core/src/types/TextStorageChange.ts": "ddf9598cc16f3be8ff166136545d26c47a44e9db3c673edcf154e54a066ce89f"
       },
-      "head": "1c7d1fc347e37e311c84f0a1ab14147153672cdb",
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
       "outcome": "updated",
-      "reason": "The simulcast skill names the late echo of an older write. The other skills were read beside the fixes: what they teach about clear, undefined, observation, expiry, migrations and the inspector is what the code does now",
+      "reason": "A late message can carry an older value, so the mapping asks the backend. The first wording was read as if the generator did it.",
       "evidence": [
-        "Changed: docs/testing-adapters.md, docs/writing-an-adapter.md, packages/core/src/testing/testStorageAdapter.ts at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
+        "packages/core/src/laws/together.test.ts, and an agent of the eval that misread it"
       ]
     },
     "skill:packages/core/skills/write-migrations/SKILL.md": {
@@ -326,7 +320,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "932198e95fef6e08d8f2ae4d46cf3ef4361dc466f8956c454ff29e53cfcfa4b3",
+      "fingerprint": "af05a4c31ab442c4457785881b1b873bfe4fdd9b5e23c0ac19e5a7d835efee58",
       "snapshot": {
         "_artifacts/domain_map.yaml": "084e633271f4cc370534b698ba3d314159d943daa4d44981b295d88430f05b23",
         "_artifacts/skill_spec.md": "9e276dd73b5960d0c3a4550f53208f1a45576ed20a0c3a3c4f237ccb3d9f7d5f",
@@ -334,7 +328,7 @@
         "docs/adapters.md": "85a369f0fa653d71d29309e2660c670582a5ae09b8f3880fd02e8f3024214ee6",
         "docs/defaults-and-removal.md": "47950ebfe0b2799a7813e9caa50b87ca8e5f8f03baa93093566f9435a6d81991",
         "docs/devtools.md": "bb4ca3edae4c5b34c891614f057c7e3f10e28b667733d8e094f49a1c7c667bb8",
-        "docs/errors-and-recovery.md": "7f5633af3f7b5d80fadb06109a160b6dc8389964703969c8aebbbe0b888d774a",
+        "docs/errors-and-recovery.md": "d7843be6a2b58b257104b5eeb3651e9769a97836713ae8ff68f6d6cc00cc5dc5",
         "docs/external-observation.md": "05c2721606af4a5c97300d19b1db748dbf17b8d4c8769cb2d0d3107a3bf992a9",
         "docs/hydration-and-flush.md": "ff92c747a8bd14f7073b1106306890c070c91e15e0a2371d28b2d39cdd8ac2f7",
         "docs/migrations.md": "b8256306cfff955494fad0f162d7c5b7129a321c38dd253ef2b383936b31ddf9",
@@ -352,9 +346,9 @@
         "docs/sync-vs-async.md": "ee18f9cf4e697b5f3714f24c4fd6b61b754c05bb40daf765ffe8c79d330fc93b",
         "docs/testing-adapters.md": "960405a32ac7c6ce565d69cb7bd214ecf4b261226b50025cea5b20fe25174b36",
         "docs/testing.md": "368ec829d44516d086aeec0eeb758c69354b7c7245182e5d04a07c2013365e70",
-        "docs/ttl.md": "468ab3ff0922f9d25a75a540f084388c683114c4ad4a75b1b6357b5e46b9699e",
+        "docs/ttl.md": "f9e77896c39dc97eaef381fb0059086362c6f74616c1212bfaf1c19a65b3004f",
         "docs/vue.md": "83c8757f30dba796cc59361f750dea719db8865f65b756c6107766baa00455e6",
-        "docs/writing-an-adapter.md": "258cc28648b5ff4f1c63bddd8594d29f8a3768ea55f6ae8f995b049194097264",
+        "docs/writing-an-adapter.md": "6e52a21ec3ef0ae5fabcaf6c42a015bc82ada601c1d8d8060186d2a11dcaad95",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "8c655af923690fa06306e8b716ea4d5f9b185e37b0c9e03258a6575fbc8ece23",
         "packages/adapters/http/src/http.ts": "996d3b8586bffea15ceeede81e01ce17fc2f811c1c653a295c34d1fc03a87b39",
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "a7b35243c4950551598bb454f1d77a43a9a8a8c8327ac850f6b2c9c27bf77ded",
@@ -373,14 +367,14 @@
         "packages/adapters/simulcast/src/types/SimulcastChannel.ts": "24768215be9c9bac9fee512355913718c5effcad53f051092d3c04bfefa6e7d0",
         "packages/core/skills/configure-storages/SKILL.md": "341c3fb11a57b00b12cee5b0bdaac641e336bd47b311cd79e0694e415c9a22ed",
         "packages/core/skills/declare-values/SKILL.md": "e4e146be5230193b64b9797194ce44e4cfa471240cf1fb194938e76eb4d7d7ca",
-        "packages/core/skills/migrate-to-silo/SKILL.md": "b23920e52d00cbd74c534af7b613ea5fad732c88bb9fa74ae901581702d24874",
+        "packages/core/skills/migrate-to-silo/SKILL.md": "9608e10b858ba843ee29eaa75aae556dd3d2067c6deffdcd3bf580cf55edc6e3",
         "packages/core/skills/scope-values/SKILL.md": "904b65514304b6e967c66c8ee8060c3a8822315cb1ceb9d6a92d3dca9092e8ca",
         "packages/core/skills/silo-store/SKILL.md": "cb8e8ef5177cd93bb7ef9c4835707d3734d60791dd99474b2179c2ab0b46c26a",
-        "packages/core/skills/silo-store/references/errors.md": "240ceee12e9951719b4e187a63dee7a1b3552c36fe7ffd24eefd9201dd74ad51",
+        "packages/core/skills/silo-store/references/errors.md": "9864928a15cadbc04cf0a757b65202c34408d01f0a258984f5c65c4408b62e3b",
         "packages/core/skills/silo-store/references/reload-and-migrations.md": "0ee2ba0265a28101bc02af87e639f00df8abdc195b99241460cb639f97b23f7b",
         "packages/core/skills/silo-store/references/server-rendering.md": "25148783902c2b3dee6a7ef1a86b402062308ed1b8e7a9d74f0cf000eeb6ab4f",
         "packages/core/skills/test-silo/SKILL.md": "3cba32f035e89d96df5a77df3b43d0169925b02a098c6ce54df5ba39aa79083a",
-        "packages/core/skills/write-adapter/SKILL.md": "3a9f402ed190d8dd672277f9ef6d10e735f9851d2652a896bce3d4836d150f26",
+        "packages/core/skills/write-adapter/SKILL.md": "f909f2b11413f81fa1ae3688c7d018d4950bce7f266884e5e2aeb21e42c217d4",
         "packages/core/skills/write-adapter/references/structured-backend.md": "a2e9e726dcfc1d1ae97e5f706ccbd0d7144cf6861d81eaa8263dfcca00828ba4",
         "packages/core/skills/write-migrations/SKILL.md": "ea612a8aebaee6b091b92260c8113753fb81d6346f240f3f256020af9dc6f700",
         "packages/core/src/generators/createStorageAdapter.ts": "37d66ad6e39bad23643ce9f7273211408a77326534247034da5586f1fd367a0b",
@@ -389,7 +383,7 @@
         "packages/core/src/mock/createMockAdapter.ts": "d105f6dcaaaa8a5edefeea510b213d7e866c6412f1b8aa146368d716454165f5",
         "packages/core/src/testing/testStorageAdapter.ts": "0f9de8ab81292d426d6d97c32eda78af80bd66a58afc7d2acc6ca6777f4d0088",
         "packages/core/src/types/AsyncMigrationStore.ts": "cd0cc4e34597597d1a34fdf5906180ed0b0eed33dd4eed87f57989809d2b933f",
-        "packages/core/src/types/Expiration.ts": "83743ab6d9697b88b172a8e02e53106ddd987eb935ce12e8a2bbba1296e260d1",
+        "packages/core/src/types/Expiration.ts": "67891f15c09c056762191d2ca740b82ae0cfe9d8e9a90c57c151c87f586cdfc5",
         "packages/core/src/types/KeyspaceDeclaration.ts": "49a28273dc316859c6bc2a1ff9be7b468586b85bc16a3c10a998b58b05f30595",
         "packages/core/src/types/ObservableValue.ts": "c0346ca426bede6e6324d665ff58f251968885427acc26572b41b8c80d366a63",
         "packages/core/src/types/SiloOptions.ts": "c75117aa898548f25de3e938d57b5933c78b48b5d38cbf11c307158120885ee0",
@@ -445,24 +439,20 @@
         "packages/vue/src/context/SiloProvider.ts": "5008bf32d4865ba767dc377c6c553ccaa8ccfd9ad97bfbb19a81eb91bf66e48e",
         "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
       },
-      "head": "06b0605a42827c996d5e627006851a941ab50cef",
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
       "outcome": "no-change",
-      "reason": "A reload from a status listener shares the failed read and no skill teaches one; the other changes are fixes inside of search params, React and Svelte that keep what the skills say",
-      "evidence": [
-        "Changed: docs/errors-and-recovery.md, packages/core/src/utils/internal/values/ValueRecord.ts, packages/react/src/hooks/internal/useObservableValue.ts, packages/react/src/hooks/useValue.ts, packages/svelte/src/utilities/internal/useObservableValue.svelte.ts at 06b0605a42827c996d5e627006851a941ab50cef"
-      ]
+      "reason": "No skill was added, removed or given another task. Three got a sentence.",
+      "evidence": ["The diff of packages/core/skills"]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "7a08b5a84b2e8f879e4fbbfb04d450109b960a061d2f03cd6655eed2081fd89a",
+      "fingerprint": "2ab079dbf1b1c10e1d59080c93bc2367f0f56c9b05a060f6afa567fcc4b1a995",
       "snapshot": {
-        "CONTRIBUTING.md": "2fcdfc142d51a24b19c12eb3cca3f7feecfe21816243047755c17f964fafc02a"
+        "CONTRIBUTING.md": "1ba436f64abf6d835f10e86dc47e5e06746537bd8480945ea5f38061a140899d"
       },
-      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
-      "outcome": "no-change",
-      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
-      "evidence": [
-        "Changed: CONTRIBUTING.md at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
-      ]
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "For contributors. The skills are for applications.",
+      "evidence": ["CONTRIBUTING.md"]
     },
     "source:README.md": {
       "fingerprint": "5f3997107277652a5432307fca41a819d221e528516d798891b2243adfa531a2",
@@ -675,16 +665,14 @@
       ]
     },
     "source:.github/workflows/packages.test.yml": {
-      "fingerprint": "370458993aaecd05d622f1f0f5eece6dec45922c5cef89a93169da3fde4abc45",
+      "fingerprint": "15c21592c4ea3f94388c74c9261e0e1d5e6a5d478622d4ff0ae4316ffd31e657",
       "snapshot": {
-        ".github/workflows/packages.test.yml": "0a19e933c6c431cd4bb68ee93b4d5929ea686b390466f788c4db1229a107df1f"
+        ".github/workflows/packages.test.yml": "1afdb4b15869371d1cb1eea6320d798da92989da5899ebb895dad6a9ec4789be"
       },
-      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
-      "outcome": "no-change",
-      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
-      "evidence": [
-        "Changed: .github/workflows/packages.test.yml at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
-      ]
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The workflows run checks of this repository. No skill is about them.",
+      "evidence": [".github/workflows/packages.test.yml"]
     },
     "source:docs/installation.md": {
       "fingerprint": "0671f30fb105a30320bb6a03234409a17ea58fb1b539659dc9202741ae8c7f81",
@@ -699,28 +687,24 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "eed5d7c685da7f3793f90adc4baab69be60748ada44f4ab025b2c0d1ed171929",
+      "fingerprint": "008e79422e8179283c621e53f32b84202ed774ca134c5da0098e71fea85b04fc",
       "snapshot": {
-        "docs/verification.md": "a688284bf114067e6400634ba08c113613d9b9d4bd856eb3c7d9b7a46b82b061"
+        "docs/verification.md": "85c4903a01b5c54c5d703a2fd078302807d441984a5340948b12d7fea7778dd1"
       },
-      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
-      "outcome": "no-change",
-      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
-      "evidence": [
-        "Changed: docs/verification.md at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
-      ]
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "What was tested where. No skill claims a test.",
+      "evidence": ["docs/verification.md"]
     },
     "source:eslint.config.js": {
-      "fingerprint": "2ffc9d02c62177da57b3bee1f52f8bb77412dbbb803906908b8a5bdbc95580ce",
+      "fingerprint": "2a640e889e6107d255d75525588c270e7daf62845eb8a18438b5e5198cb60d4c",
       "snapshot": {
-        "eslint.config.js": "13fe2fdb9804097c557eaf665dd34fd32ae16c40f43605e02d9e8447f61a5599"
+        "eslint.config.js": "00c96047846063cd886677d43fae94377f12807aa0f3df404c501bbd1a8e0dc5"
       },
-      "head": "10a6f23051c163a65e9e22be7a2a6ff86b75009d",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, the notation of array types and one return without effect changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
-      "evidence": [
-        "Changed: eslint.config.js at 10a6f23051c163a65e9e22be7a2a6ff86b75009d"
-      ]
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Globals of our own scripts.",
+      "evidence": ["eslint.config.js"]
     },
     "source:examples/react-web/tsconfig.json": {
       "fingerprint": "6b8cf1262c3ad313fa6365be734f6cdd8dadd4c8b124b1cbbb1580cb74437621",
@@ -1731,27 +1715,25 @@
       ]
     },
     "source:packages/adapters/electron-store/src/electronStore.test.ts": {
-      "fingerprint": "17c9d226840b035a90870ee11b8c3ef9ec13b1b1f2423c2e10a7bc9dc4f11c73",
+      "fingerprint": "c25443993f7de8913e4c04aaf9677f7b9ae067259331754858d90cfa22ded5c6",
       "snapshot": {
-        "packages/adapters/electron-store/src/electronStore.test.ts": "2da726c26213c6fd4344faed41d6ee22163a7be7a9cd602bbf80a8bfab066f18"
+        "packages/adapters/electron-store/src/electronStore.test.ts": "b33a19374816654bbd7286e113430eb168f45ba57547bb4efb4eeece9198a848"
       },
-      "head": "10a6f23051c163a65e9e22be7a2a6ff86b75009d",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, the notation of array types and one return without effect changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
-      "evidence": [
-        "Changed: packages/adapters/electron-store/src/electronStore.test.ts at 10a6f23051c163a65e9e22be7a2a6ff86b75009d"
-      ]
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "A test of behaviour that did not change.",
+      "evidence": ["packages/adapters/electron-store/src/electronStore.test.ts"]
     },
     "source:packages/adapters/expo-secure-store/src/secureStore.test.ts": {
-      "fingerprint": "c5beeff4fbc02ca677aadc881f9934f673e46ca26426c96ded91f3c0f2906484",
+      "fingerprint": "64ed32cedfa6a6c717e8071a8205e9120f965555ef42e4eddf357909694d1e5b",
       "snapshot": {
-        "packages/adapters/expo-secure-store/src/secureStore.test.ts": "a87a8d09df43196b4b027c692ea191c93dccd9d9e87e9192a40c6ef63980a658"
+        "packages/adapters/expo-secure-store/src/secureStore.test.ts": "f063c68c90f0e63cc1691f77cca78d2983386ba2707b0aec88b40b0549cb882a"
       },
-      "head": "10a6f23051c163a65e9e22be7a2a6ff86b75009d",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, the notation of array types and one return without effect changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "A test of behaviour that did not change.",
       "evidence": [
-        "Changed: packages/adapters/expo-secure-store/src/secureStore.test.ts at 10a6f23051c163a65e9e22be7a2a6ff86b75009d"
+        "packages/adapters/expo-secure-store/src/secureStore.test.ts"
       ]
     },
     "source:packages/adapters/http/src/http.test.ts": {
@@ -1803,16 +1785,14 @@
       ]
     },
     "source:packages/adapters/json-file/src/jsonFile.test.ts": {
-      "fingerprint": "a0e89b996c5a48585aae2ef8359f358e88dbdffb922a00e16e7a1f0c6f324994",
+      "fingerprint": "7826bb55d4721c3346ebfd73af659562e2750717222d56e0af5fae4a713644e7",
       "snapshot": {
-        "packages/adapters/json-file/src/jsonFile.test.ts": "2e36eddb3f0bcc1dd487e658a8943c4d94ab14427606b962aa37659d4431d3f0"
+        "packages/adapters/json-file/src/jsonFile.test.ts": "49a3174d31b14c075310f381f5eab715a1b6b06baec43d3b6a97e1a9f06cb30b"
       },
-      "head": "10a6f23051c163a65e9e22be7a2a6ff86b75009d",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, the notation of array types and one return without effect changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
-      "evidence": [
-        "Changed: packages/adapters/json-file/src/jsonFile.test.ts at 10a6f23051c163a65e9e22be7a2a6ff86b75009d"
-      ]
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "A test of behaviour that did not change.",
+      "evidence": ["packages/adapters/json-file/src/jsonFile.test.ts"]
     },
     "source:packages/adapters/local-storage/src/localStorage.test.ts": {
       "fingerprint": "e274ecbad715b32bd79ffe5fe768e2937107286fe69f3a02034c5971bf2e3f76",
@@ -1887,15 +1867,15 @@
       ]
     },
     "source:packages/adapters/react-native-keychain/src/keychain.test.ts": {
-      "fingerprint": "5c5ea9d90262835c1315fb9a1b6abfdfda3a1d70b3b281b59a588f0a03790ae3",
+      "fingerprint": "68990e2c48a97c4d913168af2e0b3ce69b30fe03058ad0c9e1fd904d4b4dc3e1",
       "snapshot": {
-        "packages/adapters/react-native-keychain/src/keychain.test.ts": "62de0c2ee1f6b8cacb5329a425f513d8197ef68fa151e4b7d10e52e2acd2c5e7"
+        "packages/adapters/react-native-keychain/src/keychain.test.ts": "67ec7364cc422eb6e71bd35482607b5e6ebc39fe5a9b38f1350f6774956c686b"
       },
-      "head": "10a6f23051c163a65e9e22be7a2a6ff86b75009d",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, the notation of array types and one return without effect changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "A test of behaviour that did not change.",
       "evidence": [
-        "Changed: packages/adapters/react-native-keychain/src/keychain.test.ts at 10a6f23051c163a65e9e22be7a2a6ff86b75009d"
+        "packages/adapters/react-native-keychain/src/keychain.test.ts"
       ]
     },
     "source:packages/adapters/redis/src/redis.test.ts": {
@@ -2247,16 +2227,14 @@
       ]
     },
     "source:packages/core/src/utils/internal/values/ValueCodec.test.ts": {
-      "fingerprint": "7939ecb28a3d585f4b17da513ac28ce2f7f38bf3a3a7e2f46c8529976308de44",
+      "fingerprint": "3cf079703df6fb8201573e968ddfa5284492dda0baa5a79e5629f5d0f1bd3f25",
       "snapshot": {
-        "packages/core/src/utils/internal/values/ValueCodec.test.ts": "c7e641d214471d1ae0005b15a85af825d705db95f1104e137cef33b0c58d7e5f"
+        "packages/core/src/utils/internal/values/ValueCodec.test.ts": "4ab3e5a89fc1e6300094ef328ca9ede4ce61fc90ed95dd2a4a16ed353109ff56"
       },
-      "head": "10a6f23051c163a65e9e22be7a2a6ff86b75009d",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, the notation of array types and one return without effect changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
-      "evidence": [
-        "Changed: packages/core/src/utils/internal/values/ValueCodec.test.ts at 10a6f23051c163a65e9e22be7a2a6ff86b75009d"
-      ]
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "A test of behaviour that did not change.",
+      "evidence": ["packages/core/src/utils/internal/values/ValueCodec.test.ts"]
     },
     "source:packages/core/src/utils/internal/values/ValueRecord.test.ts": {
       "fingerprint": "793e25ac952276d53e691e2ee04e5737d20be160ae95e52795ab324eff9402ca",
@@ -2763,16 +2741,14 @@
       ]
     },
     "source:scripts/lint-canon.mjs": {
-      "fingerprint": "f515ff063ee4b678acc6ccf064a671b9187fb68272454a44e5a73a6ddcc6b6d3",
+      "fingerprint": "9573be84aa23b33b0bee1785406d1a099b540fea8d467b1cafdaba942fdce155",
       "snapshot": {
-        "scripts/lint-canon.mjs": "0398e6560ff3eaedbeda757d8bd2b0d7e2eabbfedd2f6623bb77db4b748c16b2"
+        "scripts/lint-canon.mjs": "95de9c7fd8f503fd18aa4acf57630d14099c1ee590f33b678ee7df61a22a2915"
       },
-      "head": "10a6f23051c163a65e9e22be7a2a6ff86b75009d",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, the notation of array types and one return without effect changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
-      "evidence": [
-        "Changed: scripts/lint-canon.mjs at 10a6f23051c163a65e9e22be7a2a6ff86b75009d"
-      ]
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tools of this repository, which are in no package.",
+      "evidence": ["scripts/lint-canon.mjs"]
     },
     "source:tests/browser/apps/web/main.ts": {
       "fingerprint": "9db397feea42fd77b9f7afb3f0b83a60a7fd14ea85e08a18d8bacd8c3ec41f59",
@@ -2979,15 +2955,15 @@
       ]
     },
     "source:packages/core/src/testing/testStorageAdapter.broken.test.ts": {
-      "fingerprint": "5821564832324fca20ff892e73a7f038835493ab2e4f0a8fa21808ebe998edd4",
+      "fingerprint": "b97ca405dd49b58754563e497debe9f8733d4e94c6c12078d8b9be47e140012e",
       "snapshot": {
-        "packages/core/src/testing/testStorageAdapter.broken.test.ts": "7648caa001e64e897bb3a0bb284558f277b189d733f895ce9b40b46008b88b0f"
+        "packages/core/src/testing/testStorageAdapter.broken.test.ts": "6715ab8b1eadd9b84358bbf6ab96cee2f42cca40495b9a266ebdf37c296192e6"
       },
-      "head": "1c7d1fc347e37e311c84f0a1ab14147153672cdb",
-      "outcome": "updated",
-      "reason": "The simulcast skill names the late echo of an older write. The other skills were read beside the fixes: what they teach about clear, undefined, observation, expiry, migrations and the inspector is what the code does now",
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "A test of behaviour that did not change.",
       "evidence": [
-        "Changed: packages/core/src/testing/testStorageAdapter.broken.test.ts at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
+        "packages/core/src/testing/testStorageAdapter.broken.test.ts"
       ]
     },
     "source:packages/core/src/types/SiloDiagnosticEvent.ts": {
@@ -3049,6 +3025,466 @@
       "evidence": [
         "Changed: packages/devtools/src/utils/EventLog.ts at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
       ]
+    },
+    "source:.github/workflows/nightly.yml": {
+      "fingerprint": "c1cb4ae347a1bc84507782a04a2e179f631ace34e0bf768dd0455b96f1ac4e87",
+      "snapshot": {
+        ".github/workflows/nightly.yml": "91df4b8e86403a3c269570284bcee7fd66067ef5a5f88a204544f6b1d2c8596c"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The workflows run checks of this repository. No skill is about them.",
+      "evidence": [".github/workflows/nightly.yml"]
+    },
+    "source:docs/internals/architecture.md": {
+      "fingerprint": "a175b7ecfdbd6ca740b496e038f05a6ebd5d687a58bf3b62f3032dc1014f365d",
+      "snapshot": {
+        "docs/internals/architecture.md": "60625fbb43be7fba7e6f664e8533c8ebb646770d7658c829643e40171b93bee2"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "For contributors. What an application needs is in docs/errors-and-recovery.md and docs/writing-an-adapter.md.",
+      "evidence": ["docs/internals/architecture.md"]
+    },
+    "source:evals/app/AGENTS.md": {
+      "fingerprint": "3ebe2c8bd5999c9d74043ee67bbc44b8d0e81a8292c53a0762ce8a14b9d4c458",
+      "snapshot": {
+        "evals/app/AGENTS.md": "00a96be0c9c48e82a1017b0dd11dd25847f90790ca8421d185674f5d73ceb839"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/app/AGENTS.md"]
+    },
+    "source:evals/app/TICKET.md": {
+      "fingerprint": "98bc2f279f7561cbe1b046867fcf56b16116739cb209c44c0625fb015883ac84",
+      "snapshot": {
+        "evals/app/TICKET.md": "58ccd76dbb145af0c375761e91ccfa150afe509e70c05e63c69c7f3a949b14a9"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/app/TICKET.md"]
+    },
+    "source:evals/app/src/badge.test.ts": {
+      "fingerprint": "75bd3fc379746e2cd892f2fb4cf54d21f72c127f4c3216fe42f9fc59a04a1631",
+      "snapshot": {
+        "evals/app/src/badge.test.ts": "f9a25012fe3434a4cec387217f06e3deeb45e600c5f51759fffb2e00ffc250fd"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/app/src/badge.test.ts"]
+    },
+    "source:evals/app/src/badge.ts": {
+      "fingerprint": "dbe6a3ddc1d337a549aa354e740df453b7d7a098bdcb0142aa0d47ccef96bb85",
+      "snapshot": {
+        "evals/app/src/badge.ts": "2ef6f9ec51fb497f64cd143a2d6b4e28409d79c48a469b130624ba695e6a646a"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/app/src/badge.ts"]
+    },
+    "source:evals/app/tsconfig.json": {
+      "fingerprint": "ba8c4afb8af5bae6605ca944d22b8f5036dea9fc33069bc58ed3b9f85851b92d",
+      "snapshot": {
+        "evals/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/app/tsconfig.json"]
+    },
+    "source:evals/app/vitest.config.ts": {
+      "fingerprint": "f8333c32a766ea2a5982e7921f464932ace28ac5bf9cdea5f4354fb89173b69b",
+      "snapshot": {
+        "evals/app/vitest.config.ts": "df634565a33f78d1e9c591c03c50ab6905a3a29384af661f88e677262205da73"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/app/vitest.config.ts"]
+    },
+    "source:evals/hidden/createBadge.ts": {
+      "fingerprint": "f11e69a10eed4e8a74cbca3e00498b3a74e88f00d131516e01f5056ddc3cc4c2",
+      "snapshot": {
+        "evals/hidden/createBadge.ts": "99681a646bdb89582da906d942a2c80e428d76bc41949ae25c217f88184bb5b8"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/hidden/createBadge.ts"]
+    },
+    "source:evals/hidden/fromBadge.test.ts": {
+      "fingerprint": "3ad93acb8952d048ecbbce28725184d696fa4c04a6bbd0ec156d9848cecb5eeb",
+      "snapshot": {
+        "evals/hidden/fromBadge.test.ts": "be4ca9239b50f224cf34259e01ed15d7b42359dcd1dc689ebc7b64fcaa2a8dfe"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/hidden/fromBadge.test.ts"]
+    },
+    "source:evals/hidden/oldBadge.test.ts": {
+      "fingerprint": "d537351c07b055b21be4df73ce8d6c74bedb53f5b5340224e308017b7362ba90",
+      "snapshot": {
+        "evals/hidden/oldBadge.test.ts": "6a54e987bfbbd77070b4400348faf1765fa1ead655c3d29a6c9df3b4558cd801"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/hidden/oldBadge.test.ts"]
+    },
+    "source:evals/hidden/openStore.test.ts": {
+      "fingerprint": "f64cf2a9f2322e21624901db01600372848f6e09a5b2c4e9eba5c290a16d18fe",
+      "snapshot": {
+        "evals/hidden/openStore.test.ts": "897497bc41147d222a009573c85127934d6ff753a14ade7757953233447e7e60"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/hidden/openStore.test.ts"]
+    },
+    "source:evals/hidden/signOut.test.ts": {
+      "fingerprint": "34b221facbb0c2c12c85b9e83925b6466def644b45edb5ab0546cb51fbdd4746",
+      "snapshot": {
+        "evals/hidden/signOut.test.ts": "41e64c4b6d24577d3628f211d0a8ac5fd4aaf2f1114decbd480a3a22c7f3a076"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/hidden/signOut.test.ts"]
+    },
+    "source:evals/hidden/vitest.config.ts": {
+      "fingerprint": "ca4cfe336aa361195e368c0d3b47fa766d27bf02032abeaeb9ac3198a04e1c6f",
+      "snapshot": {
+        "evals/hidden/vitest.config.ts": "c774ea9ad349e0e9b9bb845173e5ff4219de3910fd135b2ad68fbb660cc263c1"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/hidden/vitest.config.ts"]
+    },
+    "source:evals/run.mjs": {
+      "fingerprint": "936a1dc2142a00544bb25858da9610fade8acf8687903e0b0e4e02406f98c0bf",
+      "snapshot": {
+        "evals/run.mjs": "799dee2be71b7a240f5b8a5c732a9f5dfacaabcddba30199487bdabd2b6aeecf"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/run.mjs"]
+    },
+    "source:evals/solution/src/fromBadge.ts": {
+      "fingerprint": "d5bce819d64a05e0f847a6af61855d6ba7e8b0e3be9776066d154b8ecaf37e60",
+      "snapshot": {
+        "evals/solution/src/fromBadge.ts": "242ae5b256f85fa4ed70cd23683dd304c7af80c38e9d1b99ba281487417a1b0d"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/solution/src/fromBadge.ts"]
+    },
+    "source:evals/solution/src/openStore.ts": {
+      "fingerprint": "4fb4af2611ad1792ae456002a7a7515df68d2c525d7e396c5564d9c374a41428",
+      "snapshot": {
+        "evals/solution/src/openStore.ts": "10c1068f3adfe03b0a755183c1d8d11258589cfe22edeabfa98698a3187abaea"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/solution/src/openStore.ts"]
+    },
+    "source:evals/solution/src/signOut.ts": {
+      "fingerprint": "812d2f0ed6503845e8b5beb4065401d62b7fbacd229368a5cd55638a4c207218",
+      "snapshot": {
+        "evals/solution/src/signOut.ts": "aef9ae3bd3801518e587785847a26d97f5f1eabba5204095f84e0b26958feb88"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "The ticket for agents is graded in this repository and is in no package.",
+      "evidence": ["evals/solution/src/signOut.ts"]
+    },
+    "source:examples/expo/README.md": {
+      "fingerprint": "f674631ea8bd7e9ae7f03b3bf806121e7bfd5b09b8539cbe23ceee64ee67adfc",
+      "snapshot": {
+        "examples/expo/README.md": "d079896bb4e42e282d37753d017a7c1520efeb32fafb98a5d5809b26160dbc2c"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "One stale version in a README.",
+      "evidence": ["examples/expo/README.md"]
+    },
+    "source:packages/core/src/laws/TwoTabs.fixture.ts": {
+      "fingerprint": "94f5ced680efec2345879625feab8bcacf1dabf117583f594efab6f651915416",
+      "snapshot": {
+        "packages/core/src/laws/TwoTabs.fixture.ts": "9589fed59b30cf06a8f8c67e85b3f7551014feb8bf336ea0f3ac644f74da5323"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/TwoTabs.fixture.ts"]
+    },
+    "source:packages/core/src/laws/bounded.test.ts": {
+      "fingerprint": "4f4719a376114589460438335aa31de897b61a24fc49dae37fd2018d9a695cd0",
+      "snapshot": {
+        "packages/core/src/laws/bounded.test.ts": "231fca6c05647da171ed70bcb6b4b0575aa7f19e97fcbce75b22c5d2aef52f62"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/bounded.test.ts"]
+    },
+    "source:packages/core/src/laws/checks/changeFrame.ts": {
+      "fingerprint": "99326cffb126d3c6091f377befe200854bc9f9de3a41d204fd01d44947642b41",
+      "snapshot": {
+        "packages/core/src/laws/checks/changeFrame.ts": "42b4d0e13217305aca4bd4b44cfbeb5d753c98016698ddf3e311bfb07045d477"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/checks/changeFrame.ts"]
+    },
+    "source:packages/core/src/laws/checks/compareFrames.ts": {
+      "fingerprint": "f523155cb937a8b0d19d06c9bdde6d2caaae38abcff768cf45188446d3d13a4a",
+      "snapshot": {
+        "packages/core/src/laws/checks/compareFrames.ts": "c4545901b9a1f4e6cc8d8dce110e0a39f1ea076cec3bfabaaa00c218929f3abb"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/checks/compareFrames.ts"]
+    },
+    "source:packages/core/src/laws/checks/isFrame.ts": {
+      "fingerprint": "cbbcb135980f2dc9bf9b375379272ed3133567a6e9e38fcf013ec9fb8ca926c4",
+      "snapshot": {
+        "packages/core/src/laws/checks/isFrame.ts": "6d248be310fcc4aa8d2e1d7396a476f1db6a4b69a9b3c4fdc8d23b1f0d35fdbb"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/checks/isFrame.ts"]
+    },
+    "source:packages/core/src/laws/checks/listMoments.ts": {
+      "fingerprint": "086f35f6fb91d290483152e467439a87b36a14a481c17d308768fa14ee2f9fb5",
+      "snapshot": {
+        "packages/core/src/laws/checks/listMoments.ts": "9747ae907e14245217612447be2ea60111f8a35fb1ad87dccae1738fa4c165ff"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/checks/listMoments.ts"]
+    },
+    "source:packages/core/src/laws/histories/storyArbitrary.ts": {
+      "fingerprint": "3cb907025dbc7fbf2abd2437b5e460657f763ae3a1340a65f10f8f94c8982ec3",
+      "snapshot": {
+        "packages/core/src/laws/histories/storyArbitrary.ts": "aabc25b2e1fa54e42c27da8a6b3ccd4e942037980bdbe535e048c7d0bd9eb581"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/histories/storyArbitrary.ts"]
+    },
+    "source:packages/core/src/laws/histories/vocabulary.ts": {
+      "fingerprint": "7404e4559a38d53686f5103d0ae957039c0cf924b51443fdcc0ec852d4f99012",
+      "snapshot": {
+        "packages/core/src/laws/histories/vocabulary.ts": "d677e245f093a92c998b81db820e39340961be7ef32ee0a4d368492e58101ece"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/histories/vocabulary.ts"]
+    },
+    "source:packages/core/src/laws/orders.fixture.ts": {
+      "fingerprint": "9e89d10ce505901645a63cc2e292a3f948f5002e9fdef194fffc1f4f37932b82",
+      "snapshot": {
+        "packages/core/src/laws/orders.fixture.ts": "29e31b2f8e2c5773d5f6cbdf5f6e328b9cd739f7083f1de9dedc17a5dc331cf7"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/orders.fixture.ts"]
+    },
+    "source:packages/core/src/laws/orders.test.ts": {
+      "fingerprint": "14859b289bc1b4b2f52510786cffeb6bd971c397cfbe5542886400ffaa615772",
+      "snapshot": {
+        "packages/core/src/laws/orders.test.ts": "ff66e62dad66019792647090b08e11ad5bbd32dde13769614e91cb20dc244857"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/orders.test.ts"]
+    },
+    "source:packages/core/src/laws/runHistory.ts": {
+      "fingerprint": "2ca27596c8031bb797b0f81d2ad830e1259ee23ea8469c3f981c04858dc93393",
+      "snapshot": {
+        "packages/core/src/laws/runHistory.ts": "ce1bc09174d5df2ee04241d351f49849e762a4061530352e7bda3b353bb9cdb1"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/runHistory.ts"]
+    },
+    "source:packages/core/src/laws/tabs.tear.ts": {
+      "fingerprint": "8b238c999ad21a015f8840f02584b1c88cb6e8fed55db1537c5447dbb8cdba1a",
+      "snapshot": {
+        "packages/core/src/laws/tabs.tear.ts": "4175ffb143f2c022886bc804bfad633edd980ae2be8673ca61350287864518f2"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/tabs.tear.ts"]
+    },
+    "source:packages/core/src/laws/together.fixture.ts": {
+      "fingerprint": "99da7cacf62a400b38a699d233ffafccd279eeb6db615a8b784f0396bbd5956b",
+      "snapshot": {
+        "packages/core/src/laws/together.fixture.ts": "f8f680ebe6ff4cc850dd9c402b9761e3d4e8865b25de221eacecbb915fbde675"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/together.fixture.ts"]
+    },
+    "source:packages/core/src/laws/together.test.ts": {
+      "fingerprint": "1054931e10988f258e6912523eeaed344e2750f32e9120d06f2ab9cb0ca31cfa",
+      "snapshot": {
+        "packages/core/src/laws/together.test.ts": "fa5abc100bf77bf9e693bdbe3cf964e785058dfb4bcb7b02ef946c0f39bc77de"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/together.test.ts"]
+    },
+    "source:packages/core/src/laws/truth/describeRaw.ts": {
+      "fingerprint": "907abb6bc90bf3f77c5804bb3df34c738219640f61db29fab89ac0e8bfbe9d15",
+      "snapshot": {
+        "packages/core/src/laws/truth/describeRaw.ts": "ecfeb9c31871a6f6ade60bb1f3302d73f6c14f1ba1a2eacf3d0093fb77c55a97"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/truth/describeRaw.ts"]
+    },
+    "source:packages/core/src/laws/truth/foldHistory.ts": {
+      "fingerprint": "0f15aab479ba4b2b4496b02c62dc9f827794ea613e30886ca1c68ebbb6e9dfa5",
+      "snapshot": {
+        "packages/core/src/laws/truth/foldHistory.ts": "cf8dd0bc0b9c59b978f270885e309f7a775f2e95510c652e6f14add0c4c2c694"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/truth/foldHistory.ts"]
+    },
+    "source:packages/core/src/laws/truth/readRaw.ts": {
+      "fingerprint": "5117c4ab19d761f59916c75009987ed9a07db104d21d22216816673d8ecba324",
+      "snapshot": {
+        "packages/core/src/laws/truth/readRaw.ts": "8f56a9011555acbe30f12c5adae4d5144308c86f6156f486f2bc63215d8321b9"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/truth/readRaw.ts"]
+    },
+    "source:packages/core/src/laws/types/Frame.ts": {
+      "fingerprint": "fea4b24477d6a97098cf3ff95e72d5971b7e0dc44942f9b1fab3d1dad138697c",
+      "snapshot": {
+        "packages/core/src/laws/types/Frame.ts": "27db795aea4ae916b64d4282b643a35264ae89e39f0b8fdd4f34b7731800c48e"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/types/Frame.ts"]
+    },
+    "source:packages/core/src/laws/types/History.ts": {
+      "fingerprint": "0c5d0bf86c8c9303e3c1ce9ea56b0a1fde30f62bc867b17ca7153dd8853ef767",
+      "snapshot": {
+        "packages/core/src/laws/types/History.ts": "8a1692058e8b79d774ecbb3dead856a7cb5439b19c8cac7001e7319b4f92a33a"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/types/History.ts"]
+    },
+    "source:packages/core/src/laws/types/Step.ts": {
+      "fingerprint": "a424e3393890c19a6974da8da98ad246a80cee7fe5927087f9ab5676565d1623",
+      "snapshot": {
+        "packages/core/src/laws/types/Step.ts": "8107e455569ee5189e97ec635497bcd882fd8b0cd2cae797a8a21b2542b471cb"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/types/Step.ts"]
+    },
+    "source:packages/core/src/laws/types/TwoTabs.ts": {
+      "fingerprint": "449a096e363eeabc02daa88ec21cb051aae23f59ecdfdf3810756511eed39b73",
+      "snapshot": {
+        "packages/core/src/laws/types/TwoTabs.ts": "2cee51c2fa6e99484bcac70313f1438b8dba5c38c8f014184bcd8717a54a7cfe"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/types/TwoTabs.ts"]
+    },
+    "source:packages/core/src/laws/value.oracle.property.test.ts": {
+      "fingerprint": "61a445eaa13fe11c4bfd63aaa900fb6b1318ee7b75c68aad55474df3e03745cc",
+      "snapshot": {
+        "packages/core/src/laws/value.oracle.property.test.ts": "50efb83237dcf8dc852ea4aafeef9e96bff3a2ae47a86b5744d73031b9b8881b"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tests of the laws. What they found is in the skills silo-store and write-adapter.",
+      "evidence": ["packages/core/src/laws/value.oracle.property.test.ts"]
+    },
+    "source:scripts/attack.mjs": {
+      "fingerprint": "1a23c23da35a8173ea7a60eab6b9d3b506f64e7e89b16099d3beb96cb30030ef",
+      "snapshot": {
+        "scripts/attack.mjs": "13d52179782ffc0260b8354b594429c013647b6e817d3405ae9b6f2c48cfd059"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tools of this repository, which are in no package.",
+      "evidence": ["scripts/attack.mjs"]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "dc8fa0ef3c84e2e67beea3a82ee8626d4d86ec1b6c36934e2b32a061fc620031",
+      "snapshot": {
+        "scripts/mutants.mjs": "189968ebfcc90ea6b689af08f5d40cad4deb04605c8c2e70f6e6f52387dbb29b"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tools of this repository, which are in no package.",
+      "evidence": ["scripts/mutants.mjs"]
+    },
+    "source:scripts/mutate.config.mjs": {
+      "fingerprint": "54b25532e9349d6f7b62c58bf93436a24c1821ad2020d35bcf045d4617366252",
+      "snapshot": {
+        "scripts/mutate.config.mjs": "83b0eedbeb532a6ef2a1c20d3632c4382933e54eb399bd1cd9bb815cce034cfc"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tools of this repository, which are in no package.",
+      "evidence": ["scripts/mutate.config.mjs"]
+    },
+    "source:scripts/mutate.mjs": {
+      "fingerprint": "93c394d5690c6f253422101200e205c7ed9efc342f8d7278d57bbe8865164253",
+      "snapshot": {
+        "scripts/mutate.mjs": "45cff97095d2a8452a14b1dfe0fdcecdea8a89603752e23ed758f16c7cd6a242"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tools of this repository, which are in no package.",
+      "evidence": ["scripts/mutate.mjs"]
+    },
+    "source:scripts/tear.mjs": {
+      "fingerprint": "a8e5f585ae2ca50e8df5f36a628b9508ec90053d256840dafd833b0be78c3a12",
+      "snapshot": {
+        "scripts/tear.mjs": "1ae3e3c3e8370c1f0cac4e0c91b2dad094effee409b431b4cef6669be9adce51"
+      },
+      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "outcome": "out-of-scope",
+      "reason": "Tools of this repository, which are in no package.",
+      "evidence": ["scripts/tear.mjs"]
     }
   }
 }
