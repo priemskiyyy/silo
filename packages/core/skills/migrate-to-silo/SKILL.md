@@ -100,7 +100,7 @@ export const silo = new Silo({
 - The `legacy` storage declares no values. It exists so the migration can address the bare keys with `namespace: ""` and read their text leniently.
 - `move` reads `dark` through `legacyText`. It writes the value through the default storage's JSON as `silo:theme` holding `"dark"`, then removes `theme`. JSON text such as `{"open":false}` parses as before.
 - A device without the old keys moves nothing, and the step is safe to rerun.
-- Text that happens to be valid JSON, such as `42` or `true`, comes back as a number or a boolean. Let the schema coerce it with `z.coerce.string()` when the old value was a string.
+- Text that happens to be valid JSON, such as `42` or `true`, comes back as a number or a boolean. When the old values were strings, use `parse: (text) => text` instead, or let the schema coerce them with `z.coerce.string()`.
 
 ### Keep the existing names when other code still reads them
 

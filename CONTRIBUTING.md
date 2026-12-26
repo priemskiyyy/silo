@@ -45,6 +45,17 @@ Fakes cannot prove everything. Run `pnpm exec playwright install chromium firefo
 
 `pnpm check` builds first, runs the unit tests alone, and then everything else side by side; it prints one line for each check and the output of those that failed. `pnpm test:any` fails on a type that TypeScript inferred as `any`, which ESLint cannot see. `pnpm test:lint` writes a wrong line for each lint rule and expects it to be rejected, so a new rule gets a line there too.
 
+`pnpm attack` looks for what nobody thought of, and takes minutes, so it runs every night and in a small version on each push. It has four parts, and `pnpm attack laws` runs one of them:
+
+- `laws`: the [laws](docs/internals/architecture.md#the-laws) of one value, over random histories and every short order. `pnpm test:laws` is the short run, which `pnpm check` has too.
+- `stories`: two stores on one storage. It needs [Bun](https://bun.sh). `SILO_SEED=<number> pnpm test:tear` plays the stories of a red night again.
+- `mistakes`: `pnpm test:mutation` plants the mistakes of `scripts/mutants.mjs` one at a time, and a test has to notice each. The files on disk do not change. `pnpm test:mutation cookie` plants only those that name the cookie adapter.
+- `evals`: `pnpm test:evals` proves that the ticket in `evals` can be solved, and that its application does not solve it already.
+
+A change of what a value tells changes the documentation first, then `packages/core/src/laws/truth`, and the code last. A new guard in the core or in an adapter gets a mistake in `scripts/mutants.mjs`. Never make a law weaker to get a green run.
+
+`node evals/run.mjs prepare <folder>` makes that application for an agent, with `--without-skills` for the comparison, and `node evals/run.mjs grade <folder>` runs the tests that the agent does not know.
+
 `pnpm test:memory` checks garbage collection of released records and disposed owners after a build; it also runs in `pnpm check`. `pnpm benchmark:memory 50000 release` measures retained heap with a non-retaining adapter. See [memory ownership](docs/internals/memory.md).
 
 ## Documentation

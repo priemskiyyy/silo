@@ -97,6 +97,10 @@ on `name`.
 - **`dispose()` releases what the adapter opened, not the data.** Listeners
   and connections the adapter created go; a database, a file or a cookie jar
   the application handed over stays open and stays populated.
+- **Ask the backend when a message says that something changed.** A message can
+  arrive after a newer write, and the value in it is then older than what is
+  stored. Read the key again and report that, unless messages and answers come in
+  one order.
 - **Suppress your own echoes where you can.** A committed external change
   bumps the core's mutation counter, so an echo of a local write is a change
   the application did not make. The core drops a report that arrives while

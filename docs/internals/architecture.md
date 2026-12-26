@@ -262,5 +262,71 @@ candidates, moves between aliases, rejected synchronous migrations, post-dispose
 access, and migration cancellation. `ValueStore.test.ts` covers synchronous and
 asynchronous subscriber failures, including projected subscriptions.
 
+## The laws
+
+What has to be true for every story, and not only for the ones a test tells. They
+are in `packages/core/src/laws`:
+
+1. `get()`, the status and the last call of a listener agree, and a reader sees
+   the whole commit before anybody is told.
+2. While a write is open, the local value stands. When everything has answered, a
+   value shows what the storage holds, or its status says why not.
+3. One write of a key is with the storage at a time, and only the newest one waits.
+4. `flush()`, `clear()` and `release()` are done when the storage has everything
+   accepted before them, and not earlier. They reject when a write was lost.
+5. Nothing is read or written before the migrations are over, and a version is
+   stored only after its step.
+6. Expired data reads as absent.
+7. After a release or a disposal nobody is told anything, and no promise stays open.
+8. Silo asks the storage for what was requested, and never goes round by itself. A
+   listener that calls `reload()` or `release()` each time it is called causes one
+   more read at most, also on a storage that stays broken. A listener that writes
+   each time causes one operation for each of its writes, so one that writes on
+   every write error goes on as long as the storage fails.
+9. Two tabs that write at the same moment both end with what is stored, if the
+   storage of each answers in order and the adapter asks it again when it hears of
+   a change.
+
+Five programs look for a story that breaks one:
+
+| Program                         | What it plays                                                                                                                                      | How long                                                   |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `value.oracle.property.test.ts` | Random histories of one value, compared step by step with `truth/foldHistory.ts`, which is written from the documentation and shares no code       | 500 in `pnpm check`, 20,000 at night                       |
+| `orders.test.ts`                | Every order of what an owner, a storage and somebody else can do, also from inside each callback                                                   | Three steps in `pnpm check`, four at night (`SILO_DEPTH`)  |
+| `bounded.test.ts`               | A listener that acts each time, for each act, each trigger and each way in which a storage can be broken                                           | All of them in `pnpm check`                                |
+| `together.test.ts`              | Every order in which two tabs write, reach their storage, get an answer and hear of each other                                                     | All of them in `pnpm check`                                |
+| `tabs.tear.ts`                  | Random stories of two stores on one asynchronous storage that answers in any order, with scopes, two storages, expiry and migrations that can fail | 150 in CI, 2,000 at night with a new seed, which it prints |
+
+Each finds mistakes the others miss. These were planted one at a time for the
+three that play whole stories:
+
+| Mistake                                          | Oracle | Orders | Two tabs |
+| ------------------------------------------------ | ------ | ------ | -------- |
+| A read survives a newer local write              | found  | found  |          |
+| An outside change is applied under an open write | found  | found  | found    |
+| A read begins under an open write                | found  | found  |          |
+| `flush()` is done at once                        | found  |        | found    |
+| The newest waiting write is lost                 | found  | found  | found    |
+| Two writes of one key are open together          | found  | found  | found    |
+| A failed write is told nowhere                   | found  | found  | found    |
+| `clear()` does not wait                          |        |        | found    |
+| `release()` does not wait                        |        |        | found    |
+| Values do not wait for the migrations            |        |        | found    |
+| A version is stored before its step              |        |        | found    |
+| A listener is told after the end                 |        | found  |          |
+| Expired data is kept                             | found  |        | found    |
+| A reload from a listener is never answered       |        | found  |          |
+| A listener reads the old value                   | found  | found  | found    |
+
+Law 2 has one known gap. An outside change that arrives while a local write is
+open is dropped, as [external observation](../external-observation.md) says. The
+storage can then hold the outside value while this store shows its own, until the
+key is read again. The programs allow it only for a key where that happened.
+
+`bounded.test.ts` finds a reload that reads again when the shared read fails, and
+`together.test.ts` finds an adapter that trusts a late message. No program here
+plays a tab that dies with an open write, or a real browser. The tests of the
+adapters and `tests/browser` cover the browser, and nothing covers the first.
+
 [Hydration and flush](../hydration-and-flush.md) describes the consumer contract;
 [writing an adapter](../writing-an-adapter.md) describes the storage boundary.

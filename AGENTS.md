@@ -67,5 +67,9 @@ they are, and the tests beside the file you touch.
   in plain language, and link to advanced details. Avoid slogans and repeated
   implementation rationale. Qualify guarantees with their failure conditions;
   distinguish tests with fakes from real backend integration tests.
+- A change in the core or in an adapter also runs `pnpm attack`. The laws in
+  `packages/core/src/laws` say what is true for every story, and
+  `scripts/mutants.mjs` has the mistakes that a test must notice. A new guard gets
+  a mistake there.
 - Verify with `pnpm check`. Do not commit, push or publish unless asked, and
   never add an agent attribution trailer or footer anywhere.
