@@ -20,21 +20,20 @@
       ]
     },
     "skill:packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": {
-      "fingerprint": "f7e5b981e3ae2dd9d3b0d7a1e863cc8e85562983f0ea64e2a22cf09623068acd",
+      "fingerprint": "c234421e23be800b6f4b7899b50bc03ba41b68db45883180d94f7ea57da9aed3",
       "snapshot": {
         "docs/adapters.md": "9e55a86a0030158fb12481de088c055904a08458c81ee469594728209ac8bb5f",
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": "56cab7530d9e689d3bf991118034946bab64f9e6372c9f9e03154e6230fd1e5c",
-        "packages/adapters/indexeddb/src/indexedDb.ts": "92f819ca9ecd48620b692d0a12e5644329705bfa332424c895599e8d59256693",
+        "packages/adapters/indexeddb/src/indexedDb.ts": "28889525dcaeca0e2fa6f0c29fa85a749a534f51b38ee559d0a891897479592d",
         "packages/adapters/indexeddb/src/types/IndexedDbAdapterOptions.ts": "ca70151c7b8e14756fabb1f3418c27322855a989eb218c834b48149e814ed97c",
         "packages/adapters/indexeddb/src/types/IndexedDbHandle.ts": "45765d7a11096ff1b4aba975352501d45bd5af7b35d85ab0bbdf9a58d0963984"
       },
-      "head": "fa819d00c090b222471ac5dd3dfd2b89cec7f495",
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
       "outcome": "no-change",
-      "reason": "Only mapped docs pages changed, so every page example compiles as the page shows it; the skill's guidance and examples are unaffected",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 456 snippets compile across 85 files, 1 of them with its expected TS2339; pnpm check exits 0",
-        "Changed: docs/adapters.md, docs/recipes.md"
+        "Changed: packages/adapters/indexeddb/src/indexedDb.ts at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
       ]
     },
     "skill:packages/adapters/search-params/skills/search-params-adapter/SKILL.md": {
@@ -132,7 +131,7 @@
       ]
     },
     "skill:packages/core/skills/scope-values/SKILL.md": {
-      "fingerprint": "36bc4aee0de28e392c4a16c12625bac11120b072c426804307208f1e2b06a1e9",
+      "fingerprint": "dd98442834f4e8cf0a26131d4f2dd6ffea351ee55b9a424627ddf47ca8e335a7",
       "snapshot": {
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "docs/scopes.md": "19e111923c93c504f58cafdf7ca7c18174e4537dfb535a704bc378c837fb9bbf",
@@ -140,17 +139,17 @@
         "packages/core/src/types/SiloScope.ts": "8802bacad89fe935eaef473ae71d16016442dbf472c0a32ad1aed655318f5268",
         "packages/core/src/utils/Silo.ts": "8b66a6647d0378d449ea99b8ce44e2e7b2d8f22279c0d23e58e71aa149e06df2",
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
-        "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189"
+        "packages/core/src/utils/internal/values/SiloValues.ts": "3f61c683853d32a067014b15cbc43336a1c16a7f0186e3bd3c70475e3831fc89"
       },
-      "head": "9b63df579d5a3886a239c39739eee7d998d4c901",
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
       "evidence": [
-        "Changed: packages/core/skills/scope-values/SKILL.md at 91cd13611aee111ac7a6991325f8d36494b1055a"
+        "Changed: packages/core/src/utils/internal/values/SiloValues.ts at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
       ]
     },
     "skill:packages/core/skills/silo-store/SKILL.md": {
-      "fingerprint": "33f991dbb15aa04745b2130dc031bac0a2ec1284a4a1d826fbec2d348dc584ca",
+      "fingerprint": "292fa9858fcf07c6c281e183703fca5dda4b433b46821fa6408ed32f2997203b",
       "snapshot": {
         "docs/errors-and-recovery.md": "e6b6a978c45fe0401c5edeac0aa2d64de3c661eeeb954e5a023800862c53157a",
         "docs/hydration-and-flush.md": "ff92c747a8bd14f7073b1106306890c070c91e15e0a2371d28b2d39cdd8ac2f7",
@@ -164,14 +163,14 @@
         "packages/core/src/types/ObservableValue.ts": "c0346ca426bede6e6324d665ff58f251968885427acc26572b41b8c80d366a63",
         "packages/core/src/types/SiloValue.ts": "ea8eb5b750c1f775a15e07af0afbb413dfa7a0dd1ff7223788abaa989b2cad63",
         "packages/core/src/utils/Silo.ts": "8b66a6647d0378d449ea99b8ce44e2e7b2d8f22279c0d23e58e71aa149e06df2",
-        "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189",
+        "packages/core/src/utils/internal/values/SiloValues.ts": "3f61c683853d32a067014b15cbc43336a1c16a7f0186e3bd3c70475e3831fc89",
         "packages/core/src/utils/internal/values/ValueRecord.ts": "f05db2cc8c2fa69c1e25911dfc862b314c98d8c6c761ab8280d3ef755d1e273b"
       },
-      "head": "9b63df579d5a3886a239c39739eee7d998d4c901",
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
       "evidence": [
-        "Changed: packages/core/skills/silo-store/SKILL.md at 91cd13611aee111ac7a6991325f8d36494b1055a"
+        "Changed: packages/core/src/utils/internal/values/SiloValues.ts at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
       ]
     },
     "skill:packages/core/skills/test-silo/SKILL.md": {
@@ -332,7 +331,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e830e63724c807b80e330b8b88de07fb0b20ec51e1231361c0bc86659cb8b435",
+      "fingerprint": "602056d58aa3e3a9658e1cc4d05159409cb050e720f411616288f1a273862bd8",
       "snapshot": {
         "_artifacts/domain_map.yaml": "084e633271f4cc370534b698ba3d314159d943daa4d44981b295d88430f05b23",
         "_artifacts/skill_spec.md": "9e276dd73b5960d0c3a4550f53208f1a45576ed20a0c3a3c4f237ccb3d9f7d5f",
@@ -366,7 +365,7 @@
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "a7b35243c4950551598bb454f1d77a43a9a8a8c8327ac850f6b2c9c27bf77ded",
         "packages/adapters/http/src/types/HttpHandle.ts": "c187029bc8fd072fc6df2dc3b58e1b222a256eccbd8a3add5302f02cdbb6cd4d",
         "packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": "56cab7530d9e689d3bf991118034946bab64f9e6372c9f9e03154e6230fd1e5c",
-        "packages/adapters/indexeddb/src/indexedDb.ts": "92f819ca9ecd48620b692d0a12e5644329705bfa332424c895599e8d59256693",
+        "packages/adapters/indexeddb/src/indexedDb.ts": "28889525dcaeca0e2fa6f0c29fa85a749a534f51b38ee559d0a891897479592d",
         "packages/adapters/indexeddb/src/types/IndexedDbAdapterOptions.ts": "ca70151c7b8e14756fabb1f3418c27322855a989eb218c834b48149e814ed97c",
         "packages/adapters/indexeddb/src/types/IndexedDbHandle.ts": "45765d7a11096ff1b4aba975352501d45bd5af7b35d85ab0bbdf9a58d0963984",
         "packages/adapters/search-params/skills/search-params-adapter/SKILL.md": "c766e8e50cdb3cb781f80bbfcf1f9ef252a76dfd2ad501d5b071d8c41f0f668c",
@@ -412,7 +411,7 @@
         "packages/core/src/utils/internal/adapter/AcquiredStorages.ts": "5fce0719e2889012327a903b01185e63552369d7c15fa521921e6976cff25ff0",
         "packages/core/src/utils/internal/migrations/MigrationStore.ts": "a24c3f9d7efe463f5380a0e326de5fb22f93b0edaa1664128a15c7dee15f3bfd",
         "packages/core/src/utils/internal/migrations/Migrations.ts": "10c25ba0a1411822d8e4541e23bb8cf6b70887602ddc9a542b0319ce9829e038",
-        "packages/core/src/utils/internal/values/SiloValues.ts": "5df0c7fded7db48925c03c956b25df100626ea8e6a7760a3a7f0843166393189",
+        "packages/core/src/utils/internal/values/SiloValues.ts": "3f61c683853d32a067014b15cbc43336a1c16a7f0186e3bd3c70475e3831fc89",
         "packages/core/src/utils/internal/values/ValueCodec.ts": "2c8f7d84a22566d63b90bc099b1e724ca8641fb8c662bf9d9e22e7968a13293c",
         "packages/core/src/utils/internal/values/ValueRecord.ts": "f05db2cc8c2fa69c1e25911dfc862b314c98d8c6c761ab8280d3ef755d1e273b",
         "packages/core/src/utils/value.ts": "3246013f5ce42392357b2f3cf4d0cba2c384c42a1f547012cdaaf9fa0c54a293",
@@ -451,23 +450,23 @@
         "packages/vue/src/context/SiloProvider.ts": "7692700fe7ab877a21d72c79061732c956a0589189c651f44bfac32a54958130",
         "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
       },
-      "head": "9b63df579d5a3886a239c39739eee7d998d4c901",
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
       "evidence": [
-        "Changed: packages/core/skills/configure-storages/SKILL.md, packages/core/skills/declare-values/SKILL.md, packages/core/skills/migrate-to-silo/SKILL.md, packages/core/skills/scope-values/SKILL.md, packages/core/skills/silo-store/SKILL.md, packages/core/skills/test-silo/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-migrations/SKILL.md, packages/react/skills/react-values/SKILL.md at 91cd13611aee111ac7a6991325f8d36494b1055a"
+        "Changed: packages/adapters/indexeddb/src/indexedDb.ts, packages/core/src/utils/internal/values/SiloValues.ts at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "c6bf6fb207f23761d13452e6d5087acdd4d468a80754632c9f325586b5e62481",
+      "fingerprint": "7a08b5a84b2e8f879e4fbbfb04d450109b960a061d2f03cd6655eed2081fd89a",
       "snapshot": {
-        "CONTRIBUTING.md": "cffa9fdbd7e51c85d0a934ad0ccf1971c61107e9e0a166a78b44743301fbea77"
+        "CONTRIBUTING.md": "2fcdfc142d51a24b19c12eb3cca3f7feecfe21816243047755c17f964fafc02a"
       },
-      "head": "a8a72453b4767ce3f2ffe8839c15f717e43a2b20",
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
       "outcome": "no-change",
-      "reason": "Contributor guide and check script only; no skill teaches them",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
       "evidence": [
-        "Changed: CONTRIBUTING.md at a8a72453b4767ce3f2ffe8839c15f717e43a2b20"
+        "Changed: CONTRIBUTING.md at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
       ]
     },
     "source:README.md": {
@@ -575,15 +574,15 @@
       ]
     },
     "source:.github/workflows/docs.test.yml": {
-      "fingerprint": "81e219afa2b695fdffd950ac2a3baea6d2ede1a633521a87315dbad0b64af60f",
+      "fingerprint": "0510692d9041b47516a0e90b9bcb2fde8937391c63184c461b11fb500c4ac9db",
       "snapshot": {
-        ".github/workflows/docs.test.yml": "d922881dbcf7ea21d31b27588a4494d9dd4780d22b87e2a3cea74944eda81c61"
+        ".github/workflows/docs.test.yml": "e5324e3684ff5e9205554d3cf42731645b6108e6e322eb6a4cb4a680b98d9ca1"
       },
-      "head": "26f2c2e75077a616e9f838e897e4dbd66ebdd875",
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
       "outcome": "no-change",
-      "reason": "CI trigger only: the docs workflow also runs on pushes to main",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
       "evidence": [
-        "Changed: .github/workflows/docs.test.yml at e19de5eece592ef00032ff60bf711fd5d9a05783"
+        "Changed: .github/workflows/docs.test.yml at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
       ]
     },
     "source:CHANGELOG.md": {
@@ -659,15 +658,615 @@
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "1a38fcaa882eaf700d3687b901d8dafc0bd39afd3d256532cf54b290693252dd",
+      "fingerprint": "12c21e2c076b1c8ec8bfa415273458467dc5cbbb8e5be45d76ed0b91ebb2825f",
       "snapshot": {
-        "pnpm-workspace.yaml": "6ae93b01ed2653cca820b5095f63b82fdbf41f8c3d337b467f3a3e1a11c64904"
+        "pnpm-workspace.yaml": "c5106c8cf8e7c64595fffcd084a512df1be9596347286cf8930749c5ef2078c2"
       },
-      "head": "a49604577ef11fed95ee5ffce9cd1ebac851a9a2",
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
       "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at a49604577ef11fed95ee5ffce9cd1ebac851a9a2"
+        "Changed: pnpm-workspace.yaml at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:.github/workflows/browser.test.yml": {
+      "fingerprint": "a55b5467704b65be87d238a794a7b61cd6ee660dd6e889ee920bcb8e4f60cb49",
+      "snapshot": {
+        ".github/workflows/browser.test.yml": "694c86dd964637b80fb3600d8dd3e46b606d6910cf163d49e84269ec8bcecca2"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: .github/workflows/browser.test.yml at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:.github/workflows/packages.test.yml": {
+      "fingerprint": "370458993aaecd05d622f1f0f5eece6dec45922c5cef89a93169da3fde4abc45",
+      "snapshot": {
+        ".github/workflows/packages.test.yml": "0a19e933c6c431cd4bb68ee93b4d5929ea686b390466f788c4db1229a107df1f"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: .github/workflows/packages.test.yml at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:docs/installation.md": {
+      "fingerprint": "0671f30fb105a30320bb6a03234409a17ea58fb1b539659dc9202741ae8c7f81",
+      "snapshot": {
+        "docs/installation.md": "27eb2762d614209e9ac7cef84035fdcf4c431392ef58950002dbb94ae8a3ff7e"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: docs/installation.md at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:docs/verification.md": {
+      "fingerprint": "eed5d7c685da7f3793f90adc4baab69be60748ada44f4ab025b2c0d1ed171929",
+      "snapshot": {
+        "docs/verification.md": "a688284bf114067e6400634ba08c113613d9b9d4bd856eb3c7d9b7a46b82b061"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: docs/verification.md at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:eslint.config.js": {
+      "fingerprint": "28c8f274e3fa94fd4cf39e12d0ecfa9d4c02570de587a771ca3062876cae45f1",
+      "snapshot": {
+        "eslint.config.js": "1be38448f18d09f045a0ba3225b6bfb7ca08c06153b95cec8a88fc5ed966b771"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: eslint.config.js at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:examples/react-web/tsconfig.json": {
+      "fingerprint": "6b8cf1262c3ad313fa6365be734f6cdd8dadd4c8b124b1cbbb1580cb74437621",
+      "snapshot": {
+        "examples/react-web/tsconfig.json": "85bdc2f6ab89be64d76e178296b8ae0c94cf31779c70eca4ad4bdc8344326572"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: examples/react-web/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/async-storage/tsconfig.json": {
+      "fingerprint": "4678a71dc30e45af77642b4b591e4d39b50dd17221923ad416bc8623ca50fcc5",
+      "snapshot": {
+        "packages/adapters/async-storage/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/async-storage/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/capacitor-preferences/tsconfig.json": {
+      "fingerprint": "b021baf95134eed155046083456b3c12ac9c9ffdca852e2d0050cfda7335aeb2",
+      "snapshot": {
+        "packages/adapters/capacitor-preferences/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/capacitor-preferences/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/chrome-storage/tsconfig.json": {
+      "fingerprint": "fcd19bade5aac5835372d018d84918e734febe621e3f51b6ade0ec9699c236cc",
+      "snapshot": {
+        "packages/adapters/chrome-storage/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/chrome-storage/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/cloudflare-durable-objects/tsconfig.json": {
+      "fingerprint": "1f0c9740e40272fd78bfb32225aee76cf0f5fc9afd9fac583890d16e830d4ae7",
+      "snapshot": {
+        "packages/adapters/cloudflare-durable-objects/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/cloudflare-durable-objects/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/cloudflare-kv/tsconfig.json": {
+      "fingerprint": "41e93d02fb77357fcac3be3dc2f6392bf6bc435583e89b532d05970a0e8d9603",
+      "snapshot": {
+        "packages/adapters/cloudflare-kv/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/cloudflare-kv/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/cookie/tsconfig.json": {
+      "fingerprint": "7fe46e0dee9cad8cb663fdbf2190b336f65c1993b6c6971975381c19d8c52178",
+      "snapshot": {
+        "packages/adapters/cookie/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/cookie/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/electron-store/tsconfig.json": {
+      "fingerprint": "179da0f82cd0ad1bddf0b50bf4105a23898d2f957eff8cd91ca9b3badd432327",
+      "snapshot": {
+        "packages/adapters/electron-store/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/electron-store/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/expo-secure-store/tsconfig.json": {
+      "fingerprint": "aea15a3c0ca84ec42cd6408b2194e6b921f7c376957f426d52b392a0a5125976",
+      "snapshot": {
+        "packages/adapters/expo-secure-store/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/expo-secure-store/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/http/tsconfig.json": {
+      "fingerprint": "d1e6093cf760db2c9933cf30b04272f9d731712f5c6f54476006e3ac5ac32da1",
+      "snapshot": {
+        "packages/adapters/http/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/http/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/icloud/src/icloud.ts": {
+      "fingerprint": "cc98cdd55b8109cc2a617726355c34ca8224024f35bbddc6f63485d697d2106f",
+      "snapshot": {
+        "packages/adapters/icloud/src/icloud.ts": "b7feccf1871f9d8e58a272d14ce79201ead3f000d73e243f57ccb3c08226ac47"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/icloud/src/icloud.ts at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/icloud/tsconfig.json": {
+      "fingerprint": "7567c447edb694de502df19da4532a70687af8deb62b31f059105b4e3ab0c61e",
+      "snapshot": {
+        "packages/adapters/icloud/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/icloud/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/indexeddb/tsconfig.json": {
+      "fingerprint": "d1dcb75687c02a15d201dae53baee949f255d2ec85d0f65de76f07f22e2ea9e1",
+      "snapshot": {
+        "packages/adapters/indexeddb/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/indexeddb/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/json-file/tsconfig.json": {
+      "fingerprint": "f48cfde15d0860742a568843c58bf6c37d99977182052f9917253cb47305ab84",
+      "snapshot": {
+        "packages/adapters/json-file/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/json-file/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/local-storage/tsconfig.json": {
+      "fingerprint": "6675c0f8151ae95a5d655f4a3f990cbaa3e45f4a40e6207df9de0bf53fda1bbf",
+      "snapshot": {
+        "packages/adapters/local-storage/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/local-storage/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/memory/src/cloneValue.ts": {
+      "fingerprint": "a289d81310731281d2b2b5f344292c0dad84aec7d9da077e80f952f9390027d6",
+      "snapshot": {
+        "packages/adapters/memory/src/cloneValue.ts": "6d6f17cfd8a279bcfc38fdb12fe10fa39a25de0952e66f50c692e5694adc48cf"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/memory/src/cloneValue.ts at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/memory/tsconfig.json": {
+      "fingerprint": "5f36aa8e4c2a8b686612c1e390141d3a97a945c6aa5f214fb0a45f371d15ea3e",
+      "snapshot": {
+        "packages/adapters/memory/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/memory/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/mmkv/src/mmkv.ts": {
+      "fingerprint": "40104b7f05d3de6c094948e64ba31194b39cf6a884923e87abce8b710112aca1",
+      "snapshot": {
+        "packages/adapters/mmkv/src/mmkv.ts": "631c33d7ba9127a9dfd2f7ff8196b3c6ca73570f371a3656542098ea1ecfe4ff"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/mmkv/src/mmkv.ts at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/mmkv/tsconfig.json": {
+      "fingerprint": "5935ed35303cbbf15ce883187da4491f4bf2fe3369ef915b7a387c8a2fa65f8a",
+      "snapshot": {
+        "packages/adapters/mmkv/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/mmkv/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/react-native-keychain/tsconfig.json": {
+      "fingerprint": "414f76b04fc611ad9134e74f6f66c38d0caaad42a70d53dba0d94bc3b82ab25e",
+      "snapshot": {
+        "packages/adapters/react-native-keychain/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/react-native-keychain/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/redis/tsconfig.json": {
+      "fingerprint": "1da6fedec6410ca93176b130dd0227b5d9df4c57fcde9c1c74829d8544925357",
+      "snapshot": {
+        "packages/adapters/redis/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/redis/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/search-params/src/searchParams.test.ts": {
+      "fingerprint": "544446f4b1110bd95007c096f0ea45e7a28df2293294668cb8376043bed54193",
+      "snapshot": {
+        "packages/adapters/search-params/src/searchParams.test.ts": "b8edf5f36a4bb1512f798bae2754a752a6fda30bf1f9636cd6ab367b21a4a727"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/search-params/src/searchParams.test.ts at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/search-params/tsconfig.json": {
+      "fingerprint": "3aa9020eeb2f57aab18ea4ad50d50ec4dd530565cc64eefcb29ea6b9d74f2aed",
+      "snapshot": {
+        "packages/adapters/search-params/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/search-params/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/session-storage/tsconfig.json": {
+      "fingerprint": "3195f886df8d9fa8985bc489404c0ed3888110ec28d0446e54031540608bf9bd",
+      "snapshot": {
+        "packages/adapters/session-storage/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/session-storage/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/simulcast/tsconfig.json": {
+      "fingerprint": "4e84405c507cc9c134149f4d579eef22def5892c611456511eccff3d8e20747d",
+      "snapshot": {
+        "packages/adapters/simulcast/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/simulcast/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/sqlite/tsconfig.json": {
+      "fingerprint": "38e4c615354829ffa1baeb371a5865991c381d2d1d7bba9de8f6323594831a13",
+      "snapshot": {
+        "packages/adapters/sqlite/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/sqlite/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/tauri-store/tsconfig.json": {
+      "fingerprint": "6211dd5da2dc0632e43b7975b5eb203c15a39973df38562b9e46ed9fde2be377",
+      "snapshot": {
+        "packages/adapters/tauri-store/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/tauri-store/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/adapters/unstorage/tsconfig.json": {
+      "fingerprint": "7b1a7f533f791542f5c6dcdb608dfaf2e901f373c4bb961365e2214530d491f7",
+      "snapshot": {
+        "packages/adapters/unstorage/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/adapters/unstorage/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/core/tsconfig.json": {
+      "fingerprint": "55e0e31fc1c24dc89fab68289dcedd0dbfce877419c7fe5b5481a9a5842b4aae",
+      "snapshot": {
+        "packages/core/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/core/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/devtools/tsconfig.json": {
+      "fingerprint": "7bd632b0f29a401a21e91f8f4f226972649a77504a573c2b176828be9f53f9aa",
+      "snapshot": {
+        "packages/devtools/tsconfig.json": "15e503bd31f4999364183bf60fef44db554aaf4ca74c7d72ec0143104aa9dfef"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/devtools/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/devtools/tsdown.config.ts": {
+      "fingerprint": "7608e37293a527f1eec73fab715a4a07618982f1f05b9229e91453a9ad727e59",
+      "snapshot": {
+        "packages/devtools/tsdown.config.ts": "211b5e20b0ee4040acd6afcb236ce159e274e0d521b1f74d7b7a23b5c49eef84"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/devtools/tsdown.config.ts at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/react/tsconfig.json": {
+      "fingerprint": "56a4df9f342e3c1a0efd5f05167a66725e0e70d3e1dd80419233e1610d49c0e2",
+      "snapshot": {
+        "packages/react/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/react/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/solid/tsconfig.json": {
+      "fingerprint": "052c64c53c4d25144d58000863668217ca0eff38445397c5198f91e0ae85332a",
+      "snapshot": {
+        "packages/solid/tsconfig.json": "30e5000d650ddb49502efe174f5c4524ad569ba9074b85f75be47bb8fb5e0911"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/solid/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/svelte/src/utilities/Counter.fixture.svelte": {
+      "fingerprint": "9c2b9e151e87b84b4f3f966720f47854de8a25b2a6b3dfa66759b843bbbdda54",
+      "snapshot": {
+        "packages/svelte/src/utilities/Counter.fixture.svelte": "6fe1bf03ea7fb0c59f256d35e37c37643f2856be44b4b73c9155a3c7073268e6"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/Counter.fixture.svelte at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/svelte/src/utilities/IdentityHarness.fixture.svelte": {
+      "fingerprint": "4bc035e26c36c3f1fef6a838858593104e77f34dcf047cdea32c1d50904d76e8",
+      "snapshot": {
+        "packages/svelte/src/utilities/IdentityHarness.fixture.svelte": "b5881b58cb62fac2f153bb4c44db88d01430d5acfc17a0fdd44f9397fe2e49ee"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/IdentityHarness.fixture.svelte at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/svelte/src/utilities/Value.fixture.svelte": {
+      "fingerprint": "2d72217844bd408742804290bc506032dc8f206e91ab6a44779b423aa0db72f8",
+      "snapshot": {
+        "packages/svelte/src/utilities/Value.fixture.svelte": "3fb3eab33c2897940580f6b4196801f6510d85c51b157cb0bfbebdc0d1dbf78b"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/Value.fixture.svelte at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/svelte/tsconfig.json": {
+      "fingerprint": "e2c7c89e8950ad3f992c9a57fc11627e03d9336f31d8804fb55d2d79b3fa9523",
+      "snapshot": {
+        "packages/svelte/tsconfig.json": "7f2983a041403f9c11851bf52b1f885e2b2678a669bf4bbe5e572ba1cc46a5f3"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/svelte/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:packages/vue/tsconfig.json": {
+      "fingerprint": "1aaf8ce97c8e47f5e6a791a2e45ab16b6b7a56e18e12a8941623c439777cf09b",
+      "snapshot": {
+        "packages/vue/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: packages/vue/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:scripts/check.mjs": {
+      "fingerprint": "0c29eb4925a181925e9d6f3cf84feb7d5ff2c382052fba063dbf86a8ca0c3095",
+      "snapshot": {
+        "scripts/check.mjs": "37e97cd04f9a39a0b55cb1e9c2f0f2b759f2e78a3d9d7e5b84de284793ee9b0b"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: scripts/check.mjs at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:scripts/packages.mjs": {
+      "fingerprint": "3c3475b8a0b12c419b3b518cca5afb6f2ecfabe2051b82c50151c8931e94c55b",
+      "snapshot": {
+        "scripts/packages.mjs": "232147ad4f8e4cd66a01e831ce7d8573c9b4928c838541da7a35f582a5f405b2"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: scripts/packages.mjs at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:scripts/verify-lint-rules.mjs": {
+      "fingerprint": "599bba46cdb0a60b74356a6573a5afc12cf71db8a5c0cc7d7501e63005feb6cb",
+      "snapshot": {
+        "scripts/verify-lint-rules.mjs": "b3c1634bed0bebb0e46d247086efb1a4528360e81c3e76f0f723931bd19db7da"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: scripts/verify-lint-rules.mjs at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:scripts/verify-no-any.mjs": {
+      "fingerprint": "b3f9c34539844b62f0fcd80071e3f7f97d057aeb9fbbdb99713a4f21f2a4feea",
+      "snapshot": {
+        "scripts/verify-no-any.mjs": "8e4128ebf0b8290a74f184e78714bd07f943888fe4ac312bd1acfebd8201545d"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: scripts/verify-no-any.mjs at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:scripts/verify-packages.mjs": {
+      "fingerprint": "35de307f798cd0349ed4929b97c1d1ed3ee92c4dddeacc1bdf6dbb752ff8d5ba",
+      "snapshot": {
+        "scripts/verify-packages.mjs": "4bcfdf8b0bd168998be224585ef88c1cfac9df344e1f7488a5a98dd18213ea9f"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: scripts/verify-packages.mjs at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:tests/browser/tsconfig.json": {
+      "fingerprint": "0cdc02d1976d91feffa576b5f36678ba25a7d62f9ab85cbdfb0f41aa1f2736be",
+      "snapshot": {
+        "tests/browser/tsconfig.json": "e7dded64dfe2bf8cd9367fefe2fa0422475aa3717e025c638166d548f3173ad5"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: tests/browser/tsconfig.json at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
+      ]
+    },
+    "source:vitest.config.ts": {
+      "fingerprint": "367f3cecbeeabdad50d4b7df28121f88e40a33253115b3ff6987be64a8988900",
+      "snapshot": {
+        "vitest.config.ts": "380fe3af9704f40bcdfc301e62910ca6ae6d81a546741ea7db8d19ef72837be7"
+      },
+      "head": "0bbbb4cb316ea2b32d508087144e06b89c24d74c",
+      "outcome": "no-change",
+      "reason": "Only the tools, the tests and written-out types changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
+      "evidence": [
+        "Changed: vitest.config.ts at 0bbbb4cb316ea2b32d508087144e06b89c24d74c"
       ]
     }
   }
