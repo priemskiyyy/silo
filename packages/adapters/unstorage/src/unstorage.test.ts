@@ -87,3 +87,24 @@ test("native is the storage, and dispose leaves its data alone", async () => {
   expect(adapter.native).toBe(storage);
   expect(await storage.getItem(encodeURIComponent("silo:theme"))).toBe("dark");
 });
+
+test.each([
+  1 / 70,
+  -1 / 70,
+  0.012345678901234567,
+  1_700_000_000_000_000_000,
+  Number.MAX_SAFE_INTEGER,
+  Number.MAX_VALUE,
+  Number.MIN_VALUE,
+  1e21,
+  0.1 + 0.2,
+  -0.5,
+  0,
+])("the number %d reads back as itself", async (number) => {
+  const { adapter } = setup();
+
+  await adapter.set("silo:ratio", number);
+
+  expect(await adapter.get("silo:ratio")).toBe(number);
+  adapter.dispose();
+});

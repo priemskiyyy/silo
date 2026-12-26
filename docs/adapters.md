@@ -1354,6 +1354,9 @@ driver's keys. No `observe`.
   `null` for both, so the adapter asks `hasItem` on a `null` answer, one more
   round trip on that path.
 - **Store what JSON can express.** `undefined` is a removal.
+- **A long number is stored with an exponent**, `1.4285714285714285e-2`, because
+  unstorage reads one with more than 17 decimals back as text. One that an
+  earlier release stored stays text until it is written again.
 - **No `format`.** The JSON step is fixed, because the driver decides what it
   does with the string underneath.
 
