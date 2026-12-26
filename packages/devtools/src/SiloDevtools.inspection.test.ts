@@ -1,7 +1,7 @@
 import { Silo, value } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
 import { fireEvent, within } from "@testing-library/dom";
-import { macrotask } from "src/devtools.fixture";
+import { createStore, macrotask } from "src/devtools.fixture";
 import { SiloDevtools } from "src/SiloDevtools";
 import { inspectContext } from "src/utils/inspectContext";
 import { afterEach, expect, test, vi } from "vitest";
@@ -160,4 +160,36 @@ test("a value that refuses to be looked at leaves the panel standing", () => {
   expect(view().getByLabelText("Snapshot").textContent).toContain(
     "[Unable to inspect this value]",
   );
+});
+
+test("a panel dragged to a fractional size comes back at that size", () => {
+  const { silo } = createStore();
+  const first = mountDevtools({ silo, initialIsOpen: true });
+  const handle = first
+    .view()
+    .getByRole("separator", { name: "Resize devtools" });
+  const pointer = (type: string, clientY: number) =>
+    Object.assign(new Event(type, { bubbles: true, composed: true }), {
+      clientX: 0,
+      clientY,
+      pointerId: 1,
+    });
+  Object.assign(handle, { setPointerCapture: () => {} });
+
+  handle.dispatchEvent(pointer("pointerdown", 300));
+  handle.dispatchEvent(pointer("pointermove", 249.5));
+  handle.dispatchEvent(pointer("pointerup", 249.5));
+  const height = () =>
+    first.view().getByRole("complementary", { name: "Silo devtools" }).style
+      .height;
+  const dragged = height();
+  expect(dragged).not.toBe("420px");
+  first.devtools.unmount();
+
+  const second = mountDevtools({ silo });
+
+  expect(
+    second.view().getByRole("complementary", { name: "Silo devtools" }).style
+      .height,
+  ).toBe(dragged);
 });
