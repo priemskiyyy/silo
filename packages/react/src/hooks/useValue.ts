@@ -54,7 +54,7 @@ export function useValue<TKey extends RegisteredKey>(
     }
     return context.scope.value(source);
   }, [context, source]);
-  const snapshot = useObservableValue(value, value.get, onChange);
+  const snapshot = useObservableValue(value, () => value.get(), onChange);
   const setValue: Dispatch<SetStateAction<RegisteredValue<TKey>>> = useCallback(
     (next) => {
       if (isUpdater(next)) {

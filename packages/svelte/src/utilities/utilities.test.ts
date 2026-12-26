@@ -1,4 +1,5 @@
 import { Silo, value } from "@priemskiyyy/silo";
+import type { SiloValue } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { flushSync, tick } from "svelte";
@@ -233,4 +234,59 @@ test("unmount releases every value and status subscription", async () => {
   view.unmount();
   await tick();
   expect(released).toHaveBeenCalledTimes(6);
+});
+
+// The type of a handle says methods, so an application may write one that needs its receiver.
+class OwnHandle implements SiloValue<number> {
+  #inner;
+  fallback = 0;
+  status;
+
+  constructor(inner: SiloValue<number>) {
+    this.#inner = inner;
+    this.status = inner.status;
+  }
+
+  get() {
+    return this.#inner.get();
+  }
+
+  subscribe(listener: () => void) {
+    return this.#inner.subscribe(listener);
+  }
+
+  set(next: number) {
+    this.#inner.set(next);
+  }
+
+  remove() {
+    this.#inner.remove();
+  }
+
+  hydrated() {
+    return this.#inner.hydrated();
+  }
+
+  reload() {
+    return this.#inner.reload();
+  }
+
+  flush() {
+    return this.#inner.flush();
+  }
+}
+
+test("a handle that needs its receiver is read and followed", async () => {
+  const { silo } = createHarness();
+  const handle = new OwnHandle(silo.scope("own").value("count"));
+  render(HandleView, {
+    root: silo.value("count"),
+    handle,
+    onChange: () => {},
+  });
+  flushSync();
+
+  await fireEvent.click(screen.getByRole("button"));
+
+  expect(screen.getByRole("button").textContent?.trim()).toBe("1/1/ready");
 });

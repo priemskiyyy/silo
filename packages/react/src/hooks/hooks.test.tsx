@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { Silo, value } from "@priemskiyyy/silo";
+import type { SiloValue } from "@priemskiyyy/silo";
 import { createMockAdapter } from "@priemskiyyy/silo/mock";
 import { act, cleanup, renderHook } from "@testing-library/react";
 import type { PropsWithChildren } from "react";
@@ -465,4 +466,56 @@ describe("useSiloStatus", () => {
       error: { phase: "migrate", cause: expect.any(Error) },
     });
   });
+});
+
+// The type of a handle says methods, so an application may write one that needs its receiver.
+class OwnHandle implements SiloValue<number> {
+  #inner;
+  fallback = 0;
+  status;
+
+  constructor(inner: SiloValue<number>) {
+    this.#inner = inner;
+    this.status = inner.status;
+  }
+
+  get() {
+    return this.#inner.get();
+  }
+
+  subscribe(listener: () => void) {
+    return this.#inner.subscribe(listener);
+  }
+
+  set(next: number) {
+    this.#inner.set(next);
+  }
+
+  remove() {
+    this.#inner.remove();
+  }
+
+  hydrated() {
+    return this.#inner.hydrated();
+  }
+
+  reload() {
+    return this.#inner.reload();
+  }
+
+  flush() {
+    return this.#inner.flush();
+  }
+}
+
+test("a handle that needs its receiver is read and followed", () => {
+  const { silo } = syncHarness({ "silo:count": 4 });
+  const handle = new OwnHandle(silo.value("count"));
+  const view = renderHook(() => useValue(handle));
+  expect(view.result.current[0]).toBe(4);
+
+  act(() => view.result.current[1]((previous) => previous + 1));
+
+  expect(view.result.current[0]).toBe(5);
+  silo.dispose();
 });
