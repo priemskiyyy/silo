@@ -167,3 +167,25 @@ test("failed writes leave the cached data unchanged and cannot leak into a later
   ]);
   adapter.dispose();
 });
+
+test("a file that cannot be read is an error, and is not overwritten as if it were empty", () => {
+  // A directory in its place fails to read for every user, root included.
+  const path = join(directory, "state.json");
+  mkdirSync(path);
+  const adapter = jsonFile({ path });
+
+  expect(() => adapter.get("silo:theme")).toThrow(/EISDIR/);
+  expect(() => adapter.set("silo:theme", "dark")).toThrow(/EISDIR/);
+});
+
+test("a write whose last step fails leaves the cached data as it was", () => {
+  const path = join(directory, "state.json");
+  const adapter = jsonFile({ path });
+  adapter.set("silo:theme", "dark");
+  // The new file cannot take the place of a folder that is not empty.
+  rmSync(path);
+  mkdirSync(join(path, "in the way"), { recursive: true });
+
+  expect(() => adapter.set("silo:theme", "light")).toThrow();
+  expect(adapter.get("silo:theme")).toBe("dark");
+});

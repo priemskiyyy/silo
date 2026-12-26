@@ -151,3 +151,14 @@ test("dispose keeps what the keychain holds, and the adapter does not observe", 
   expect(adapter.available()).toBe(true);
   expect("observe" in adapter).toBe(false);
 });
+
+test("a foreign service is skipped also when it happens to be base64url", async () => {
+  const { module, entries } = createFakeKeychain();
+  const adapter = keychain({ keychain: module });
+  await adapter.set("silo:token", "abc");
+  // Without the length of the prefix this name decodes to a key.
+  const foreign = `other${encodeKey("silo:stolen")}`;
+  entries.set(foreign, { username: "x", password: "y" });
+
+  expect(await adapter.keys?.()).toEqual(["silo:token"]);
+});

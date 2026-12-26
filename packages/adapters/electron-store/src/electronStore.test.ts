@@ -121,3 +121,13 @@ test("an available override decides the probe, so a candidate list can be gated"
   expect(gated.available()).toBe(false);
   gated.dispose();
 });
+
+test("an absent key stays absent although the store answers a default for it", () => {
+  const { store } = createFakeStore();
+  const adapter = electronStore({
+    // electron-store's get reaches into the prototype of what it holds.
+    store: { ...store, get: () => "from somewhere else" },
+  });
+
+  expect(adapter.get("silo:theme")).toBeUndefined();
+});
