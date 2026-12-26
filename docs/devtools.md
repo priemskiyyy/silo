@@ -169,14 +169,14 @@ Rows are coloured by kind. The chips above them filter one kind at a time and
 carry live counts; the search box matches everything else, including keys and
 error messages.
 
-| Kind        | Events                                                                                 |
-| ----------- | -------------------------------------------------------------------------------------- |
-| `ERROR`     | `write refused`, `migration failed`, and a `hydrate landed` whose outcome is `invalid` |
-| `WRITE`     | `write accepted`, `write durable`                                                      |
-| `READ`      | `record created`, `hydrate landed`                                                     |
-| `OUTSIDE`   | `outside applied`, `outside dropped`                                                   |
-| `MIGRATION` | `migration version`, `migration step`, `migration done`                                |
-| `STORE`     | `scope released`, `store disposed`                                                     |
+| Kind        | Events                                                                                                       |
+| ----------- | ------------------------------------------------------------------------------------------------------------ |
+| `ERROR`     | `write refused`, `migration failed`, `observation failed`, and a `hydrate landed` whose outcome is `invalid` |
+| `WRITE`     | `write accepted`, `write durable`                                                                            |
+| `READ`      | `record created`, `hydrate landed`                                                                           |
+| `OUTSIDE`   | `outside applied`, `outside dropped`                                                                         |
+| `MIGRATION` | `migration version`, `migration step`, `migration done`                                                      |
+| `STORE`     | `scope released`, `store disposed`                                                                           |
 
 Expanding a row shows the full context with a copy button. When the panel is
 collapsed, the launcher turns red the moment an error arrives and stays red
@@ -256,8 +256,8 @@ Every event carries the same six fields:
 | ----------- | ------------------------------------------------------------------------------------------------------------------- |
 | `source`    | `value` for a record's own events, `migration` for the chain, `store` for scope release and disposal.               |
 | `type`      | One of the phrases below.                                                                                           |
-| `storage`   | The storage name for `value` events, `null` otherwise.                                                              |
-| `key`       | The physical key for `value` events, `null` otherwise.                                                              |
+| `storage`   | The storage name for `value` events and `observation failed`, `null` otherwise.                                     |
+| `key`       | The physical key for `value` events, and for `observation failed` when it names one.                                |
 | `timestamp` | `Date.now()` when the event was emitted.                                                                            |
 | `context`   | Event details, including outcomes, versions and error causes. Causes may contain arbitrary application or SDK data. |
 

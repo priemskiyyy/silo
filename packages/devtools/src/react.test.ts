@@ -218,3 +218,32 @@ test("closing the plugin's tab unmounts the panel and reopening it mounts it aga
   ).toContain("write durable");
   silo.dispose();
 });
+
+test("a parent render leaves the inspector mounted, so Pause stays pressed", () => {
+  const { silo } = createStore();
+  const Application = ({ title }: { title: string }) =>
+    createElement(
+      SiloProvider,
+      { silo },
+      title,
+      createElement(SiloDevtools, { initialIsOpen: true }),
+    );
+  const view = render(createElement(Application, { title: "Inbox" }));
+
+  const inspector = () => {
+    const root = view.container.querySelector("[data-silo-devtools]")
+      ?.shadowRoot?.firstElementChild;
+
+    if (!(root instanceof HTMLElement)) {
+      throw new Error("The inspector is not mounted.");
+    }
+
+    return within(root);
+  };
+
+  act(() => inspector().getByRole("button", { name: "Pause" }).click());
+  view.rerender(createElement(Application, { title: "Settings" }));
+
+  expect(inspector().queryByRole("button", { name: "Resume" })).not.toBeNull();
+  silo.dispose();
+});

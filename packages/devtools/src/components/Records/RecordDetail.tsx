@@ -30,13 +30,22 @@ const reach = (silo: Silo, record: SiloSnapshot["records"][number]) => {
   return scope.value(record.path);
 };
 
+const describeValue = (value: unknown) => {
+  try {
+    return formatContextText(inspectContext(value, true));
+  } catch {
+    // Such as a revoked proxy, which throws whatever is asked of it.
+    return "[Unable to inspect this value]";
+  }
+};
+
 /** The selected record: its identity, its snapshot, and the two actions a developer needs. */
 export const RecordDetail = (props: RecordDetailProps) => {
   const [draft, setDraft] = createSignal("");
   const [failure, setFailure] = createSignal<string | null>(null);
   const snapshot = () =>
     props.showValues
-      ? formatContextText(inspectContext(props.record.value, true))
+      ? describeValue(props.record.value)
       : '[Values are hidden] Tick "Show values" to see the snapshot.';
 
   const handleSetClick = () => {
@@ -50,7 +59,13 @@ export const RecordDetail = (props: RecordDetailProps) => {
     }
 
     setFailure(null);
-    reach(props.silo, props.record).set(parsed);
+
+    try {
+      reach(props.silo, props.record).set(parsed);
+    } catch (error) {
+      // The key's codec refuses to encode it.
+      setFailure(error instanceof Error ? error.message : "Refused by codec");
+    }
   };
   const handleRemoveClick = () => {
     setFailure(null);

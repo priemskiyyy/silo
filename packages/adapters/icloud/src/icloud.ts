@@ -1,4 +1,5 @@
 import { createTextStorageAdapter } from "@priemskiyyy/silo";
+import { listenToRemoteChanges } from "src/listenToRemoteChanges";
 import type { IcloudAdapterOptions } from "src/types/IcloudAdapterOptions";
 
 const alwaysAvailable = () => true;
@@ -17,7 +18,7 @@ export const icloud = ({
   format,
 }: IcloudAdapterOptions) => {
   const stops = new Set<() => void>();
-  let registration: ReturnType<typeof store.registerKVStoreRemoteChangedEvent>;
+  let stopListening: (() => void) | undefined;
 
   return createTextStorageAdapter({
     mode: "async",
@@ -34,12 +35,12 @@ export const icloud = ({
         stop();
       }
 
-      registration?.remove();
-      registration = undefined;
+      stopListening?.();
+      stopListening = undefined;
     },
     observe: (listener) => {
-      if (registration === undefined) {
-        registration = store.registerKVStoreRemoteChangedEvent();
+      if (stopListening === undefined) {
+        stopListening = listenToRemoteChanges(store);
       }
 
       let stopped = false;

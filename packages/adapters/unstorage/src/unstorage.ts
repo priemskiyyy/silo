@@ -13,6 +13,19 @@ const decodeKey = (key: string) => {
   }
 };
 
+// unstorage hands a longer number back as the text it was, and one with an exponent as a number.
+const READABLE_NUMBER = /^-?\d{1,16}(?:\.\d{1,17})?$/;
+
+const stringify = (value: unknown) => {
+  const text = JSON.stringify(value);
+
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    return text;
+  }
+
+  return READABLE_NUMBER.test(text) ? text : value.toExponential();
+};
+
 /**
  * Wraps an unstorage instance, preserving physical keys and JSON value types.
  *
@@ -39,7 +52,7 @@ export const unstorage = ({
       return (await storage.hasItem(encodeKey(key))) ? null : undefined;
     },
     set: async (key, value) => {
-      const text = JSON.stringify(value);
+      const text = stringify(value);
 
       if (text === undefined) {
         await storage.removeItem(encodeKey(key));

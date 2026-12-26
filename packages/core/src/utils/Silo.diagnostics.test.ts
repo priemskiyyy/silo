@@ -952,3 +952,31 @@ test.each(["hydrate landed", "outside applied"])(
     silo.dispose();
   },
 );
+
+test("a refused write is recorded although a newer one waits behind it", async () => {
+  const mock = createMockAdapter({ mode: "async", hold: true });
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [mock.adapter],
+        schema: { theme: value({ fallback: "light" }) },
+      },
+    },
+  });
+  const refused: unknown[] = [];
+  silo.diagnostics.events.subscribe((event) => {
+    if (event.type === "write refused") {
+      refused.push(event.context);
+    }
+  });
+  const theme = silo.value("theme");
+  theme.set("dark");
+  theme.set("solar");
+  const cause = new Error("offline");
+  mock.calls.at(-1)?.fail(cause);
+  await macrotask();
+
+  expect(refused).toEqual([{ generation: 1, cause }]);
+  expect(theme.status.get()).toEqual({ state: "ready" });
+  silo.dispose();
+});

@@ -87,6 +87,20 @@ and leaves the unsaved snapshot alone; retry the write with `set()` first.
 Concurrent reloads share a read. A newer local mutation or valid external value
 supersedes the read, so a delayed response cannot overwrite it.
 
+A `status` listener that calls `reload()` when it hears of a failed read shares
+that read too: the call rejects with the same error, and nothing is read again.
+To retry, call `reload()` in a later task, with a delay and a limit of your own:
+
+```ts
+const stopRetrying = draft.status.subscribe(() => {
+  const status = draft.status.get();
+
+  if (status.state === "error" && status.error.phase === "read") {
+    setTimeout(() => draft.reload().catch(() => {}), 5_000);
+  }
+});
+```
+
 A failed reload keeps the current value and reports `read`. An initial read still
 reports `hydrate` and uses the fallback. `reload()` rejects on failure;
 `hydrated()` continues to resolve when the initial attempt finishes, including
@@ -311,7 +325,8 @@ listeners.
 
 ## Dispose
 
-`dispose()` rejects pending `reload()` calls and every outstanding `hydrated()` promise with
+`dispose()` rejects pending `reload()` calls with `This Silo was disposed`,
+rejects every outstanding `hydrated()` promise with
 `This Silo was disposed before "<key>" finished hydrating.`, rejects a
 pending `flush()` the same way, stops notifications, and refuses new
 mutations silently. A `set()` after disposal is a no-op, not a throw, so

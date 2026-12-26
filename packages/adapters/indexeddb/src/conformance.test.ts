@@ -20,12 +20,20 @@ testStorageAdapter({
       deep: [new Map([["key", { nested: true }]])],
     },
   },
-  // Another tab announces its own writes on the database's channel, which is
-  // the only thing this adapter can observe: IndexedDB itself has no change
-  // event to listen to.
-  externalWrite: (_adapter, change) => {
-    const publisher = new BroadcastChannel(`silo:indexeddb:${DATABASE}:values`);
-    publisher.postMessage(change);
-    publisher.close();
+  // Another tab commits its own writes and announces them on the database's
+  // channel, which is the only thing this adapter can observe: IndexedDB
+  // itself has no change event to listen to.
+  externalWrite: async (_adapter, change) => {
+    const otherTab = indexedDb({ name: DATABASE });
+
+    if (change.key === null) {
+      for (const key of (await otherTab.keys?.()) ?? []) {
+        await otherTab.remove(key);
+      }
+    } else {
+      await otherTab.set(change.key, change.value);
+    }
+
+    otherTab.dispose();
   },
 });

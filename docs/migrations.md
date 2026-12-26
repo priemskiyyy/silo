@@ -103,7 +103,12 @@ const silo = new Silo({
 export const start = async () => {
   await silo.ready();
 
-  return silo.value("theme").get();
+  const theme = silo.value("theme");
+
+  // An asynchronous storage answers after the value was reached.
+  await theme.hydrated();
+
+  return theme.get();
 };
 ```
 

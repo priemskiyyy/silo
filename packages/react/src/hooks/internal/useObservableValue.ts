@@ -1,5 +1,10 @@
 import type { ObservableValue } from "@priemskiyyy/silo";
-import { useEffect, useEffectEvent, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useSyncExternalStore,
+} from "react";
 
 /**
  * Reads an external snapshot and optionally observes subsequent changes with the latest callback.
@@ -34,5 +39,11 @@ export const useObservableValue = <TValue>(
     return value.subscribe(() => handleChange());
   }, [value, hasOnChange]);
 
-  return useSyncExternalStore(value.subscribe, value.get, getServerSnapshot);
+  // Called on the handle, because one that an application wrote may need its receiver.
+  const subscribe = useCallback(
+    (listener: () => void) => value.subscribe(listener),
+    [value],
+  );
+
+  return useSyncExternalStore(subscribe, () => value.get(), getServerSnapshot);
 };

@@ -219,3 +219,46 @@ test("release cancels only the old record's pending migration admission", async 
   ).toHaveLength(1);
   silo.dispose();
 });
+
+test("clear removes every declared key when a listener releases the scope at the first one", async () => {
+  const mock = createMockAdapter();
+  mock.store.set("silo:users:7:token", "abc");
+  mock.store.set("silo:users:7:profile", "ada");
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [mock.adapter],
+        schema: { token: value<string>(), profile: value<string>() },
+      },
+    },
+  });
+  const account = silo.scope("users:7");
+  const token = account.value("token");
+  const released: Promise<void>[] = [];
+  token.subscribe(() => released.push(account.release()));
+
+  await account.clear();
+  await Promise.all(released);
+
+  expect(released).toHaveLength(1);
+  expect([...mock.store.keys()]).toEqual([]);
+  silo.dispose();
+});
+
+test("clear rejects when a listener disposes the store before every key is removed", async () => {
+  const mock = createMockAdapter();
+  mock.store.set("silo:token", "abc");
+  mock.store.set("silo:profile", "ada");
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [mock.adapter],
+        schema: { token: value<string>(), profile: value<string>() },
+      },
+    },
+  });
+  silo.value("token").subscribe(() => silo.dispose());
+
+  await expect(silo.clear()).rejects.toThrow("This Silo was disposed");
+  expect([...mock.store.keys()]).toEqual(["silo:profile"]);
+});

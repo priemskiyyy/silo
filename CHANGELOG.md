@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Core: `clear()` removes every key although a listener releases the scope in between, and rejects when one disposes the store. A codec or a migration that answers `undefined` removes the key instead of storing `undefined`. `expires: { in: Infinity }` survives a text backend. A `reload()` from a status listener that hears of a failed read is answered instead of hanging.
+- Conformance suite: catches an adapter that trims its keys, writes in its availability probe, or reports one removal when several keys were cleared, so an adapter of your own can fail where it passed. A harness may throw at once after dispose.
+- localStorage, sessionStorage, IndexedDB: a late notification from another tab no longer shows an older value than the storage holds. A test that dispatches a `StorageEvent` has to write the area first, as a browser does.
+- Cookie: a removal that leaves the cookie in place, because it was stored with another path or domain, reports a write error. `clear()` can reject for it.
+- Search params: parameters of others keep their spelling.
+- SQLite: an absent key is absent on `bun:sqlite`. unstorage: a number with many digits stays a number. iCloud: disposing one adapter no longer silences another one. Simulcast: a wrapped adapter that uses `this` works.
+- React, Svelte: a value handle that needs its receiver works.
+- Devtools: the React inspector keeps its state when its parent renders, the launcher stays red until the panel is opened, a refused value says why, and a `Date`, `Map` or `Set` is shown. Refused writes are recorded although a newer one waits behind them.
 - Add an Expo example with scoped drafts, user preferences, SecureStore, and cache release.
 - Put the browser notebook first, improve phone navigation and recovery controls, and confirm notebook deletion.
 

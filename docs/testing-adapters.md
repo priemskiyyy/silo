@@ -95,8 +95,14 @@ testStorageAdapter({
   name: "session-storage",
   createAdapter: () => sessionStorageAdapter(),
   // The `storage` event never fires in the tab that wrote, so another tab is
-  // the only thing a harness can play, and it plays it by dispatching one.
+  // the only thing a harness can play: it writes the area, then dispatches one.
   externalWrite: (adapter, change) => {
+    if (change.key === null) {
+      adapter.native?.clear();
+    } else {
+      adapter.native?.setItem(change.key, JSON.stringify(change.value));
+    }
+
     globalThis.dispatchEvent(
       new StorageEvent("storage", {
         key: change.key,
@@ -199,7 +205,8 @@ later.
 
 - The factory reports a `name`, the `mode` every instance agrees on, and a
   `native` property, which may be `null` where the platform is absent.
-- `available()` answers a boolean without touching the store.
+- `available()` answers a boolean, and leaves no key behind when the adapter
+  has `keys`.
 - `native` identity is stable across operations.
 - A missing key reads `undefined`; `null` round-trips and stays distinct.
 - Every corpus value round-trips; a later write overwrites; `remove` deletes

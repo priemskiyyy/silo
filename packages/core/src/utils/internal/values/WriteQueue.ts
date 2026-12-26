@@ -236,6 +236,7 @@ export class WriteQueue {
     );
     this.#options.trace?.changed();
     if (this.#generation.accepted !== operation.generation) {
+      this.#options.trace?.refused(operation.generation, error);
       return;
     }
 

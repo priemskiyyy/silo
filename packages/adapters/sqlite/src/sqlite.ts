@@ -70,7 +70,8 @@ export const sqlite = ({
     read: (key) => {
       const row = statements().select.get(key);
 
-      if (row === undefined) {
+      // bun:sqlite answers null when no row matches, and the other drivers undefined.
+      if (row === undefined || row === null) {
         return undefined;
       }
 

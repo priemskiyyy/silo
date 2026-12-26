@@ -378,3 +378,30 @@ test("a rejected synchronous migration is contained and cannot advance the versi
   expect(mock.store.has("silo::version")).toBe(false);
   silo.dispose();
 });
+
+test("a coarse change after a failed migration leaves the hydrate error as it is", async () => {
+  const mock = createMockAdapter();
+  const cause = new Error("step failed");
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [mock.adapter],
+        schema: { theme: value({ fallback: "light" }) },
+      },
+    },
+    migrations: {
+      1: () => {
+        throw cause;
+      },
+    },
+  });
+  const theme = silo.value("theme");
+  const closed = { state: "error", error: { phase: "hydrate", cause } };
+  expect(theme.status.get()).toEqual(closed);
+
+  mock.emit({ key: null });
+  mock.emit({ key: "silo:theme", value: "dark" });
+
+  expect(theme.status.get()).toEqual(closed);
+  silo.dispose();
+});

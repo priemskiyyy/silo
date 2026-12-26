@@ -138,7 +138,13 @@ export class ValueRecord {
       return;
     }
 
-    this.#mutate({ kind: "set", raw: resources.codec.encode(value) }, value);
+    const raw = resources.codec.encode(value);
+
+    // undefined means absent, also when a codec answers it.
+    this.#mutate(
+      raw === undefined ? { kind: "remove" } : { kind: "set", raw },
+      value,
+    );
   };
 
   remove = () => {
@@ -183,6 +189,11 @@ export class ValueRecord {
   }
 
   invalidate() {
+    // A failed migration has told its error, and there is nothing to read again.
+    if (this.#lifecycle.state === "FAILED") {
+      return;
+    }
+
     return this.#load(
       this.#state.get().status.state === "hydrating" ? "HYDRATION" : "EXTERNAL",
     );
@@ -394,10 +405,6 @@ export class ValueRecord {
       return;
     }
 
-    if (inbound.kind === "invalid") {
-      read.completion?.reject(inbound.error);
-    }
-
     if (read.source === "HYDRATION") {
       this.#trace("hydrate landed", () => ({
         outcome: inbound.kind,
@@ -406,12 +413,23 @@ export class ValueRecord {
       if (!this.#currentRead(read)) {
         return;
       }
+      if (inbound.kind === "invalid") {
+        // After the callbacks, so that a reload which joined from one of them fails with the read.
+        read.completion?.reject(inbound.error);
+      }
       this.#apply(read.revision, inbound);
       return;
     }
 
     if (read.source === "EXTERNAL") {
+      if (inbound.kind === "invalid") {
+        read.completion?.reject(inbound.error);
+      }
       this.#handleExternal(inbound);
+      if (inbound.kind === "invalid") {
+        // Whoever reloads when hearing of the failure shares this read, and its answer. Another read would fail and be heard again, without an end.
+        read.completion?.reject(inbound.error);
+      }
       if (this.#read === read) {
         this.#read = null;
       }

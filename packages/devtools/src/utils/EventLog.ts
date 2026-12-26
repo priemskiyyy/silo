@@ -18,6 +18,7 @@ export class EventLog {
   #listeners = new Set<() => void>();
   #limit: number;
   #next = 0;
+  #lastErrorAt: number | null = null;
   #scheduled = false;
 
   constructor(limit: number) {
@@ -25,6 +26,11 @@ export class EventLog {
   }
 
   get = () => this.#events;
+
+  /** When the latest error came, also after newer events have pushed it out. */
+  get lastErrorAt() {
+    return this.#lastErrorAt;
+  }
 
   setLimit = (limit: number) => {
     this.#limit = clampLimit(limit);
@@ -48,15 +54,23 @@ export class EventLog {
 
   add = (event: SiloDiagnosticEvent, showValues: boolean) => {
     this.#next += 1;
-    this.#events = [
-      { ...event, id: this.#next, ...describeContext(event, showValues) },
-      ...this.#events,
-    ].slice(0, this.#limit);
+    const recorded = {
+      ...event,
+      id: this.#next,
+      ...describeContext(event, showValues),
+    };
+
+    if (recorded.kind === "ERROR") {
+      this.#lastErrorAt = recorded.timestamp;
+    }
+
+    this.#events = [recorded, ...this.#events].slice(0, this.#limit);
     this.#notify();
   };
 
   clear = () => {
     this.#events = [];
+    this.#lastErrorAt = null;
     this.#notify();
   };
 

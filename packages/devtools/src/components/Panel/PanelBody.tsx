@@ -37,6 +37,15 @@ export const PanelBody = (props: PanelBodyProps) => {
     );
   });
 
+  // Another record gets a detail of its own, so that no draft or error moves over to it.
+  const selectedKey = createMemo(() => {
+    const record = selectedRecord();
+
+    return record === null
+      ? null
+      : JSON.stringify([record.storage, record.physicalKey]);
+  });
+
   return (
     <div class="body">
       <RecordList
@@ -46,15 +55,17 @@ export const PanelBody = (props: PanelBodyProps) => {
         onSelect={(record) => filters.update({ record })}
       />
       <div class="main">
-        <Show when={selectedRecord()}>
-          {(record) => (
-            <RecordDetail
-              silo={props.silo}
-              record={record()}
-              showValues={props.recording.showValues}
-              onClose={() => filters.update({ record: null })}
-            />
-          )}
+        <Show when={selectedKey()} keyed>
+          <Show when={selectedRecord()}>
+            {(record) => (
+              <RecordDetail
+                silo={props.silo}
+                record={record()}
+                showValues={props.recording.showValues}
+                onClose={() => filters.update({ record: null })}
+              />
+            )}
+          </Show>
         </Show>
         <Timeline
           events={props.events}

@@ -1,4 +1,5 @@
 import { createTextStorageAdapter } from "@priemskiyyy/silo";
+import { replaceParameter } from "src/replaceParameter";
 import type { SearchParamsAdapterOptions } from "src/types/SearchParamsAdapterOptions";
 
 type Announcement = { key: string; text: string | null };
@@ -80,14 +81,17 @@ export const searchParams = ({
     return platform;
   };
 
+  const textOf = (location: Location) =>
+    hash ? location.hash.slice(1) : location.search;
+
   // The router and other scripts can change the URL without notifying this adapter.
   const parametersOf = (location: Location) =>
-    new URLSearchParams(hash ? location.hash.slice(1) : location.search);
+    new URLSearchParams(textOf(location));
 
-  const replace = (location: Location, parameters: URLSearchParams) => {
+  const replace = (location: Location, parameters: string) => {
     const url = new URL(location.href);
 
-    url[hash ? "hash" : "search"] = parameters.toString();
+    url[hash ? "hash" : "search"] = parameters;
 
     globalThis.history.replaceState(globalThis.history.state, "", url);
   };
@@ -114,16 +118,7 @@ export const searchParams = ({
   };
 
   const apply = (location: Location, { key, text }: Announcement) => {
-    const parameters = parametersOf(location);
-
-    if (text === null) {
-      parameters.delete(key);
-      replace(location, parameters);
-      return;
-    }
-
-    parameters.set(key, text);
-    replace(location, parameters);
+    replace(location, replaceParameter(textOf(location), key, text));
   };
 
   return createTextStorageAdapter<Location | null>({

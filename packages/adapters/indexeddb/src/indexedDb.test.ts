@@ -1,3 +1,4 @@
+import { Silo, value } from "@priemskiyyy/silo";
 import type { StorageChange } from "@priemskiyyy/silo";
 import { indexedDb } from "src/indexedDb";
 import { expect, test, vi } from "vitest";
@@ -238,4 +239,55 @@ test("an available override decides the probe, so a candidate list can be gated"
   expect(plain.available()).toBe(true);
   gated.dispose();
   plain.dispose();
+});
+
+test("a late announcement does not replace what this tab committed after the other one", async () => {
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [indexedDb({ name: "late" })],
+        schema: { theme: value({ fallback: "none" }) },
+      },
+    },
+  });
+  const theme = silo.value("theme");
+  await theme.hydrated();
+  const told = vi.fn();
+  theme.subscribe(() => told(theme.get()));
+
+  // The other tab commits first, and its announcement is still on its way.
+  const otherTab = indexedDb({ name: "late", sharing: "single-tab" });
+  await otherTab.set("silo:theme", "theirs");
+  theme.set("mine");
+  await theme.flush();
+
+  const channel = new BroadcastChannel("silo:indexeddb:late:values");
+  channel.postMessage({ key: "silo:theme", value: "theirs" });
+  // The next announcement is true, and comes after the late one.
+  await otherTab.set("silo:theme", "last");
+  channel.postMessage({ key: "silo:theme", value: "last" });
+  await vi.waitFor(() => expect(theme.get()).toBe("last"));
+
+  expect(told.mock.calls).toEqual([["mine"], ["last"]]);
+  channel.close();
+  otherTab.dispose();
+  silo.dispose();
+});
+
+test("an observer that stops while it reads an announced key hears nothing", async () => {
+  const reader = indexedDb({ name: "stopped-reading" });
+  const writer = indexedDb({ name: "stopped-reading" });
+  const heard = vi.fn();
+  const witness = vi.fn();
+  const stop = reader.observe?.(heard);
+  reader.observe?.(() => stop?.());
+  reader.observe?.(witness);
+
+  await writer.set("key", "one");
+  await writer.set("key", "two");
+  await vi.waitFor(() => expect(witness).toHaveBeenCalledTimes(2));
+
+  expect(heard).toHaveBeenCalledTimes(1);
+  writer.dispose();
+  reader.dispose();
 });

@@ -46,18 +46,18 @@ failures through this path.
 
 ## What each adapter reports
 
-| Adapter                           | Mechanism                                                                                       | Hears                                                                               | Reports `{ key: null }` |
-| --------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------- |
-| `localStorage()`                  | `storage` event, filtered by `storageArea`                                                      | every other tab on the origin                                                       | on `clear()`            |
-| `sessionStorage()`                | `storage` event, filtered by `storageArea`                                                      | contexts sharing the session, such as an iframe                                     | on `clear()`            |
-| `indexedDb()`                     | `BroadcastChannel` announcements                                                                | other silo adapters on the same database and store                                  | never                   |
-| `searchParams()`                  | `popstate`, or `hashchange` with `hash: true`; a `BroadcastChannel` with `sharing: "cross-tab"` | the browser's own navigation, and the other tabs on the path with cross-tab sharing | on navigation           |
-| `chromeStorage()`                 | `area.onChanged`                                                                                | every context of the extension                                                      | never                   |
-| `mmkv()`                          | `addOnValueChangedListener`                                                                     | every writer of the instance, this store included                                   | never                   |
-| `electronStore()`                 | `onDidAnyChange`, one report per key whose JSON changed                                         | every writer of the store                                                           | never                   |
-| `tauriStore()`                    | `onChange`                                                                                      | every writer of the store                                                           | never                   |
-| `icloud()`                        | the remote change event, then a read of each changed key                                        | the same account's other devices                                                    | never                   |
-| `simulcast({ adapter, channel })` | publications on the channel, plus the wrapped adapter's own                                     | every device subscribed to the channel                                              | as published            |
+| Adapter                           | Mechanism                                                                                       | Hears                                                                               | Reports `{ key: null }`     |
+| --------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | --------------------------- |
+| `localStorage()`                  | `storage` event, filtered by `storageArea`                                                      | every other tab on the origin                                                       | on `clear()`                |
+| `sessionStorage()`                | `storage` event, filtered by `storageArea`                                                      | contexts sharing the session, such as an iframe                                     | on `clear()`                |
+| `indexedDb()`                     | `BroadcastChannel` announcements                                                                | other silo adapters on the same database and store                                  | never                       |
+| `searchParams()`                  | `popstate`, or `hashchange` with `hash: true`; a `BroadcastChannel` with `sharing: "cross-tab"` | the browser's own navigation, and the other tabs on the path with cross-tab sharing | on navigation               |
+| `chromeStorage()`                 | `area.onChanged`                                                                                | every context of the extension                                                      | never                       |
+| `mmkv()`                          | `addOnValueChangedListener`                                                                     | every writer of the instance, this store included                                   | never                       |
+| `electronStore()`                 | `onDidAnyChange`, one report per key whose JSON changed                                         | every writer of the store                                                           | never                       |
+| `tauriStore()`                    | `onChange`                                                                                      | every writer of the store                                                           | never                       |
+| `icloud()`                        | the remote change event, then a read of each changed key                                        | the same account's other devices                                                    | when a change names no keys |
+| `simulcast({ adapter, channel })` | publications on the channel, plus the wrapped adapter's own                                     | every device subscribed to the channel                                              | as published                |
 
 Everything else has no `observe`: `memory`, `cookie`, `asyncStorage`,
 `secureStore`, `keychain`, `capacitorPreferences`, `http`, `redis`, `sqlite`,
@@ -93,8 +93,12 @@ The core copes without help from the adapter:
   notifies nobody. An object is a new reference after decoding, so it does
   notify once, with the same content.
 
-An adapter over a platform that echoes therefore forwards everything. See
-[writing an adapter](writing-an-adapter.md).
+One echo can still do harm: a late echo of an **older** write. Write "a" and
+then "ab", and if both writes finish before the echo of "a" arrives, "a" is
+shown until the echo of "ab" follows. A platform that echoes that late needs
+filtering in the adapter, see [writing an adapter](writing-an-adapter.md). The
+simulcast bridge does not filter, because a publication does not say who sent
+it: let the server announce, or a provider that leaves out the sender.
 
 ## A local write always wins
 
@@ -156,9 +160,9 @@ as usual, so nothing is lost.
 
 An external payload that throws in `decode` leaves the last good snapshot
 alone. It is a worse answer than the one already on screen, and unlike a
-hydration failure there is a known-good value to keep. Nothing is reported
-on `status` for it, and nothing is deleted: the raw value stays where the
-other writer put it.
+hydration failure there is a known-good value to keep. The status reports a
+`read` error, unless a first read or a write error is still outstanding.
+Nothing is deleted: the raw value stays where the other writer put it.
 
 A hydration failure takes the other path, reporting
 `{ state: "error", error: { phase: "hydrate" } }` and falling back. See

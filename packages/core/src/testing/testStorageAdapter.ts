@@ -160,13 +160,18 @@ export const testStorageAdapter = <TAdapter extends StorageAdapter>({
       adapter.dispose();
     });
 
-    test("the availability probe answers a boolean without touching the store", () => {
+    test("the availability probe answers a boolean without touching the store", async () => {
       const adapter = createAdapter();
+      const before = lists ? await list(adapter) : [];
 
       expect(
         typeof adapter.available(),
         `${name}: available must answer a boolean, so a store given a list can choose before anything is read`,
       ).toBe("boolean");
+      expect(
+        lists ? await list(adapter) : [],
+        `${name}: available must leave no key behind`,
+      ).toEqual(before);
       adapter.dispose();
     });
 
@@ -299,6 +304,7 @@ export const testStorageAdapter = <TAdapter extends StorageAdapter>({
       const keys = [
         `${prefix}:a:b`,
         `${prefix} spaced `,
+        ` ${prefix}indented`,
         `${prefix}/slash`,
         `${prefix}?query=1&flag`,
         `${prefix}UPPER`,
@@ -322,6 +328,8 @@ export const testStorageAdapter = <TAdapter extends StorageAdapter>({
       for (const near of [
         `${prefix}.a.b`,
         `${prefix}spaced`,
+        `${prefix} spaced`,
+        `${prefix}indented`,
         `${prefix}upper`,
       ]) {
         expect(
@@ -425,19 +433,24 @@ export const testStorageAdapter = <TAdapter extends StorageAdapter>({
         const adapter = createAdapter();
         const changes: StorageChange[] = [];
         const stop = observe(adapter, (change) => changes.push(change));
-        const key = nextKey();
+        const keys = [nextKey(), nextKey()];
 
-        await write(adapter, key, "value");
+        for (const key of keys) {
+          await write(adapter, key, "value");
+        }
+
         await applyExternal(adapter, { key: null });
         // A backend with no clear signal of its own reports a clear as one
         // removal per key, which is the same information spelled out.
         await vi.waitFor(() =>
           expect(
-            changes.some(
-              (change) =>
-                !("error" in change) &&
-                (change.key === null ||
-                  (change.key === key && change.value === undefined)),
+            keys.every((key) =>
+              changes.some(
+                (change) =>
+                  !("error" in change) &&
+                  (change.key === null ||
+                    (change.key === key && change.value === undefined)),
+              ),
             ),
             `${name}: a backend cleared from outside must report { key: null }, or the removal of each key it held`,
           ).toBe(true),
@@ -455,9 +468,12 @@ export const testStorageAdapter = <TAdapter extends StorageAdapter>({
         adapter.dispose();
         // A harness reaches the backend through the adapter it was given, and
         // that transport may be gone once disposed; a failure here is not one.
-        await Promise.resolve(
-          applyExternal(adapter, { key: nextKey(), value: "late" }),
-        ).catch(() => undefined);
+        try {
+          await applyExternal(adapter, { key: nextKey(), value: "late" });
+        } catch {
+          // Tolerated, thrown at once or later.
+        }
+
         await settle();
 
         expect(

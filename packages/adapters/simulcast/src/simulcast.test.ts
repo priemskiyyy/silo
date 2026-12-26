@@ -336,3 +336,33 @@ test("a failed inner subscription releases the channel subscription", () => {
   expect(realtime.subscriptions()).toHaveLength(0);
   adapter.dispose();
 });
+
+test("a wrapped adapter that needs its receiver keeps it", () => {
+  const { adapter: inner, emit } = createMockAdapter();
+  const wrapped = {
+    ...inner,
+    names: [KEY],
+    listeners: new Set<(change: StorageChange) => void>(),
+    keys() {
+      return this.names;
+    },
+    observe(listener: (change: StorageChange) => void) {
+      this.listeners.add(listener);
+
+      return inner.observe?.(listener) ?? (() => {});
+    },
+  };
+  const adapter = simulcast({
+    adapter: wrapped,
+    channel: createRealtime().channel,
+  });
+  const heard = vi.fn();
+
+  adapter.observe?.(heard);
+  emit({ key: KEY, value: "dark" });
+
+  expect(heard).toHaveBeenCalledWith({ key: KEY, value: "dark" });
+  expect(wrapped.listeners.size).toBe(1);
+  expect(adapter.keys?.()).toEqual([KEY]);
+  adapter.dispose();
+});

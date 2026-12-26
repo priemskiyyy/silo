@@ -1,11 +1,43 @@
 /**
  * Copies a context or a stored value into plain, size-bounded data. Reads own
- * property descriptors so getters, toJSON and proxies never run. Redacts
- * sensitive keys always, and hides value-like keys unless values are shown.
+ * property descriptors so getters and toJSON never run. Redacts sensitive keys
+ * always, and hides value-like keys unless values are shown. A Date is its ISO
+ * text, a Map its entries and a Set its items.
  */
 export const inspectContext = (context: unknown, showValues: boolean) => {
   const seen = new WeakSet<object>();
   let remaining = 200;
+
+  const coverOf = (key: string) => {
+    if (/token|authorization|password|secret|cookie/i.test(key)) {
+      return "[Redacted]";
+    }
+
+    if (!showValues && /^(?:value|raw|data)$/i.test(key)) {
+      return "[Values are hidden]";
+    }
+
+    return null;
+  };
+
+  const inspectItems = (
+    items: Map<unknown, unknown> | Set<unknown>,
+    depth: number,
+  ) => {
+    const entries: [unknown, unknown][] = [...items.entries()];
+
+    const inspected = entries.slice(0, 50).map(([key, item]) => {
+      if (items instanceof Set) {
+        return inspect(item, depth + 1);
+      }
+
+      const cover = typeof key === "string" ? coverOf(key) : null;
+
+      return [inspect(key, depth + 1), cover ?? inspect(item, depth + 1)];
+    });
+
+    return entries.length > 50 ? [...inspected, "[Truncated]"] : inspected;
+  };
 
   const inspect = (value: unknown, depth: number): unknown => {
     remaining -= 1;
@@ -39,6 +71,17 @@ export const inspectContext = (context: unknown, showValues: boolean) => {
     }
 
     seen.add(value);
+
+    if (value instanceof Date) {
+      return Number.isNaN(value.getTime())
+        ? "[Invalid Date]"
+        : value.toISOString();
+    }
+
+    if (value instanceof Map || value instanceof Set) {
+      return inspectItems(value, depth);
+    }
+
     const entries = Object.entries(Object.getOwnPropertyDescriptors(value));
     const result: Record<string, unknown> = Object.create(null);
 
@@ -48,13 +91,10 @@ export const inspectContext = (context: unknown, showValues: boolean) => {
         break;
       }
 
-      if (/token|authorization|password|secret|cookie/i.test(key)) {
-        result[key] = "[Redacted]";
-        continue;
-      }
+      const cover = coverOf(key);
 
-      if (!showValues && /^(?:value|raw|data)$/i.test(key)) {
-        result[key] = "[Values are hidden]";
+      if (cover !== null) {
+        result[key] = cover;
         continue;
       }
 

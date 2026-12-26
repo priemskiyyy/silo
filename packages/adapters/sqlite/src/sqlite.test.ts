@@ -128,3 +128,31 @@ test("a silo persists through this adapter and rehydrates from it synchronously"
   expect(reader.value("theme").get()).toBe("dark");
   reader.dispose();
 });
+
+test("an absent key is absent on bun:sqlite, which answers null for no row", () => {
+  const database = new DatabaseSync(":memory:");
+  const bun: SqliteDatabase = {
+    exec: (sql) => database.exec(sql),
+    prepare: (sql) => {
+      const statement = database.prepare(sql);
+
+      return {
+        get: (...params) => statement.get(...params) ?? null,
+        run: (...params) => statement.run(...params),
+        all: (...params) => statement.all(...params),
+      };
+    },
+  };
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [sqlite({ database: bun })],
+        schema: { theme: value({ fallback: "light" }) },
+      },
+    },
+  });
+
+  expect(silo.value("theme").status.get()).toEqual({ state: "ready" });
+  expect(silo.value("theme").get()).toBe("light");
+  silo.dispose();
+});

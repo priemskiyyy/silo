@@ -279,8 +279,10 @@ export const remoteTable = ({
   });
 ```
 
-The conformance suite asserts every one of the generator's behaviors, so an
-adapter written without it has to reimplement them all.
+The [conformance suite](testing-adapters.md) checks that operations are refused
+and observers are silent after disposal. It does not check what the error
+says, or a change that was on its way at that moment, so an adapter written
+without the generator has to reimplement those and test them itself.
 
 ## The keyspace declaration
 

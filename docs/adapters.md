@@ -443,6 +443,8 @@ lists every string key in the store.
 - **Observation is an announcement, not a change feed.** `observe` hears only
   what another Silo adapter on the same database and store announced after
   committing, over a `BroadcastChannel` named `silo:indexeddb:<name>:<store>`.
+  It then reads the announced key from the database, so a late announcement
+  cannot bring back an older value.
   A write from devtools, from another library, or a `deleteDatabase` goes
   unnoticed, and this adapter never reports `{ key: null }` itself.
 - **Private browsing and blocked site data.** `indexedDB` can be absent or refuse
@@ -492,7 +494,8 @@ every tab on the site. The cookie name is the physical key and the value its
 text, both URI encoded. `native` is the `Document`, or `null` where there is
 none. `keys` lists every cookie the page can see, third-party ones included;
 the core only ever reads its own namespace. A removal carries the same `path`
-and `domain` as the write, with `max-age=0`.
+and `domain` as the write, with `max-age=0`. A cookie of the same name on
+another path or domain survives that, and the removal reports a write error.
 
 #### Traps
 
@@ -503,8 +506,8 @@ and `domain` as the write, with `max-age=0`.
   and `document.cookie` does not say so. The adapter reads the header back after
   every write and throws when the cookie is missing, so the value reports a
   write error instead of a reload losing it.
-- **No `observe`.** Another tab's cookie writes are seen on the next read, not
-  live.
+- **No `observe`.** Another tab's cookie writes are seen after `reload()` or in
+  the next store, not live.
 - **A server reads the raw header**, so the value there is the URI-encoded text
   of the format, `%22de%22` for the JSON string `"de"`. Decode with
   `decodeURIComponent` and the same format on the server.
@@ -1060,7 +1063,7 @@ import { memory } from "@priemskiyyy/silo-memory";
 const silo = new Silo({
   storages: {
     default: {
-      adapters: [jsonFile({ path: "~/.config/acme/state.json" }), memory()],
+      adapters: [jsonFile({ path: "./data/state.json" }), memory()],
       schema: { theme: value<"light" | "dark">({ fallback: "light" }) },
     },
   },
@@ -1351,6 +1354,9 @@ driver's keys. No `observe`.
   `null` for both, so the adapter asks `hasItem` on a `null` answer, one more
   round trip on that path.
 - **Store what JSON can express.** `undefined` is a removal.
+- **A long number is stored with an exponent**, `1.4285714285714285e-2`, because
+  unstorage reads one with more than 17 decimals back as text. One that an
+  earlier release stored stays text until it is written again.
 - **No `format`.** The JSON step is fixed, because the driver decides what it
   does with the string underneath.
 
@@ -1506,7 +1512,9 @@ simulcast owns the realtime subscription.
    subscribers are notified, nothing is re-read.
 4. A device may hear its own announcement. The core drops reports while a
    local write is pending. A later echo can notify again if decoding creates
-   a new object reference.
+   a new object reference, and a late echo of an older write shows that older
+   value until the newer echo follows. Let the server announce, or use a
+   provider that does not send a publication back to its sender.
 
 The wrapped adapter's own `observe`, when it has one, keeps working alongside
 the channel. The adapter's name becomes `${name}+simulcast`, which is how the

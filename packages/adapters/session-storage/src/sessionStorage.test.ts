@@ -10,8 +10,24 @@ beforeEach(() => {
   globalThis.localStorage.clear();
 });
 
-const storageEvent = (init: StorageEventInit) =>
-  globalThis.dispatchEvent(new StorageEvent("storage", init));
+// Another tab writes first, and then this page hears of it.
+const storageEvent = ({ key, newValue, storageArea }: StorageEventInit) => {
+  if (typeof key !== "string") {
+    storageArea?.clear();
+  } else if (typeof newValue !== "string") {
+    storageArea?.removeItem(key);
+  } else {
+    storageArea?.setItem(key, newValue);
+  }
+
+  globalThis.dispatchEvent(
+    new StorageEvent("storage", {
+      key: key ?? null,
+      newValue: newValue ?? null,
+      storageArea: storageArea ?? null,
+    }),
+  );
+};
 
 const observe = (adapter: ReturnType<typeof sessionStorage>) => {
   const changes: StorageChange[] = [];
@@ -233,4 +249,31 @@ test("dispose unregisters browser listeners and repeated stops do nothing", () =
   expect(removed.mock.calls).toEqual(
     handlers.map((handler) => ["storage", handler]),
   );
+});
+
+test("a late event does not replace what this page wrote after the other tab", () => {
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [sessionStorage()],
+        schema: { theme: value<string>({ fallback: "light" }) },
+      },
+    },
+  });
+  const theme = silo.value("theme");
+
+  // The other tab writes, and its event is still queued when this page writes too.
+  globalThis.sessionStorage.setItem(KEY, JSON.stringify("theirs"));
+  theme.set("mine");
+  globalThis.dispatchEvent(
+    new StorageEvent("storage", {
+      key: KEY,
+      newValue: JSON.stringify("theirs"),
+      storageArea: globalThis.sessionStorage,
+    }),
+  );
+
+  expect(globalThis.sessionStorage.getItem(KEY)).toBe(JSON.stringify("mine"));
+  expect(theme.get()).toBe("mine");
+  silo.dispose();
 });

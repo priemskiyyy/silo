@@ -8,7 +8,11 @@ export const useObservableValue = <TValue>(
 ): ReadableValue<TValue> => {
   const current = $derived.by(() => {
     const value = observable();
-    return { value, subscribe: createSubscriber(value.subscribe) };
+    return {
+      value,
+      // Called on the handle, because one that an application wrote may need its receiver.
+      subscribe: createSubscriber((update) => value.subscribe(update)),
+    };
   });
   $effect(() => {
     if (typeof onChange !== "function") {
