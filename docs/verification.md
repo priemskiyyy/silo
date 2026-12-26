@@ -29,7 +29,7 @@ supported SDK version or device has been tested.
 | Capacitor Preferences      | Fake plugin                               | No installed application tests                                                                                  |
 | iCloud                     | Fake native module and notifications      | No device, account, or iCloud synchronization tests                                                             |
 | JSON file                  | Real temporary files through Node         | Filesystem behavior is exercised locally                                                                        |
-| SQLite                     | Real `node:sqlite` in-memory database     | No separate Bun or better-sqlite3 driver run                                                                    |
+| SQLite                     | Real `node:sqlite` in-memory database     | Once by hand on `bun:sqlite`; better-sqlite3 not run                                                            |
 | electron-store             | Fake store and change events              | No Electron process tests                                                                                       |
 | Tauri store                | Fake plugin and events                    | No Tauri application tests                                                                                      |
 | Redis                      | Fake client                               | No Redis service tests                                                                                          |
@@ -68,6 +68,49 @@ checks their declarations and imports. This catches packaging and public-type
 problems, not backend behavior. `pnpm check:release` includes the storage browser
 suite, package checks, and documentation checks; run `test:examples` separately
 for the Fieldbook interaction suite.
+
+`pnpm attack` plays random stories and every short order against
+[the laws](internals/architecture.md#the-laws), and plants mistakes that a test
+has to notice. It runs every night. It uses controlled adapters, so it says
+nothing about a device or a service.
+
+## What never ran
+
+- A phone, a tablet or a simulator, with any adapter. The native adapters met
+  only fakes with the shape of their SDK.
+- iCloud with an account, and a prompt for biometrics or a passcode.
+- A real Redis, Cloudflare, Electron or Tauri application, and a browser
+  extension.
+- An application that dies while a write is open. What is on its way then can be
+  lost, and Silo cannot know it. Wait for `flush()` before you say that something
+  is saved.
+- Two tabs that write at the same moment in Firefox and WebKit. In Chromium that
+  was played by hand, and a model of it runs in `pnpm check`.
+
+## Ten minutes with a real phone
+
+The [Expo example](https://github.com/priemskiyyy/silo/tree/main/examples/expo)
+uses AsyncStorage and SecureStore. Install and start it as its README says, open
+it in Expo Go, and try this. Write down the phone, its version and what differed.
+
+1. In **Notebook** write a draft, press **Save now**, and close the application
+   from the list of open ones. Open it again: the draft is there.
+2. Write something, do not press **Save now**, and close it at once. Note whether
+   the last words are there. Either answer is allowed.
+3. Write something, go to the home screen, wait a minute, and come back. The text
+   is there, and no error is shown.
+4. In **Storage** save the demo token and close the application. Open it again:
+   the token is there.
+5. Restart the phone, unlock it, and open the application. Draft and token are
+   there.
+6. Release the workspace cache in **Storage** and go back to **Notebook**. The
+   draft comes back.
+7. Remove the application, install it again, and look at the token. iOS can keep
+   it and Android does not. The draft is gone on both, unless a backup restored
+   it.
+
+Step 7 needs a build of your own, because Expo Go keeps its data for all
+projects. Steps 1 to 6 do not.
 
 ## Test an application on its actual backend
 
