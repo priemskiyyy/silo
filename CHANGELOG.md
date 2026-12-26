@@ -8,6 +8,8 @@
 - Cookie: a removal that leaves the cookie in place, because it was stored with another path or domain, reports a write error. `clear()` can reject for it.
 - Search params: parameters of others keep their spelling.
 - SQLite: an absent key is absent on `bun:sqlite`. unstorage: a number with many digits stays a number. iCloud: disposing one adapter no longer silences another one. Simulcast: a wrapped adapter that uses `this` works.
+- JSON file: an existing file keeps its permissions, so a private one stays private, and a link stays a link.
+- Core: `silo.value()` answers a handle that works although a listener of `record created` releases the scope. Mock: a held call that `onCall` refuses is not pending any more.
 - React, Svelte: a value handle that needs its receiver works.
 - React: after a switch to another value, a late change of the old one no longer calls `onChange` with the unchanged new one. Solid, Svelte: a handle of your own that reads a signal or state while it subscribes is not subscribed again when that changes.
 - Devtools: the React inspector keeps its state when its parent renders, the launcher stays red until the panel is opened, a refused value says why, and a `Date`, `Map` or `Set` is shown. Refused writes are recorded although a newer one waits behind them.
