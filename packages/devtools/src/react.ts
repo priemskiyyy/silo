@@ -1,5 +1,5 @@
 import { useSilo } from "@priemskiyyy/silo-react";
-import { createElement, useEffect, useState } from "react";
+import { createElement, useCallback, useEffect, useState } from "react";
 import { getPluginPanel } from "src/utils/internal/getPluginPanel";
 import {
   SiloDevtools as Devtools,
@@ -46,14 +46,18 @@ export const SiloDevtools = ({
     devtools.setMaxEvents(maxEvents);
   }, [devtools, maxEvents]);
 
-  const handleHostRef = (element: HTMLDivElement | null) => {
-    if (element === null) {
-      return;
-    }
+  // React detaches and attaches a ref callback that is new, which would mount the inspector again on every render.
+  const handleHostRef = useCallback(
+    (element: HTMLDivElement | null) => {
+      if (element === null) {
+        return;
+      }
 
-    devtools.mount(element);
-    return devtools.unmount;
-  };
+      devtools.mount(element);
+      return devtools.unmount;
+    },
+    [devtools],
+  );
 
   return createElement("div", {
     ref: handleHostRef,
