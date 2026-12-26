@@ -193,3 +193,52 @@ test("a panel dragged to a fractional size comes back at that size", () => {
       .height,
   ).toBe(dragged);
 });
+
+test("an error raised for one record does not show under the next one", () => {
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [createMockAdapter().adapter],
+        schema: {
+          theme: value({ fallback: "light" }),
+          locale: value({ fallback: "en" }),
+        },
+      },
+    },
+  });
+  silo.value("theme");
+  silo.value("locale");
+  const { view } = mountDevtools({ silo, initialIsOpen: true });
+
+  fireEvent.click(view().getByRole("button", { name: /theme/ }));
+  fireEvent.input(view().getByLabelText("New value as JSON"), {
+    target: { value: "{ not json" },
+  });
+  fireEvent.click(view().getByRole("button", { name: "Set" }));
+  expect(view().queryByRole("alert")).not.toBeNull();
+  fireEvent.click(view().getByRole("button", { name: /locale/ }));
+
+  expect(view().queryByRole("alert")).toBeNull();
+  expect(view().getByLabelText("New value as JSON")).toHaveProperty(
+    "value",
+    "",
+  );
+});
+
+test("a draft stays while its own record changes", async () => {
+  const { silo } = createStore();
+  const theme = silo.value("theme");
+  const { view } = mountDevtools({ silo, initialIsOpen: true });
+
+  fireEvent.click(view().getByRole("button", { name: /theme/ }));
+  fireEvent.input(view().getByLabelText("New value as JSON"), {
+    target: { value: '"dark"' },
+  });
+  theme.set("dark");
+  await macrotask();
+
+  expect(view().getByLabelText("New value as JSON")).toHaveProperty(
+    "value",
+    '"dark"',
+  );
+});
