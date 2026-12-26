@@ -5,6 +5,6 @@
   const props: { silo: Silo; expected: unknown } = $props();
 </script>
 
-<SiloProvider silo={props.silo}
-  ><Identity expected={props.expected} /></SiloProvider
->
+<SiloProvider silo={props.silo}>
+  <Identity expected={props.expected} />
+</SiloProvider>

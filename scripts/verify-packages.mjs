@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
@@ -14,6 +14,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 
 const workspace = fileURLToPath(new URL("..", import.meta.url));
 const artifacts = path.join(workspace, ".artifacts");
@@ -22,6 +23,17 @@ const consumer = mkdtempSync(path.join(tmpdir(), "silo-consumer-"));
 const rootPackage = JSON.parse(
   readFileSync(path.join(workspace, "package.json"), "utf8"),
 );
+
+const secondCompiler = JSON.parse(
+  readFileSync(path.join(workspace, "tools/typescript-7/package.json"), "utf8"),
+);
+
+// Whoever uses Silo may still have the last TypeScript 5 that it was built with, or already 7.
+const COMPILERS = {
+  "typescript-5": "5.8.3",
+  "typescript-6": rootPackage.devDependencies.typescript,
+  "typescript-7": secondCompiler.devDependencies.typescript,
+};
 
 const run = (command, args, cwd = consumer) => {
   const result = spawnSync(command, args, {
@@ -108,11 +120,29 @@ try {
     name: "silo-package-consumer",
     private: true,
     type: "module",
-    dependencies: Object.fromEntries(
-      ["react", "@types/react", "typescript", "vue", "solid-js", "svelte"].map(
-        (name) => [name, rootPackage.devDependencies[name]],
+    dependencies: {
+      ...Object.fromEntries(
+        [
+          "react",
+          "@types/react",
+          "typescript",
+          "vue",
+          "solid-js",
+          "svelte",
+        ].map((name) => [name, rootPackage.devDependencies[name]]),
       ),
-    ),
+      ...Object.fromEntries(
+        Object.entries(COMPILERS).map(([name, version]) => [
+          name,
+          `npm:typescript@${version}`,
+        ]),
+      ),
+      // Svelte's declarations import esrap's, which since esrap 2.3.10 import
+      // this optional peer; a consumer that checks library types needs it. It
+      // ships in lockstep with typescript-eslint.
+      "@typescript-eslint/types":
+        rootPackage.devDependencies["typescript-eslint"],
+    },
   });
   process.stdout.write(
     "Installing packed packages in an isolated consumer...\n",
@@ -727,10 +757,33 @@ for (const make of [memory, localStorage, sessionStorage]) {
 `,
   );
 
-  run(process.execPath, ["node_modules/typescript/bin/tsc", "--noEmit"]);
+  // Most applications leave exactOptionalPropertyTypes off, and it changes what a type accepts.
+  await Promise.all(
+    Object.keys(COMPILERS).flatMap((compiler) =>
+      ["true", "false"].map((isExact) =>
+        promisify(execFile)(
+          process.execPath,
+          [
+            `node_modules/${compiler}/bin/tsc`,
+            "--noEmit",
+            "-p",
+            ".",
+            "--exactOptionalPropertyTypes",
+            isExact,
+          ],
+          { cwd: consumer },
+        ).catch((error) => {
+          throw new Error(
+            `The contracts do not compile on ${compiler} with exactOptionalPropertyTypes ${isExact}:\n${error.stdout}`,
+            { cause: error },
+          );
+        }),
+      ),
+    ),
+  );
   run(process.execPath, ["ssr.mjs"]);
   process.stdout.write(
-    `Packed consumer passed for ${tarballs.length} packages: publint, tarball contents, bundle hygiene, emitted declarations at skipLibCheck false, and a cold server-side run.\n`,
+    `Packed consumer passed for ${tarballs.length} packages: publint, tarball contents, bundle hygiene, emitted declarations at skipLibCheck false on TypeScript 5, 6 and 7, and a cold server-side run.\n`,
   );
 } finally {
   rmSync(consumer, { recursive: true, force: true });

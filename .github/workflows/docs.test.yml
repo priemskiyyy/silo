@@ -51,6 +51,9 @@ jobs:
       - name: Setup workspace
         uses: ./.github/actions/setup
 
+      - name: Skills
+        run: pnpm lint:skills
+
       # The examples are typechecked against the declarations the packages ship.
       - name: Build packages
         run: pnpm build

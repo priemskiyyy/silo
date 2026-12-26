@@ -9,14 +9,14 @@ const wrapper: UserConfig = {
   dts: true,
   clean: false,
   sourcemap: true,
-  external: ["@priemskiyyy/silo-devtools"],
+  deps: { neverBundle: ["@priemskiyyy/silo-devtools"] },
 };
 
 export default defineConfig([
   {
     entry: { index: "src/index.ts" },
     platform: "neutral",
-    dts: { emitDtsOnly: true },
+    dts: { dtsOnly: true },
     clean: false,
   },
   // Amendment A8: a top-level `banner` reaches the declarations too, where a

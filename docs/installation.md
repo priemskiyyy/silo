@@ -146,8 +146,9 @@ them. See [schema and codecs](schema-and-codecs.md).
 
 - ESM only. There is no CommonJS build.
 - TypeScript with `strict` on and `moduleResolution` set to `bundler` or
-  `node16`. The published declarations are built and verified with TypeScript
-  5.8 against a packed consumer at `skipLibCheck: false`.
+  `node16`. The published declarations are verified with TypeScript 5.8,
+  6 and 7 against a packed consumer at `skipLibCheck: false`, with and without
+  `exactOptionalPropertyTypes`.
 - The memory adapter uses `structuredClone`, present in every browser Silo
   targets, in Node 17 and newer, and in Expo. A bare React Native app on Hermes
   has none, and the adapter copies values itself there.

@@ -35,7 +35,7 @@ export const mmkv = ({
     },
     observe: (listener) => {
       const subscription = storage.addOnValueChangedListener((key) => {
-        let text;
+        let text: ReturnType<typeof storage.getString>;
         try {
           text = storage.getString(key);
         } catch (cause) {

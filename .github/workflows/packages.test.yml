@@ -7,14 +7,12 @@ on:
     paths-ignore:
       - "**.md"
       - "tests/browser/**"
-      - "scripts/**"
   push:
     branches:
       - "main"
     paths-ignore:
       - "**.md"
       - "tests/browser/**"
-      - "scripts/**"
 
 permissions:
   contents: read
@@ -25,7 +23,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ["22.18.0", "24"]
+        # The oldest supported Node with the oldest supported React, and the newest with the newest.
+        include:
+          - node: "22.18.0"
+            react: "19.2.0"
+          - node: "24"
+            react: "19.3.0"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,6 +39,11 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
 
+      - name: Install the React version under test
+        env:
+          REACT_VERSION: ${{ matrix.react }}
+        run: pnpm add -Dw --ignore-scripts "react@$REACT_VERSION" "react-dom@$REACT_VERSION"
+
       - name: Build packages
         run: pnpm build
 
@@ -45,7 +53,16 @@ jobs:
       - name: Linting Eslint
         run: pnpm lint:eslint
 
+      - name: Lint rule probes
+        run: pnpm test:lint
+
+      - name: No inferred any
+        run: pnpm test:any
+
       # Storage is local, so the whole suite runs here with no service, no
       # container, and no credentials.
       - name: Unit tests
         run: pnpm test:unit
+
+      - name: Released memory
+        run: pnpm test:memory

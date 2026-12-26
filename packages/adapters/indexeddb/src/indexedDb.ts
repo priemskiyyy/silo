@@ -196,7 +196,8 @@ export const indexedDb = ({
     mode: "async",
     name: "indexeddb",
     native,
-    get: (key: string) => inspect<unknown>((target) => target.get(key)),
+    get: (key: string) =>
+      inspect((target): IDBRequest<unknown> => target.get(key)),
     set: (key: string, value: unknown) =>
       mutate((target) => target.put(value, key), { key, value }),
     remove: (key: string) =>

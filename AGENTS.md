@@ -53,6 +53,11 @@ they are, and the tests beside the file you touch.
   `h1`, relative `page.md` links and snippets that compile against the current
   API. No em dashes, no agent names, no generated-by footers. Verify with
   `pnpm lint:docs && pnpm build:docs && pnpm verify:docs`.
+- TypeScript 6 and 7 both have to accept the code, and no type may be `any`,
+  also when nobody wrote it: `pnpm test:any` finds what TypeScript inferred. A
+  new lint rule gets a wrong line in `scripts/verify-lint-rules.mjs`.
+- After an upgrade, look for a second copy of React, Vue, Svelte or Vitest in
+  `pnpm-lock.yaml`: pnpm keeps the old one for peers that it installs by itself.
 - Name schema constants in PascalCase, for example `AppSchema` or `UserSchema`;
   keep the public `schema` option lowercase.
 - Documentation should start with a small working example, explain observed behavior

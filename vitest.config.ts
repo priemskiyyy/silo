@@ -53,7 +53,17 @@ const devtoolsProject: TestProjectConfiguration = {
     name: "devtools",
     include: ["packages/devtools/src/**/*.test.{ts,tsx}"],
     environment: "jsdom",
-    server: { deps: { inline: [/solid-js/, /@solidjs\/testing-library/] } },
+    // The TanStack shell is inlined so it renders with the deduplicated React,
+    // not the copy beside it in node_modules.
+    server: {
+      deps: {
+        inline: [
+          /solid-js/,
+          /@solidjs\/testing-library/,
+          /@tanstack\/react-devtools/,
+        ],
+      },
+    },
   },
 };
 
