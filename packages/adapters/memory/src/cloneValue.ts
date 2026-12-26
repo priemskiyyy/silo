@@ -51,7 +51,9 @@ const copyValue = (value: unknown, copies: Map<object, unknown>): unknown => {
   if (value instanceof Map) {
     const copy = new Map<unknown, unknown>();
     copies.set(value, copy);
-    for (const [key, item] of value) {
+    // instanceof narrows to a Map of any.
+    const entries: Map<unknown, unknown> = value;
+    for (const [key, item] of entries) {
       copy.set(copyValue(key, copies), copyValue(item, copies));
     }
 
@@ -61,7 +63,8 @@ const copyValue = (value: unknown, copies: Map<object, unknown>): unknown => {
   if (value instanceof Set) {
     const copy = new Set<unknown>();
     copies.set(value, copy);
-    for (const item of value) {
+    const items: Set<unknown> = value;
+    for (const item of items) {
       copy.add(copyValue(item, copies));
     }
 
@@ -70,7 +73,8 @@ const copyValue = (value: unknown, copies: Map<object, unknown>): unknown => {
 
   const copy = Array.isArray(value) ? new Array<unknown>(value.length) : {};
   copies.set(value, copy);
-  for (const [key, item] of Object.entries(value)) {
+  const properties: [string, unknown][] = Object.entries(value);
+  for (const [key, item] of properties) {
     Object.defineProperty(copy, key, {
       value: copyValue(item, copies),
       writable: true,

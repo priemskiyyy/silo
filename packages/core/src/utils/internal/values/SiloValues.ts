@@ -269,7 +269,7 @@ export class SiloValues<TStorages extends Storages> {
     return record;
   }
 
-  #barrier(records: Iterable<ValueRecord>): Promise<void> {
+  #barrier(records: Iterable<ValueRecord, unknown, unknown>): Promise<void> {
     const waiting: Promise<void>[] = [];
     for (const record of records) {
       if (!record.dirty) {

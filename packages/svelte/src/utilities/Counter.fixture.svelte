@@ -10,5 +10,7 @@
     count.current = Number(count.current) + 1;
     external();
     count.current = Number(count.current) + 1;
-  }}>{String(count.current)}</button
+  }}
 >
+  {String(count.current)}
+</button>

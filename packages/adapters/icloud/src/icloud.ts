@@ -50,7 +50,7 @@ export const icloud = ({
           }
           listener({ key, error: { cause } });
         };
-        let read;
+        let read: ReturnType<typeof store.kvGetItem>;
         try {
           read = store.kvGetItem(key);
         } catch (cause) {

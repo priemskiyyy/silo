@@ -11,6 +11,7 @@ on:
       - "tsconfig.json"
       - "packages/**"
       - "tests/browser/**"
+      - "examples/**"
       - ".github/actions/setup/**"
       - ".github/workflows/browser.test.yml"
   push:
@@ -22,6 +23,7 @@ on:
       - "tsconfig.json"
       - "packages/**"
       - "tests/browser/**"
+      - "examples/**"
       - ".github/actions/setup/**"
       - ".github/workflows/browser.test.yml"
 
@@ -50,4 +52,23 @@ jobs:
         with:
           name: browser-results-${{ matrix.browser }}
           path: .artifacts/browser-results
+          retention-days: 7
+
+  # The showcase over the built packages. It is what notices that an upgrade
+  # brings a second React into an application.
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:examples
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: example-results
+          path: .artifacts/example-results
           retention-days: 7

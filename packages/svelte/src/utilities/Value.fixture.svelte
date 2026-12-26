@@ -22,7 +22,7 @@
   onclick={() => {
     snapshot.current = "updated";
   }}
-  >{String(snapshot.current)}/{status.current.state}/{siloStatus.current
-    .state}</button
 >
+  {String(snapshot.current)}/{status.current.state}/{siloStatus.current.state}
+</button>
 <span>{String(native.current === silo.current.native)}</span>

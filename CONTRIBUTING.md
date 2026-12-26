@@ -17,7 +17,8 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `examples/react-web`: the browser Fieldbook showcase, with its Playwright spec in `examples/fieldbook.spec.ts`.
 - `examples/expo`: the native Fieldbook example, with an Expo web-preview spec in `examples/expo.spec.ts`.
 - `tests/browser`: a Playwright fixture over a Vite application, for the guarantees no fake can prove.
-- `scripts/*`: the verification scripts behind `pnpm test:package`, `pnpm test:memory`, `pnpm verify:docs`, `pnpm verify:release` and the demo build.
+- `tools/typescript-7`: the second compiler. Every package is checked with TypeScript 6 and with 7.
+- `scripts/*`: the verification scripts behind `pnpm check`, `pnpm test:any`, `pnpm test:lint`, `pnpm test:package`, `pnpm test:memory`, `pnpm verify:docs`, `pnpm verify:release` and the demo build.
 - `.silo-decisions.md`: the decision log. A change that alters a documented decision adds an amendment rather than editing history.
 
 Framework bindings use `hooks/`, `composables/`, `primitives/` or `utilities/` according to the framework. Adapter generators live in `generators/`, runtime owners and helpers in `utils/`, constants in `utils/constants/`, and shared contracts in `types/`. Internal contracts belong in each folder's `internal/` directory, so `utils/internal/` holds the helpers no consumer may import. Package roots export the supported public API explicitly, one export per file.
@@ -40,7 +41,9 @@ An adapter maps one backend onto the contract and nothing more. It owns serializ
 
 Silo needs no Docker, no server and no credentials to run its full suite. Storage is local, so every backend it supports is either in process, faked in process, or in the test runtime.
 
-Fakes cannot prove everything. Run `pnpm exec playwright install chromium firefox webkit` once, then `pnpm test:browser` for the Playwright fixture, which covers the claims that need a real browser: a real IndexedDB, a real cross-tab `storage` event between two pages and transaction timing. Quota errors are simulated in unit tests; the browser suite does not fill an origin to its quota. `pnpm test:examples` builds the example and runs its spec at phone and desktop widths. `pnpm test:package` packs every tarball, installs it into a throwaway consumer and typechecks the public contracts against the emitted declarations. `pnpm check:release` runs everything, including the documentation build.
+Fakes cannot prove everything. Run `pnpm exec playwright install chromium firefox webkit` once, then `pnpm test:browser` for the Playwright fixture, which covers the claims that need a real browser: a real IndexedDB, a real cross-tab `storage` event between two pages and transaction timing. Quota errors are simulated in unit tests; the browser suite does not fill an origin to its quota. `pnpm test:examples` builds the example and runs its spec at phone and desktop widths. `pnpm test:package` packs every tarball, installs it into a throwaway consumer and typechecks the public contracts against the emitted declarations with TypeScript 5.8, 6 and 7. `pnpm check:release` runs everything, including the documentation build.
+
+`pnpm check` builds first, runs the unit tests alone, and then everything else side by side; it prints one line for each check and the output of those that failed. `pnpm test:any` fails on a type that TypeScript inferred as `any`, which ESLint cannot see. `pnpm test:lint` writes a wrong line for each lint rule and expects it to be rejected, so a new rule gets a line there too.
 
 `pnpm test:memory` checks garbage collection of released records and disposed owners after a build; it also runs in `pnpm check`. `pnpm benchmark:memory 50000 release` measures retained heap with a non-retaining adapter. See [memory ownership](docs/internals/memory.md).
 

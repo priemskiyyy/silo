@@ -1,7 +1,6 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@priemskiyyy/silo": ["../../packages/core/dist/index.d.ts"],
       "@priemskiyyy/silo-local-storage": [

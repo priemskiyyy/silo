@@ -3,7 +3,54 @@ import svelte from "eslint-plugin-svelte";
 import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
+const toRestrictions = (entries) =>
+  entries.map(([selector, message]) => ({ selector, message }));
+
+const bannedSyntax = toRestrictions([
+  ["TSNonNullExpression", "Narrow nullable values before using them."],
+  ["TSEnumDeclaration", "Use a string union instead of an enum."],
+  ["SwitchStatement", "Use explicit conditional dispatch."],
+  [
+    "UnaryExpression[operator='void']",
+    "Handle promise completion and failures explicitly.",
+  ],
+  // Logical assignment hides a branch in an operator; a guard clause says
+  // what happens when the value is already there.
+  ["AssignmentExpression[operator='??=']", "Use explicit assignment."],
+  ["AssignmentExpression[operator='||=']", "Use explicit assignment."],
+  ["AssignmentExpression[operator='&&=']", "Use explicit assignment."],
+  ["ExportAllDeclaration", "List public exports explicitly."],
+]);
+
+const relativeImports = toRestrictions([
+  [
+    "ImportDeclaration[source.value=/^[.]/]",
+    "Use src/... imports or public package imports.",
+  ],
+  [
+    "ExportNamedDeclaration[source.value=/^[.]/]",
+    "Use src/... imports for public exports.",
+  ],
+  [
+    "ImportExpression[source.value=/^[.]/]",
+    "Use src/... imports for dynamic imports.",
+  ],
+  [
+    "TSImportType[source.value=/^[.]/]",
+    "Use src/... imports for imported types.",
+  ],
+]);
+
+const reexports = toRestrictions([
+  [
+    "ExportNamedDeclaration[source]",
+    "Keep explicit re-exports at public package entry points only.",
+  ],
+]);
+
 const typescriptRules = {
+  curly: ["error", "all"],
+  "no-else-return": ["error", { allowElseIf: false }],
   "@typescript-eslint/consistent-type-imports": "error",
   "@typescript-eslint/consistent-type-definitions": ["error", "type"],
   // A cast is how a storage boundary hides a lie about a raw value; decoding is
@@ -12,17 +59,7 @@ const typescriptRules = {
     "error",
     { assertionStyle: "never" },
   ],
-  "no-restricted-syntax": [
-    "error",
-    "TSEnumDeclaration",
-    "SwitchStatement",
-    "UnaryExpression[operator='void']",
-    // Logical assignment hides a branch in an operator; a guard clause says
-    // what happens when the value is already there.
-    "AssignmentExpression[operator='??=']",
-    "AssignmentExpression[operator='||=']",
-    "AssignmentExpression[operator='&&=']",
-  ],
+  "no-restricted-syntax": ["error", ...bannedSyntax, ...relativeImports],
 };
 
 export default tseslint.config(
@@ -44,8 +81,21 @@ export default tseslint.config(
     rules: typescriptRules,
   },
   {
-    files: ["packages/core/**/*.{ts,tsx}"],
-    rules: { curly: ["error", "all"] },
+    files: ["packages/**/src/**/*.{ts,tsx}"],
+    ignores: [
+      "packages/*/src/index.ts",
+      "packages/adapters/*/src/index.ts",
+      "packages/core/src/mock.ts",
+      "packages/core/src/testing.ts",
+    ],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        ...bannedSyntax,
+        ...relativeImports,
+        ...reexports,
+      ],
+    },
   },
   {
     // React rules only where React runs.
@@ -67,6 +117,16 @@ export default tseslint.config(
       },
     },
     rules: { ...typescriptRules, "no-undef": "off" },
+  },
+  {
+    // svelte-package rewrites no aliases, so the Svelte binding imports by
+    // relative path. The documentation theme and the snippets have no alias.
+    files: [
+      "packages/svelte/**/*.{ts,svelte}",
+      "docs/.vitepress/**/*.ts",
+      "scripts/**/*.d.ts",
+    ],
+    rules: { "no-restricted-syntax": ["error", ...bannedSyntax] },
   },
   {
     files: ["**/*.{js,mjs}"],

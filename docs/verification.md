@@ -46,8 +46,10 @@ quota failures are simulated in unit tests and the demo.
 
 ## What the checks cover
 
-`pnpm check` builds the packages and example, checks TypeScript, ESLint, and
-formatting, then runs unit and garbage-collection tests. Core tests cover write
+`pnpm check` builds the packages and examples, checks the types with TypeScript 6
+and 7, ESLint, and formatting, and runs unit and garbage-collection tests.
+`pnpm test:any` fails on a type that TypeScript inferred as `any`, and
+`pnpm test:lint` proves that each lint rule still rejects what it is there for. Core tests cover write
 ordering, interrupted migrations, scope release, expiry, and observation using
 a controlled mock adapter.
 
