@@ -99,7 +99,7 @@ export const simulcast: Simulcast = <
     remove: (key) =>
       announceAfter(adapter.remove(key), { key, value: undefined }),
     available,
-    ...(typeof keys !== "function" ? {} : { keys: () => keys() }),
+    ...(typeof keys !== "function" ? {} : { keys: () => keys.call(adapter) }),
     ...(adapter.keyspace === undefined ? {} : { keyspace: adapter.keyspace }),
     dispose: () => {
       if (disposed) {
@@ -139,7 +139,7 @@ export const simulcast: Simulcast = <
 
       try {
         if (typeof observe === "function") {
-          release = observe(handleChange);
+          release = observe.call(adapter, handleChange);
         }
       } catch (error) {
         live = false;
