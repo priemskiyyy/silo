@@ -189,3 +189,20 @@ test("an old cookie does not hide a refused overwrite", () => {
   expect(adapter.get(KEY)).toBe("old");
   adapter.dispose();
 });
+
+test("a removal that leaves the cookie in the jar throws", () => {
+  history.replaceState(null, "", "/app/page");
+  const name = encodeURIComponent(KEY);
+  const adapter = cookie();
+  // A server that sends no Path, or an earlier release with another one, leaves it here.
+  document.cookie = `${name}=%22dark%22; path=/app`;
+  expect(adapter.get(KEY)).toBe("dark");
+
+  expect(() => adapter.remove(KEY)).toThrow(/still there after its removal/);
+  expect(adapter.get(KEY)).toBe("dark");
+
+  document.cookie = `${name}=; path=/app; max-age=0`;
+  expect(() => adapter.remove(KEY)).not.toThrow();
+  adapter.dispose();
+  history.replaceState(null, "", "/");
+});

@@ -494,7 +494,8 @@ every tab on the site. The cookie name is the physical key and the value its
 text, both URI encoded. `native` is the `Document`, or `null` where there is
 none. `keys` lists every cookie the page can see, third-party ones included;
 the core only ever reads its own namespace. A removal carries the same `path`
-and `domain` as the write, with `max-age=0`.
+and `domain` as the write, with `max-age=0`. A cookie of the same name on
+another path or domain survives that, and the removal reports a write error.
 
 #### Traps
 

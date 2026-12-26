@@ -138,7 +138,18 @@ export const cookie = ({
         );
       }
     },
-    remove: (key) => writeHeader(writable("remove", key), key, "", 0),
+    remove: (key) => {
+      const platform = writable("remove", key);
+
+      writeHeader(platform, key, "", 0);
+
+      // The browser expires only the cookie on this path and domain, and says nothing about another one.
+      if (parse(platform.cookie).has(key)) {
+        throw new Error(
+          `The cookie "${key}" is still there after its removal: it was stored with another path or domain than this adapter's.`,
+        );
+      }
+    },
     available: available ?? (() => native() !== null),
     keys: () => {
       const platform = native();
