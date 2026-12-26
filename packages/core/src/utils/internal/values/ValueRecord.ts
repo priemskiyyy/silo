@@ -189,6 +189,11 @@ export class ValueRecord {
   }
 
   invalidate() {
+    // A failed migration has told its error, and there is nothing to read again.
+    if (this.#lifecycle.state === "FAILED") {
+      return;
+    }
+
     return this.#load(
       this.#state.get().status.state === "hydrating" ? "HYDRATION" : "EXTERNAL",
     );
