@@ -143,6 +143,11 @@ const eslint = new ESLint({
       rules: { "@typescript-eslint/prefer-optional-chain": "off" },
     },
     {
+      // `svelte` and `svelte/reactivity` are two modules, and the types of both are in one file.
+      files: ["packages/svelte/src/**/*.ts"],
+      rules: { "import-x/no-duplicates": "off" },
+    },
+    {
       // Declaration merging needs an interface.
       files: ["packages/*/src/types/Register.ts"],
       rules: { "canon/no-interfaces": "off" },
