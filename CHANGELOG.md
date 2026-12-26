@@ -9,6 +9,7 @@
 - Search params: parameters of others keep their spelling.
 - SQLite: an absent key is absent on `bun:sqlite`. unstorage: a number with many digits stays a number. iCloud: disposing one adapter no longer silences another one. Simulcast: a wrapped adapter that uses `this` works.
 - React, Svelte: a value handle that needs its receiver works.
+- React: after a switch to another value, a late change of the old one no longer calls `onChange` with the unchanged new one. Solid, Svelte: a handle of your own that reads a signal or state while it subscribes is not subscribed again when that changes.
 - Devtools: the React inspector keeps its state when its parent renders, the launcher stays red until the panel is opened, a refused value says why, and a `Date`, `Map` or `Set` is shown. Refused writes are recorded although a newer one waits behind them.
 - Add an Expo example with scoped drafts, user preferences, SecureStore, and cache release.
 - Put the browser notebook first, improve phone navigation and recovery controls, and confirm notebook deletion.

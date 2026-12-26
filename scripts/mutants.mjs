@@ -684,7 +684,7 @@ export const mutants = [
   },
   {
     file: "packages/react/src/hooks/internal/useObservableValue.ts",
-    find: "    return value.subscribe(() => handleChange());",
+    find: "    return value.subscribe(() => handleChange(value));",
     replace: "",
     describes: "react: onChange that is never called",
   },
@@ -791,5 +791,23 @@ export const mutants = [
     replace:
       "    submitting = false;\n    this.#publish(revision, { value, status: READY_VALUE_STATUS });",
     describes: "a synchronous failure hidden by the commit of its write",
+  },
+  {
+    file: "packages/react/src/hooks/internal/useObservableValue.ts",
+    find: "source !== value || ",
+    replace: "",
+    describes: "react: a change of a value that was left told as the new one's",
+  },
+  {
+    file: "packages/solid/src/primitives/internal/useObservableValue.ts",
+    find: "onCleanup(untrack(() => value.subscribe(() => notify())));",
+    replace: "onCleanup(value.subscribe(() => notify()));",
+    describes: "solid: a handle that is subscribed again for what it read",
+  },
+  {
+    file: "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts",
+    find: "return untrack(() => value.subscribe(() => onChange(value.get())));",
+    replace: "return value.subscribe(() => onChange(value.get()));",
+    describes: "svelte: a handle that is subscribed again for what it read",
   },
 ];
