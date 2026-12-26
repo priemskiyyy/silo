@@ -42,9 +42,17 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => process.exit(1));
 }
 
-const countFailures = (report) => {
+const readFailures = (report) => {
   try {
-    return JSON.parse(readFileSync(report, "utf8")).numFailedTests;
+    return JSON.parse(readFileSync(report, "utf8")).testResults.flatMap(
+      ({ assertionResults }) =>
+        assertionResults
+          .filter(({ status }) => status === "failed")
+          .map(({ fullName, failureMessages }) => ({
+            name: fullName,
+            message: failureMessages.join("\n").split("\n")[0],
+          })),
+    );
   } catch {
     return null;
   }
@@ -110,7 +118,7 @@ const run = (project, number, patience = PATIENCE) =>
     child.on("close", (code) => {
       clearTimeout(timer);
       running.delete(child.pid);
-      resolve({ code, hangs, failures: countFailures(report) });
+      resolve({ code, hangs, failures: readFailures(report) });
     });
   });
 
@@ -122,20 +130,37 @@ const count = waiting.length;
 
 const projects = [...new Set(waiting.map(([, { file }]) => getProject(file)))];
 
-const baselines = await Promise.all(
-  projects.map((project) => run(project, undefined, PATIENCE_ALONE)),
-);
+const baselines = new Array(projects.length);
+const untested = [...projects.entries()];
+
+// All of them at once would be so slow that a test runs out of time.
+const testNext = async () => {
+  for (let next = untested.shift(); next; next = untested.shift()) {
+    const [index, project] = next;
+
+    baselines[index] = await run(project, undefined, PATIENCE_ALONE);
+  }
+};
+
+await Promise.all(Array.from({ length: availableParallelism() }, testNext));
 
 const red = projects.filter((_, index) => {
   const { code, failures } = baselines[index];
 
-  return code !== 0 || failures !== 0;
+  return code !== 0 || failures === null || failures.length > 0;
 });
 
 if (red.length > 0) {
   console.error(
     `These tests are red before any mistake is planted: ${red.join(", ")}. A mutation run against them proves nothing. Without \`pnpm build\` the bindings are always red.`,
   );
+
+  for (const { failures } of baselines) {
+    for (const { name, message } of failures ?? []) {
+      console.error(`\n  ${name}\n    ${message}`);
+    }
+  }
+
   process.exit(1);
 }
 
@@ -146,8 +171,8 @@ const unfinished = [];
 
 const judge = (describes, failures) => {
   // A run also fails when the mistake does not compile, and then no test has noticed it.
-  if (failures > 0) {
-    console.log(`caught   ${describes} (${failures} tests went red)`);
+  if (failures !== null && failures.length > 0) {
+    console.log(`caught   ${describes} (${failures.length} tests went red)`);
     return;
   }
 
