@@ -423,11 +423,13 @@ export class ValueRecord {
 
     if (read.source === "EXTERNAL") {
       if (inbound.kind === "invalid") {
-        // Whoever hears of the failure may ask again, and must not join the read that just failed.
-        this.#read = null;
         read.completion?.reject(inbound.error);
       }
       this.#handleExternal(inbound);
+      if (inbound.kind === "invalid") {
+        // Whoever reloads when hearing of the failure shares this read, and its answer. Another read would fail and be heard again, without an end.
+        read.completion?.reject(inbound.error);
+      }
       if (this.#read === read) {
         this.#read = null;
       }

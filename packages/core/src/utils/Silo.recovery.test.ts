@@ -371,7 +371,58 @@ test("an error diagnostic listener can recover without having its write replaced
   silo.dispose();
 });
 
-test("a reload from the status listener that hears of a failed reload reads again", async () => {
+test.each<"sync" | "async">(["sync", "async"])(
+  "a %s listener that reloads on every error is answered, and adds no read",
+  async (mode) => {
+    let isBroken = false;
+    let reads = 0;
+    const onCall = () => {
+      reads += 1;
+
+      // A chain of reads ends here and fails the count, instead of freezing the test.
+      if (isBroken && reads < 50) {
+        throw new Error("offline");
+      }
+    };
+    const mock =
+      mode === "sync"
+        ? createMockAdapter({ onCall })
+        : createMockAdapter({ mode: "async", onCall });
+    const silo = new Silo({
+      storages: {
+        default: {
+          adapters: [mock.adapter],
+          schema: { theme: value({ fallback: "light" }) },
+        },
+      },
+    });
+    const theme = silo.value("theme");
+    await theme.hydrated();
+    isBroken = true;
+
+    const answers: Promise<string>[] = [];
+    theme.status.subscribe(() => {
+      if (theme.status.get().state === "error") {
+        answers.push(theme.reload().then(() => "read", String));
+      }
+    });
+
+    // Somebody else's change, and a reload of our own.
+    mock.emit({ key: null });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await expect(theme.reload()).rejects.toThrow("offline");
+
+    expect(answers).toHaveLength(2);
+    expect(await Promise.all(answers)).toEqual([
+      "Error: offline",
+      "Error: offline",
+    ]);
+    expect(reads).toBe(3);
+    silo.dispose();
+  },
+);
+
+test("a retry in a later task reads again", async () => {
   const mock = createMockAdapter({ mode: "async", hold: true });
   const silo = new Silo({
     storages: {
@@ -387,52 +438,18 @@ test("a reload from the status listener that hears of a failed reload reads agai
 
   const retried = vi.fn();
   const stop = theme.status.subscribe(() => {
-    if (theme.status.get().state !== "error") {
-      return;
-    }
-
     stop();
-    theme.reload().then(retried);
-  });
-
-  const failed = theme.reload();
-  mock.calls.at(-1)?.fail(new Error("offline"));
-  await expect(failed).rejects.toThrow("offline");
-
-  expect(mock.calls).toHaveLength(3);
-  mock.store.set("silo:theme", "dark");
-  mock.calls.at(-1)?.settle();
-  await vi.waitFor(() => expect(retried).toHaveBeenCalledOnce());
-  expect(theme.get()).toBe("dark");
-  expect(theme.status.get()).toEqual({ state: "ready" });
-  silo.dispose();
-});
-
-test("a reload from the status listener that hears of a failed outside read is answered", async () => {
-  const mock = createMockAdapter({ mode: "async", hold: true });
-  const silo = new Silo({
-    storages: {
-      default: {
-        adapters: [mock.adapter],
-        schema: { theme: value({ fallback: "light" }) },
-      },
-    },
-  });
-  const theme = silo.value("theme");
-  mock.calls.at(-1)?.settle();
-  await theme.hydrated();
-
-  const retried = vi.fn();
-  const stop = theme.status.subscribe(() => {
-    stop();
-    theme.reload().then(retried);
+    setTimeout(() => theme.reload().then(retried), 0);
   });
 
   mock.emit({ key: null });
   mock.calls.at(-1)?.fail(new Error("offline"));
   await vi.waitFor(() => expect(mock.calls).toHaveLength(3));
+  mock.store.set("silo:theme", "dark");
   mock.calls.at(-1)?.settle();
+
   await vi.waitFor(() => expect(retried).toHaveBeenCalledOnce());
+  expect(theme.get()).toBe("dark");
   expect(theme.status.get()).toEqual({ state: "ready" });
   silo.dispose();
 });
