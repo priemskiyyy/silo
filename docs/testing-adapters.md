@@ -205,7 +205,8 @@ later.
 
 - The factory reports a `name`, the `mode` every instance agrees on, and a
   `native` property, which may be `null` where the platform is absent.
-- `available()` answers a boolean without touching the store.
+- `available()` answers a boolean, and leaves no key behind when the adapter
+  has `keys`.
 - `native` identity is stable across operations.
 - A missing key reads `undefined`; `null` round-trips and stays distinct.
 - Every corpus value round-trips; a later write overwrites; `remove` deletes
