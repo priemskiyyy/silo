@@ -53,6 +53,7 @@ test.each([
   ["?q=a%20b&debug&ids=1,2", "a space, a name without a value and a comma"],
   ["?city=Orl%E9ans", "a parameter that is not UTF-8"],
   ["?a=1&&b=2&?c=3", "an empty part and a question mark in a name"],
+  ["?&?", "a parameter that is only a question mark"],
 ])("a write and a removal leave %s as it is: %s", (foreign) => {
   history.replaceState(null, "", `/${foreign}`);
   const adapter = searchParams();

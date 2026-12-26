@@ -26,7 +26,7 @@ export const replaceParameter = (
   const first = owned.indexOf(true);
 
   if (first === -1) {
-    return [...parts, ...written].filter((part) => part !== "?").join("&");
+    return [...parts, ...written].join("&");
   }
 
   return parts
