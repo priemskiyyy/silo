@@ -1086,7 +1086,8 @@ silo.value("theme").set("dark"); // the file is rewritten in the calling frame
 Synchronous, loaded on first use, and rewritten whole on every write, through
 a sibling temporary file renamed into place, so a crash mid-write leaves the
 previous file intact. An existing file keeps its permissions, and a private one
-is private while it is written too. A link stays, and the file behind it is
+is private while it is written too. On a drive that refuses to change them, the
+value is stored in a file with the permissions that the drive gives. A link stays, and the file behind it is
 written. A new file gets the permissions that every new file of the process
 gets, so create it yourself first when it shall hold a secret. The adapter for a Node command line tool, a script, or
 Electron's main process without `electron-store`. `native` is `{ path }` with
@@ -1099,6 +1100,8 @@ the absolute path. `keys` lists the file. No `observe`.
   start.
 - **The owner is not kept.** The file is replaced, so it belongs to the process
   that wrote it last. A link to a file that does not exist yet is replaced too.
+- **A link into a folder that cannot be written** reports a write error, for
+  example a read-only mount. The link is not replaced by a file.
 - **The whole file per write.** A burst of writes to a large file shows in a
   profile; a database belongs in `sqlite()`.
 - **The file holds a JSON array of `[key, value]` entries**, so a key like

@@ -127,3 +127,76 @@ testOnPosix("a link stays, and the file behind it is written", () => {
   expect(readdirSync(folder)).toEqual(["real.json"]);
   adapter.dispose();
 });
+
+const refuse = (code: string) =>
+  Object.assign(new Error(`${code}: operation refused`), { code });
+
+const refuseChmod = (code: string) => {
+  const spy = vi.spyOn(fs, "chmodSync").mockImplementation(() => {
+    throw refuse(code);
+  });
+
+  syncBuiltinESMExports();
+
+  return spy;
+};
+
+// Some mounted drives have one mode for every file and refuse to change it. Played here, and not run on one.
+testOnPosix("a drive with one mode for every file is never asked", () => {
+  const path = join(directory, "state.json");
+  create(path, 0o600);
+  const chmod = refuseChmod("EPERM");
+
+  const adapter = jsonFile({ path });
+  adapter.set("silo:theme", "dark");
+
+  expect(chmod).not.toHaveBeenCalled();
+  expect(readFileSync(path, "utf8")).toContain("dark");
+  adapter.dispose();
+});
+
+testOnPosix.each(["EPERM", "ENOTSUP", "ENOSYS", "EINVAL"])(
+  "a value is stored although the drive answers %s to its mode",
+  (code) => {
+    const path = join(directory, "state.json");
+    create(path, 0o644);
+    refuseChmod(code);
+
+    const adapter = jsonFile({ path });
+    adapter.set("silo:theme", "dark");
+
+    expect(readFileSync(path, "utf8")).toContain("dark");
+    // More private than before, and never less.
+    expect(readMode(path)).toBe(0o600);
+    adapter.dispose();
+  },
+);
+
+testOnPosix("another failure of the mode is a failed write", () => {
+  const path = join(directory, "state.json");
+  create(path, 0o644);
+  refuseChmod("EIO");
+
+  const adapter = jsonFile({ path });
+
+  expect(() => adapter.set("silo:theme", "dark")).toThrow("EIO");
+  expect(readFileSync(path, "utf8")).toBe("[]");
+  expect(readdirSync(directory)).toEqual(["state.json"]);
+  adapter.dispose();
+});
+
+test("a write that fails leaves no temporary file with the content", () => {
+  const path = join(directory, "state.json");
+  writeFileSync(path, "[]");
+  vi.spyOn(fs, "renameSync").mockImplementation(() => {
+    throw refuse("EACCES");
+  });
+  syncBuiltinESMExports();
+
+  const adapter = jsonFile({ path });
+
+  expect(() => adapter.set("silo:token", "secret")).toThrow("EACCES");
+  expect(readdirSync(directory)).toEqual(["state.json"]);
+  expect(adapter.get("silo:token")).toBeUndefined();
+  adapter.dispose();
+});
