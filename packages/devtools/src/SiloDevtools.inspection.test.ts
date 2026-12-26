@@ -3,6 +3,7 @@ import { createMockAdapter } from "@priemskiyyy/silo/mock";
 import { fireEvent, within } from "@testing-library/dom";
 import { macrotask } from "src/devtools.fixture";
 import { SiloDevtools } from "src/SiloDevtools";
+import { inspectContext } from "src/utils/inspectContext";
 import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
@@ -98,4 +99,65 @@ test("a value the codec refuses is reported beside the Set button", async () => 
 
   expect(view().queryByRole("alert")?.textContent).toMatch(/toISOString/);
   expect(uncaught).not.toHaveBeenCalled();
+});
+
+test.each([
+  { name: "a Date", stored: new Date("2024-01-02T03:04:05Z"), shows: "2024" },
+  { name: "a Map", stored: new Map([["locale", "en"]]), shows: "locale" },
+  { name: "a Set", stored: new Set(["starred"]), shows: "starred" },
+])("the snapshot of $name shows what it holds", ({ stored, shows }) => {
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [createMockAdapter().adapter],
+        schema: { entry: value<unknown>() },
+      },
+    },
+  });
+  silo.value("entry").set(stored);
+  const { view } = mountDevtools({ silo, initialIsOpen: true });
+
+  fireEvent.click(view().getByRole("button", { name: /entry/ }));
+  fireEvent.click(view().getByRole("checkbox", { name: "Show values" }));
+
+  expect(view().getByLabelText("Snapshot").textContent).toContain(shows);
+});
+
+test("a Map hides what an object with the same keys hides", () => {
+  const secrets = new Map([
+    ["token", "abc"],
+    ["theme", "dark"],
+  ]);
+
+  expect(inspectContext(secrets, true)).toEqual([
+    ["token", "[Redacted]"],
+    ["theme", "dark"],
+  ]);
+  expect(inspectContext(new Map([["value", 1]]), false)).toEqual([
+    ["value", "[Values are hidden]"],
+  ]);
+  expect(inspectContext(new Date(Number.NaN), true)).toBe("[Invalid Date]");
+  expect(inspectContext(new Set(Array(60).keys()), true)).toHaveLength(51);
+});
+
+test("a value that refuses to be looked at leaves the panel standing", () => {
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [createMockAdapter().adapter],
+        schema: { entry: value<unknown>() },
+      },
+    },
+  });
+  const { proxy, revoke } = Proxy.revocable({}, {});
+  silo.value("entry").set(proxy);
+  revoke();
+  const { view } = mountDevtools({ silo, initialIsOpen: true });
+
+  fireEvent.click(view().getByRole("button", { name: /entry/ }));
+  fireEvent.click(view().getByRole("checkbox", { name: "Show values" }));
+
+  expect(view().getByLabelText("Snapshot").textContent).toContain(
+    "[Unable to inspect this value]",
+  );
 });
