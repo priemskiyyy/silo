@@ -6,13 +6,13 @@ import { workspace } from "./packages.mjs";
 const ATTACKS = [
   {
     name: "laws",
-    says: "20,000 random histories of one value, and every order of four steps",
+    says: "random histories of one value, and every short order",
     script: "test:laws",
     env: { SILO_RUNS: "20000", SILO_DEPTH: "4" },
   },
   {
     name: "stories",
-    says: "2,000 random stories of two tabs on one storage",
+    says: "random stories of two tabs on one storage",
     script: "test:tear",
     env: { SILO_STORIES: "2000" },
   },
@@ -68,7 +68,11 @@ const failed = [];
 for (const { name, says, script, env } of chosen) {
   const start = performance.now();
 
-  console.log(`\n--- ${name}: ${says}\n`);
+  const size = Object.keys(env)
+    .map((key) => ` ${key}=${process.env[key] ?? env[key]}`)
+    .join("");
+
+  console.log(`\n--- ${name}: ${says}${size}\n`);
 
   const { status } = spawnSync("pnpm", ["--silent", "run", script], {
     cwd: workspace,
