@@ -94,10 +94,12 @@ export class SiloValues<TStorages extends Storages> {
   async clear(segments: string[]): Promise<void> {
     this.#assertActive();
     // Skip hydration for records that are about to be removed.
-    const records = [...this.#entries.keys()].map((path) =>
-      this.#record(path, segments),
-    );
-    records.forEach((record) => record.remove());
+    // Each record is reached right before its removal, because a listener of an earlier one can release this scope or dispose the store.
+    const records = [...this.#entries.keys()].map((path) => {
+      const record = this.#record(path, segments);
+      record.remove();
+      return record;
+    });
     return this.#barrier(records);
   }
 
