@@ -50,7 +50,13 @@ export const RecordDetail = (props: RecordDetailProps) => {
     }
 
     setFailure(null);
-    reach(props.silo, props.record).set(parsed);
+
+    try {
+      reach(props.silo, props.record).set(parsed);
+    } catch (error) {
+      // The key's codec refuses to encode it.
+      setFailure(error instanceof Error ? error.message : "Refused by codec");
+    }
   };
   const handleRemoveClick = () => {
     setFailure(null);
