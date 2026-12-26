@@ -249,16 +249,22 @@ export class SiloValues<TStorages extends Storages> {
       return existing;
     }
 
-    const record = new ValueRecord({
-      key,
-      identity: { storage: backing.name, path, segments: [...segments] },
-      codec,
-      backend: backing.backend,
-      admit: this.#admit,
-      diagnostics: this.#diagnostics,
-    });
-    backing.records.set(key, record);
-    this.#diagnostics.changed();
+    const create = () => {
+      const created = new ValueRecord({
+        key,
+        identity: { storage: backing.name, path, segments: [...segments] },
+        codec,
+        backend: backing.backend,
+        admit: this.#admit,
+        diagnostics: this.#diagnostics,
+      });
+      backing.records.set(key, created);
+      this.#diagnostics.changed();
+
+      return created;
+    };
+
+    const record = create();
     if (this.#diagnostics.recording) {
       this.#diagnostics.record({
         source: "value",
@@ -268,7 +274,14 @@ export class SiloValues<TStorages extends Storages> {
         context: { path, segments: [...segments] },
       });
     }
-    return record;
+
+    if (this.#disposed) {
+      return record;
+    }
+
+    // A listener of the event can release the scope, and the caller still gets a record that works. It is not told
+    // again, or a listener that always releases would go round for ever.
+    return backing.records.get(key) ?? create();
   }
 
   #barrier(records: Iterable<ValueRecord, unknown, unknown>): Promise<void> {
