@@ -3,52 +3,52 @@
   "baseline": "a7df646882851301c0cd972c850dc7030c5fc1ee",
   "items": {
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "ecdfbbb5bc2ccb1c2a466756ac1da47d32dc3fd50213721e8792d441d307cece",
+      "fingerprint": "47186a221fa91f100e01181db6becc0ba96daa038a2fa95bd1eed95bf5132213",
       "snapshot": {
-        "docs/adapters.md": "8c30ff8ed49e45340859d791f085a761878a294155fc3eaf11cb5f340af811b3",
+        "docs/adapters.md": "e10de1d9bc3154a76677d767bff1262a61d4cf2f6b9181d3eea726f55b76325b",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "8c655af923690fa06306e8b716ea4d5f9b185e37b0c9e03258a6575fbc8ece23",
         "packages/adapters/http/src/http.ts": "996d3b8586bffea15ceeede81e01ce17fc2f811c1c653a295c34d1fc03a87b39",
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "a7b35243c4950551598bb454f1d77a43a9a8a8c8327ac850f6b2c9c27bf77ded",
         "packages/adapters/http/src/types/HttpHandle.ts": "c187029bc8fd072fc6df2dc3b58e1b222a256eccbd8a3add5302f02cdbb6cd4d"
       },
-      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "no-change",
-      "reason": "The page changed under Cookies and JSON file only, which this skill does not explain.",
+      "reason": "The page changed under JSON file only, which this skill does not explain.",
       "evidence": ["The diff of docs/adapters.md"]
     },
     "skill:packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": {
-      "fingerprint": "de0366e2ed4e50a72925027630487db493554caffc077d4d9b4b4d2ce359d2fd",
+      "fingerprint": "30888708d62fea628e85828d75c655857ae03f4dcbf0b3168574e20424f09974",
       "snapshot": {
-        "docs/adapters.md": "8c30ff8ed49e45340859d791f085a761878a294155fc3eaf11cb5f340af811b3",
+        "docs/adapters.md": "e10de1d9bc3154a76677d767bff1262a61d4cf2f6b9181d3eea726f55b76325b",
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": "56cab7530d9e689d3bf991118034946bab64f9e6372c9f9e03154e6230fd1e5c",
         "packages/adapters/indexeddb/src/indexedDb.ts": "cb3e1d39e1c0e5f6fd2ec314e1bdac2b2ff07a3abd8d43f4e84ab6864f8a2b5d",
         "packages/adapters/indexeddb/src/types/IndexedDbAdapterOptions.ts": "ca70151c7b8e14756fabb1f3418c27322855a989eb218c834b48149e814ed97c",
         "packages/adapters/indexeddb/src/types/IndexedDbHandle.ts": "45765d7a11096ff1b4aba975352501d45bd5af7b35d85ab0bbdf9a58d0963984"
       },
-      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "no-change",
-      "reason": "The page changed under Cookies and JSON file only, which this skill does not explain.",
+      "reason": "The page changed under JSON file only, which this skill does not explain.",
       "evidence": ["The diff of docs/adapters.md"]
     },
     "skill:packages/adapters/search-params/skills/search-params-adapter/SKILL.md": {
-      "fingerprint": "2328f0cae92a98075f2696a52cb4615648347ec982f5dbf68b9e27b6949261f8",
+      "fingerprint": "3c86440baef0ac3811d1a24421217101f51bcc7147cb31e735e8b23fc8ec4bf7",
       "snapshot": {
-        "docs/adapters.md": "8c30ff8ed49e45340859d791f085a761878a294155fc3eaf11cb5f340af811b3",
+        "docs/adapters.md": "e10de1d9bc3154a76677d767bff1262a61d4cf2f6b9181d3eea726f55b76325b",
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "packages/adapters/search-params/skills/search-params-adapter/SKILL.md": "c766e8e50cdb3cb781f80bbfcf1f9ef252a76dfd2ad501d5b071d8c41f0f668c",
         "packages/adapters/search-params/src/searchParams.ts": "f96d890c4f645863ff33dc281a298167c0333ddb1f1fe215a72511bee466f947",
         "packages/adapters/search-params/src/types/SearchParamsAdapterOptions.ts": "6dfb1c235a43e35f55feed8c757007574da978a9dfad59284f2b39fe70e70b03"
       },
-      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "no-change",
-      "reason": "The page changed under Cookies and JSON file only, which this skill does not explain.",
+      "reason": "The page changed under JSON file only, which this skill does not explain.",
       "evidence": ["The diff of docs/adapters.md"]
     },
     "skill:packages/adapters/simulcast/skills/simulcast-adapter/SKILL.md": {
-      "fingerprint": "a2accef8a38ecf02743236757dffdc97ccfb4b252a397c727314eacbec276721",
+      "fingerprint": "9613f95ca76a849648b90986236c91268a55c8e7dea46073e5629943fabd2d66",
       "snapshot": {
-        "docs/adapters.md": "8c30ff8ed49e45340859d791f085a761878a294155fc3eaf11cb5f340af811b3",
+        "docs/adapters.md": "e10de1d9bc3154a76677d767bff1262a61d4cf2f6b9181d3eea726f55b76325b",
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "packages/adapters/simulcast/skills/simulcast-adapter/SKILL.md": "10ca6bed4f189d5fdf5d22c98bd7dad3120d20ad6955347851a5610d6a1cadca",
         "packages/adapters/simulcast/src/readChange.ts": "929d0f06c557589ae5c7eff28ff11b153caaa0cbf8b852abdd746b1f8c7e4823",
@@ -56,15 +56,15 @@
         "packages/adapters/simulcast/src/types/SimulcastAdapterOptions.ts": "e5e5d0f248c86a51be24fc850227026de72021ad4a649379762bb489a62290c0",
         "packages/adapters/simulcast/src/types/SimulcastChannel.ts": "24768215be9c9bac9fee512355913718c5effcad53f051092d3c04bfefa6e7d0"
       },
-      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "no-change",
-      "reason": "The page changed under Cookies and JSON file only, which this skill does not explain.",
+      "reason": "The page changed under JSON file only, which this skill does not explain.",
       "evidence": ["The diff of docs/adapters.md"]
     },
     "skill:packages/core/skills/configure-storages/SKILL.md": {
-      "fingerprint": "63f4f81a6892820bd7b945cfbcf86a92dbd04eee7b379a3af93560f4a89bddcc",
+      "fingerprint": "5b023c52ddaeeb5023178ecdb68365752ff9fa2d6f46e408755af8f40a9cfc2a",
       "snapshot": {
-        "docs/adapters.md": "8c30ff8ed49e45340859d791f085a761878a294155fc3eaf11cb5f340af811b3",
+        "docs/adapters.md": "e10de1d9bc3154a76677d767bff1262a61d4cf2f6b9181d3eea726f55b76325b",
         "docs/external-observation.md": "05c2721606af4a5c97300d19b1db748dbf17b8d4c8769cb2d0d3107a3bf992a9",
         "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
         "docs/storages.md": "9e421eacad25850e3973f2a75caeacb7402842b2bee1857ad9b6f293909e1856",
@@ -75,9 +75,9 @@
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/adapter/AcquiredStorages.ts": "5fce0719e2889012327a903b01185e63552369d7c15fa521921e6976cff25ff0"
       },
-      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "no-change",
-      "reason": "The page changed under Cookies and JSON file only, which this skill does not explain.",
+      "reason": "The page changed under JSON file only, which this skill does not explain.",
       "evidence": ["The diff of docs/adapters.md"]
     },
     "skill:packages/core/skills/declare-values/SKILL.md": {
@@ -304,12 +304,12 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ced38e16e9b3d652cd636d4689b0fafb53e8510f6581492d046291abbf080d29",
+      "fingerprint": "0d8c7fab02c1a8847fe2394f2bbcfd9d2ed1e2e02f39b5e760d149149f5cd506",
       "snapshot": {
         "_artifacts/domain_map.yaml": "084e633271f4cc370534b698ba3d314159d943daa4d44981b295d88430f05b23",
         "_artifacts/skill_spec.md": "9e276dd73b5960d0c3a4550f53208f1a45576ed20a0c3a3c4f237ccb3d9f7d5f",
         "_artifacts/skill_tree.yaml": "298a6f0578ec1122ed5ab48040a24a86325c0b85229243fbccd3a6f873dd1ee2",
-        "docs/adapters.md": "8c30ff8ed49e45340859d791f085a761878a294155fc3eaf11cb5f340af811b3",
+        "docs/adapters.md": "e10de1d9bc3154a76677d767bff1262a61d4cf2f6b9181d3eea726f55b76325b",
         "docs/defaults-and-removal.md": "47950ebfe0b2799a7813e9caa50b87ca8e5f8f03baa93093566f9435a6d81991",
         "docs/devtools.md": "bb4ca3edae4c5b34c891614f057c7e3f10e28b667733d8e094f49a1c7c667bb8",
         "docs/errors-and-recovery.md": "d7843be6a2b58b257104b5eeb3651e9769a97836713ae8ff68f6d6cc00cc5dc5",
@@ -423,7 +423,7 @@
         "packages/vue/src/context/SiloProvider.ts": "5008bf32d4865ba767dc377c6c553ccaa8ccfd9ad97bfbb19a81eb91bf66e48e",
         "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
       },
-      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "no-change",
       "reason": "No skill was added, removed or given another task.",
       "evidence": ["The diff has no skill"]
@@ -553,13 +553,13 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "476df104d31014904f4954043073ca4549f66d925f38f8685b94be4583998da2",
+      "fingerprint": "f430ccdd9955987542261f69b8a8d8848140e0a753389696ea3ebfc6a0737669",
       "snapshot": {
-        "CHANGELOG.md": "3775978914592a9eb7f7a12d73e8f1dbaae7a49d4d429d95d668ab0ac1bf4c2b"
+        "CHANGELOG.md": "a1b76e71c35b3ba439e75a5ffd0e379fb421511e4822868b0b2ae42c2febff57"
       },
-      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "out-of-scope",
-      "reason": "A fix of one adapter or its test, which no skill explains, or a tool of this repository.",
+      "reason": "A fix of the JSON file adapter or its test, which no skill explains.",
       "evidence": ["CHANGELOG.md"]
     },
     "source:scripts/verify-release.mjs": {
@@ -3417,13 +3417,13 @@
       "evidence": ["scripts/attack.mjs"]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "c8c1b31ab0e69879f379c92f4683c51140a6ce3dd05abd43797c732b14df13ed",
+      "fingerprint": "3ebce2099dbcbfa7fd22d18469c9de3f61178b31ad6a6a6d29fdb2fefce05697",
       "snapshot": {
-        "scripts/mutants.mjs": "7d84dcff808ce4c31a6dae28619ccd67f5e88c4078adc10e05602c889f85ebed"
+        "scripts/mutants.mjs": "aa4e4a8e38c607494933c888f76b8012e561d8c19a4b3c1ab1b87ee105fc5fd1"
       },
-      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "out-of-scope",
-      "reason": "A fix of one adapter or its test, which no skill explains, or a tool of this repository.",
+      "reason": "A fix of the JSON file adapter or its test, which no skill explains.",
       "evidence": ["scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3457,33 +3457,33 @@
       "evidence": ["scripts/tear.mjs"]
     },
     "source:packages/adapters/json-file/README.md": {
-      "fingerprint": "cf313bec00eb3e42bd5a239d2881578b394f3043c80fbe3c055515592ee6d633",
+      "fingerprint": "8bae0610562c5ada33c0401721bab97e3c16bee989d28f22fc673f8a0444deb6",
       "snapshot": {
-        "packages/adapters/json-file/README.md": "259a669fb5d821aa044c77520f3e2fb97b678a10115b12409e0f74dc77952246"
+        "packages/adapters/json-file/README.md": "576e43689b6d85023c158a22ae86c564d62a1784ebe8857c59463e105143e26b"
       },
-      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "out-of-scope",
-      "reason": "A fix of one adapter or its test, which no skill explains, or a tool of this repository.",
+      "reason": "A fix of the JSON file adapter or its test, which no skill explains.",
       "evidence": ["packages/adapters/json-file/README.md"]
     },
     "source:packages/adapters/json-file/src/jsonFile.mode.test.ts": {
-      "fingerprint": "5a972db03e37e1873212bc7a7d3c7b8e4f748689a85e4bebe982090e85a6b3d6",
+      "fingerprint": "886baa4eecc72cdcfb61c49089b313c6773ca9c4f4350a55ace8599c724ff2db",
       "snapshot": {
-        "packages/adapters/json-file/src/jsonFile.mode.test.ts": "dd3c0db006856798b05b6ec25aba7cee32386127f2f3c2c4fb31ee51a6916932"
+        "packages/adapters/json-file/src/jsonFile.mode.test.ts": "309ecc266d6fcfdef9b801eeb91d828234a10a97d519b22f09ad6cf5d9ffceb3"
       },
-      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "out-of-scope",
-      "reason": "A fix of one adapter or its test, which no skill explains, or a tool of this repository.",
+      "reason": "A fix of the JSON file adapter or its test, which no skill explains.",
       "evidence": ["packages/adapters/json-file/src/jsonFile.mode.test.ts"]
     },
     "source:packages/adapters/json-file/src/jsonFile.ts": {
-      "fingerprint": "b3bbc9563d432a99a6dca6c7551868b39efde3eef54308dc3c34d1a49cf08e2a",
+      "fingerprint": "1bf1c9071f6fe4cd1df67c168968e924999a87159500e26964cb89a85d4c8d89",
       "snapshot": {
-        "packages/adapters/json-file/src/jsonFile.ts": "730636685832f710f6f28eacb8f8e85d15b81899da3275e68cc62a3b271cbc37"
+        "packages/adapters/json-file/src/jsonFile.ts": "cb9a850b975d5147d4185284e8145330de42cf15408d3b0e3c47448d5f9eb356"
       },
-      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "out-of-scope",
-      "reason": "A fix of one adapter or its test, which no skill explains, or a tool of this repository.",
+      "reason": "A fix of the JSON file adapter or its test, which no skill explains.",
       "evidence": ["packages/adapters/json-file/src/jsonFile.ts"]
     }
   }
