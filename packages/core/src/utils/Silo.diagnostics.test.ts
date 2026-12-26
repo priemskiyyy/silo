@@ -980,3 +980,56 @@ test("a refused write is recorded although a newer one waits behind it", async (
   expect(theme.status.get()).toEqual({ state: "ready" });
   silo.dispose();
 });
+
+test("a listener that releases the scope of a new record leaves the caller a handle that works", async () => {
+  const mock = createMockAdapter();
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [mock.adapter],
+        schema: { theme: value({ fallback: "light" }) },
+      },
+    },
+  });
+  const created = vi.fn();
+  silo.diagnostics.events.subscribe((event) => {
+    if (event.type === "record created") {
+      created();
+      silo.release().catch(() => null);
+    }
+  });
+
+  const theme = silo.value("theme");
+  theme.set("dark");
+  await silo.flush();
+
+  expect(theme.get()).toBe("dark");
+  expect(mock.store.get("silo:theme")).toBe("dark");
+  expect(silo.value("theme")).toBe(theme);
+  expect(silo.diagnostics.get().records).toHaveLength(1);
+  // Told once, or a listener that always releases would go round for ever.
+  expect(created).toHaveBeenCalledTimes(1);
+  silo.dispose();
+});
+
+test("a listener that releases and reaches the value itself shares its handle with the caller", () => {
+  const mock = createMockAdapter();
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [mock.adapter],
+        schema: { theme: value({ fallback: "light" }) },
+      },
+    },
+  });
+  const reached: unknown[] = [];
+  const stop = silo.diagnostics.events.subscribe(() => {
+    stop();
+    silo.release().catch(() => null);
+    reached.push(silo.value("theme"));
+  });
+
+  expect(reached).toEqual([]);
+  expect(silo.value("theme")).toBe(reached.at(0));
+  silo.dispose();
+});

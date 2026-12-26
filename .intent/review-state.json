@@ -3,58 +3,52 @@
   "baseline": "a7df646882851301c0cd972c850dc7030c5fc1ee",
   "items": {
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "f03339c2cc32e0c82c533647ef6a303807f70410dedc6cc9bcd2dc2ba045bbc0",
+      "fingerprint": "47186a221fa91f100e01181db6becc0ba96daa038a2fa95bd1eed95bf5132213",
       "snapshot": {
-        "docs/adapters.md": "85a369f0fa653d71d29309e2660c670582a5ae09b8f3880fd02e8f3024214ee6",
+        "docs/adapters.md": "e10de1d9bc3154a76677d767bff1262a61d4cf2f6b9181d3eea726f55b76325b",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "8c655af923690fa06306e8b716ea4d5f9b185e37b0c9e03258a6575fbc8ece23",
         "packages/adapters/http/src/http.ts": "996d3b8586bffea15ceeede81e01ce17fc2f811c1c653a295c34d1fc03a87b39",
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "a7b35243c4950551598bb454f1d77a43a9a8a8c8327ac850f6b2c9c27bf77ded",
         "packages/adapters/http/src/types/HttpHandle.ts": "c187029bc8fd072fc6df2dc3b58e1b222a256eccbd8a3add5302f02cdbb6cd4d"
       },
-      "head": "1c7d1fc347e37e311c84f0a1ab14147153672cdb",
-      "outcome": "updated",
-      "reason": "The simulcast skill names the late echo of an older write. The other skills were read beside the fixes: what they teach about clear, undefined, observation, expiry, migrations and the inspector is what the code does now",
-      "evidence": [
-        "Changed: docs/adapters.md at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
-      ]
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
+      "outcome": "no-change",
+      "reason": "The page changed under JSON file only, which this skill does not explain.",
+      "evidence": ["The diff of docs/adapters.md"]
     },
     "skill:packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": {
-      "fingerprint": "f3613e189cb93ad2d49c2e2698601c7fb41ab94502547baf9a4b32e29adb74d4",
+      "fingerprint": "30888708d62fea628e85828d75c655857ae03f4dcbf0b3168574e20424f09974",
       "snapshot": {
-        "docs/adapters.md": "85a369f0fa653d71d29309e2660c670582a5ae09b8f3880fd02e8f3024214ee6",
+        "docs/adapters.md": "e10de1d9bc3154a76677d767bff1262a61d4cf2f6b9181d3eea726f55b76325b",
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "packages/adapters/indexeddb/skills/indexeddb-adapter/SKILL.md": "56cab7530d9e689d3bf991118034946bab64f9e6372c9f9e03154e6230fd1e5c",
         "packages/adapters/indexeddb/src/indexedDb.ts": "cb3e1d39e1c0e5f6fd2ec314e1bdac2b2ff07a3abd8d43f4e84ab6864f8a2b5d",
         "packages/adapters/indexeddb/src/types/IndexedDbAdapterOptions.ts": "ca70151c7b8e14756fabb1f3418c27322855a989eb218c834b48149e814ed97c",
         "packages/adapters/indexeddb/src/types/IndexedDbHandle.ts": "45765d7a11096ff1b4aba975352501d45bd5af7b35d85ab0bbdf9a58d0963984"
       },
-      "head": "1c7d1fc347e37e311c84f0a1ab14147153672cdb",
-      "outcome": "updated",
-      "reason": "The simulcast skill names the late echo of an older write. The other skills were read beside the fixes: what they teach about clear, undefined, observation, expiry, migrations and the inspector is what the code does now",
-      "evidence": [
-        "Changed: docs/adapters.md, packages/adapters/indexeddb/src/indexedDb.ts at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
-      ]
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
+      "outcome": "no-change",
+      "reason": "The page changed under JSON file only, which this skill does not explain.",
+      "evidence": ["The diff of docs/adapters.md"]
     },
     "skill:packages/adapters/search-params/skills/search-params-adapter/SKILL.md": {
-      "fingerprint": "3b7435af935b7c18d2c77cf7486b974a1bb86846a2deabb631b0be0328a03e22",
+      "fingerprint": "3c86440baef0ac3811d1a24421217101f51bcc7147cb31e735e8b23fc8ec4bf7",
       "snapshot": {
-        "docs/adapters.md": "85a369f0fa653d71d29309e2660c670582a5ae09b8f3880fd02e8f3024214ee6",
+        "docs/adapters.md": "e10de1d9bc3154a76677d767bff1262a61d4cf2f6b9181d3eea726f55b76325b",
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "packages/adapters/search-params/skills/search-params-adapter/SKILL.md": "c766e8e50cdb3cb781f80bbfcf1f9ef252a76dfd2ad501d5b071d8c41f0f668c",
         "packages/adapters/search-params/src/searchParams.ts": "f96d890c4f645863ff33dc281a298167c0333ddb1f1fe215a72511bee466f947",
         "packages/adapters/search-params/src/types/SearchParamsAdapterOptions.ts": "6dfb1c235a43e35f55feed8c757007574da978a9dfad59284f2b39fe70e70b03"
       },
-      "head": "1c7d1fc347e37e311c84f0a1ab14147153672cdb",
-      "outcome": "updated",
-      "reason": "The simulcast skill names the late echo of an older write. The other skills were read beside the fixes: what they teach about clear, undefined, observation, expiry, migrations and the inspector is what the code does now",
-      "evidence": [
-        "Changed: docs/adapters.md, packages/adapters/search-params/src/searchParams.ts at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
-      ]
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
+      "outcome": "no-change",
+      "reason": "The page changed under JSON file only, which this skill does not explain.",
+      "evidence": ["The diff of docs/adapters.md"]
     },
     "skill:packages/adapters/simulcast/skills/simulcast-adapter/SKILL.md": {
-      "fingerprint": "f2b38f7a8c15ac3e9e024e283da1f13d12dc634c7067ca46b716ad22785e96d1",
+      "fingerprint": "9613f95ca76a849648b90986236c91268a55c8e7dea46073e5629943fabd2d66",
       "snapshot": {
-        "docs/adapters.md": "85a369f0fa653d71d29309e2660c670582a5ae09b8f3880fd02e8f3024214ee6",
+        "docs/adapters.md": "e10de1d9bc3154a76677d767bff1262a61d4cf2f6b9181d3eea726f55b76325b",
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "packages/adapters/simulcast/skills/simulcast-adapter/SKILL.md": "10ca6bed4f189d5fdf5d22c98bd7dad3120d20ad6955347851a5610d6a1cadca",
         "packages/adapters/simulcast/src/readChange.ts": "929d0f06c557589ae5c7eff28ff11b153caaa0cbf8b852abdd746b1f8c7e4823",
@@ -62,17 +56,15 @@
         "packages/adapters/simulcast/src/types/SimulcastAdapterOptions.ts": "e5e5d0f248c86a51be24fc850227026de72021ad4a649379762bb489a62290c0",
         "packages/adapters/simulcast/src/types/SimulcastChannel.ts": "24768215be9c9bac9fee512355913718c5effcad53f051092d3c04bfefa6e7d0"
       },
-      "head": "1c7d1fc347e37e311c84f0a1ab14147153672cdb",
-      "outcome": "updated",
-      "reason": "The simulcast skill names the late echo of an older write. The other skills were read beside the fixes: what they teach about clear, undefined, observation, expiry, migrations and the inspector is what the code does now",
-      "evidence": [
-        "Changed: docs/adapters.md, packages/adapters/simulcast/skills/simulcast-adapter/SKILL.md, packages/adapters/simulcast/src/simulcast.ts at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
-      ]
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
+      "outcome": "no-change",
+      "reason": "The page changed under JSON file only, which this skill does not explain.",
+      "evidence": ["The diff of docs/adapters.md"]
     },
     "skill:packages/core/skills/configure-storages/SKILL.md": {
-      "fingerprint": "05b9a7470b81e9527d7c1804bcf4d7d70543000db63e371aa2cc46d6bd05ed1c",
+      "fingerprint": "5b023c52ddaeeb5023178ecdb68365752ff9fa2d6f46e408755af8f40a9cfc2a",
       "snapshot": {
-        "docs/adapters.md": "85a369f0fa653d71d29309e2660c670582a5ae09b8f3880fd02e8f3024214ee6",
+        "docs/adapters.md": "e10de1d9bc3154a76677d767bff1262a61d4cf2f6b9181d3eea726f55b76325b",
         "docs/external-observation.md": "05c2721606af4a5c97300d19b1db748dbf17b8d4c8769cb2d0d3107a3bf992a9",
         "docs/native-access.md": "b0aaad9c24795b8caa192e5117cba66aaee0588fc049b8e530b047364a264869",
         "docs/storages.md": "9e421eacad25850e3973f2a75caeacb7402842b2bee1857ad9b6f293909e1856",
@@ -83,12 +75,10 @@
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
         "packages/core/src/utils/internal/adapter/AcquiredStorages.ts": "5fce0719e2889012327a903b01185e63552369d7c15fa521921e6976cff25ff0"
       },
-      "head": "1c7d1fc347e37e311c84f0a1ab14147153672cdb",
-      "outcome": "updated",
-      "reason": "The simulcast skill names the late echo of an older write. The other skills were read beside the fixes: what they teach about clear, undefined, observation, expiry, migrations and the inspector is what the code does now",
-      "evidence": [
-        "Changed: docs/adapters.md, docs/external-observation.md, packages/core/src/types/SiloOptions.ts at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
-      ]
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
+      "outcome": "no-change",
+      "reason": "The page changed under JSON file only, which this skill does not explain.",
+      "evidence": ["The diff of docs/adapters.md"]
     },
     "skill:packages/core/skills/declare-values/SKILL.md": {
       "fingerprint": "5bf59ba49cc9d3b45273b9f2f2ffc344b71d5df456ea9b15f61a9e00e11c01b0",
@@ -124,7 +114,7 @@
       "evidence": ["evals/hidden/oldBadge.test.ts plays it with the parcel 42"]
     },
     "skill:packages/core/skills/scope-values/SKILL.md": {
-      "fingerprint": "ef65e00c191c46ac9720962788ba998f69354cf1832865947000c2d7c0cae949",
+      "fingerprint": "3c8135b7f76866a38c1c7fe37988f0732827ee7a07ba42cf4fa206a239b865ec",
       "snapshot": {
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "docs/scopes.md": "19e111923c93c504f58cafdf7ca7c18174e4537dfb535a704bc378c837fb9bbf",
@@ -132,17 +122,15 @@
         "packages/core/src/types/SiloScope.ts": "8802bacad89fe935eaef473ae71d16016442dbf472c0a32ad1aed655318f5268",
         "packages/core/src/utils/Silo.ts": "602b9b6a943a9687350799dac5d7f4c1d85bd7d2d4ce5f8c4fcb77154bb5aa14",
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
-        "packages/core/src/utils/internal/values/SiloValues.ts": "1eb84ba776f69cb7773c58c879b4a02ec6604c60234360893deeda4e56b59b28"
+        "packages/core/src/utils/internal/values/SiloValues.ts": "62273b7eb9a9ca13cf62a7988d3752596090f19b8a1829c3a2a11f39289d1e63"
       },
-      "head": "1c7d1fc347e37e311c84f0a1ab14147153672cdb",
-      "outcome": "updated",
-      "reason": "The simulcast skill names the late echo of an older write. The other skills were read beside the fixes: what they teach about clear, undefined, observation, expiry, migrations and the inspector is what the code does now",
-      "evidence": [
-        "Changed: packages/core/src/utils/internal/values/SiloValues.ts at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
-      ]
+      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "outcome": "no-change",
+      "reason": "Only a listener of record created that releases the scope is affected, and value() answers a handle that works, as the skill says.",
+      "evidence": ["packages/core/src/utils/Silo.diagnostics.test.ts"]
     },
     "skill:packages/core/skills/silo-store/SKILL.md": {
-      "fingerprint": "8a2e15468f26c59cc07c2ccc20bea87c386103ffbbac32dea3c551dcacd6cfd5",
+      "fingerprint": "49b24851823c63f8f6b781b566c3e7bf7a0e496fce46b61cf4b091f2882ffb8a",
       "snapshot": {
         "docs/errors-and-recovery.md": "d7843be6a2b58b257104b5eeb3651e9769a97836713ae8ff68f6d6cc00cc5dc5",
         "docs/hydration-and-flush.md": "ff92c747a8bd14f7073b1106306890c070c91e15e0a2371d28b2d39cdd8ac2f7",
@@ -156,29 +144,27 @@
         "packages/core/src/types/ObservableValue.ts": "c0346ca426bede6e6324d665ff58f251968885427acc26572b41b8c80d366a63",
         "packages/core/src/types/SiloValue.ts": "ea8eb5b750c1f775a15e07af0afbb413dfa7a0dd1ff7223788abaa989b2cad63",
         "packages/core/src/utils/Silo.ts": "602b9b6a943a9687350799dac5d7f4c1d85bd7d2d4ce5f8c4fcb77154bb5aa14",
-        "packages/core/src/utils/internal/values/SiloValues.ts": "1eb84ba776f69cb7773c58c879b4a02ec6604c60234360893deeda4e56b59b28",
+        "packages/core/src/utils/internal/values/SiloValues.ts": "62273b7eb9a9ca13cf62a7988d3752596090f19b8a1829c3a2a11f39289d1e63",
         "packages/core/src/utils/internal/values/ValueRecord.ts": "9d987186504c7ffdc019f1a52ad2fb50734de50d115c5ac2bfdbc418b83c732c"
       },
-      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
-      "outcome": "updated",
-      "reason": "A retry from a status listener without a delay goes on as long as the storage fails, and the table of errors says so.",
-      "evidence": ["packages/core/src/laws/bounded.test.ts measures it"]
+      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "outcome": "no-change",
+      "reason": "Only a listener of record created that releases the scope is affected, and value() answers a handle that works, as the skill says.",
+      "evidence": ["packages/core/src/utils/Silo.diagnostics.test.ts"]
     },
     "skill:packages/core/skills/test-silo/SKILL.md": {
-      "fingerprint": "7947d94ff7686bfad9384997c88d5231ab58ff9906c2ffaf03cb15bb490a3129",
+      "fingerprint": "ea382e8af6a0e22cab586fd56a917b8841f1aa58ca75d45c9e952defa7f3b236",
       "snapshot": {
         "docs/testing.md": "368ec829d44516d086aeec0eeb758c69354b7c7245182e5d04a07c2013365e70",
         "packages/core/skills/test-silo/SKILL.md": "3cba32f035e89d96df5a77df3b43d0169925b02a098c6ce54df5ba39aa79083a",
         "packages/core/src/mock.ts": "a0376e1fbd470c15ea43de5f3027fabe4649af1e75e90446e28edd888816d18e",
-        "packages/core/src/mock/createMockAdapter.ts": "d105f6dcaaaa8a5edefeea510b213d7e866c6412f1b8aa146368d716454165f5",
+        "packages/core/src/mock/createMockAdapter.ts": "ab32f9912b40e3efc9877efda008ea45667050b4213ada37251247b5b4972d74",
         "packages/core/src/utils/Silo.ts": "602b9b6a943a9687350799dac5d7f4c1d85bd7d2d4ce5f8c4fcb77154bb5aa14"
       },
-      "head": "10a6f23051c163a65e9e22be7a2a6ff86b75009d",
+      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
       "outcome": "no-change",
-      "reason": "Only the order of imports, the notation of array types and one return without effect changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
-      "evidence": [
-        "Changed: packages/core/src/utils/Silo.ts at 10a6f23051c163a65e9e22be7a2a6ff86b75009d"
-      ]
+      "reason": "The skill does not combine hold with an onCall that throws. Each alone works as before.",
+      "evidence": ["packages/core/src/mock/createMockAdapter.test.ts"]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
       "fingerprint": "f0845397990e9371bb6337718c0b7e882e152aa25f8671b8c50d6e3677ca22e0",
@@ -318,12 +304,12 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "d4b733517a9b5081cf048f28991a8ba8c84a0185a172f78092023318b034a856",
+      "fingerprint": "0d8c7fab02c1a8847fe2394f2bbcfd9d2ed1e2e02f39b5e760d149149f5cd506",
       "snapshot": {
         "_artifacts/domain_map.yaml": "084e633271f4cc370534b698ba3d314159d943daa4d44981b295d88430f05b23",
         "_artifacts/skill_spec.md": "9e276dd73b5960d0c3a4550f53208f1a45576ed20a0c3a3c4f237ccb3d9f7d5f",
         "_artifacts/skill_tree.yaml": "298a6f0578ec1122ed5ab48040a24a86325c0b85229243fbccd3a6f873dd1ee2",
-        "docs/adapters.md": "85a369f0fa653d71d29309e2660c670582a5ae09b8f3880fd02e8f3024214ee6",
+        "docs/adapters.md": "e10de1d9bc3154a76677d767bff1262a61d4cf2f6b9181d3eea726f55b76325b",
         "docs/defaults-and-removal.md": "47950ebfe0b2799a7813e9caa50b87ca8e5f8f03baa93093566f9435a6d81991",
         "docs/devtools.md": "bb4ca3edae4c5b34c891614f057c7e3f10e28b667733d8e094f49a1c7c667bb8",
         "docs/errors-and-recovery.md": "d7843be6a2b58b257104b5eeb3651e9769a97836713ae8ff68f6d6cc00cc5dc5",
@@ -378,7 +364,7 @@
         "packages/core/src/generators/createStorageAdapter.ts": "37d66ad6e39bad23643ce9f7273211408a77326534247034da5586f1fd367a0b",
         "packages/core/src/generators/createTextStorageAdapter.ts": "c1e41765d7a56e8e8df309430ee6d27509a5fe77007d64f6faabd082e8acfb64",
         "packages/core/src/mock.ts": "a0376e1fbd470c15ea43de5f3027fabe4649af1e75e90446e28edd888816d18e",
-        "packages/core/src/mock/createMockAdapter.ts": "d105f6dcaaaa8a5edefeea510b213d7e866c6412f1b8aa146368d716454165f5",
+        "packages/core/src/mock/createMockAdapter.ts": "ab32f9912b40e3efc9877efda008ea45667050b4213ada37251247b5b4972d74",
         "packages/core/src/testing/testStorageAdapter.ts": "0f9de8ab81292d426d6d97c32eda78af80bd66a58afc7d2acc6ca6777f4d0088",
         "packages/core/src/types/AsyncMigrationStore.ts": "cd0cc4e34597597d1a34fdf5906180ed0b0eed33dd4eed87f57989809d2b933f",
         "packages/core/src/types/Expiration.ts": "67891f15c09c056762191d2ca740b82ae0cfe9d8e9a90c57c151c87f586cdfc5",
@@ -398,7 +384,7 @@
         "packages/core/src/utils/internal/adapter/AcquiredStorages.ts": "5fce0719e2889012327a903b01185e63552369d7c15fa521921e6976cff25ff0",
         "packages/core/src/utils/internal/migrations/MigrationStore.ts": "06accb2429eaa308196a344dd478ea4d13cb799bde005db5935af9df6d2a76da",
         "packages/core/src/utils/internal/migrations/Migrations.ts": "524e8e08798b91c9e2e22fa2e756674dbfcffa664418918e0a57c13a9dc6a3a5",
-        "packages/core/src/utils/internal/values/SiloValues.ts": "1eb84ba776f69cb7773c58c879b4a02ec6604c60234360893deeda4e56b59b28",
+        "packages/core/src/utils/internal/values/SiloValues.ts": "62273b7eb9a9ca13cf62a7988d3752596090f19b8a1829c3a2a11f39289d1e63",
         "packages/core/src/utils/internal/values/ValueCodec.ts": "ae6a6d128d89cdae8675c74e92d195a8cd8014c4cbc3f0125899ca4e8ce88952",
         "packages/core/src/utils/internal/values/ValueRecord.ts": "9d987186504c7ffdc019f1a52ad2fb50734de50d115c5ac2bfdbc418b83c732c",
         "packages/core/src/utils/value.ts": "3246013f5ce42392357b2f3cf4d0cba2c384c42a1f547012cdaaf9fa0c54a293",
@@ -437,7 +423,7 @@
         "packages/vue/src/context/SiloProvider.ts": "5008bf32d4865ba767dc377c6c553ccaa8ccfd9ad97bfbb19a81eb91bf66e48e",
         "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
       },
-      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "no-change",
       "reason": "No skill was added, removed or given another task.",
       "evidence": ["The diff has no skill"]
@@ -567,13 +553,13 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "4cbf721ae9fb7b778369ab78447c8969ffccbf0a20353fc257ab78e8fc8bae65",
+      "fingerprint": "f430ccdd9955987542261f69b8a8d8848140e0a753389696ea3ebfc6a0737669",
       "snapshot": {
-        "CHANGELOG.md": "d86549f6d4b5f640c3844bbc245e740343e9df641ff4109e0c36487ca88880e9"
+        "CHANGELOG.md": "a1b76e71c35b3ba439e75a5ffd0e379fb421511e4822868b0b2ae42c2febff57"
       },
-      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "out-of-scope",
-      "reason": "It repeats what the fixes say.",
+      "reason": "A fix of the JSON file adapter or its test, which no skill explains.",
       "evidence": ["CHANGELOG.md"]
     },
     "source:scripts/verify-release.mjs": {
@@ -2007,16 +1993,14 @@
       ]
     },
     "source:packages/core/src/mock/createMockAdapter.test.ts": {
-      "fingerprint": "bf4ce5c75ab0a6a2faa52bcf0e842138a06c15629015dc1f0df8112376ee2329",
+      "fingerprint": "c20bac391d29d277b826c3025f6a0a8c70cc6407d162de3424cd36ac0b802402",
       "snapshot": {
-        "packages/core/src/mock/createMockAdapter.test.ts": "9c86c7795a8d300ff92e214f166e2b7851776f17dd8bd431c1c1b00c8184f102"
+        "packages/core/src/mock/createMockAdapter.test.ts": "a91992f6c82bf282f7606685a86d5382c6237f71ab53f6d7157da5982879ae65"
       },
-      "head": "10a6f23051c163a65e9e22be7a2a6ff86b75009d",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, the notation of array types and one return without effect changed; no option, export or behavior that a skill describes differs, by comparing the packed packages before and after",
-      "evidence": [
-        "Changed: packages/core/src/mock/createMockAdapter.test.ts at 10a6f23051c163a65e9e22be7a2a6ff86b75009d"
-      ]
+      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "outcome": "out-of-scope",
+      "reason": "A fix of one adapter or its test, which no skill explains, or a tool of this repository.",
+      "evidence": ["packages/core/src/mock/createMockAdapter.test.ts"]
     },
     "source:packages/core/src/testing/testStorageAdapter.test.ts": {
       "fingerprint": "030b30d02fcf5cc01fbeecadab96b6788ce931089790628b39f115fac08cf9f7",
@@ -2055,16 +2039,14 @@
       ]
     },
     "source:packages/core/src/utils/Silo.diagnostics.test.ts": {
-      "fingerprint": "2850d04d42dd4e038cf6840a4b1549bfa60a6ddb04c24f2c9c3815f968b8e133",
+      "fingerprint": "313d4e5b587e2058f86c88d59a6a3f8d52099eb47cdb739f34ce25fc49033d9b",
       "snapshot": {
-        "packages/core/src/utils/Silo.diagnostics.test.ts": "34b2f01d6f0c9b51e40261e977b30fec746e2021436f9436d2437113913ca88d"
+        "packages/core/src/utils/Silo.diagnostics.test.ts": "9fff22ad189765c9a7f2241f1f0f817c95029f0b27c963cec466129381b30be0"
       },
-      "head": "1c7d1fc347e37e311c84f0a1ab14147153672cdb",
-      "outcome": "updated",
-      "reason": "The simulcast skill names the late echo of an older write. The other skills were read beside the fixes: what they teach about clear, undefined, observation, expiry, migrations and the inspector is what the code does now",
-      "evidence": [
-        "Changed: packages/core/src/utils/Silo.diagnostics.test.ts at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
-      ]
+      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "outcome": "out-of-scope",
+      "reason": "A fix of one adapter or its test, which no skill explains, or a tool of this repository.",
+      "evidence": ["packages/core/src/utils/Silo.diagnostics.test.ts"]
     },
     "source:packages/core/src/utils/Silo.flush.test.ts": {
       "fingerprint": "07b257aa6d3c8e5fa809219190fc7a7d18dff2346115e86f35ea37a3d29f961f",
@@ -2753,16 +2735,14 @@
       ]
     },
     "source:packages/adapters/cookie/README.md": {
-      "fingerprint": "4e8a0412a279f4ce3bd8435ababd6fb4aa28b7cb33ee68989c3a6a6226ef516b",
+      "fingerprint": "02f5485ee8d07e539589fd0a3e232831765774d8b01f61bed28900a923845d20",
       "snapshot": {
-        "packages/adapters/cookie/README.md": "95d5a6c9fa802c6d0980801d229eab60c920b264ec3ccbaabaa6a4164696f92f"
+        "packages/adapters/cookie/README.md": "88c2090155dde6c7beebb5ef6c44d2ed71412150cba1943df30682740a2e9a12"
       },
-      "head": "1c7d1fc347e37e311c84f0a1ab14147153672cdb",
-      "outcome": "updated",
-      "reason": "The simulcast skill names the late echo of an older write. The other skills were read beside the fixes: what they teach about clear, undefined, observation, expiry, migrations and the inspector is what the code does now",
-      "evidence": [
-        "Changed: packages/adapters/cookie/README.md at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
-      ]
+      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
+      "outcome": "out-of-scope",
+      "reason": "A fix of one adapter or its test, which no skill explains, or a tool of this repository.",
+      "evidence": ["packages/adapters/cookie/README.md"]
     },
     "source:packages/adapters/cookie/src/cookie.ts": {
       "fingerprint": "9140f8666b9995aeae70e65cba797266e7ffae1ae34e56ef09192c909db5b65a",
@@ -3437,13 +3417,13 @@
       "evidence": ["scripts/attack.mjs"]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "949f5c211e18d304726726f0f79d8abb98cfe61c749d7b741404062566cf640b",
+      "fingerprint": "3ebce2099dbcbfa7fd22d18469c9de3f61178b31ad6a6a6d29fdb2fefce05697",
       "snapshot": {
-        "scripts/mutants.mjs": "93eaec5648b1bbf747360320004b9c52176bd34c4677b183713788848483f8ff"
+        "scripts/mutants.mjs": "aa4e4a8e38c607494933c888f76b8012e561d8c19a4b3c1ab1b87ee105fc5fd1"
       },
-      "head": "31e767ee290c2801676d59ba3edaaaf87cfa85ee",
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
       "outcome": "out-of-scope",
-      "reason": "Tools of this repository, which are in no package.",
+      "reason": "A fix of the JSON file adapter or its test, which no skill explains.",
       "evidence": ["scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3457,13 +3437,13 @@
       "evidence": ["scripts/mutate.config.mjs"]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "93c394d5690c6f253422101200e205c7ed9efc342f8d7278d57bbe8865164253",
+      "fingerprint": "e80c66a5390b65e8b1e50894a98984acde4feeaa8862ab713cb3fe3aa1e02f5b",
       "snapshot": {
-        "scripts/mutate.mjs": "45cff97095d2a8452a14b1dfe0fdcecdea8a89603752e23ed758f16c7cd6a242"
+        "scripts/mutate.mjs": "b3b7a8e5687b15588e16d2ee0baf29d6cc9d570a48c2603e4d108934e103d6ce"
       },
-      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
+      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
       "outcome": "out-of-scope",
-      "reason": "Tools of this repository, which are in no package.",
+      "reason": "A fix of one adapter or its test, which no skill explains, or a tool of this repository.",
       "evidence": ["scripts/mutate.mjs"]
     },
     "source:scripts/tear.mjs": {
@@ -3475,6 +3455,36 @@
       "outcome": "out-of-scope",
       "reason": "Tools of this repository, which are in no package.",
       "evidence": ["scripts/tear.mjs"]
+    },
+    "source:packages/adapters/json-file/README.md": {
+      "fingerprint": "8bae0610562c5ada33c0401721bab97e3c16bee989d28f22fc673f8a0444deb6",
+      "snapshot": {
+        "packages/adapters/json-file/README.md": "576e43689b6d85023c158a22ae86c564d62a1784ebe8857c59463e105143e26b"
+      },
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
+      "outcome": "out-of-scope",
+      "reason": "A fix of the JSON file adapter or its test, which no skill explains.",
+      "evidence": ["packages/adapters/json-file/README.md"]
+    },
+    "source:packages/adapters/json-file/src/jsonFile.mode.test.ts": {
+      "fingerprint": "886baa4eecc72cdcfb61c49089b313c6773ca9c4f4350a55ace8599c724ff2db",
+      "snapshot": {
+        "packages/adapters/json-file/src/jsonFile.mode.test.ts": "309ecc266d6fcfdef9b801eeb91d828234a10a97d519b22f09ad6cf5d9ffceb3"
+      },
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
+      "outcome": "out-of-scope",
+      "reason": "A fix of the JSON file adapter or its test, which no skill explains.",
+      "evidence": ["packages/adapters/json-file/src/jsonFile.mode.test.ts"]
+    },
+    "source:packages/adapters/json-file/src/jsonFile.ts": {
+      "fingerprint": "1bf1c9071f6fe4cd1df67c168968e924999a87159500e26964cb89a85d4c8d89",
+      "snapshot": {
+        "packages/adapters/json-file/src/jsonFile.ts": "cb9a850b975d5147d4185284e8145330de42cf15408d3b0e3c47448d5f9eb356"
+      },
+      "head": "26a433d4a18fdfb311ed408afe647368b45cee12",
+      "outcome": "out-of-scope",
+      "reason": "A fix of the JSON file adapter or its test, which no skill explains.",
+      "evidence": ["packages/adapters/json-file/src/jsonFile.ts"]
     }
   }
 }

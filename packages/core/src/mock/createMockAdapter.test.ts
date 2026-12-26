@@ -234,3 +234,19 @@ test("native is the identity stable control surface", () => {
   expect(mock.adapter.native.calls).toBe(mock.calls);
   expect(mock.adapter.native.emit).toBe(mock.emit);
 });
+
+test("a held call that onCall refused is over, and cannot be settled", async () => {
+  const mock = createMockAdapter({
+    mode: "async",
+    hold: true,
+    onCall: () => {
+      throw new Error("quota exceeded");
+    },
+  });
+
+  await expect(mock.adapter.set("a", 1)).rejects.toThrow("quota exceeded");
+
+  expect(mock.calls.map(({ pending }) => pending)).toEqual([false]);
+  expect(() => mock.calls.at(0)?.settle()).toThrow("already settled");
+  expect(mock.store.has("a")).toBe(false);
+});

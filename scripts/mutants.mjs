@@ -509,8 +509,9 @@ export const mutants = [
   },
   {
     file: "packages/adapters/json-file/src/jsonFile.ts",
-    find: "    renameSync(temporary, file);\n    entries = current;",
-    replace: "    entries = current;\n    renameSync(temporary, file);",
+    find: "    try {\n      if (mode === undefined) {",
+    replace:
+      "    entries = current;\n\n    try {\n      if (mode === undefined) {",
     describes: "json-file: a failed write that is kept in memory",
   },
   {
@@ -809,5 +810,53 @@ export const mutants = [
     find: "return untrack(() => value.subscribe(() => onChange(value.get())));",
     replace: "return value.subscribe(() => onChange(value.get()));",
     describes: "svelte: a handle that is subscribed again for what it read",
+  },
+  {
+    file: "packages/adapters/json-file/src/jsonFile.ts",
+    find: "        giveMode(temporary, mode);\n",
+    replace: "",
+    describes: "json-file: the permissions of the file lost",
+  },
+  {
+    file: "packages/adapters/json-file/src/jsonFile.ts",
+    find: '{ mode: 0o600, flag: "wx" }',
+    replace: '{ flag: "wx" }',
+    describes: "json-file: a private file that can be read while it is written",
+  },
+  {
+    file: "packages/adapters/json-file/src/jsonFile.ts",
+    find: "      renameSync(temporary, target);",
+    replace: "      renameSync(temporary, file);",
+    describes: "json-file: a link replaced by a file",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/SiloValues.ts",
+    find: "return backing.records.get(key) ?? create();",
+    replace: "return record;",
+    describes: "a dead handle after a listener released its new record",
+  },
+  {
+    file: "packages/core/src/mock/createMockAdapter.ts",
+    find: "        call.pending = false;\n        throw cause;",
+    replace: "        throw cause;",
+    describes: "mock: a refused call that stays open",
+  },
+  {
+    file: "packages/adapters/json-file/src/jsonFile.ts",
+    find: '    if (!hasCode(error, ["EPERM", "ENOTSUP", "ENOSYS", "EINVAL"])) {\n      throw error;\n    }',
+    replace: "    throw error;",
+    describes: "json-file: a value lost on a drive that refuses a mode",
+  },
+  {
+    file: "packages/adapters/json-file/src/jsonFile.ts",
+    find: "  if (readMode(path) === mode) {\n    return;\n  }\n",
+    replace: "",
+    describes: "json-file: a drive asked for the mode that the file has",
+  },
+  {
+    file: "packages/adapters/json-file/src/jsonFile.ts",
+    find: "      rmSync(temporary, { force: true });\n      throw error;",
+    replace: "      throw error;",
+    describes: "json-file: a failed write that leaves its content behind",
   },
 ];

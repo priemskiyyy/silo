@@ -51,7 +51,7 @@ silo.value("theme").set("dark");
 
 ## Behavior
 
-- `path` defaults to `/`, so a key is one cookie for the whole site rather than one per directory the page happened to be on. A removal carries the same `path` and `domain` as the write. A cookie of the same name on another path or domain survives it, which is reported as a failed write.
+- `path` defaults to `/`, so a key is one cookie for the whole site rather than one per directory the page happened to be on. A removal carries the same `path` and `domain` as the write. A cookie of the same name on another path or domain survives it, which is reported as a failed write. When the page sees two cookies of one name, the last one in `document.cookie` is read, which is the one with the shorter path.
 - Without `maxAge` the cookie lasts the session. `maxAge` is in seconds.
 - A cookie holds about 4KB, and every cookie travels to the server with every request. Keep values small and few.
 - A write the browser drops in silence, over the size limit, `secure` on plain HTTP, or on a path the page is not under, is reported as a failed write, so the value's status says so instead of a reload losing it.

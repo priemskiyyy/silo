@@ -150,7 +150,13 @@ export function createMockAdapter(
     calls.push(call);
 
     if (typeof options.onCall === "function") {
-      options.onCall(call);
+      try {
+        options.onCall(call);
+      } catch (cause) {
+        // Refused, so nothing is left to settle.
+        call.pending = false;
+        throw cause;
+      }
     }
 
     return call;

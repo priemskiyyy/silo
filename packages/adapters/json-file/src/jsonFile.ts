@@ -1,14 +1,61 @@
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, resolve } from "node:path";
 import { createStorageAdapter } from "@priemskiyyy/silo";
 import type { JsonFileAdapterOptions } from "src/types/JsonFileAdapterOptions";
 import type { JsonFileHandle } from "src/types/JsonFileHandle";
 
-const isMissing = (error: unknown) =>
-  error instanceof Error && "code" in error && error.code === "ENOENT";
+const hasCode = (error: unknown, codes: string[]) =>
+  error instanceof Error &&
+  "code" in error &&
+  typeof error.code === "string" &&
+  codes.includes(error.code);
+
+const isMissing = (error: unknown) => hasCode(error, ["ENOENT"]);
+
+const readMode = (path: string) => statSync(path).mode & 0o777;
+
+/** Some mounted drives have one mode for every file, and refuse to change it. */
+const giveMode = (path: string, mode: number) => {
+  if (readMode(path) === mode) {
+    return;
+  }
+
+  try {
+    chmodSync(path, mode);
+  } catch (error) {
+    // The file stays private then, which is no reason to lose the value.
+    if (!hasCode(error, ["EPERM", "ENOTSUP", "ENOSYS", "EINVAL"])) {
+      throw error;
+    }
+  }
+};
 
 const isEntry = (item: unknown): item is [string, unknown] =>
   Array.isArray(item) && item.length === 2 && typeof item[0] === "string";
+
+/** The file that a write replaces, behind a link if there is one, and its permissions. */
+const findTarget = (file: string) => {
+  try {
+    const target = realpathSync(file);
+
+    return { target, mode: readMode(target) };
+  } catch (error) {
+    if (!isMissing(error)) {
+      throw error;
+    }
+
+    return { target: file, mode: undefined };
+  }
+};
 
 const parse = (text: string, path: string): Map<string, unknown> => {
   if (text.trim() === "") {
@@ -73,9 +120,29 @@ export const jsonFile = ({
 
   const save = (current: Map<string, unknown>) => {
     mkdirSync(dirname(file), { recursive: true });
-    const temporary = `${file}.${process.pid}.tmp`;
-    writeFileSync(temporary, JSON.stringify([...current], null, 2));
-    renameSync(temporary, file);
+    const { target, mode } = findTarget(file);
+    const temporary = `${target}.${process.pid}.tmp`;
+    const text = JSON.stringify([...current], null, 2);
+
+    // One that a crash left behind would keep its own permissions.
+    rmSync(temporary, { force: true });
+
+    try {
+      if (mode === undefined) {
+        writeFileSync(temporary, text);
+      } else {
+        // Private until it is written, so that nobody reads it who may not read the file.
+        writeFileSync(temporary, text, { mode: 0o600, flag: "wx" });
+        giveMode(temporary, mode);
+      }
+
+      renameSync(temporary, target);
+    } catch (error) {
+      // It holds everything that the file holds.
+      rmSync(temporary, { force: true });
+      throw error;
+    }
+
     entries = current;
   };
 
