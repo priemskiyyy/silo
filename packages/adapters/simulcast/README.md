@@ -75,7 +75,7 @@ A publication's `data` is one of:
 <!-- snippet: fragment -->
 
 ```ts
-{ key: "silo:theme", value: "dark" }   // a write, with the physical key and the decoded value
+{ key: "silo:theme", value: "dark" }   // a write, with the physical key and the value as stored
 { key: "silo:theme" }                   // a removal; JSON has no undefined, so value is absent
 { key: null }                           // everything changed, re-read every key
 ```
@@ -99,7 +99,7 @@ The key is the physical key silo composed (`namespace:scope:key`), exactly as th
 - `dispose` releases every observer the bridge registered, then disposes the wrapped adapter. The channel and the `RealtimeClient` belong to the application.
 - `available()` is the wrapped adapter's unless `available` is given a probe of the application's own, so a candidate list can be gated at construction.
 - The wrapped adapter's `keyspace` declaration travels with it, so wrapping `searchParams()` keeps the store's namespace out of the URL.
-- Values published on the channel must be decoded values, the same shape the wrapped adapter's `get` returns, because the core applies them without a decode.
+- Values published on the channel must have the shape that the wrapped adapter's `get` returns, because the core runs the key's codec on them and nothing else.
 
 ## License
 

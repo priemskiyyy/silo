@@ -506,8 +506,8 @@ another path or domain survives that, and the removal reports a write error.
   and `document.cookie` does not say so. The adapter reads the header back after
   every write and throws when the cookie is missing, so the value reports a
   write error instead of a reload losing it.
-- **No `observe`.** Another tab's cookie writes are seen on the next read, not
-  live.
+- **No `observe`.** Another tab's cookie writes are seen after `reload()` or in
+  the next store, not live.
 - **A server reads the raw header**, so the value there is the URI-encoded text
   of the format, `%22de%22` for the JSON string `"de"`. Decode with
   `decodeURIComponent` and the same format on the server.
@@ -1063,7 +1063,7 @@ import { memory } from "@priemskiyyy/silo-memory";
 const silo = new Silo({
   storages: {
     default: {
-      adapters: [jsonFile({ path: "~/.config/acme/state.json" }), memory()],
+      adapters: [jsonFile({ path: "./data/state.json" }), memory()],
       schema: { theme: value<"light" | "dark">({ fallback: "light" }) },
     },
   },
@@ -1512,7 +1512,9 @@ simulcast owns the realtime subscription.
    subscribers are notified, nothing is re-read.
 4. A device may hear its own announcement. The core drops reports while a
    local write is pending. A later echo can notify again if decoding creates
-   a new object reference.
+   a new object reference, and a late echo of an older write shows that older
+   value until the newer echo follows. Let the server announce, or use a
+   provider that does not send a publication back to its sender.
 
 The wrapped adapter's own `observe`, when it has one, keeps working alongside
 the channel. The adapter's name becomes `${name}+simulcast`, which is how the

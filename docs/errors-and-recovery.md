@@ -311,7 +311,8 @@ listeners.
 
 ## Dispose
 
-`dispose()` rejects pending `reload()` calls and every outstanding `hydrated()` promise with
+`dispose()` rejects pending `reload()` calls with `This Silo was disposed`,
+rejects every outstanding `hydrated()` promise with
 `This Silo was disposed before "<key>" finished hydrating.`, rejects a
 pending `flush()` the same way, stops notifications, and refuses new
 mutations silently. A `set()` after disposal is a no-op, not a throw, so
