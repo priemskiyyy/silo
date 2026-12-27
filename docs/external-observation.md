@@ -97,8 +97,9 @@ One echo can still do harm: a late echo of an **older** write. Write "a" and
 then "ab", and if both writes finish before the echo of "a" arrives, "a" is
 shown until the echo of "ab" follows. A platform that echoes that late needs
 filtering in the adapter, see [writing an adapter](writing-an-adapter.md). The
-simulcast bridge does not filter, because a publication does not say who sent
-it: let the server announce, or a provider that leaves out the sender.
+simulcast bridge numbers what it publishes and ignores a message that comes after
+a newer one of the same sender and key. A message that a server wrote carries no
+number and is applied as it comes.
 
 ## A local write always wins
 

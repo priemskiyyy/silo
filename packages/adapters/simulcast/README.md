@@ -64,7 +64,7 @@ The bridge keeps the wrapped adapter's mode: over `http` it is asynchronous, ove
 1. A write goes to the wrapped adapter and is durable once that adapter says so. The bridge adds nothing to the write path.
 2. Someone announces the change on the channel as `{ key, value }`. The natural announcer is the server that stored the value: it knows the write happened and publishes once for every client. For a setup without a server in the loop, such as `localStorage` plus a `BroadcastChannel` provider, pass `publish` and the bridge announces this device's own writes after each write completes.
 3. Every other device's silo is subscribed to the channel through the bridge's `observe`. A publication arrives as an outside change: the value's snapshot updates, its subscribers are notified, and nothing is re-read.
-4. The device that wrote hears its own announcement too. The core drops it while a local write is pending. A later echo is processed as an external change and can notify again for a new object reference.
+4. The device that wrote hears its own announcement too. The core drops it while a local write is pending. A later echo is processed as an external change and can notify again for a new object reference. A message from `publish` that comes after a newer one of the same device and key is ignored.
 
 The wrapped adapter's own `observe`, when it has one, keeps working alongside the channel: `localStorage` inside the bridge still reports the other tabs on this browser.
 
@@ -80,7 +80,7 @@ A publication's `data` is one of:
 { key: null }                           // everything changed, re-read every key
 ```
 
-The key is the physical key silo composed (`namespace:scope:key`), exactly as the storage adapter received it. Anything else on the channel is ignored, so the channel can carry other traffic.
+The key is the physical key silo composed (`namespace:scope:key`), exactly as the storage adapter received it. A message from `publish` also carries `by`, a random name of the sending adapter, and `number`, which counts its messages. Pass both on. They are optional: a message without them is applied as it comes, and an older version of the bridge ignores them. A backend that refuses unknown fields has to allow them. Anything else on the channel is ignored, so the channel can carry other traffic.
 
 ## Options
 

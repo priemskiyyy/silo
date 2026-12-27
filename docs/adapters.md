@@ -1533,9 +1533,9 @@ simulcast owns the realtime subscription.
    subscribers are notified, nothing is re-read.
 4. A device may hear its own announcement. The core drops reports while a
    local write is pending. A later echo can notify again if decoding creates
-   a new object reference, and a late echo of an older write shows that older
-   value until the newer echo follows. Let the server announce, or use a
-   provider that does not send a publication back to its sender.
+   a new object reference. A message from `publish` that comes after a newer one
+   of the same device and key is ignored, so a late echo of an older write shows
+   nothing old. A server that announces has to keep the order itself.
 
 The wrapped adapter's own `observe`, when it has one, keeps working alongside
 the channel. The adapter's name becomes `${name}+simulcast`, which is how the
@@ -1551,6 +1551,12 @@ A publication's `data` is one of:
 { key: null }                           // everything changed, re-read every key
 ```
 
+A message from `publish` also carries `by`, a random name of the sending
+adapter, and `number`, which counts its messages. Pass both on. They are
+optional: a message without them is applied as it comes, and an older version of
+the bridge ignores them. Between two devices they decide nothing, because only
+the storage knows whose write was last.
+
 Anything else on the channel is ignored, so the channel can carry other
 traffic.
 
@@ -1563,7 +1569,8 @@ traffic.
   adapter's `get` returns, because the core applies them through the codec's
   `decode` and nothing else.
 - **A `publish` that throws or rejects is dropped**, because the data is durable
-  and the write must not report otherwise.
+  and the write must not report otherwise. A backend that refuses unknown fields
+  has to allow `by` and `number`.
 - **The wrapped adapter's `keyspace` declaration travels with it.** Wrapping
   `searchParams()` keeps the namespace out of the URL, and the storage's own
   `namespace` still overrides both.

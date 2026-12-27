@@ -850,6 +850,30 @@ export const mutants = [
   },
   {
     file: "packages/adapters/simulcast/src/simulcast.ts",
+    find: "change.key !== null && sequence.isLate(change.key, data)",
+    replace: "change.key === undefined",
+    describes: "simulcast: a late message of an older write",
+  },
+  {
+    file: "packages/adapters/simulcast/src/createSequence.ts",
+    find: "latest.set(`${stamp.by} ${key}`, stamp.number)",
+    replace: "latest.set(stamp.by, stamp.number)",
+    describes: "simulcast: a late message of a sender that is forgotten",
+  },
+  {
+    file: "packages/adapters/simulcast/src/createSequence.ts",
+    find: "stamp.number < (latest",
+    replace: "stamp.number <= (latest",
+    describes: "simulcast: a repeated message that is taken for a late one",
+  },
+  {
+    file: "packages/adapters/simulcast/src/createSequence.ts",
+    find: "      remember(key, { by, number });\n",
+    replace: "",
+    describes: "simulcast: an own late message before the newer one was heard",
+  },
+  {
+    file: "packages/adapters/simulcast/src/simulcast.ts",
     find: "        () => announce(change),\n        () => undefined,",
     replace: "        () => announce(change),\n        () => announce(change),",
     describes: "simulcast: a failed write announced",
