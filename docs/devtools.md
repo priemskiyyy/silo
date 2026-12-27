@@ -291,7 +291,8 @@ than failing.
 2. Check the header. A store stuck in `migrating` or in `error` has not opened
    the gate, and no record below it has hydrated.
 3. Select the record and read its `hydrate landed` row. `absent` means the
-   physical key holds nothing under this namespace and scope; `expired` means
+   physical key holds nothing under this namespace and scope, or something that
+   the codec decodes to `undefined`; `expired` means
    the envelope's `expires.at` has passed; `invalid` means the raw value did not
    decode, and the cause is in the row.
 4. Compare the physical key in the detail with what the backend holds. A

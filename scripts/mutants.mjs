@@ -263,6 +263,12 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/values/ValueCodec.ts",
+    find: "      return value === undefined\n        ? ",
+    replace: "      return false\n        ? ",
+    describes: "a decode that answers undefined past the fallback",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueCodec.ts",
     find: '    if (raw === undefined) {\n      return { kind: "absent" };\n    }',
     replace:
       '    if (raw === undefined || raw === null) {\n      return { kind: "absent" };\n    }',

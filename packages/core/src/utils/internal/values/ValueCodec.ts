@@ -59,7 +59,11 @@ export class ValueCodec {
         raw = raw.value;
       }
 
-      return { kind: "value", value: definition.decode(raw) };
+      const value = definition.decode(raw);
+
+      return value === undefined
+        ? { kind: "absent" }
+        : { kind: "value", value };
     } catch (error) {
       return { kind: "invalid", error };
     }

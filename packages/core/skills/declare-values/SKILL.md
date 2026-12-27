@@ -114,7 +114,7 @@ export const SessionSchema = {
 
 - A fallback is a read-time substitute. Reading it writes nothing, and `remove()` returns to it. Changing it in a later release changes what every user without a stored value sees.
 - Without a fallback the key reads `TValue | undefined`, and `set(undefined)` is `remove()`. On a key with a fallback, `set(undefined)` does not compile.
-- `undefined` always means absent and is never stored. `null` is an ordinary stored value.
+- `undefined` always means absent and is never stored. `null` is an ordinary stored value. A codec whose `decode` answers `undefined` reads the fallback, without an error.
 - These forms trust storage: `value({ fallback: 0 })` infers `number`, and `value<T>()` performs no check. Add a `schema` when the data could be wrong.
 
 ### Convert what the medium cannot carry with a codec

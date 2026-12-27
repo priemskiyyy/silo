@@ -115,6 +115,11 @@ observed from outside, never on a read. That is what keeps `get()` returning a
 stable reference, as [reactive values](reactive-values.md) explains, and it also
 means a codec runs far less often than you might expect.
 
+`undefined` means absent on both sides. When `encode` answers it, the key is
+removed. When `decode` answers it, the key reads as if nothing were stored: the
+fallback, or `undefined` if none was declared, with the status `ready`. The stored
+data stays. To report data that you do not accept, throw instead.
+
 ## Validating with a Standard Schema
 
 `value({ schema })` takes any [Standard Schema](https://standardschema.dev)
