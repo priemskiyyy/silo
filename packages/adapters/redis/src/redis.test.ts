@@ -33,6 +33,32 @@ test("keys lists the whole keyspace by default, and only the match when given on
   namespaced.dispose();
 });
 
+test.each(["", "app:", "a*[1]?\\"])(
+  "keys lists its own keys on a client with the prefix %j",
+  async (keyPrefix) => {
+    const fake = createFakeRedis({ keyPrefix });
+    const everything = redis({ client: fake.client });
+    const namespaced = redis({ client: fake.client, match: "silo:*" });
+
+    await everything.set("silo:a", 1);
+    await everything.set("other:b", 2);
+    expect([...fake.store.keys()]).toEqual([
+      `${keyPrefix}silo:a`,
+      `${keyPrefix}other:b`,
+    ]);
+
+    if (keyPrefix !== "") {
+      fake.store.set("silo:foreign", "3");
+      fake.store.set("aXX1XX:silo:foreign", "3");
+    }
+
+    expect(await everything.keys?.()).toEqual(["silo:a", "other:b"]);
+    expect(await namespaced.keys?.()).toEqual(["silo:a"]);
+    everything.dispose();
+    namespaced.dispose();
+  },
+);
+
 test("the probe and the text format are the application's when given", async () => {
   const fake = createFakeRedis();
   const adapter = redis({

@@ -783,9 +783,27 @@ export const mutants = [
   },
   {
     file: "packages/adapters/redis/src/redis.ts",
-    find: "client.keys(match)",
-    replace: 'client.keys("*")',
+    find: "client.keys(`${pattern}${match}`)",
+    replace: "client.keys(`${pattern}*`)",
     describes: "redis: keys outside of the match listed",
+  },
+  {
+    file: "packages/adapters/redis/src/redis.ts",
+    find: "client.keys(`${pattern}${match}`)",
+    replace: "client.keys(match)",
+    describes: "redis: the keys of others on a client with a prefix",
+  },
+  {
+    file: "packages/adapters/redis/src/redis.ts",
+    find: "client.keys(`${pattern}${match}`)",
+    replace: "client.keys(`${prefix}${match}`)",
+    describes: "redis: a prefix that is read as a pattern",
+  },
+  {
+    file: "packages/adapters/redis/src/redis.ts",
+    find: "key.slice(prefix.length)",
+    replace: "key",
+    describes: "redis: keys listed with the prefix of the client",
   },
   {
     file: "packages/adapters/redis/src/redis.ts",

@@ -1214,6 +1214,8 @@ so this package depends on no client library. `native` is the client. No
 - **`keys()` runs `KEYS`**, which walks the whole keyspace in one call. Always
   pass `match` on a shared Redis, `"silo:*"` for the default namespace, so a
   migration only ever sees the store's own keys.
+- **An ioredis client with a `keyPrefix`** gets it added to `match`, and the
+  listed keys come without it. Leave it out of `match`.
 - **Upstash needs `automaticDeserialization: false`.** Otherwise its `get`
   parses stored JSON itself and returns an object where the adapter expects
   text.
