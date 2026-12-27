@@ -98,7 +98,7 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/values/isSameRaw.ts",
-    find: ".sort(([left], [right]) => (left < right ? -1 : 1))",
+    find: ".sort(([left], [right]) =>\n        left < right ? -1 : 1,\n      )",
     replace: "",
     describes: "an echo with its keys in another order that is not known again",
   },

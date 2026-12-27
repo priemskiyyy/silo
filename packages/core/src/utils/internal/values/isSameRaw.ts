@@ -26,7 +26,9 @@ const describe = (raw: unknown) =>
     }
 
     return Object.fromEntries(
-      Object.entries(inner).sort(([left], [right]) => (left < right ? -1 : 1)),
+      [...Object.entries(inner)].sort(([left], [right]) =>
+        left < right ? -1 : 1,
+      ),
     );
   });
 

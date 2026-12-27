@@ -124,7 +124,9 @@ test("a refused open names the database, and stays the error it was", async () =
   const newer = await openRaw("refused", 5);
   const adapter = indexedDb({ name: "refused", version: 2 });
 
-  const cause: unknown = await adapter.get("key").catch((error) => error);
+  const cause: unknown = await adapter
+    .get("key")
+    .catch((error: unknown) => error);
 
   expect(cause).toBeInstanceOf(DOMException);
   expect(cause).toMatchObject({
