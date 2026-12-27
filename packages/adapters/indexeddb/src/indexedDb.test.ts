@@ -120,6 +120,51 @@ test("another connection's upgrade closes this one and the next call reopens", a
   adapter.dispose();
 });
 
+test("a refused open names the database, and stays the error it was", async () => {
+  const newer = await openRaw("refused", 5);
+  const adapter = indexedDb({ name: "refused", version: 2 });
+
+  const cause: unknown = await adapter.get("key").catch((error) => error);
+
+  expect(cause).toBeInstanceOf(DOMException);
+  expect(cause).toMatchObject({
+    name: "VersionError",
+    message: expect.stringMatching(
+      /^IndexedDB refused to open the database "refused": ./,
+    ),
+  });
+  newer.close();
+  adapter.dispose();
+});
+
+test("an open that throws at once names the database too", async () => {
+  const adapter = indexedDb({ name: "private" });
+  const open = vi.spyOn(indexedDB, "open");
+  open.mockImplementationOnce(() => {
+    throw new DOMException("Site data is blocked.", "SecurityError");
+  });
+
+  await expect(adapter.get("key")).rejects.toMatchObject({
+    name: "SecurityError",
+    message:
+      'IndexedDB refused to open the database "private": Site data is blocked.',
+  });
+
+  const cause = new TypeError("No such version.");
+  open.mockImplementationOnce(() => {
+    throw cause;
+  });
+
+  await expect(adapter.get("key")).rejects.toMatchObject({
+    message:
+      'IndexedDB refused to open the database "private": No such version.',
+    cause,
+  });
+  expect(await adapter.get("key")).toBeUndefined();
+  open.mockRestore();
+  adapter.dispose();
+});
+
 test("a Blob survives the round trip with its contents", async () => {
   const adapter = indexedDb({ name: "blobs" });
 

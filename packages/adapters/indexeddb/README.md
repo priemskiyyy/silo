@@ -40,7 +40,7 @@ await draft.flush();
 `[indexedDb(), memory()]` uses memory when the IndexedDB API is absent. It does
 not switch to memory if the API exists but opening the database fails. Selection
 uses a synchronous probe; open failures are reported through value or migration
-status. An open blocked by another connection remains pending until it closes.
+status, with an error that names the database. An open blocked by another connection remains pending until it closes.
 
 To try opening before constructing Silo, see the
 [startup recipe](https://priemskiyyy.github.io/silo/recipes#check-indexeddb-before-startup).

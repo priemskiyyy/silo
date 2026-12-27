@@ -25,6 +25,21 @@ const completed = (transaction: IDBTransaction) =>
       );
   });
 
+// A browser says why it refused, and not which database. Its name for the error stays, because applications ask for it.
+const refused = (database: string, cause: unknown) => {
+  const refusal = `IndexedDB refused to open the database "${database}"`;
+
+  if (cause instanceof DOMException) {
+    return new DOMException(`${refusal}: ${cause.message}`, cause.name);
+  }
+
+  if (cause instanceof Error) {
+    return new Error(`${refusal}: ${cause.message}`, { cause });
+  }
+
+  return new Error(`${refusal}.`);
+};
+
 const openDatabase = ({
   name,
   store,
@@ -49,7 +64,15 @@ const openDatabase = ({
       return;
     }
 
-    const open = factory.open(name, version);
+    let open: IDBOpenDBRequest;
+
+    try {
+      open = factory.open(name, version);
+    } catch (cause) {
+      reject(refused(name, cause));
+
+      return;
+    }
 
     open.onupgradeneeded = () => {
       if (open.result.objectStoreNames.contains(store)) {
@@ -78,10 +101,7 @@ const openDatabase = ({
       resolve(database);
     };
 
-    open.onerror = () =>
-      reject(
-        failed(open.error, `IndexedDB refused to open the database "${name}".`),
-      );
+    open.onerror = () => reject(refused(name, open.error));
   });
 
 /**

@@ -473,6 +473,24 @@ export const mutants = [
   },
   {
     file: "packages/adapters/indexeddb/src/indexedDb.ts",
+    find: "reject(refused(name, open.error))",
+    replace: "reject(open.error)",
+    describes: "indexeddb: a refused open that does not say which database",
+  },
+  {
+    file: "packages/adapters/indexeddb/src/indexedDb.ts",
+    find: "      reject(refused(name, cause));",
+    replace: "      reject(cause);",
+    describes: "indexeddb: an open that throws and does not say which database",
+  },
+  {
+    file: "packages/adapters/indexeddb/src/indexedDb.ts",
+    find: "cause.message}`, cause.name);",
+    replace: "cause.message}`);",
+    describes: "indexeddb: a refused open that lost the browser's name for it",
+  },
+  {
+    file: "packages/adapters/indexeddb/src/indexedDb.ts",
     find: "    await durable;\n",
     replace: "",
     describes: "indexeddb: an announcement before the commit",
