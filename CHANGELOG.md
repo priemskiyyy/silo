@@ -21,6 +21,7 @@
 - React, Svelte: a value handle that needs its receiver works.
 - React: after a switch to another value, a late change of the old one no longer calls `onChange` with the unchanged new one. Solid, Svelte: a handle of your own that reads a signal or state while it subscribes is not subscribed again when that changes.
 - Vue: a `SiloProvider` that gets another store and another scope at once no longer asks the new store for the old scope in between.
+- Devtools: a record in the list keeps the keyboard focus when a record changes, where it was lost with every write.
 - Devtools: `siloDevtoolsPlugin` takes a changed `maxEvents`, where only the first one counted.
 - Devtools: the React inspector keeps its state when its parent renders, the launcher stays red until the panel is opened, a refused value says why, and a `Date`, `Map` or `Set` is shown. Refused writes are recorded although a newer one waits behind them.
 - Add an Expo example with scoped drafts, user preferences, SecureStore, and cache release.

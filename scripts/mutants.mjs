@@ -1011,6 +1011,13 @@ export const mutants = [
     describes: "devtools: a plugin that keeps the first maxEvents",
   },
   {
+    file: "packages/devtools/src/components/Records/RecordList.tsx",
+    find: "<For each={[...records().keys()]}>\n              {(physicalKey) => (",
+    replace:
+      "<For each={[...records().values()]}>\n              {({ physicalKey }) => (",
+    describes: "devtools: a record that loses the focus when it changes",
+  },
+  {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",
     find: '      if (inbound.kind === "invalid") {\n        read.completion?.reject(inbound.error);\n      }\n      this.#handleExternal(inbound);',
     replace:

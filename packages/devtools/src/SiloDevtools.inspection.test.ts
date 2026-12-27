@@ -67,6 +67,34 @@ test("the launcher stays red after newer events push the error out of the buffer
   expect(launcherState(view())).toBe("error");
 });
 
+test("a record keeps the focus when it changes and when others come", async () => {
+  const { silo } = createStore();
+  const theme = silo.value("theme");
+  const { devtools, view } = mountDevtools({ silo, initialIsOpen: true });
+  const record = () => view().getByRole("button", { name: /theme.*root/ });
+  const focused = record();
+  const root = focused.getRootNode();
+
+  if (!(root instanceof ShadowRoot)) {
+    throw new Error("Expected the record inside the shadow root");
+  }
+
+  focused.focus();
+  expect(root.activeElement).toBe(focused);
+
+  theme.set("dark");
+  await macrotask();
+  silo.scope("account").value("theme").set("dim");
+  await macrotask();
+  expect(view().getAllByRole("button", { name: /theme/ })).toHaveLength(2);
+  expect(record()).toBe(focused);
+  expect(root.activeElement).toBe(focused);
+  expect(focused.textContent).toContain("1 accepted");
+
+  devtools.unmount();
+  silo.dispose();
+});
+
 test("a value the codec refuses is reported beside the Set button", async () => {
   const silo = new Silo({
     storages: {
