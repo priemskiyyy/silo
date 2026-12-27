@@ -228,8 +228,8 @@ second tab receives a remote write without polling.
 For existing records after migration admission, processed reports emit events
 while an event listener is attached: `outside applied` with the outcome, or
 `outside dropped` with the reason: an open local write, a local write that was
-not saved, or the decode error. [Devtools](devtools.md) lists them per record, which is the quickest
-way to see why another tab's write did not land.
+not saved, or the decode error. [Devtools](devtools.md) lists them per record,
+which is the quickest way to see why another tab's write did not land.
 
 ## Testing it
 
