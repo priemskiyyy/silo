@@ -927,6 +927,12 @@ export const mutants = [
     describes: "vue: a change between the render and the subscription lost",
   },
   {
+    file: "packages/vue/src/context/SiloProvider.ts",
+    find: "const { silo, scope } = selected.value;",
+    replace: "const { silo, scope } = props;",
+    describes: "vue: a new store that is asked for the old scope",
+  },
+  {
     file: "packages/solid/src/primitives/internal/useObservableValue.ts",
     find: "    onCleanup(untrack(() => value.subscribe(() => notify())));",
     replace: "    value.subscribe(() => notify());",

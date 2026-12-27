@@ -218,6 +218,30 @@ test("scope, key, and provider replacements retarget reads, setters, and native 
   expect(second.mock.disposeCount()).toBe(0);
 });
 
+test("a store and a scope that change together never meet the old one", async () => {
+  const first = createHarness();
+  const second = createHarness();
+  const changed = vi.fn();
+  second.mock.store.set("silo:b:theme", "second");
+  const wrapper = mount(SiloProvider, {
+    props: { silo: first.silo, scope: "a" },
+    slots: { default: () => h(View, { onChange: changed }) },
+  });
+  disposals.push(() => wrapper.unmount());
+
+  await wrapper.setProps({ silo: second.silo, scope: "b" });
+  expect(wrapper.text()).toBe("second/ready/ready");
+  await wrapper.setProps({ silo: first.silo, scope: undefined });
+  expect(wrapper.text()).toBe("light/ready/ready");
+
+  const keysOf = ({ mock }: typeof first) => [
+    ...new Set(mock.calls.map((call) => call.key)),
+  ];
+  expect(keysOf(second)).toEqual(["silo:b:theme"]);
+  expect(keysOf(first)).toEqual(["silo:a:theme", "silo:theme"]);
+  expect(changed).not.toHaveBeenCalled();
+});
+
 test("async hydration and failed writes keep the optimistic snapshot", async () => {
   const mock = createMockAdapter({ mode: "async", hold: true });
   const silo = new Silo({
