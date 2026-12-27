@@ -20,7 +20,7 @@ supported SDK version or device has been tested.
 | sessionStorage             | jsdom; synthetic storage events           | Chromium, Firefox, WebKit: reload persistence and tab isolation                                                 |
 | IndexedDB                  | `fake-indexeddb`                          | Chromium, Firefox, WebKit: structured values, reloads, transaction timing, and adapter-to-adapter notifications |
 | cookie                     | jsdom                                     | Fieldbook browser tests exercise storing and reloading values                                                   |
-| searchParams               | jsdom                                     | Fieldbook browser tests exercise URL filters and cross-tab URL sharing                                          |
+| searchParams               | jsdom                                     | Fieldbook browser tests exercise URL filters and cross-tab URL sharing; two tabs write at one moment            |
 | chrome-storage             | Fake storage area and events              | No browser-extension installation tests                                                                         |
 | MMKV                       | Fake native store                         | No device tests                                                                                                 |
 | AsyncStorage               | Fake SDK                                  | No device tests                                                                                                 |

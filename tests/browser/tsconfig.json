@@ -11,6 +11,9 @@
       ],
       "@priemskiyyy/silo-indexeddb": [
         "../../packages/adapters/indexeddb/dist/index.d.ts"
+      ],
+      "@priemskiyyy/silo-search-params": [
+        "../../packages/adapters/search-params/dist/index.d.ts"
       ]
     }
   },

@@ -81,6 +81,25 @@ test("an IndexedDB write in one tab reaches the other tab", async ({
   await expect(second.getByTestId("db-count")).toHaveText("1");
 });
 
+test("two tabs that write the URL at one moment keep the same value", async ({
+  context,
+}) => {
+  const tabs = await openTabs(context);
+  const start = `${Date.now() + 1000}`;
+
+  for (const tab of tabs) {
+    await tab.getByTestId("race-start").fill(start);
+    await tab.getByTestId("race").click();
+  }
+
+  const [first, second] = tabs;
+  await expect(first.getByTestId("race-rounds")).toContainText("9 ");
+  await expect(second.getByTestId("race-rounds")).toContainText("9 ");
+  expect(await first.getByTestId("race-rounds").textContent()).toBe(
+    await second.getByTestId("race-rounds").textContent(),
+  );
+});
+
 test("a sessionStorage write stays in the tab that made it", async ({
   context,
 }) => {

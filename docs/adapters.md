@@ -569,7 +569,8 @@ the `Location`, or `null`. `keys` lists each parameter name once.
 With `sharing: "cross-tab"`, every write is announced over a `BroadcastChannel`
 named by the path when the channel first opens, and each other tab on that path writes it into its own URL
 before reporting it, so the address bars converge and a reload in any of them
-reads the last write. `"single-tab"` is the default, because a URL is one tab's
+reads the last write. An announcement says when it was made and by which tab, so
+two tabs that write at one moment keep the same value. `"single-tab"` is the default, because a URL is one tab's
 by design. The query and the fragment use separate channels. The channel does not follow
 client-side navigation: after the router moves to another path, the tab still
 talks to the first path's channel.

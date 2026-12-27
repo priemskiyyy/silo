@@ -545,6 +545,38 @@ export const mutants = [
       "search-params: another tab's change that is not in this address",
   },
   {
+    file: "packages/adapters/search-params/src/searchParams.ts",
+    find: " || !clock.admit(data)",
+    replace: "",
+    describes:
+      "search-params: two tabs that write together and swap their values",
+  },
+  {
+    file: "packages/adapters/search-params/src/createClock.ts",
+    find: "one.at === other.at ? one.by > other.by : one.at > other.at",
+    replace: "one.at >= other.at",
+    describes:
+      "search-params: two writes of one moment that each tab decides for the other",
+  },
+  {
+    file: "packages/adapters/search-params/src/createClock.ts",
+    find: "Math.max(Date.now(), known + 1)",
+    replace: "Date.now()",
+    describes: "search-params: a write that is older than what it replaces",
+  },
+  {
+    file: "packages/adapters/search-params/src/createClock.ts",
+    find: "      latest.set(message.key, stamp);\n\n      return true;",
+    replace: "      return true;",
+    describes: "search-params: a late change after a newer one of another tab",
+  },
+  {
+    file: "packages/adapters/search-params/src/createClock.ts",
+    find: "      if (stamp === null) {\n        return true;",
+    replace: "      if (stamp === null) {\n        return false;",
+    describes: "search-params: a tab with an older version that nobody hears",
+  },
+  {
     file: "packages/adapters/chrome-storage/src/chromeStorage.ts",
     find: "Object.hasOwn(items, key) ? items[key] : undefined",
     replace: "items[key]",

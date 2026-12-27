@@ -20,6 +20,9 @@ export default defineConfig({
       "@priemskiyyy/silo-indexeddb": dist(
         "packages/adapters/indexeddb/dist/index.js",
       ),
+      "@priemskiyyy/silo-search-params": dist(
+        "packages/adapters/search-params/dist/index.js",
+      ),
       "@priemskiyyy/silo": dist("packages/core/dist/index.js"),
     },
   },

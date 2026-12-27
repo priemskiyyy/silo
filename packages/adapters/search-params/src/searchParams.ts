@@ -1,4 +1,5 @@
 import { createTextStorageAdapter } from "@priemskiyyy/silo";
+import { createClock } from "src/createClock";
 import { replaceParameter } from "src/replaceParameter";
 import type { SearchParamsAdapterOptions } from "src/types/SearchParamsAdapterOptions";
 
@@ -38,6 +39,7 @@ export const searchParams = ({
 }: SearchParamsAdapterOptions = {}) => {
   let page: Location | null | undefined;
   let channel: BroadcastChannel | null = null;
+  const clock = createClock();
   const stops = new Set<() => void>();
   const event = hash ? "hashchange" : "popstate";
 
@@ -121,6 +123,14 @@ export const searchParams = ({
     replace(location, replaceParameter(textOf(location), key, text));
   };
 
+  const change = (location: Location, announcement: Announcement) => {
+    apply(location, announcement);
+    openChannel(location)?.postMessage({
+      ...announcement,
+      ...clock.stamp(announcement.key),
+    });
+  };
+
   return createTextStorageAdapter<Location | null>({
     mode: "sync",
     name: "search-params",
@@ -134,20 +144,8 @@ export const searchParams = ({
 
       return platform === null ? undefined : parametersOf(platform).get(key);
     },
-    write: (key, text) => {
-      const platform = writable("write", key);
-      const announcement = { key, text };
-
-      apply(platform, announcement);
-      openChannel(platform)?.postMessage(announcement);
-    },
-    remove: (key) => {
-      const platform = writable("remove", key);
-      const announcement = { key, text: null };
-
-      apply(platform, announcement);
-      openChannel(platform)?.postMessage(announcement);
-    },
+    write: (key, text) => change(writable("write", key), { key, text }),
+    remove: (key) => change(writable("remove", key), { key, text: null }),
     available: available ?? (() => native() !== null),
     keys: () => {
       const platform = native();
@@ -173,7 +171,7 @@ export const searchParams = ({
 
       const handleNavigation = () => listener({ key: null });
       const handleMessage = ({ data }: MessageEvent<unknown>) => {
-        if (!isAnnouncement(data)) {
+        if (!isAnnouncement(data) || !clock.admit(data)) {
           return;
         }
 
