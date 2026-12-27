@@ -9,6 +9,8 @@ type StorageName = "default" | "secure";
 
 type Call = {
   tab: Tab;
+  /** The storage does what it was asked. Its answer is still on the way. */
+  reach: () => void;
   answer: () => void;
   fail: () => void;
 };
@@ -35,7 +37,6 @@ class Tab {
   /** The number of the latest thing that this tab did to a key, and of the latest that the storage took. */
   accepted = new Map<string, number>();
   stored = new Map<string, number>();
-  dropped = new Set<string>();
 
   // The store asks its storage while it is made, so everything else of the tab has to be there before.
   constructor(who: Who, createSilo: (tab: Tab) => TabSilo) {
@@ -71,8 +72,8 @@ const read = (raw: unknown): string => {
 
 /**
  * Two stores over one asynchronous storage, as two tabs have it. Each tab hears what the other one
- * stored at the moment it is stored. It writes down whatever may never happen, no matter what the
- * two do and in which order the storage answers.
+ * stored at the moment it is stored, which can be before the other one gets its answer. It writes
+ * down whatever may never happen, no matter what the two do and in which order the storage answers.
  */
 export class TwoTabs {
   problems: string[] = [];
@@ -129,9 +130,19 @@ export class TwoTabs {
           this.problems.push(`${tab.who}: the storage is asked after the end`);
         }
 
+        let reached: { answer: TAnswer } | null = null;
+        const reach = () => {
+          if (reached === null) {
+            reached = { answer: answer() };
+          }
+
+          return reached.answer;
+        };
+
         this.#open.push({
           tab,
-          answer: () => resolve(answer()),
+          reach,
+          answer: () => resolve(reach()),
           fail: () => reject(new Error("disk")),
         });
       });
@@ -208,10 +219,7 @@ export class TwoTabs {
         record.writes.accepted > record.writes.durable &&
         record.status.state !== "error";
 
-      if (isWriting) {
-        tab.dropped.add(key);
-      } else {
-        tab.dropped.delete(key);
+      if (!isWriting) {
         // What was heard replaces what this tab wrote before, also for a flush.
         tab.stored.set(key, tab.accepted.get(key) ?? 0);
       }
@@ -264,7 +272,6 @@ export class TwoTabs {
   #accept(tab: Tab, key: string) {
     this.#written += 1;
     tab.accepted.set(key, this.#written);
-    tab.dropped.delete(key);
   }
 
   #change(who: Who, place: Place, next: string | null) {
@@ -384,6 +391,8 @@ export class TwoTabs {
       this.#tabs[act.who] = this.#create(act.who);
     } else if (act.op === "wait") {
       this.#time += act.milliseconds;
+    } else if (act.op === "reach") {
+      this.#open[act.at % Math.max(this.#open.length, 1)]?.reach();
     } else if ("at" in act) {
       const [call] = this.#open.splice(
         act.at % Math.max(this.#open.length, 1),
@@ -431,7 +440,6 @@ export class TwoTabs {
         heard,
         stored: read(this.#shared[storage].get(physical)),
         status: handle.status.get().state,
-        isDropped: tab.dropped.has(physical),
       })),
     );
   }

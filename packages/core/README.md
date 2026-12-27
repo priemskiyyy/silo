@@ -82,7 +82,8 @@ not. An undeclared key is a compile error.
   checkpoint failure, or concurrent initialization.
 - **Write ordering.** One in-flight write per record with a latest-wins pending
   slot, `flush()` as the durability barrier, and an outside change that only
-  commits while nothing local is in flight.
+  commits while nothing local is in flight. One heard under a write causes a
+  read when that write is over.
 - **Failure as status.** `silo.status` and `value.status` carry
   `{ state: "error", error: { phase, cause } }` for `migrate`, `hydrate`, `read` and
   `write`; a failed decode leaves the raw value untouched.

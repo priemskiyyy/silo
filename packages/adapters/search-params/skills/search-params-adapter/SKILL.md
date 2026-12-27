@@ -164,7 +164,7 @@ export const sharedUrl = searchParams({ sharing: "cross-tab" });
 ```
 
 - Each write is announced over a `BroadcastChannel` named by the path when the channel first opens.
-- Other tabs on that path write it into their own URL and update their values.
+- Other tabs on that path write it into their own URL and update their values. Of two writes at one moment, every tab keeps the same one.
 - The channel does not follow client-side navigation. After the router moves to another path, the tab still talks to the first path's channel.
 - The default `single-tab` keeps each tab's URL its own.
 

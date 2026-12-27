@@ -146,7 +146,11 @@ Check in this order.
   from the adapter, so nothing is lost.
 - **A local write was in flight.** An external change that arrives while a
   write is in flight or queued is dropped, so the local write wins. The
-  devtools timeline shows it as `outside dropped`.
+  devtools timeline shows it as `outside dropped`. When the write is over, the
+  value is read once more, and shows what the storage holds.
+- **A local write failed.** The value that was not saved stays, and changes from
+  outside are dropped until the application calls `set()` or `remove()`. The
+  value's status is a `write` error.
 - **The event does not fire in the writing tab.** The `storage` event never
   reaches the context that made the change. Two tabs are needed to see
   anything, and a test needs a synthetic `StorageEvent`.

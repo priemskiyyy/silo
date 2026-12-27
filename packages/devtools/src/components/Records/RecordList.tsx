@@ -1,5 +1,5 @@
 import type { SiloSnapshot } from "@priemskiyyy/silo";
-import { For, Show, createMemo } from "solid-js";
+import { For, Index, Show, createMemo } from "solid-js";
 import { formatScope } from "src/formatting/formatScope";
 import { formatWrites } from "src/formatting/formatWrites";
 import type { RecordSelection } from "src/types/RecordSelection";
@@ -20,76 +20,82 @@ const isSelected = (
   selected.physicalKey === record.physicalKey;
 
 /** Every storage with the adapter that won, and under each the records the application reached. Listing them reads nothing. */
-export const RecordList = (props: RecordListProps) => {
-  const groups = createMemo(() =>
-    props.storages.map((storage) => ({
-      storage,
-      records: props.records.filter(
-        (record) => record.storage === storage.name,
-      ),
-    })),
-  );
+export const RecordList = (props: RecordListProps) => (
+  <nav class="records" aria-label="Silo records">
+    <button
+      type="button"
+      class="record"
+      aria-pressed={props.selected === null}
+      onClick={() => props.onSelect(null)}
+    >
+      <span class="record-name">All records</span>
+      <span class="count">{props.records.length}</span>
+    </button>
+    <Index each={props.storages}>
+      {(storage) => {
+        // A snapshot makes every record anew. Listed by its key, a record keeps its button, and with it the focus.
+        const records = createMemo(
+          () =>
+            new Map(
+              props.records
+                .filter((record) => record.storage === storage().name)
+                .map((record) => [record.physicalKey, record]),
+            ),
+        );
 
-  return (
-    <nav class="records" aria-label="Silo records">
-      <button
-        type="button"
-        class="record"
-        aria-pressed={props.selected === null}
-        onClick={() => props.onSelect(null)}
-      >
-        <span class="record-name">All records</span>
-        <span class="count">{props.records.length}</span>
-      </button>
-      <For each={groups()}>
-        {({ storage, records }) => (
+        return (
           <section
             class="group"
-            aria-label={storage.name}
-            data-floor={storage.adapter === "memory" ? "" : undefined}
+            aria-label={storage().name}
+            data-floor={storage().adapter === "memory" ? "" : undefined}
           >
             <h3
               title={
-                storage.namespace === ""
+                storage().namespace === ""
                   ? "No namespace"
-                  : `Namespace ${storage.namespace}`
+                  : `Namespace ${storage().namespace}`
               }
             >
-              {storage.name}
+              {storage().name}
               <small>
-                {storage.adapter} {storage.mode}
+                {storage().adapter} {storage().mode}
               </small>
             </h3>
-            <For each={records}>
-              {(record) => (
-                <button
-                  type="button"
-                  class="record"
-                  aria-pressed={isSelected(props.selected, record)}
-                  onClick={() =>
-                    props.onSelect({
-                      storage: record.storage,
-                      physicalKey: record.physicalKey,
-                    })
-                  }
-                >
-                  <span class="record-name">
-                    <span class="dot" data-state={record.status.state} />
-                    {record.path}
-                  </span>
-                  <small>
-                    {formatScope(record.segments)} · {record.status.state} ·{" "}
-                    {formatWrites(record.writes)}
-                  </small>
-                </button>
+            <For each={[...records().keys()]}>
+              {(physicalKey) => (
+                <Show when={records().get(physicalKey)}>
+                  {(record) => (
+                    <button
+                      type="button"
+                      class="record"
+                      aria-pressed={isSelected(props.selected, record())}
+                      onClick={() =>
+                        props.onSelect({
+                          storage: record().storage,
+                          physicalKey,
+                        })
+                      }
+                    >
+                      <span class="record-name">
+                        <span class="dot" data-state={record().status.state} />
+                        {record().path}
+                      </span>
+                      <small>
+                        {formatScope(record().segments)} ·{" "}
+                        {record().status.state} ·{" "}
+                        {formatWrites(record().writes)}
+                      </small>
+                    </button>
+                  )}
+                </Show>
               )}
             </For>
-            <Show when={records.length === 0}>
+            <Show when={records().size === 0}>
               <p class="record-empty">nothing reached</p>
             </Show>
           </section>
-        )}
-      </For>
-    </nav>
-  );
-};
+        );
+      }}
+    </Index>
+  </nav>
+);

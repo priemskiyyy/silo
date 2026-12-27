@@ -567,12 +567,14 @@ Parameters this adapter did not write are left exactly as they are. `native` is
 the `Location`, or `null`. `keys` lists each parameter name once.
 
 With `sharing: "cross-tab"`, every write is announced over a `BroadcastChannel`
-named by the path when the channel first opens, and each other tab on that path writes it into its own URL
-before reporting it, so the address bars converge and a reload in any of them
-reads the last write. `"single-tab"` is the default, because a URL is one tab's
-by design. The query and the fragment use separate channels. The channel does not follow
-client-side navigation: after the router moves to another path, the tab still
-talks to the first path's channel.
+named by the path when the channel first opens, and each other tab on that path
+writes it into its own URL before reporting it, so the address bars converge and
+a reload in any of them reads the last write. An announcement says when it was
+made and by which tab, so two tabs that write at one moment keep the same value.
+`"single-tab"` is the default, because a URL is one tab's by design. The query
+and the fragment use separate channels. The channel does not follow client-side
+navigation: after the router moves to another path, the tab still talks to the
+first path's channel.
 
 A plain-text format keeps strings unquoted in the link, `?note=hello` instead
 of `?note=%22hello%22`; the [Fieldbook example](examples.md) ships one, with an
@@ -1154,6 +1156,12 @@ connection is handed over, so one adapter serves `node:sqlite`,
 - **A row this adapter did not write**, text the format cannot parse or a value
   that is not text, throws on read, reported as a hydrate error and left in
   place for `set` to overwrite.
+- **A transaction of the application.** Silo writes through the same connection,
+  so what it writes while your transaction is open belongs to it. A rollback takes
+  that back, and Silo does not hear of it: the value still shows what was set.
+  Call `reload()` after a rollback, or give Silo a connection of its own. When the
+  table itself was created inside the transaction, the next operation creates it
+  again.
 - **Journal mode, busy timeouts and the rest** are the application's `PRAGMA`s
   on the connection it hands over. Nothing reports a change made through
   another connection.
@@ -1207,6 +1215,8 @@ so this package depends on no client library. `native` is the client. No
 - **`keys()` runs `KEYS`**, which walks the whole keyspace in one call. Always
   pass `match` on a shared Redis, `"silo:*"` for the default namespace, so a
   migration only ever sees the store's own keys.
+- **An ioredis client with a `keyPrefix`** gets it added to `match`, and the
+  listed keys come without it. Leave it out of `match`.
 - **Upstash needs `automaticDeserialization: false`.** Otherwise its `get`
   parses stored JSON itself and returns an object where the adapter expects
   text.
@@ -1526,9 +1536,9 @@ simulcast owns the realtime subscription.
    subscribers are notified, nothing is re-read.
 4. A device may hear its own announcement. The core drops reports while a
    local write is pending. A later echo can notify again if decoding creates
-   a new object reference, and a late echo of an older write shows that older
-   value until the newer echo follows. Let the server announce, or use a
-   provider that does not send a publication back to its sender.
+   a new object reference. A message from `publish` that comes after a newer one
+   of the same device and key is ignored, so a late echo of an older write shows
+   nothing old. A server that announces has to keep the order itself.
 
 The wrapped adapter's own `observe`, when it has one, keeps working alongside
 the channel. The adapter's name becomes `${name}+simulcast`, which is how the
@@ -1544,6 +1554,12 @@ A publication's `data` is one of:
 { key: null }                           // everything changed, re-read every key
 ```
 
+A message from `publish` also carries `by`, a random name of the sending
+adapter, and `number`, which counts its messages. Pass both on. They are
+optional: a message without them is applied as it comes, and an older version of
+the bridge ignores them. Between two devices they decide nothing, because only
+the storage knows whose write was last.
+
 Anything else on the channel is ignored, so the channel can carry other
 traffic.
 
@@ -1556,7 +1572,8 @@ traffic.
   adapter's `get` returns, because the core applies them through the codec's
   `decode` and nothing else.
 - **A `publish` that throws or rejects is dropped**, because the data is durable
-  and the write must not report otherwise.
+  and the write must not report otherwise. A backend that refuses unknown fields
+  has to allow `by` and `number`.
 - **The wrapped adapter's `keyspace` declaration travels with it.** Wrapping
   `searchParams()` keeps the namespace out of the URL, and the storage's own
   `namespace` still overrides both.

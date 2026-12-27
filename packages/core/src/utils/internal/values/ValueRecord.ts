@@ -39,6 +39,7 @@ export class ValueRecord {
   #resources: Resources | undefined;
   #writes;
   #revision = 0;
+  #isUnsaved = false;
   #read: ReadReservation | null = null;
   #hydration: ReturnType<typeof deferred<void>> | undefined;
   #cancelAdmission: ReturnType<Migrations["admit"]>;
@@ -141,10 +142,11 @@ export class ValueRecord {
     const raw = resources.codec.encode(value);
 
     // undefined means absent, also when a codec answers it.
-    this.#mutate(
-      raw === undefined ? { kind: "remove" } : { kind: "set", raw },
+    this.#mutate({
+      author: "APPLICATION",
+      request: raw === undefined ? { kind: "remove" } : { kind: "set", raw },
       value,
-    );
+    });
   };
 
   remove = () => {
@@ -153,7 +155,11 @@ export class ValueRecord {
       return;
     }
 
-    this.#mutate({ kind: "remove" }, resources.codec.fallback);
+    this.#mutate({
+      author: "APPLICATION",
+      request: { kind: "remove" },
+      value: resources.codec.fallback,
+    });
   };
 
   flush = () => this.#writes.flush();
@@ -200,7 +206,11 @@ export class ValueRecord {
   }
 
   receiveError(cause: unknown) {
-    if (this.#lifecycle.state !== "ACTIVE" || this.#writes.busy()) {
+    if (this.#lifecycle.state !== "ACTIVE") {
+      return;
+    }
+    if (this.#writes.busy()) {
+      this.#writes.contest();
       return;
     }
     this.#handleExternal({ kind: "invalid", error: cause });
@@ -234,8 +244,16 @@ export class ValueRecord {
     }
 
     if (this.#writes.busy()) {
+      this.#writes.contest({ raw });
       this.#trace("outside dropped", () => ({
         reason: "a local write is in flight",
+      }));
+      return;
+    }
+
+    if (this.#isUnsaved) {
+      this.#trace("outside dropped", () => ({
+        reason: "a local write was not saved",
       }));
       return;
     }
@@ -306,15 +324,21 @@ export class ValueRecord {
     this.#resources?.diagnostics.changed();
   }
 
-  #mutate(
-    request: Parameters<WriteQueue["accept"]>[0]["request"],
-    value: unknown,
-  ) {
+  #mutate({
+    author,
+    request,
+    value,
+  }: {
+    author: "APPLICATION" | "EXPIRY";
+    request: Parameters<WriteQueue["accept"]>[0]["request"];
+    value: unknown;
+  }) {
     if (this.#lifecycle.state === "DISPOSED") {
       return;
     }
 
     const revision = ++this.#revision;
+    this.#isUnsaved = false;
     let snapshot: Snapshot = { value, status: READY_VALUE_STATUS };
     let submitting = true;
     // Inline failures belong to this commit; later failures publish a new one.
@@ -327,6 +351,10 @@ export class ValueRecord {
             revision,
           })),
         error: (cause) => {
+          if (author === "APPLICATION" && this.#current(revision)) {
+            this.#isUnsaved = true;
+          }
+
           snapshot = {
             value,
             status: { state: "error", error: { phase: "write", cause } },
@@ -338,6 +366,7 @@ export class ValueRecord {
 
           this.#publish(revision, snapshot);
         },
+        contested: () => this.#load("EXTERNAL"),
       },
     });
     submitting = false;
@@ -354,6 +383,11 @@ export class ValueRecord {
 
     // A read begun during a write can capture stale data even if it finishes later.
     if (this.#writes.busy()) {
+      this.#writes.contest();
+      return;
+    }
+
+    if (this.#isUnsaved) {
       return;
     }
 
@@ -485,7 +519,11 @@ export class ValueRecord {
     }
 
     if (inbound.kind === "expired") {
-      this.remove();
+      this.#mutate({
+        author: "EXPIRY",
+        request: { kind: "remove" },
+        value: resources.codec.fallback,
+      });
       return;
     }
 

@@ -125,6 +125,8 @@ nothing here", and it is the only thing that means that:
 - An adapter returns `undefined` for a key it does not hold.
 - `set(undefined)` is a removal. The core never asks an adapter to store
   `undefined`, so no backend has to invent a representation for it.
+- A codec whose `decode` answers `undefined` says that nothing is there. The key
+  reads its fallback, and what is stored stays.
 - On a key with a fallback, `set(undefined)` does not even compile, because
   the value type does not include it. Call `remove()`.
 

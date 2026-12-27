@@ -122,7 +122,8 @@ export const silo = new Silo({
 - The natural announcer is the server that stored the value. After a successful `PUT` or `DELETE`, it publishes the change on the channel every client subscribes to.
 - Without a server in the loop, pass `publish`, as above. The bridge then announces this device's own writes after each write resolves.
 - Failed writes are not announced. A `publish` that throws or rejects is ignored, because the data is already durable and the write still succeeds.
-- The writing device can hear its own announcement, which is dropped while the write is in flight. After that a primitive is deduplicated, but an object decodes into a new reference and notifies subscribers once more with the same content. A late echo of an older write shows that older value until the newer echo follows, so prefer a server that announces, or a provider that leaves out the sender.
+- The writing device can hear its own announcement, which is dropped while the write is in flight. After that a primitive is deduplicated, but an object decodes into a new reference and notifies subscribers once more with the same content.
+- A message from `publish` also carries `by` and `number`. Pass them on as they are: with them, a late message of an older write is ignored on every device. A server that announces writes neither, so it has to keep the order itself. A backend that validates the message and refuses unknown fields has to allow both.
 
 ### Publish the shape the store applies
 

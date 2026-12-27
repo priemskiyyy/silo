@@ -2,9 +2,9 @@
 
 Silo is a typed, reactive persistence runtime with storage adapters, framework
 bindings and devtools. Before changing code, read `CONTRIBUTING.md` for layout
-and style, `docs/internals/architecture.md` for the invariants,
-`.silo-decisions.md` for the decision log that explains why things are the way
-they are, and the tests beside the file you touch.
+and style, `docs/internals/architecture.md` for the invariants, and the tests
+beside the file you touch. The reason for a change is in its commit message:
+`git log -p <file>`.
 
 - The model: one `Silo` per application over named `storages`, each with a
   schema and an ordered candidate list of adapters chosen from at construction.
@@ -21,8 +21,8 @@ they are, and the tests beside the file you touch.
 - Adding a framework binding: follow
   `.claude/skills/create-framework-binding/SKILL.md`. A binding holds no
   persistence logic; it wraps `ObservableValue` in the framework's external
-  store. `packages/vue`, `packages/solid` and `packages/svelte` are being
-  written in a parallel session: do not edit them unless asked.
+  store. `packages/react` is the reference; `packages/vue`, `packages/solid` and
+  `packages/svelte` do the same in the way of their framework.
 - Devtools: `packages/devtools` renders `silo.diagnostics` in a shadow root
   and is framework independent; `src/react.ts` is the wrapper convention.
   Diagnostics never create demand.

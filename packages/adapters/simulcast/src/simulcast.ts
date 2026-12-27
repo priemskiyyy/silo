@@ -4,6 +4,7 @@ import type {
   StorageChange,
   SyncStorageAdapter,
 } from "@priemskiyyy/silo";
+import { createSequence } from "src/createSequence";
 import { readChange } from "src/readChange";
 import type { SimulcastAdapterOptions } from "src/types/SimulcastAdapterOptions";
 
@@ -52,11 +53,12 @@ export const simulcast: Simulcast = <
   StorageAdapterShape<TMode, TNative, TRead, TWrite, TKeys>
 >): StorageAdapterShape<TMode, TNative, TRead, TWrite, TKeys> => {
   const stops = new Set<() => void>();
+  const sequence = createSequence();
   const keys = adapter.keys;
   const observe = adapter.observe;
   let disposed = false;
 
-  const announce = (change: StorageChange) => {
+  const announce = (change: { key: string; value: unknown }) => {
     if (disposed) {
       return;
     }
@@ -66,7 +68,9 @@ export const simulcast: Simulcast = <
     }
 
     try {
-      publish(change)?.catch(() => undefined);
+      publish({ ...change, ...sequence.stamp(change.key) })?.catch(
+        () => undefined,
+      );
     } catch {
       // An announcement failure does not invalidate the persisted write.
     }
@@ -74,7 +78,7 @@ export const simulcast: Simulcast = <
 
   const announceAfter = <TResult>(
     result: TResult,
-    change: StorageChange,
+    change: { key: string; value: unknown },
   ): TResult => {
     if (isThenable(result)) {
       result.then(
@@ -130,6 +134,10 @@ export const simulcast: Simulcast = <
         const change = readChange(data);
 
         if (change === null) {
+          return;
+        }
+
+        if (change.key !== null && sequence.isLate(change.key, data)) {
           return;
         }
 

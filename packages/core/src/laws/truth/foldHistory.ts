@@ -20,7 +20,7 @@ type Asked = {
   target: number;
 };
 
-type Write = { number: number; raw: unknown };
+type Write = { number: number; raw: unknown; by: "owner" | "expiry" };
 
 type Call = { kind: "get" } | ({ kind: "write" } & Write);
 
@@ -49,7 +49,8 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
   let accepted = 0;
   let durable = 0;
   let failure: string | null = null;
-  let sent: Write | null = null;
+  let isUnsaved = false;
+  let sent: (Write & { hasRival: boolean }) | null = null;
   let waiting: Write | null = null;
 
   let read: Read | null = null;
@@ -102,23 +103,44 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
       return;
     }
 
-    sent = waiting;
+    sent = { ...waiting, hasRival: false };
     waiting = null;
     send({ kind: "write", ...sent });
   };
 
-  const write = (value: string, next: unknown) => {
+  const write = (value: string, next: unknown, by: Write["by"] = "owner") => {
     abandonRead();
     accepted += 1;
     failure = null;
-    waiting = { number: accepted, raw: next };
+    isUnsaved = false;
+    waiting = { number: accepted, raw: next, by };
     show(value, "ready");
     sendNext();
   };
 
+  // "Nothing is read when nothing was heard, or only the echo: a report that says what the write says"
+  const hearRival = (next?: { raw: unknown }) => {
+    if (sent === null) {
+      return;
+    }
+
+    if (next !== undefined && describeRaw(next.raw) === describeRaw(sent.raw)) {
+      return;
+    }
+
+    sent.hasRival = true;
+  };
+
   const startRead = (promises: Asked[]) => {
-    // "skips a record with a write in flight"
+    // "A record with a write in flight is read when that write is over"
     if (isWriting()) {
+      hearRival();
+
+      return;
+    }
+
+    // "one with a value that was not saved is skipped"
+    if (isUnsaved) {
       return;
     }
 
@@ -148,7 +170,7 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
 
     if (found.isExpired) {
       // "takes the fallback, and has its deletion scheduled through the ordinary write path"
-      write(FALLBACK, undefined);
+      write(FALLBACK, undefined, "expiry");
 
       return;
     }
@@ -159,6 +181,13 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
   const hear = (next: unknown) => {
     // "An external change commits only while the value has nothing in flight and nothing pending."
     if (isWriting()) {
+      hearRival({ raw: next });
+
+      return;
+    }
+
+    // "A value that was not saved stays."
+    if (isUnsaved) {
       return;
     }
 
@@ -203,10 +232,12 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
     }
   };
 
-  const finishWrite = (number: number, answered: Answer) => {
+  const finishWrite = ({ number, by }: Write, answered: Answer) => {
     if (sent?.number !== number) {
       return;
     }
+
+    const { hasRival } = sent;
 
     sent = null;
 
@@ -224,11 +255,17 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
 
       if (accepted === number) {
         failure = DISK;
+        isUnsaved = by === "owner";
         status = `write ${DISK}`;
       }
     }
 
     sendNext();
+
+    // "when the write is over, Silo reads the value once more", unless "a newer local write waits"
+    if (hasRival && accepted === number) {
+      startRead([]);
+    }
   };
 
   const answer = (call: Call, answered: Answer) => {
@@ -238,7 +275,7 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
       }
 
       if (!isDisposed) {
-        finishWrite(call.number, answered);
+        finishWrite(call, answered);
       }
 
       return;
@@ -354,8 +391,12 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
         }
       }
     } else if (step.kind === "unreadable") {
-      if (!isDisposed && !isWriting()) {
-        reportUnreadable(UNREADABLE);
+      if (!isDisposed) {
+        if (isWriting()) {
+          hearRival();
+        } else {
+          reportUnreadable(UNREADABLE);
+        }
       }
     } else if (step.kind === "flush") {
       flush(ask("flush"));

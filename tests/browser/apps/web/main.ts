@@ -2,6 +2,7 @@ import { Silo, value } from "@priemskiyyy/silo";
 import type { SiloSchema } from "@priemskiyyy/silo";
 import { indexedDb } from "@priemskiyyy/silo-indexeddb";
 import { localStorage as localStorageAdapter } from "@priemskiyyy/silo-local-storage";
+import { searchParams } from "@priemskiyyy/silo-search-params";
 import { sessionStorage as sessionStorageAdapter } from "@priemskiyyy/silo-session-storage";
 
 const DATABASE = "silo-browser-tests";
@@ -63,6 +64,15 @@ const database = new Silo({
   storages: {
     default: {
       adapters: [indexedDb({ name: DATABASE, store: STORE })],
+      schema,
+    },
+  },
+});
+
+const url = new Silo({
+  storages: {
+    default: {
+      adapters: [searchParams({ hash: true, sharing: "cross-tab" })],
       schema,
     },
   },
@@ -165,6 +175,27 @@ onClick("write-blob", async () => {
   blob.set(new Blob(["silo"], { type: "text/plain" }));
   await blob.flush();
   show("db-flush", "blob");
+});
+
+const waitUntil = (moment: number) =>
+  new Promise((resolve) => setTimeout(resolve, moment - Date.now()));
+
+const ROUND = 200;
+
+/** Writes at the same moments as the other tab, and says what it shows once both have heard of each other. */
+onClick("race", async () => {
+  const start = Number(field("race-start").value);
+  const mine = url.value("note");
+  const rounds: string[] = [];
+
+  for (let round = 0; round < 10; round += 1) {
+    await waitUntil(start + round * ROUND);
+    mine.set(`${round} ${Math.random()}`);
+    await waitUntil(start + round * ROUND + ROUND * 0.8);
+    rounds.push(`${mine.get()} in ${location.hash}`);
+  }
+
+  show("race-rounds", JSON.stringify(rounds));
 });
 
 /**

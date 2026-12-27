@@ -9,8 +9,12 @@ const FALLBACK = "none";
 
 type Raw = string | undefined;
 
-/** Whether an adapter asks the storage when it hears of a change, or trusts what the message says. */
-export type Hearing = "asks the storage" | "trusts the message";
+/**
+ * What an adapter does when it hears of a change. It asks the storage again, or it trusts what the
+ * message says. The storage itself can also tell everybody what it took, the one who wrote included.
+ */
+export type Hearing =
+  "asks the storage" | "trusts the message" | "is told by the storage";
 
 type Request = { reach: () => void; answer: () => void; isReached: boolean };
 
@@ -142,6 +146,10 @@ export const listWrongEnds = async (
             adapters: [
               createAdapter(mode, tab, shared, (message) => {
                 other.messages.push(message);
+
+                if (hearing === "is told by the storage") {
+                  tab.messages.push(message);
+                }
               }),
             ],
             schema: { word: value({ fallback: FALLBACK }) },
@@ -205,7 +213,7 @@ export const listWrongEnds = async (
     };
 
     const hear = (tab: Tab, message: Message) => {
-      if (hearing === "trusts the message") {
+      if (hearing !== "asks the storage") {
         report(tab, message.raw);
         return;
       }

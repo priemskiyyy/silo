@@ -10,15 +10,103 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",
-    find: "    if (this.#writes.busy()) {\n      this.#trace(",
-    replace: "    if (false) {\n      this.#trace(",
+    find: "    if (this.#writes.busy()) {\n      this.#writes.contest({ raw });",
+    replace: "    if (false) {\n      this.#writes.contest({ raw });",
     describes: "an outside change applied under an open write",
   },
   {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",
-    find: "    if (this.#writes.busy()) {\n      return;\n    }\n\n    const read",
-    replace: "    if (false) {\n      return;\n    }\n\n    const read",
+    find: "    if (this.#writes.busy()) {\n      this.#writes.contest();\n      return;\n    }\n\n    if (this.#isUnsaved)",
+    replace:
+      "    if (false) {\n      return;\n    }\n\n    if (this.#isUnsaved)",
     describes: "a read that starts under an open write",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "    if (this.#isUnsaved) {\n      this.#trace(",
+    replace: "    if (false) {\n      this.#trace(",
+    describes: "an outside change that replaces a value that was not saved",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "    if (this.#isUnsaved) {\n      return;\n    }\n\n    const read",
+    replace: "    const read",
+    describes: "a new read that replaces a value that was not saved",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "    this.#isUnsaved = false;\n    let snapshot",
+    replace: "    let snapshot",
+    describes: "a key that stays deaf after its value was saved",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: 'if (author === "APPLICATION" && this.#current(revision)) {',
+    replace: "if (this.#current(revision)) {",
+    describes: "a failed removal of expired data that keeps changes out",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: 'if (author === "APPLICATION" && this.#current(revision)) {',
+    replace: 'if (author === "APPLICATION") {',
+    describes: "a late failure that marks a newer value as not saved",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "      this.#writes.contest({ raw });\n",
+    replace: "",
+    describes: "a change under an open write that is forgotten",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "    if (this.#writes.busy()) {\n      this.#writes.contest();\n      return;\n    }\n    this.#handleExternal",
+    replace:
+      "    if (this.#writes.busy()) {\n      return;\n    }\n    this.#handleExternal",
+    describes:
+      "a change that cannot be read and is forgotten under an open write",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "      this.#writes.contest();\n      return;\n    }\n\n    if (this.#isUnsaved)",
+    replace: "      return;\n    }\n\n    if (this.#isUnsaved)",
+    describes: "a change of everything that is forgotten under an open write",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/WriteQueue.ts",
+    find: 'operation?.standing !== "open"',
+    replace: "operation === undefined",
+    describes: "an echo inside the write call that causes a read",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/WriteQueue.ts",
+    find: "      heard !== undefined &&\n      isSameRaw(",
+    replace: "      heard !== undefined &&\n      false && isSameRaw(",
+    describes: "an echo of an open write that causes a read",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/WriteQueue.ts",
+    find: 'standing === "contested" && this.#generation.accepted === generation',
+    replace: 'standing === "contested"',
+    describes:
+      "a read under a newer write, because the older one heard a change",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/WriteQueue.ts",
+    find: "        this.#refuse(operation, error);\n        this.#drain();\n        this.#reportContest(operation);",
+    replace: "        this.#refuse(operation, error);\n        this.#drain();",
+    describes: "a change forgotten because the removal of expired data failed",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/isSameRaw.ts",
+    find: ".sort(([left], [right]) =>\n        left < right ? -1 : 1,\n      )",
+    replace: "",
+    describes: "an echo with its keys in another order that is not known again",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/isSameRaw.ts",
+    find: "    if (!isPlain(inner)) {",
+    replace: "    if (false) {",
+    describes: "two maps that are taken for the same",
   },
   {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",
@@ -58,7 +146,7 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",
-    find: '    if (inbound.kind === "expired") {\n      this.remove();\n      return;\n    }',
+    find: '    if (inbound.kind === "expired") {\n      this.#mutate({\n        author: "EXPIRY",\n        request: { kind: "remove" },\n        value: resources.codec.fallback,\n      });\n      return;\n    }',
     replace: '    if (inbound.kind === "expired") {\n      return;\n    }',
     describes: "an expired value that is neither hidden nor removed",
   },
@@ -71,8 +159,8 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",
-    find: '      raw === undefined ? { kind: "remove" } : { kind: "set", raw },',
-    replace: '      { kind: "set", raw },',
+    find: '      request: raw === undefined ? { kind: "remove" } : { kind: "set", raw },',
+    replace: '      request: { kind: "set", raw },',
     describes: "undefined handed to an adapter",
   },
   {
@@ -175,6 +263,12 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/values/ValueCodec.ts",
+    find: "      return value === undefined\n        ? ",
+    replace: "      return false\n        ? ",
+    describes: "a decode that answers undefined past the fallback",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueCodec.ts",
     find: '    if (raw === undefined) {\n      return { kind: "absent" };\n    }',
     replace:
       '    if (raw === undefined || raw === null) {\n      return { kind: "absent" };\n    }',
@@ -226,15 +320,48 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
-    find: "        if (this.#same(name, key, target)) {\n          return;\n        }\n        adapter.remove",
+    find: '        if (place === "SAME") {\n          return;\n        }\n        adapter.remove',
     replace: "        adapter.remove",
     describes: "a move onto itself that deletes the value",
   },
   {
     file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
-    find: "        if (this.#same(name, key, target)) {\n          return;\n        }\n        await adapter.remove",
+    find: '        if (place === "SAME") {\n          return;\n        }\n        await adapter.remove',
     replace: "        await adapter.remove",
     describes: "an asynchronous move onto itself that deletes the value",
+  },
+  {
+    file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
+    find: "          moved.set(as, raw);\n        }\n      },\n      rename: (from, to) => store.move(from, { as: to }),\n    };\n    return store;\n  };\n\n  asynchronous",
+    replace:
+      "        }\n      },\n      rename: (from, to) => store.move(from, { as: to }),\n    };\n    return store;\n  };\n\n  asynchronous",
+    describes:
+      "a move between two adapters over one place that loses the value",
+  },
+  {
+    file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
+    find: "          await moved.set(as, raw);",
+    replace: "",
+    describes:
+      "an asynchronous move between two adapters over one place that loses the value",
+  },
+  {
+    file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
+    find: "return source.adapter.name === target.adapter.name ||\n      source",
+    replace: "return source",
+    describes: "two adapters of one kind taken for two places",
+  },
+  {
+    file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
+    find: "source.adapter.native === target.adapter.native",
+    replace: "false",
+    describes: "two adapters over one native handle taken for two places",
+  },
+  {
+    file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
+    find: '      ? "PERHAPS_SAME"\n      : "OTHER";',
+    replace: '      ? "PERHAPS_SAME"\n      : "PERHAPS_SAME";',
+    describes: "a move that reads a secret back from another backend",
   },
   {
     file: "packages/core/src/utils/internal/Keyspace.ts",
@@ -346,6 +473,24 @@ export const mutants = [
   },
   {
     file: "packages/adapters/indexeddb/src/indexedDb.ts",
+    find: "reject(refused(name, open.error))",
+    replace: "reject(open.error)",
+    describes: "indexeddb: a refused open that does not say which database",
+  },
+  {
+    file: "packages/adapters/indexeddb/src/indexedDb.ts",
+    find: "      reject(refused(name, cause));",
+    replace: "      reject(cause);",
+    describes: "indexeddb: an open that throws and does not say which database",
+  },
+  {
+    file: "packages/adapters/indexeddb/src/indexedDb.ts",
+    find: "cause.message}`, cause.name);",
+    replace: "cause.message}`);",
+    describes: "indexeddb: a refused open that lost the browser's name for it",
+  },
+  {
+    file: "packages/adapters/indexeddb/src/indexedDb.ts",
     find: "    await durable;\n",
     replace: "",
     describes: "indexeddb: an announcement before the commit",
@@ -398,6 +543,38 @@ export const mutants = [
     replace: "        listener(data);",
     describes:
       "search-params: another tab's change that is not in this address",
+  },
+  {
+    file: "packages/adapters/search-params/src/searchParams.ts",
+    find: " || !clock.admit(data)",
+    replace: "",
+    describes:
+      "search-params: two tabs that write together and swap their values",
+  },
+  {
+    file: "packages/adapters/search-params/src/createClock.ts",
+    find: "one.at === other.at ? one.by > other.by : one.at > other.at",
+    replace: "one.at >= other.at",
+    describes:
+      "search-params: two writes of one moment that each tab decides for the other",
+  },
+  {
+    file: "packages/adapters/search-params/src/createClock.ts",
+    find: "Math.max(Date.now(), known + 1)",
+    replace: "Date.now()",
+    describes: "search-params: a write that is older than what it replaces",
+  },
+  {
+    file: "packages/adapters/search-params/src/createClock.ts",
+    find: "      latest.set(message.key, stamp);\n\n      return true;",
+    replace: "      return true;",
+    describes: "search-params: a late change after a newer one of another tab",
+  },
+  {
+    file: "packages/adapters/search-params/src/createClock.ts",
+    find: "      if (stamp === null) {\n        return true;",
+    replace: "      if (stamp === null) {\n        return false;",
+    describes: "search-params: a tab with an older version that nobody hears",
   },
   {
     file: "packages/adapters/chrome-storage/src/chromeStorage.ts",
@@ -539,6 +716,18 @@ export const mutants = [
     describes: "sqlite: SQL in the name of a table",
   },
   {
+    file: "packages/adapters/sqlite/src/sqlite.ts",
+    find: "      if (!isTableMissing(error)) {",
+    replace: "      if (true) {",
+    describes: "sqlite: a table that a rollback took and nobody creates again",
+  },
+  {
+    file: "packages/adapters/sqlite/src/sqlite.ts",
+    find: "      if (!isTableMissing(error)) {",
+    replace: "      if (false) {",
+    describes: "sqlite: a failed write that is tried twice",
+  },
+  {
     file: "packages/adapters/electron-store/src/electronStore.ts",
     find: "          if (JSON.stringify(value) === JSON.stringify(own(previous, key))) {\n            continue;\n          }",
     replace: "",
@@ -594,9 +783,27 @@ export const mutants = [
   },
   {
     file: "packages/adapters/redis/src/redis.ts",
-    find: "client.keys(match)",
-    replace: 'client.keys("*")',
+    find: "client.keys(`${pattern}${match}`)",
+    replace: "client.keys(`${pattern}*`)",
     describes: "redis: keys outside of the match listed",
+  },
+  {
+    file: "packages/adapters/redis/src/redis.ts",
+    find: "client.keys(`${pattern}${match}`)",
+    replace: "client.keys(match)",
+    describes: "redis: the keys of others on a client with a prefix",
+  },
+  {
+    file: "packages/adapters/redis/src/redis.ts",
+    find: "client.keys(`${pattern}${match}`)",
+    replace: "client.keys(`${prefix}${match}`)",
+    describes: "redis: a prefix that is read as a pattern",
+  },
+  {
+    file: "packages/adapters/redis/src/redis.ts",
+    find: "key.slice(prefix.length)",
+    replace: "key",
+    describes: "redis: keys listed with the prefix of the client",
   },
   {
     file: "packages/adapters/redis/src/redis.ts",
@@ -661,6 +868,30 @@ export const mutants = [
   },
   {
     file: "packages/adapters/simulcast/src/simulcast.ts",
+    find: "change.key !== null && sequence.isLate(change.key, data)",
+    replace: "change.key === undefined",
+    describes: "simulcast: a late message of an older write",
+  },
+  {
+    file: "packages/adapters/simulcast/src/createSequence.ts",
+    find: "latest.set(`${stamp.by} ${key}`, stamp.number)",
+    replace: "latest.set(stamp.by, stamp.number)",
+    describes: "simulcast: a late message of a sender that is forgotten",
+  },
+  {
+    file: "packages/adapters/simulcast/src/createSequence.ts",
+    find: "stamp.number < (latest",
+    replace: "stamp.number <= (latest",
+    describes: "simulcast: a repeated message that is taken for a late one",
+  },
+  {
+    file: "packages/adapters/simulcast/src/createSequence.ts",
+    find: "      remember(key, { by, number });\n",
+    replace: "",
+    describes: "simulcast: an own late message before the newer one was heard",
+  },
+  {
+    file: "packages/adapters/simulcast/src/simulcast.ts",
     find: "        () => announce(change),\n        () => undefined,",
     replace: "        () => announce(change),\n        () => announce(change),",
     describes: "simulcast: a failed write announced",
@@ -712,6 +943,12 @@ export const mutants = [
     find: "          // Recheck changes between the render and subscription.\n          trigger();",
     replace: "",
     describes: "vue: a change between the render and the subscription lost",
+  },
+  {
+    file: "packages/vue/src/context/SiloProvider.ts",
+    find: "const { silo, scope } = selected.value;",
+    replace: "const { silo, scope } = props;",
+    describes: "vue: a new store that is asked for the old scope",
   },
   {
     file: "packages/solid/src/primitives/internal/useObservableValue.ts",
@@ -766,6 +1003,19 @@ export const mutants = [
     find: "].slice(0, this.#limit);",
     replace: "];",
     describes: "devtools: a log without a limit",
+  },
+  {
+    file: "packages/devtools/src/utils/internal/getPluginPanel.ts",
+    find: "      existing.setMaxEvents(maxEvents);",
+    replace: "",
+    describes: "devtools: a plugin that keeps the first maxEvents",
+  },
+  {
+    file: "packages/devtools/src/components/Records/RecordList.tsx",
+    find: "<For each={[...records().keys()]}>\n              {(physicalKey) => (",
+    replace:
+      "<For each={[...records().values()]}>\n              {({ physicalKey }) => (",
+    describes: "devtools: a record that loses the focus when it changes",
   },
   {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",

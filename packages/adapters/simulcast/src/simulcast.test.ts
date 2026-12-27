@@ -101,9 +101,10 @@ test("publish announces a landed write and a removal, and never a write that fai
   adapter.remove(KEY);
   expect(() => adapter.set(KEY, "refused")).toThrow("disk full");
 
+  const by = expect.any(String);
   expect(publish.mock.calls).toEqual([
-    [{ key: KEY, value: "dark" }],
-    [{ key: KEY, value: undefined }],
+    [{ key: KEY, value: "dark", by, number: 1 }],
+    [{ key: KEY, value: undefined, by, number: 2 }],
   ]);
   adapter.dispose();
 });
@@ -127,7 +128,9 @@ test("publish on an asynchronous adapter runs once the write has settled", async
   await written;
   await expect(failed).rejects.toThrow("disk full");
 
-  expect(publish.mock.calls).toEqual([[{ key: KEY, value: "dark" }]]);
+  expect(publish.mock.calls).toEqual([
+    [{ key: KEY, value: "dark", by: expect.any(String), number: 1 }],
+  ]);
   adapter.dispose();
 });
 
@@ -186,6 +189,132 @@ test("an observer receives the changes published on the channel and ignores ever
     { key: null },
   ]);
   stop?.();
+  adapter.dispose();
+});
+
+/** Two devices on one storage and one channel. A message waits until the test delivers it. */
+const openTwoDevices = () => {
+  const realtime = createRealtime();
+  const inner = createMockAdapter();
+  const messages: StorageChange[] = [];
+
+  const open = () => {
+    const silo = new Silo({
+      storages: {
+        default: {
+          adapters: [
+            simulcast({
+              adapter: inner.adapter,
+              channel: realtime.channel,
+              publish: (change) => {
+                messages.push(change);
+              },
+            }),
+          ],
+          schema: { theme: value({ fallback: "none" }) },
+        },
+      },
+    });
+
+    return { silo, theme: silo.value("theme") };
+  };
+
+  return {
+    first: open(),
+    second: open(),
+    deliver: (...order: number[]) => {
+      for (const index of order) {
+        const message = messages[index];
+
+        if (message === undefined) {
+          throw new Error(`there is no message ${index}`);
+        }
+
+        realtime.announce(message);
+      }
+    },
+  };
+};
+
+test("a late message of an older write does not replace the newer one, on no device", () => {
+  const { first, second, deliver } = openTwoDevices();
+
+  expect(second.theme.get()).toBe("none");
+  first.theme.set("a");
+  first.theme.set("ab");
+  deliver(0);
+  expect(first.theme.get()).toBe("ab");
+  deliver(1, 0);
+
+  expect(first.theme.get()).toBe("ab");
+  expect(second.theme.get()).toBe("ab");
+  first.silo.dispose();
+  second.silo.dispose();
+});
+
+test("a late message does not count for another key or another device", () => {
+  const { first, second, deliver } = openTwoDevices();
+
+  expect(second.theme.get()).toBe("none");
+  first.theme.set("a");
+  first.theme.set("ab");
+  second.theme.set("from the second");
+  deliver(1, 2);
+
+  expect(first.theme.get()).toBe("from the second");
+  deliver(0);
+  expect(first.theme.get()).toBe("from the second");
+  first.silo.dispose();
+  second.silo.dispose();
+});
+
+test("each key is counted for itself", () => {
+  const realtime = createRealtime();
+  const adapter = simulcast({
+    adapter: createMockAdapter().adapter,
+    channel: realtime.channel,
+  });
+  const changes: StorageChange[] = [];
+  adapter.observe?.((change) => changes.push(change));
+
+  realtime.emit({ key: KEY, value: 2, by: "other", number: 2 });
+  realtime.emit({ key: "silo:other", value: 1, by: "other", number: 1 });
+  realtime.emit({ key: KEY, value: 1, by: "other", number: 1 });
+  realtime.emit({ key: KEY, value: 1, by: "third", number: 1 });
+  // Delivered twice, as a transport that replays does.
+  realtime.emit({ key: KEY, value: 1, by: "third", number: 1 });
+
+  expect(changes).toEqual([
+    { key: KEY, value: 2 },
+    { key: "silo:other", value: 1 },
+    { key: KEY, value: 1 },
+    { key: KEY, value: 1 },
+  ]);
+  adapter.dispose();
+});
+
+test("a message that does not say who sent it is heard as before", () => {
+  const realtime = createRealtime();
+  const adapter = simulcast({
+    adapter: createMockAdapter().adapter,
+    channel: realtime.channel,
+    publish: () => undefined,
+  });
+  const changes: StorageChange[] = [];
+  adapter.observe?.((change) => changes.push(change));
+
+  adapter.set(KEY, "mine");
+  realtime.emit({ key: KEY, value: "server" });
+  realtime.emit({ key: KEY, value: "odd", by: 7, number: "1" });
+  realtime.emit({ key: KEY, value: "no number", by: "other" });
+  realtime.emit({ key: null, by: "other", number: 1 });
+
+  expect(changes).toEqual([
+    { key: KEY, value: "server" },
+    { key: KEY, value: "odd" },
+    { key: KEY, value: "no number" },
+    { key: null },
+  ]);
   adapter.dispose();
 });
 

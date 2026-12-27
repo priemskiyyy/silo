@@ -19,7 +19,6 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `tests/browser`: a Playwright fixture over a Vite application, for the guarantees no fake can prove.
 - `tools/typescript-7`: the second compiler. Every package is checked with TypeScript 6 and with 7.
 - `scripts/*`: the verification scripts behind `pnpm check`, `pnpm test:any`, `pnpm test:lint`, `pnpm test:package`, `pnpm test:memory`, `pnpm verify:docs`, `pnpm verify:release` and the demo build.
-- `.silo-decisions.md`: the decision log. A change that alters a documented decision adds an amendment rather than editing history.
 
 Framework bindings use `hooks/`, `composables/`, `primitives/` or `utilities/` according to the framework. Adapter generators live in `generators/`, runtime owners and helpers in `utils/`, constants in `utils/constants/`, and shared contracts in `types/`. Internal contracts belong in each folder's `internal/` directory, so `utils/internal/` holds the helpers no consumer may import. Package roots export the supported public API explicitly, one export per file.
 

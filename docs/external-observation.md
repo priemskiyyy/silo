@@ -86,8 +86,8 @@ Other platforms do echo. MMKV reports every write, including this store's,
 and a simulcast channel delivers this device's own announcement back to it.
 The core copes without help from the adapter:
 
-- An echo that arrives **while the write is still in flight** is dropped,
-  like any external change arriving under an open write.
+- An echo that arrives **while the write is still in flight** is dropped. It
+  says what the write says, so nothing has to be read again.
 - An echo that arrives **after the write completed** carries the value the
   snapshot already holds. A primitive is deduplicated with `Object.is` and
   notifies nobody. An object is a new reference after decoding, so it does
@@ -97,8 +97,9 @@ One echo can still do harm: a late echo of an **older** write. Write "a" and
 then "ab", and if both writes finish before the echo of "a" arrives, "a" is
 shown until the echo of "ab" follows. A platform that echoes that late needs
 filtering in the adapter, see [writing an adapter](writing-an-adapter.md). The
-simulcast bridge does not filter, because a publication does not say who sent
-it: let the server announce, or a provider that leaves out the sender.
+simulcast bridge numbers what it publishes and ignores a message that comes after
+a newer one of the same sender and key. A message that a server wrote carries no
+number and is applied as it comes.
 
 ## A local write always wins
 
@@ -129,11 +130,26 @@ export const still = theme.get(); // "dark"
 
 The reasoning is that the caller asked for something after the other tab
 did, and a value that snapped back under an open write would be a lost
-update the user can see. The cost is that a change dropped this way is not
-replayed: the next external change, or the next hydration, is what brings
-this store back in line.
+update the user can see.
 
-Four more rules follow from the same place:
+A dropped change is not forgotten. The storage took both writes, and it may have
+taken the other one last. So when the write is over, Silo reads the value once
+more and shows what the storage holds:
+
+- It is one read, however many changes were heard.
+- Nothing is read when nothing was heard, or only the echo: a report that comes
+  inside the write call, or says what the write says.
+- Nothing is read when a newer local write waits. It goes out after the change,
+  and is the last word.
+- Nothing is read after a write that failed. The value that was not saved stays.
+
+Five more rules follow from the same place:
+
+- **A value that was not saved stays.** After a failed write the snapshot is the
+  only copy of what the application set. A change from outside is dropped, and
+  the value keeps its `write` error, until the application calls `set()` or
+  `remove()`. See
+  [errors and recovery](errors-and-recovery.md#the-snapshot-is-not-rolled-back).
 
 - **An external change abandons an in-flight read.** The pushed value is
   newer than whatever the adapter is still answering with, so the read's
@@ -152,8 +168,9 @@ Four more rules follow from the same place:
 
 A change for a key the store has never reached is ignored, because there is
 no record to update and nothing is subscribed to it. `{ key: null }` re-reads
-every record that exists, not every key in the schema, and skips a record
-with a write in flight. Reaching a value later hydrates it from the adapter
+every record that exists, not every key in the schema. A record with a write in
+flight is read when that write is over, and one with a value that was not saved
+is skipped. Reaching a value later hydrates it from the adapter
 as usual, so nothing is lost.
 
 ## A change that will not decode
@@ -210,9 +227,9 @@ second tab receives a remote write without polling.
 
 For existing records after migration admission, processed reports emit events
 while an event listener is attached: `outside applied` with the outcome, or
-`outside dropped` with the reason, either an open local write or the decode
-error. [Devtools](devtools.md) lists them per record, which is the quickest
-way to see why another tab's write did not land.
+`outside dropped` with the reason: an open local write, a local write that was
+not saved, or the decode error. [Devtools](devtools.md) lists them per record,
+which is the quickest way to see why another tab's write did not land.
 
 ## Testing it
 

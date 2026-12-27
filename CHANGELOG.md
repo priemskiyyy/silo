@@ -2,16 +2,27 @@
 
 ## Unreleased
 
+- Migrations: a `move` between two storages that lead to one place keeps the value, where it was deleted. This happens when a candidate list falls back to the storage that is moved from.
+- Core: a codec whose `decode` answers `undefined` reads the fallback, where the value was `undefined` although a fallback was declared.
+- Core: a change from outside that comes while a write is open is no longer forgotten. When the write is over, the value is read once more and shows what the storage holds, where it stayed old until the next change before. An echo of the own write causes no read.
+- Core: a value that was not saved stays, with its `write` error, until the application calls `set()` or `remove()`. A change from another tab, or a report that everything changed, replaced the value and cleared the error before.
 - Core: `clear()` removes every key although a listener releases the scope in between, and rejects when one disposes the store. A codec or a migration that answers `undefined` removes the key instead of storing `undefined`. `expires: { in: Infinity }` survives a text backend. A `reload()` from a status listener that hears of a failed read is answered instead of hanging.
 - Conformance suite: catches an adapter that trims its keys, writes in its availability probe, or reports one removal when several keys were cleared, so an adapter of your own can fail where it passed. A harness may throw at once after dispose.
 - localStorage, sessionStorage, IndexedDB: a late notification from another tab no longer shows an older value than the storage holds. A test that dispatches a `StorageEvent` has to write the area first, as a browser does.
+- IndexedDB: the error of a refused open names the database. It is still a `DOMException` with the name that the browser gave it.
 - Cookie: a removal that leaves the cookie in place, because it was stored with another path or domain, reports a write error. `clear()` can reject for it.
+- Search params: two tabs with `sharing: "cross-tab"` that write one key at the same moment keep the same value, where they swapped theirs and stayed different. A tab with an older version is understood, and understands this one.
 - Search params: parameters of others keep their spelling.
-- SQLite: an absent key is absent on `bun:sqlite`. unstorage: a number with many digits stays a number. iCloud: disposing one adapter no longer silences another one. Simulcast: a wrapped adapter that uses `this` works.
+- Redis: `keys()` works on an ioredis client with a `keyPrefix`, so a migration that matches keys finds them. It listed the keys of others, or none.
+- Simulcast: a message from `publish` that comes after a newer one of the same device and key is ignored, where it showed the older value, for good when it was the last one. For this the message carries two more fields, `by` and `number`. An older version ignores them, and a message without them is applied as before. A backend of yours that refuses unknown fields has to allow them.
+- SQLite: a table that was created inside a transaction of the application and went with its rollback is created again, where every later read and write failed. An absent key is absent on `bun:sqlite`. unstorage: a number with many digits stays a number. iCloud: disposing one adapter no longer silences another one. Simulcast: a wrapped adapter that uses `this` works.
 - JSON file: an existing file keeps its permissions, so a private one stays private, and a link stays a link. A link into a folder that cannot be written reports a write error, where the link was replaced by a file before. A failed write leaves no temporary file.
 - Core: `silo.value()` answers a handle that works although a listener of `record created` releases the scope. Mock: a held call that `onCall` refuses is not pending any more.
 - React, Svelte: a value handle that needs its receiver works.
 - React: after a switch to another value, a late change of the old one no longer calls `onChange` with the unchanged new one. Solid, Svelte: a handle of your own that reads a signal or state while it subscribes is not subscribed again when that changes.
+- Vue: a `SiloProvider` that gets another store and another scope at once no longer asks the new store for the old scope in between.
+- Devtools: a record in the list keeps the keyboard focus when a record changes, where it was lost with every write.
+- Devtools: `siloDevtoolsPlugin` takes a changed `maxEvents`, where only the first one counted.
 - Devtools: the React inspector keeps its state when its parent renders, the launcher stays red until the panel is opened, a refused value says why, and a `Date`, `Map` or `Set` is shown. Refused writes are recorded although a newer one waits behind them.
 - Add an Expo example with scoped drafts, user preferences, SecureStore, and cache release.
 - Put the browser notebook first, improve phone navigation and recovery controls, and confirm notebook deletion.

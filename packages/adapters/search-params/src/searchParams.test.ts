@@ -171,8 +171,13 @@ test("cross-tab sharing announces every write and removal to the other tabs on t
   // Nothing says on which turn a channel delivers, so the tests wait for the message itself.
   await vi.waitFor(() =>
     expect(received).toEqual([
-      { key: KEY, text: '"dark"' },
-      { key: KEY, text: null },
+      {
+        key: KEY,
+        text: '"dark"',
+        at: expect.any(Number),
+        by: expect.any(String),
+      },
+      { key: KEY, text: null, at: expect.any(Number), by: expect.any(String) },
     ]),
   );
   otherTab.close();
@@ -214,6 +219,93 @@ test("cross-tab sharing writes another tab's change into this URL before reporti
 
   expect(changes).toHaveLength(2);
   witness.stop();
+  otherTab.close();
+  adapter.dispose();
+});
+
+/** Another tab on this path, which answers what it hears and says what it is told to. */
+const openOtherTab = () => {
+  const channel = channelFor(location.pathname);
+  const heard: { at: number; by: string }[] = [];
+  channel.addEventListener("message", ({ data }) => heard.push(data));
+
+  return {
+    say: (message: unknown) => channel.postMessage(message),
+    close: () => channel.close(),
+    hear: async (count: number) => {
+      await vi.waitFor(() => expect(heard).toHaveLength(count));
+
+      return heard[count - 1] ?? { at: 0, by: "" };
+    },
+  };
+};
+
+test("of two writes at one moment, both tabs keep the same one", async () => {
+  const adapter = searchParams({ sharing: "cross-tab" });
+  const { changes, stop } = observe(adapter);
+  const otherTab = openOtherTab();
+  adapter.set(KEY, "mine");
+  const { at, by } = await otherTab.hear(1);
+
+  // Written before mine was heard there. An id sorts before or after every other one.
+  otherTab.say({ key: KEY, text: '"earlier"', at: at - 1, by: "~" });
+  otherTab.say({ key: KEY, text: '"together, and before"', at, by: "" });
+  otherTab.say({ key: "other", text: "1", at: at - 1, by: "~" });
+  await vi.waitFor(() => expect(changes).toEqual([{ key: "other", value: 1 }]));
+  expect(adapter.get(KEY)).toBe("mine");
+
+  otherTab.say({ key: KEY, text: '"together, and after"', at, by: `${by}~` });
+  await vi.waitFor(() => expect(changes).toHaveLength(2));
+  expect(adapter.get(KEY)).toBe("together, and after");
+
+  // The one that was applied counts from now on.
+  otherTab.say({ key: KEY, text: '"late"', at, by });
+  otherTab.say({ key: KEY, text: '"later"', at: at + 1, by: "" });
+  await vi.waitFor(() => expect(changes).toHaveLength(3));
+  expect(changes.at(-1)).toEqual({ key: KEY, value: "later" });
+
+  stop();
+  otherTab.close();
+  adapter.dispose();
+});
+
+test("a write is newer than all that was heard, also when the clock goes back", async () => {
+  const adapter = searchParams({ sharing: "cross-tab" });
+  const { changes, stop } = observe(adapter);
+  const otherTab = openOtherTab();
+  const future = Date.now() + 60_000;
+
+  otherTab.say({ key: KEY, text: '"theirs"', at: future, by: "other" });
+  await vi.waitFor(() => expect(changes).toHaveLength(1));
+  adapter.set(KEY, "mine");
+  expect((await otherTab.hear(1)).at).toBe(future + 1);
+  adapter.remove(KEY);
+  expect((await otherTab.hear(2)).at).toBe(future + 2);
+
+  stop();
+  otherTab.close();
+  adapter.dispose();
+});
+
+test("a tab with an older version is heard as before", async () => {
+  const adapter = searchParams({ sharing: "cross-tab" });
+  const { changes, stop } = observe(adapter);
+  const otherTab = openOtherTab();
+  adapter.set(KEY, "mine");
+  const { at } = await otherTab.hear(1);
+
+  otherTab.say({ key: KEY, text: '"old"' });
+  otherTab.say({ key: KEY, text: '"odd"', at: "today", by: 7 });
+  otherTab.say({ key: KEY, text: '"late"', at: at - 1, by: "~" });
+  otherTab.say({ key: "other", text: "1" });
+  await vi.waitFor(() => expect(changes).toHaveLength(3));
+
+  expect(changes).toEqual([
+    { key: KEY, value: "old" },
+    { key: KEY, value: "odd" },
+    { key: "other", value: 1 },
+  ]);
+  stop();
   otherTab.close();
   adapter.dispose();
 });

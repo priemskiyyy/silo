@@ -17,10 +17,7 @@ import { mountPluginPanel } from "src/utils/internal/mountPluginPanel";
  * ```
  */
 export const siloDevtoolsPlugin = (options: SiloDevtoolsPanelOptions) => {
-  const panel = getPluginPanel(
-    options.silo,
-    () => new SiloDevtoolsPanel(options),
-  );
+  const panel = getPluginPanel(options, () => new SiloDevtoolsPanel(options));
 
   return {
     id: "silo",

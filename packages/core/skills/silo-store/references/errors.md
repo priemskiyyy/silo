@@ -41,7 +41,7 @@ A newer accepted write clears a value's error, and so does a later successful re
 | `value.hydrated()` | Only disposal or scope release. A failed first read still resolves                 |
 | `silo.ready()`     | The migration that failed                                                          |
 
-A `reload()` waits for pending writes; if one failed it rejects with that error and leaves the unsaved snapshot alone, so retry the write with `set()` before reloading.
+A `reload()` waits for pending writes; if one failed it rejects with that error and leaves the unsaved snapshot alone, so retry the write with `set()` before reloading. A change from another tab leaves it alone too: the value and its `write` error stay until `set()` or `remove()`.
 
 ## Retry a read
 

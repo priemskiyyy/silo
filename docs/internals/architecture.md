@@ -115,6 +115,11 @@ Inbound data is decoded once, then kept by reference:
 | Expired                | Removal through the write queue                    | Removal through the write queue            |
 | Invalid or failed read | Fallback and hydrate error; retain stored raw data | Preserve the value and report a read error |
 
+A value whose write was refused is the only copy of what the application set.
+Nothing from outside replaces it or its error, and no read begins for it, until
+the application writes again. The removal of expired data is the store's own
+write, so its failure holds nothing back.
+
 A rejected keyed external report does not cancel initial hydration or hide an
 existing write error. Adapter error reports reach diagnostics even for unacquired
 keys. A manual `reload()` joins an active read or starts one after writes finish;
@@ -124,7 +129,13 @@ it. A coarse event transfers that completion to its replacement read.
 
 A rejected keyed external report does not cancel initial hydration. An accepted
 external change invalidates older reads and is acknowledged as already durable.
-External changes are ignored during local writes or before migration admission.
+External changes are ignored during local writes, after one that was refused, or
+before migration admission. The write queue remembers that something else was heard
+while an operation was in flight. When that operation is done and nothing newer was
+accepted, the record starts one external read, because the storage may have taken
+the other change last. A report from inside the call, or one equal to the
+operation's own raw value, does not count: it is the echo of a storage that tells
+everybody.
 A coarse `{ key: null }` event reloads a snapshot of the existing records.
 
 ## Local writes
@@ -194,7 +205,9 @@ their different return types. A sync view narrows its adapter by mode where it i
 acquired; it does not refine the entire backend registry with a type predicate.
 Copy and move preserve the original raw value;
 moving a key onto itself does not delete it, even through another storage name
-backed by the same adapter.
+backed by the same adapter. Two adapters of one kind, or over one native handle,
+can lead to one place as well. A move between two of them looks for its copy after
+the removal, and writes it again when it is gone.
 
 Disposal prevents new migration operations, later steps, and version writes. It
 cannot cancel user code or adapter operations already running. Concurrent stores
@@ -279,6 +292,7 @@ are in `packages/core/src/laws`:
 6. Expired data reads as absent.
 7. After a release or a disposal nobody is told anything, and no promise stays open.
 8. Silo asks the storage for what was requested, and never goes round by itself. A
+   change heard under an open write costs one read when that write is over. A
    listener that calls `reload()` or `release()` each time it is called causes one
    more read at most, also on a storage that stays broken. A listener that writes
    each time causes one operation for each of its writes, so one that writes on
@@ -317,11 +331,6 @@ three that play whole stories:
 | Expired data is kept                             | found  |        | found    |
 | A reload from a listener is never answered       |        | found  |          |
 | A listener reads the old value                   | found  | found  | found    |
-
-Law 2 has one known gap. An outside change that arrives while a local write is
-open is dropped, as [external observation](../external-observation.md) says. The
-storage can then hold the outside value while this store shows its own, until the
-key is read again. The programs allow it only for a key where that happened.
 
 `bounded.test.ts` finds a reload that reads again when the shared read fails, and
 `together.test.ts` finds an adapter that trusts a late message. No program here

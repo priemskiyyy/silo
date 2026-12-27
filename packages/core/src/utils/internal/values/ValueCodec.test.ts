@@ -32,6 +32,24 @@ test("undefined is absent, and anything else decodes once", () => {
   });
 });
 
+test("a raw value that decodes to undefined is absent, also inside an envelope", () => {
+  const themes: Record<string, string | undefined> = { "1": "light" };
+  const definition = value({
+    codec: {
+      encode: (theme: string | undefined) => theme,
+      decode: (raw: unknown) => themes[String(raw)],
+    },
+    expires: { in: 1_000 },
+  });
+  const codec = new ValueCodec({ definition, now });
+
+  expect(codec.decode(1)).toEqual({ kind: "value", value: "light" });
+  expect(codec.decode(2)).toEqual({ kind: "absent" });
+  expect(codec.decode({ value: 2, expires: { at: 6_000 } })).toEqual({
+    kind: "absent",
+  });
+});
+
 test.each([expiring, value({ expires: { at: 5_000 } })])(
   "only a key declaring expires reads an envelope, live or expired (%j)",
   (definition) => {

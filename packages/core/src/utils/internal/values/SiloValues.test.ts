@@ -528,6 +528,42 @@ test("an external payload that will not decode leaves the previous good snapshot
   silo.dispose();
 });
 
+test("a decode that answers undefined reads the fallback, and the stored value stays", async () => {
+  const themes: Record<string, string> = { "1": "light", "2": "dark" };
+  const mock = createMockAdapter();
+  mock.store.set("silo:theme", 3);
+  mock.store.set("silo:accent", 3);
+  const codec = {
+    encode: (theme: string | undefined) => theme,
+    decode: (raw: unknown) => themes[`${raw}`],
+  };
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [mock.adapter],
+        schema: {
+          theme: value({ fallback: "system", codec }),
+          accent: value({ codec }),
+        },
+      },
+    },
+  });
+  const theme = silo.value("theme");
+
+  expect(theme.get()).toBe("system");
+  expect(theme.status.get()).toEqual({ state: "ready" });
+  await theme.hydrated();
+  expect(silo.value("accent").get()).toBeUndefined();
+  expect(mock.store.get("silo:theme")).toBe(3);
+
+  mock.emit({ key: "silo:theme", value: 2 });
+  expect(theme.get()).toBe("dark");
+  mock.emit({ key: "silo:theme", value: 3 });
+  expect(theme.get()).toBe("system");
+  expect(theme.status.get()).toEqual({ state: "ready" });
+  silo.dispose();
+});
+
 test("an external clear re-reads every record", () => {
   const mock = createMockAdapter();
   const silo = new Silo({

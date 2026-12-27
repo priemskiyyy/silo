@@ -47,11 +47,11 @@ Vue, Solid and Svelte wrappers are not shipped yet. Construct the class in the
 framework's mounted hook, hand it the element the component rendered, and call
 `unmount()` where the component is torn down.
 
-| Option          | Type      | Default | Meaning                                                                             |
-| --------------- | --------- | ------- | ----------------------------------------------------------------------------------- |
-| `silo`          | `Silo`    |         | The store to inspect. The React wrapper takes it from the provider.                 |
-| `initialIsOpen` | `boolean` | `false` | Opens the panel on the first visit. Later visits restore the last open state.       |
-| `maxEvents`     | `number`  | `200`   | Events kept in memory, clamped to 1 to 1000. Older events are dropped from the top. |
+| Option          | Type      | Default | Meaning                                                                       |
+| --------------- | --------- | ------- | ----------------------------------------------------------------------------- |
+| `silo`          | `Silo`    |         | The store to inspect. The React wrapper takes it from the provider.           |
+| `initialIsOpen` | `boolean` | `false` | Opens the panel on the first visit. Later visits restore the last open state. |
+| `maxEvents`     | `number`  | `200`   | Events kept in memory, clamped to 1 to 1000. The newest are kept.             |
 
 The class adds four methods:
 
@@ -83,9 +83,10 @@ export const Devtools = () => (
 ```
 
 The shell usually renders outside `SiloProvider`, so the plugin takes the store
-explicitly, plus an optional `maxEvents`. Without React, pass the plugin from
-the package root to `TanStackDevtoolsCore`, which works the same in Vue, Solid
-and Svelte:
+explicitly, plus an optional `maxEvents`. A plugin that is created again for the
+same store keeps its inspector and takes the new `maxEvents`. Without React,
+pass the plugin from the package root to `TanStackDevtoolsCore`, which works the
+same in Vue, Solid and Svelte:
 
 ```ts
 import { TanStackDevtoolsCore } from "@tanstack/devtools";
@@ -261,22 +262,22 @@ Every event carries the same six fields:
 | `timestamp` | `Date.now()` when the event was emitted.                                                                            |
 | `context`   | Event details, including outcomes, versions and error causes. Causes may contain arbitrary application or SDK data. |
 
-| Type                 | Source      | Context                                                                                         |
-| -------------------- | ----------- | ----------------------------------------------------------------------------------------------- |
-| `record created`     | `value`     | `{ path, segments }` when a key is first reached.                                               |
-| `hydrate landed`     | `value`     | `{ outcome }`, one of `absent`, `value`, `expired`, `invalid`, plus `cause` when invalid.       |
-| `write accepted`     | `value`     | `{ kind, revision }`, where `kind` is `set` or `remove`.                                        |
-| `write durable`      | `value`     | `{ generation }` when the adapter confirmed the write.                                          |
-| `write refused`      | `value`     | `{ generation, cause }` when the adapter threw or rejected.                                     |
-| `outside applied`    | `value`     | `{ outcome }` when a change from another tab or process replaced the snapshot.                  |
-| `observation failed` | `store`     | `{ cause }` for a failed adapter notification; includes storage and an optional physical key.   |
-| `outside dropped`    | `value`     | `{ reason }` while a local write is in flight, or `{ cause }` when the change would not decode. |
-| `migration version`  | `migration` | `{ version }` once the stored version was read.                                                 |
-| `migration step`     | `migration` | `{ version }` before a step runs.                                                               |
-| `migration done`     | `migration` | `{ version }` when the chain finished.                                                          |
-| `migration failed`   | `migration` | `{ cause }` when a step threw or rejected.                                                      |
-| `scope released`     | `store`     | `{ segments }` after `release()` freed a scope's records.                                       |
-| `store disposed`     | `store`     | `null`, the last event a store emits.                                                           |
+| Type                 | Source      | Context                                                                                                          |
+| -------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------- |
+| `record created`     | `value`     | `{ path, segments }` when a key is first reached.                                                                |
+| `hydrate landed`     | `value`     | `{ outcome }`, one of `absent`, `value`, `expired`, `invalid`, plus `cause` when invalid.                        |
+| `write accepted`     | `value`     | `{ kind, revision }`, where `kind` is `set` or `remove`.                                                         |
+| `write durable`      | `value`     | `{ generation }` when the adapter confirmed the write.                                                           |
+| `write refused`      | `value`     | `{ generation, cause }` when the adapter threw or rejected.                                                      |
+| `outside applied`    | `value`     | `{ outcome }` when a change from another tab or process replaced the snapshot.                                   |
+| `observation failed` | `store`     | `{ cause }` for a failed adapter notification; includes storage and an optional physical key.                    |
+| `outside dropped`    | `value`     | `{ reason }` under a local write that is open or was not saved, or `{ cause }` when the change would not decode. |
+| `migration version`  | `migration` | `{ version }` once the stored version was read.                                                                  |
+| `migration step`     | `migration` | `{ version }` before a step runs.                                                                                |
+| `migration done`     | `migration` | `{ version }` when the chain finished.                                                                           |
+| `migration failed`   | `migration` | `{ cause }` when a step threw or rejected.                                                                       |
+| `scope released`     | `store`     | `{ segments }` after `release()` freed a scope's records.                                                        |
+| `store disposed`     | `store`     | `null`, the last event a store emits.                                                                            |
 
 The event types are plain strings rather than a union, so a custom integration
 that switches on them should treat an unknown phrase as informational rather
@@ -291,14 +292,16 @@ than failing.
 2. Check the header. A store stuck in `migrating` or in `error` has not opened
    the gate, and no record below it has hydrated.
 3. Select the record and read its `hydrate landed` row. `absent` means the
-   physical key holds nothing under this namespace and scope; `expired` means
+   physical key holds nothing under this namespace and scope, or something that
+   the codec decodes to `undefined`; `expired` means
    the envelope's `expires.at` has passed; `invalid` means the raw value did not
    decode, and the cause is in the row.
 4. Compare the physical key in the detail with what the backend holds. A
    different namespace or scope composes a different key, and two storages
    with the same namespace compose the same one.
 5. If the record shows `outside dropped` with a `reason`, another tab wrote
-   while this one had a write in flight, and the local write won. With a
+   while this one had a write in flight or a value that was not saved, and the
+   local value won. After a write in flight, the value is read once more. With a
    `cause`, the outside change would not decode.
 
 Redaction matches known property names and does not guarantee removal of every

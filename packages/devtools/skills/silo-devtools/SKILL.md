@@ -142,7 +142,7 @@ Work down this table in order. The inspector shows the same data as the snapshot
 | The record's "hydrate landed" row | Expired                        | The stored value passed its expiry.                                                                                                                                            |
 | The record's "hydrate landed" row | Invalid, with a decode cause   | The stored data failed the codec or schema.                                                                                                                                    |
 | The record's physical key         | Differs from the backend's key | A different namespace or scope composed a different key. Two storages with the same namespace compose the same key.                                                            |
-| An "outside dropped" event        | With a reason                  | Another tab wrote while this tab had a write in flight, and the local write won.                                                                                               |
+| An "outside dropped" event        | With a reason                  | Another tab wrote while this tab had a write in flight or a value that was not saved, and the local value won. After a write in flight, the value is read once more.           |
 | An "outside dropped" event        | With a cause                   | The change from outside would not decode.                                                                                                                                      |
 
 - Records appear only for keys this store reached through `silo.value(key)`, a framework hook or `clear()`.

@@ -64,7 +64,7 @@ const client = Redis.fromEnv({ automaticDeserialization: false });
 
 ## Behavior
 
-- The store is one namespace inside a shared Redis. `keys()` runs `KEYS` with `match`, which defaults to `*` and walks the whole keyspace, so pass the namespace, `match: "silo:*"` for the default one, and a migration only ever sees the store's own keys.
+- The store is one namespace inside a shared Redis. `keys()` runs `KEYS` with `match`, which defaults to `*` and walks the whole keyspace, so pass the namespace, `match: "silo:*"` for the default one, and a migration only ever sees the store's own keys. A `keyPrefix` of an ioredis client is added to `match` and taken off the listed keys, so leave it out of `match`.
 - Upstash must be created with `automaticDeserialization: false`. Otherwise its `get` parses stored JSON itself and returns an object where the adapter expects the text.
 - The client is handed over, so this package imports nothing from it and types only the four methods it calls: `get`, `set`, `del` and `keys`. The application connects the client and quits it; `dispose` releases nothing and keeps the data.
 - Values are text: `JSON` by default, or the `format` you pass, which is anything with `stringify` and `parse`, so `superjson` and `devalue` drop in. Anything the format cannot express does not survive, and `undefined` is a removal. Changing the format over existing data is a migration, since the stored text stays what the old format wrote. A stored string the format cannot parse rejects on read, which the core reports as a hydrate error and leaves in place for `set` to overwrite.

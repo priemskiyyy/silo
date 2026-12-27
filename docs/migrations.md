@@ -161,7 +161,7 @@ another file.
 | `keys()`                | Logical keys in this namespace, excluding metadata and unmapped aliases. Requires adapter `keys`.                         |
 | `storage(name)`         | The same access to another storage. Throws on a name the store does not declare.                                          |
 | `copy(key, { to, as })` | Copies a key into a storage (`to`, default this one) under a name (`as`, default the same). An absent key copies nothing. |
-| `move(key, { to, as })` | `copy`, then removes the source, unless the target is the source itself.                                                  |
+| `move(key, { to, as })` | `copy`, then removes the source. A value whose target is its source stays.                                                |
 | `rename(from, to)`      | `move` within this storage.                                                                                               |
 
 The target of `copy` and `move` uses the **target storage's** namespace and mapping, so moving a key from `localStorage` into a storage whose namespace is
@@ -178,6 +178,10 @@ migrations: {
   },
 },
 ```
+
+Two storages can lead to one place. `secure: { adapters: [secureStore(),
+localStorage()] }` is the browser's own `localStorage` on the web, so moving a key
+there from a `localStorage()` default is a move onto itself. The value stays.
 
 The storages determine the operations available to a migration. An
 all-synchronous store supplies immediate results; an asynchronous migration
