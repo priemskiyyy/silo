@@ -177,7 +177,8 @@ export const stopDraftStatus = draft.status.subscribe(() => {
 
 - The error's `phase` names what failed: `hydrate` for the first read, `read` for a reload or an observed change, and `write` for a refused write.
 - After a `hydrate` error the snapshot is the fallback and the stored raw data is untouched. After a `read` error the current value stays. After a `write` error the snapshot keeps what was set.
-- A newer accepted write, or a later successful read, clears the error.
+- A newer accepted write clears the error, and a later successful read clears a `hydrate` or `read` error.
+- A `write` error and the value beside it stay until the application calls `set()` or `remove()`. A change from another tab is dropped for that key until then.
 - Read [errors and recovery](references/errors.md) before writing retry logic or a repair path.
 
 ### Dispose where the store was created

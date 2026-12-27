@@ -1,5 +1,6 @@
 import { createTextStorageAdapter } from "src/generators/createTextStorageAdapter";
 import { createMockAdapter } from "src/mock/createMockAdapter";
+import type { MockCall } from "src/mock/createMockAdapter";
 import type { StorageAdapter } from "src/types/StorageAdapter";
 import type { StorageChange } from "src/types/StorageChange";
 import type { TextStorageChange } from "src/types/TextStorageChange";
@@ -321,6 +322,126 @@ test("an observation error does not interrupt hydration or replace a write failu
   mock.emit({ key: "silo:count", error: { cause: new Error("read failed") } });
   expect(count.get()).toBe(5);
   expect(count.status.get()).toMatchObject({ error: { phase: "write" } });
+  silo.dispose();
+});
+
+const OUTSIDE = [
+  ["a change of its key", { key: "silo:count", value: 8 }],
+  ["a change of everything", { key: null }],
+  [
+    "a report that cannot be read",
+    { key: "silo:count", error: { cause: new Error("read failed") } },
+  ],
+] satisfies [string, StorageChange][];
+
+test.each(
+  (["sync", "async"] as const).flatMap((mode) =>
+    OUTSIDE.map(([name, change]) => ({ mode, name, change })),
+  ),
+)(
+  "$name keeps the value that was not saved and its error ($mode)",
+  async ({ mode, change }) => {
+    let isFull = true;
+    const onCall = ({ operation }: MockCall) => {
+      if (isFull && operation !== "get") {
+        throw new Error("quota");
+      }
+    };
+    const mock =
+      mode === "sync"
+        ? createMockAdapter({ onCall })
+        : createMockAdapter({ mode: "async", onCall });
+    mock.store.set("silo:count", 1);
+    const silo = createSilo(mock.adapter);
+    const count = silo.value("count");
+    await count.hydrated();
+
+    const expectUnsaved = async (unsaved: number) => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(count.get()).toBe(unsaved);
+      expect(count.status.get()).toMatchObject({ error: { phase: "write" } });
+      await expect(count.flush()).rejects.toThrow("quota");
+    };
+
+    count.set(5);
+    await count.flush().catch(() => undefined);
+    mock.store.set("silo:count", 8);
+    mock.emit(change);
+    await expectUnsaved(5);
+
+    count.remove();
+    await count.flush().catch(() => undefined);
+    mock.emit(change);
+    await expectUnsaved(0);
+
+    isFull = false;
+    count.set(6);
+    await count.flush();
+    expect(count.status.get()).toEqual({ state: "ready" });
+
+    mock.store.set("silo:count", 8);
+    mock.emit({ key: null });
+    await count.reload();
+    expect(count.get()).toBe(8);
+    silo.dispose();
+  },
+);
+
+test.each(["silo:count", null])(
+  "a removal of expired data that fails holds no change back (key: %s)",
+  async (key) => {
+    const mock = createMockAdapter({
+      onCall: ({ operation }) => {
+        if (operation === "remove") {
+          throw new Error("offline");
+        }
+      },
+    });
+    mock.store.set("silo:count", { value: 1, expires: { at: 10 } });
+    const silo = new Silo({
+      storages: {
+        default: {
+          adapters: [mock.adapter],
+          schema: { count: value({ fallback: 0, expires: { in: 5 } }) },
+        },
+      },
+      now: () => 20,
+    });
+    const count = silo.value("count");
+    expect(count.status.get()).toMatchObject({ error: { phase: "write" } });
+
+    mock.store.set("silo:count", 8);
+    mock.emit(key === null ? { key } : { key, value: 8 });
+
+    expect(count.get()).toBe(8);
+    expect(count.status.get()).toEqual({ state: "ready" });
+    await expect(count.flush()).resolves.toBeUndefined();
+    silo.dispose();
+  },
+);
+
+test("a value saved from inside the report of a refused write follows other tabs again", () => {
+  const mock = createMockAdapter({
+    onCall: ({ operation, value: raw }) => {
+      if (operation === "set" && raw === 5) {
+        throw new Error("quota");
+      }
+    },
+  });
+  const silo = createSilo(mock.adapter);
+  const count = silo.value("count");
+  silo.diagnostics.events.subscribe((event) => {
+    if (event.type === "write refused") {
+      count.set(6);
+    }
+  });
+
+  count.set(5);
+  expect(count.get()).toBe(6);
+  mock.emit({ key: "silo:count", value: 8 });
+
+  expect(count.get()).toBe(8);
+  expect(count.status.get()).toEqual({ state: "ready" });
   silo.dispose();
 });
 

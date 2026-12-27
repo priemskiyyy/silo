@@ -261,22 +261,22 @@ Every event carries the same six fields:
 | `timestamp` | `Date.now()` when the event was emitted.                                                                            |
 | `context`   | Event details, including outcomes, versions and error causes. Causes may contain arbitrary application or SDK data. |
 
-| Type                 | Source      | Context                                                                                         |
-| -------------------- | ----------- | ----------------------------------------------------------------------------------------------- |
-| `record created`     | `value`     | `{ path, segments }` when a key is first reached.                                               |
-| `hydrate landed`     | `value`     | `{ outcome }`, one of `absent`, `value`, `expired`, `invalid`, plus `cause` when invalid.       |
-| `write accepted`     | `value`     | `{ kind, revision }`, where `kind` is `set` or `remove`.                                        |
-| `write durable`      | `value`     | `{ generation }` when the adapter confirmed the write.                                          |
-| `write refused`      | `value`     | `{ generation, cause }` when the adapter threw or rejected.                                     |
-| `outside applied`    | `value`     | `{ outcome }` when a change from another tab or process replaced the snapshot.                  |
-| `observation failed` | `store`     | `{ cause }` for a failed adapter notification; includes storage and an optional physical key.   |
-| `outside dropped`    | `value`     | `{ reason }` while a local write is in flight, or `{ cause }` when the change would not decode. |
-| `migration version`  | `migration` | `{ version }` once the stored version was read.                                                 |
-| `migration step`     | `migration` | `{ version }` before a step runs.                                                               |
-| `migration done`     | `migration` | `{ version }` when the chain finished.                                                          |
-| `migration failed`   | `migration` | `{ cause }` when a step threw or rejected.                                                      |
-| `scope released`     | `store`     | `{ segments }` after `release()` freed a scope's records.                                       |
-| `store disposed`     | `store`     | `null`, the last event a store emits.                                                           |
+| Type                 | Source      | Context                                                                                                          |
+| -------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------- |
+| `record created`     | `value`     | `{ path, segments }` when a key is first reached.                                                                |
+| `hydrate landed`     | `value`     | `{ outcome }`, one of `absent`, `value`, `expired`, `invalid`, plus `cause` when invalid.                        |
+| `write accepted`     | `value`     | `{ kind, revision }`, where `kind` is `set` or `remove`.                                                         |
+| `write durable`      | `value`     | `{ generation }` when the adapter confirmed the write.                                                           |
+| `write refused`      | `value`     | `{ generation, cause }` when the adapter threw or rejected.                                                      |
+| `outside applied`    | `value`     | `{ outcome }` when a change from another tab or process replaced the snapshot.                                   |
+| `observation failed` | `store`     | `{ cause }` for a failed adapter notification; includes storage and an optional physical key.                    |
+| `outside dropped`    | `value`     | `{ reason }` under a local write that is open or was not saved, or `{ cause }` when the change would not decode. |
+| `migration version`  | `migration` | `{ version }` once the stored version was read.                                                                  |
+| `migration step`     | `migration` | `{ version }` before a step runs.                                                                                |
+| `migration done`     | `migration` | `{ version }` when the chain finished.                                                                           |
+| `migration failed`   | `migration` | `{ cause }` when a step threw or rejected.                                                                       |
+| `scope released`     | `store`     | `{ segments }` after `release()` freed a scope's records.                                                        |
+| `store disposed`     | `store`     | `null`, the last event a store emits.                                                                            |
 
 The event types are plain strings rather than a union, so a custom integration
 that switches on them should treat an unknown phrase as informational rather
@@ -298,8 +298,8 @@ than failing.
    different namespace or scope composes a different key, and two storages
    with the same namespace compose the same one.
 5. If the record shows `outside dropped` with a `reason`, another tab wrote
-   while this one had a write in flight, and the local write won. With a
-   `cause`, the outside change would not decode.
+   while this one had a write in flight or a value that was not saved, and the
+   local value won. With a `cause`, the outside change would not decode.
 
 Redaction matches known property names and does not guarantee removal of every
 sensitive value; inspect copied context before sharing it.

@@ -115,6 +115,11 @@ Inbound data is decoded once, then kept by reference:
 | Expired                | Removal through the write queue                    | Removal through the write queue            |
 | Invalid or failed read | Fallback and hydrate error; retain stored raw data | Preserve the value and report a read error |
 
+A value whose write was refused is the only copy of what the application set.
+Nothing from outside replaces it or its error, and no read begins for it, until
+the application writes again. The removal of expired data is the store's own
+write, so its failure holds nothing back.
+
 A rejected keyed external report does not cancel initial hydration or hide an
 existing write error. Adapter error reports reach diagnostics even for unacquired
 keys. A manual `reload()` joins an active read or starts one after writes finish;
@@ -124,7 +129,8 @@ it. A coarse event transfers that completion to its replacement read.
 
 A rejected keyed external report does not cancel initial hydration. An accepted
 external change invalidates older reads and is acknowledged as already durable.
-External changes are ignored during local writes or before migration admission.
+External changes are ignored during local writes, after one that was refused, or
+before migration admission.
 A coarse `{ key: null }` event reloads a snapshot of the existing records.
 
 ## Local writes

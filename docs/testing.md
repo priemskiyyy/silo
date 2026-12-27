@@ -178,7 +178,7 @@ test("a change from another tab reaches the value", () => {
 ```
 
 A local write always wins: an external change that arrives while a write is
-in flight or queued is dropped, not merged. To test that, hold a write open,
+in flight or queued, or after it was refused, is dropped, not merged. To test that, hold a write open,
 emit, and assert the snapshot is still the written value. See
 [External observation](external-observation.md).
 

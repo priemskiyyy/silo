@@ -80,7 +80,8 @@ worth relying on:
 Changes from other sources arrive through the same path: a write in another
 tab that the adapter [observes](external-observation.md), an
 [expiry](ttl.md), a [hydration](hydration-and-flush.md) that completes. A local
-write always wins over an external change that arrives while it is in flight.
+write always wins over an external change that arrives while it is in flight, or
+after it failed.
 
 A listener that throws does not break the notification. The error is rethrown
 in a microtask, so it surfaces as an unhandled error, and every other

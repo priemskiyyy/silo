@@ -16,9 +16,40 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",
-    find: "    if (this.#writes.busy()) {\n      return;\n    }\n\n    const read",
-    replace: "    if (false) {\n      return;\n    }\n\n    const read",
+    find: "    if (this.#writes.busy()) {\n      return;\n    }\n\n    if (this.#isUnsaved)",
+    replace:
+      "    if (false) {\n      return;\n    }\n\n    if (this.#isUnsaved)",
     describes: "a read that starts under an open write",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "    if (this.#isUnsaved) {\n      this.#trace(",
+    replace: "    if (false) {\n      this.#trace(",
+    describes: "an outside change that replaces a value that was not saved",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "    if (this.#isUnsaved) {\n      return;\n    }\n\n    const read",
+    replace: "    const read",
+    describes: "a new read that replaces a value that was not saved",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "    this.#isUnsaved = false;\n    let snapshot",
+    replace: "    let snapshot",
+    describes: "a key that stays deaf after its value was saved",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: 'if (author === "APPLICATION" && this.#current(revision)) {',
+    replace: "if (this.#current(revision)) {",
+    describes: "a failed removal of expired data that keeps changes out",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: 'if (author === "APPLICATION" && this.#current(revision)) {',
+    replace: 'if (author === "APPLICATION") {',
+    describes: "a late failure that marks a newer value as not saved",
   },
   {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",
@@ -58,7 +89,7 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",
-    find: '    if (inbound.kind === "expired") {\n      this.remove();\n      return;\n    }',
+    find: '    if (inbound.kind === "expired") {\n      this.#mutate({\n        author: "EXPIRY",\n        request: { kind: "remove" },\n        value: resources.codec.fallback,\n      });\n      return;\n    }',
     replace: '    if (inbound.kind === "expired") {\n      return;\n    }',
     describes: "an expired value that is neither hidden nor removed",
   },
@@ -71,8 +102,8 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",
-    find: '      raw === undefined ? { kind: "remove" } : { kind: "set", raw },',
-    replace: '      { kind: "set", raw },',
+    find: '      request: raw === undefined ? { kind: "remove" } : { kind: "set", raw },',
+    replace: '      request: { kind: "set", raw },',
     describes: "undefined handed to an adapter",
   },
   {

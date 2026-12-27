@@ -48,7 +48,8 @@ exhaustive on each.
 | `migrate` | `silo.status`  | a migration step threw or rejected                          | unwritten values: fallback | fix the step, reload; the saved checkpoint determines which steps repeat |
 
 Accepting a newer mutation clears a value's error. A read that succeeds
-later does too.
+later clears a `hydrate` or `read` error too. A `write` error stays until your
+application writes again, because the value beside it is saved nowhere else.
 
 ```ts
 const token = silo.value("token");
@@ -317,6 +318,13 @@ was before. Pick one of three answers:
    what your application considers the truth, or call `remove()`.
 3. **Allow a session-only value.** If persistence is optional, keep the
    optimistic value and make that behavior clear in the application.
+
+Until you do, the value and its error stay. A change from another tab, or a
+report that everything changed, is dropped for this key: it would take away the
+only copy of what your user typed, and the error that says so. The next `set()`
+or `remove()` ends that, also when it fails again. A removal that Silo makes
+itself, of [expired data](ttl.md), holds nothing of yours, so when it fails a
+change from outside still applies.
 
 ## Listeners that throw
 

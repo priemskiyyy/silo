@@ -314,6 +314,8 @@ test("a refused write, an outside change and a dropped one are each an event", (
   const theme = silo.value("theme");
 
   theme.set("refused");
+  mock.emit({ key: "silo:theme", value: "dropped" });
+  theme.set("saved");
   mock.emit({ key: "silo:theme", value: "outside" });
   mock.emit({ key: "silo:other", value: "nobody" });
 
@@ -322,8 +324,14 @@ test("a refused write, an outside change and a dropped one are each an event", (
     "hydrate landed",
     "write accepted",
     "write refused",
+    "outside dropped",
+    "write accepted",
+    "write durable",
     "outside applied",
   ]);
+  expect(events[4]).toMatchObject({
+    context: { reason: "a local write was not saved" },
+  });
   expect(theme.get()).toBe("outside");
   silo.dispose();
 });

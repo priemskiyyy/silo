@@ -133,7 +133,13 @@ update the user can see. The cost is that a change dropped this way is not
 replayed: the next external change, or the next hydration, is what brings
 this store back in line.
 
-Four more rules follow from the same place:
+Five more rules follow from the same place:
+
+- **A value that was not saved stays.** After a failed write the snapshot is the
+  only copy of what the application set. A change from outside is dropped, and
+  the value keeps its `write` error, until the application calls `set()` or
+  `remove()`. See
+  [errors and recovery](errors-and-recovery.md#the-snapshot-is-not-rolled-back).
 
 - **An external change abandons an in-flight read.** The pushed value is
   newer than whatever the adapter is still answering with, so the read's
@@ -153,7 +159,7 @@ Four more rules follow from the same place:
 A change for a key the store has never reached is ignored, because there is
 no record to update and nothing is subscribed to it. `{ key: null }` re-reads
 every record that exists, not every key in the schema, and skips a record
-with a write in flight. Reaching a value later hydrates it from the adapter
+with a write in flight or with a value that was not saved. Reaching a value later hydrates it from the adapter
 as usual, so nothing is lost.
 
 ## A change that will not decode
@@ -210,8 +216,8 @@ second tab receives a remote write without polling.
 
 For existing records after migration admission, processed reports emit events
 while an event listener is attached: `outside applied` with the outcome, or
-`outside dropped` with the reason, either an open local write or the decode
-error. [Devtools](devtools.md) lists them per record, which is the quickest
+`outside dropped` with the reason: an open local write, a local write that was
+not saved, or the decode error. [Devtools](devtools.md) lists them per record, which is the quickest
 way to see why another tab's write did not land.
 
 ## Testing it

@@ -20,7 +20,7 @@ type Asked = {
   target: number;
 };
 
-type Write = { number: number; raw: unknown };
+type Write = { number: number; raw: unknown; by: "owner" | "expiry" };
 
 type Call = { kind: "get" } | ({ kind: "write" } & Write);
 
@@ -49,6 +49,7 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
   let accepted = 0;
   let durable = 0;
   let failure: string | null = null;
+  let isUnsaved = false;
   let sent: Write | null = null;
   let waiting: Write | null = null;
 
@@ -107,18 +108,19 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
     send({ kind: "write", ...sent });
   };
 
-  const write = (value: string, next: unknown) => {
+  const write = (value: string, next: unknown, by: Write["by"] = "owner") => {
     abandonRead();
     accepted += 1;
     failure = null;
-    waiting = { number: accepted, raw: next };
+    isUnsaved = false;
+    waiting = { number: accepted, raw: next, by };
     show(value, "ready");
     sendNext();
   };
 
   const startRead = (promises: Asked[]) => {
-    // "skips a record with a write in flight"
-    if (isWriting()) {
+    // "skips a record with a write in flight or with a value that was not saved"
+    if (isWriting() || isUnsaved) {
       return;
     }
 
@@ -148,7 +150,7 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
 
     if (found.isExpired) {
       // "takes the fallback, and has its deletion scheduled through the ordinary write path"
-      write(FALLBACK, undefined);
+      write(FALLBACK, undefined, "expiry");
 
       return;
     }
@@ -159,6 +161,11 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
   const hear = (next: unknown) => {
     // "An external change commits only while the value has nothing in flight and nothing pending."
     if (isWriting()) {
+      return;
+    }
+
+    // "A value that was not saved stays."
+    if (isUnsaved) {
       return;
     }
 
@@ -203,7 +210,7 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
     }
   };
 
-  const finishWrite = (number: number, answered: Answer) => {
+  const finishWrite = ({ number, by }: Write, answered: Answer) => {
     if (sent?.number !== number) {
       return;
     }
@@ -224,6 +231,7 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
 
       if (accepted === number) {
         failure = DISK;
+        isUnsaved = by === "owner";
         status = `write ${DISK}`;
       }
     }
@@ -238,7 +246,7 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
       }
 
       if (!isDisposed) {
-        finishWrite(call.number, answered);
+        finishWrite(call, answered);
       }
 
       return;
