@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Core: a change from outside that comes while a write is open is no longer forgotten. When the write is over, the value is read once more and shows what the storage holds, where it stayed old until the next change before. An echo of the own write causes no read.
 - Core: a value that was not saved stays, with its `write` error, until the application calls `set()` or `remove()`. A change from another tab, or a report that everything changed, replaced the value and cleared the error before.
 - Core: `clear()` removes every key although a listener releases the scope in between, and rejects when one disposes the store. A codec or a migration that answers `undefined` removes the key instead of storing `undefined`. `expires: { in: Infinity }` survives a text backend. A `reload()` from a status listener that hears of a failed read is answered instead of hanging.
 - Conformance suite: catches an adapter that trims its keys, writes in its availability probe, or reports one removal when several keys were cleared, so an adapter of your own can fail where it passed. A harness may throw at once after dispose.

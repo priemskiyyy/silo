@@ -206,7 +206,11 @@ export class ValueRecord {
   }
 
   receiveError(cause: unknown) {
-    if (this.#lifecycle.state !== "ACTIVE" || this.#writes.busy()) {
+    if (this.#lifecycle.state !== "ACTIVE") {
+      return;
+    }
+    if (this.#writes.busy()) {
+      this.#writes.contest();
       return;
     }
     this.#handleExternal({ kind: "invalid", error: cause });
@@ -240,6 +244,7 @@ export class ValueRecord {
     }
 
     if (this.#writes.busy()) {
+      this.#writes.contest({ raw });
       this.#trace("outside dropped", () => ({
         reason: "a local write is in flight",
       }));
@@ -361,6 +366,7 @@ export class ValueRecord {
 
           this.#publish(revision, snapshot);
         },
+        contested: () => this.#load("EXTERNAL"),
       },
     });
     submitting = false;
@@ -377,6 +383,7 @@ export class ValueRecord {
 
     // A read begun during a write can capture stale data even if it finishes later.
     if (this.#writes.busy()) {
+      this.#writes.contest();
       return;
     }
 

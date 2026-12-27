@@ -1,9 +1,12 @@
 import { assertUnreachable } from "src/utils/common/assertUnreachable";
 import { deferred } from "src/utils/common/deferred";
 import type { Backend } from "src/utils/internal/adapter/Backend";
+import { isSameRaw } from "src/utils/internal/values/isSameRaw";
 
 type WriteOperation = Parameters<WriteQueue["accept"]>[0] & {
   generation: number;
+  /** `contested` once something else was heard of the key while the backend had this one. */
+  standing: "submitting" | "open" | "contested";
 };
 type Barrier = {
   target: number;
@@ -70,9 +73,15 @@ export class WriteQueue {
     observer: {
       accepted?: () => void;
       error: (cause: unknown) => void;
+      /** The backend is done with the newest write, and may hold what somebody else wrote. */
+      contested?: () => void;
     };
   }) {
-    const operation = { ...options, generation: ++this.#generation.accepted };
+    const operation = {
+      ...options,
+      generation: ++this.#generation.accepted,
+      standing: "submitting",
+    } satisfies WriteOperation;
     this.#failure = null;
     if (this.#state.state === "DISPOSED") {
       this.#refuse(operation, new Error(this.#state.reason));
@@ -90,6 +99,27 @@ export class WriteQueue {
     this.#options.trace?.changed();
     operation.observer.accepted?.();
     this.#drain();
+  }
+
+  /**
+   * Remembers a change of somebody else. One that a backend tells inside the call is its echo, and
+   * so is one that says what the write says.
+   */
+  contest(heard?: { raw: unknown }) {
+    const operation = this.#operations?.inflight;
+    if (operation?.standing !== "open") {
+      return;
+    }
+
+    const { request } = operation;
+    if (
+      heard !== undefined &&
+      isSameRaw(heard.raw, request.kind === "set" ? request.raw : undefined)
+    ) {
+      return;
+    }
+
+    operation.standing = "contested";
   }
 
   acknowledge() {
@@ -196,6 +226,7 @@ export class WriteQueue {
         this.#settle(operation.generation);
         this.#options.trace?.durable(operation.generation);
         this.#drain();
+        this.#reportContest(operation);
       },
       error: (error: unknown) => {
         if (this.#operations?.inflight !== operation) {
@@ -205,21 +236,27 @@ export class WriteQueue {
         this.#operations.inflight = undefined;
         this.#refuse(operation, error);
         this.#drain();
+        this.#reportContest(operation);
       },
     };
 
     const { request } = operation;
     if (request.kind === "set") {
       backend.set(this.#options.key, request.raw, observer);
-      return;
-    }
-
-    if (request.kind === "remove") {
+    } else if (request.kind === "remove") {
       backend.remove(this.#options.key, observer);
-      return;
+    } else {
+      assertUnreachable(request);
     }
 
-    assertUnreachable(request);
+    operation.standing = "open";
+  }
+
+  #reportContest({ generation, standing, observer }: WriteOperation) {
+    // A newer write goes out after the other change, so it is the last word.
+    if (standing === "contested" && this.#generation.accepted === generation) {
+      observer.contested?.();
+    }
   }
 
   #settle(generation: number) {

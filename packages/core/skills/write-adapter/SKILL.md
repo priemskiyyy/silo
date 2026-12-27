@@ -477,7 +477,7 @@ Lowercasing, trimming or stripping the namespace from the key the core passed br
 
 ### MEDIUM: Echoing the adapter's own writes later
 
-The core drops an observed report that arrives while its own write to that key is in flight, which covers platforms that echo synchronously. A platform that delivers the echo after the write settled makes the core treat it as an outside change. Filter such echoes in the adapter, and never listen on a second channel object that hears your own posts. Source: docs/writing-an-adapter.md#what-self-suppression-means.
+The core drops an observed report that arrives while its own write to that key is in flight, which covers platforms that echo synchronously. What comes inside the write call, or says what the write says, is taken for the echo; any other report makes the core read the key once more when the write is over. A platform that delivers the echo after the write settled makes the core treat it as an outside change. Filter such echoes in the adapter, and never listen on a second channel object that hears your own posts. Source: docs/writing-an-adapter.md#what-self-suppression-means.
 
 ### MEDIUM: Answering `null` for an absent key from a structured `get`
 

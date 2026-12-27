@@ -105,7 +105,10 @@ on `name`.
   bumps the core's mutation counter, so an echo of a local write is a change
   the application did not make. The core drops a report that arrives while
   its own write is in flight, which covers a platform that echoes inside the
-  write call. A platform that echoes later needs filtering in the adapter.
+  write call. What comes inside that call, or says what the write says, is taken
+  for the echo. Any other report is a change of somebody else, and costs one more
+  read when the write is over. A platform that echoes later needs filtering in the
+  adapter.
 - **`native` is identity stable** for the adapter's life. It is a plain field,
   not an observable. If the underlying object can be replaced or force-closed,
   expose a stable wrapper over it rather than the object itself, as the

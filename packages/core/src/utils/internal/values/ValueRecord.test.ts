@@ -1,4 +1,6 @@
+import { createStorageAdapter } from "src/generators/createStorageAdapter";
 import { createMockAdapter } from "src/mock/createMockAdapter";
+import type { StorageChange } from "src/types/StorageChange";
 import { deferred } from "src/utils/common/deferred";
 import { Silo } from "src/utils/Silo";
 import { value } from "src/utils/value";
@@ -65,14 +67,12 @@ test("a synchronous write failure publishes its optimistic value before recovery
   silo.dispose();
 });
 
-test("an outside reload begun during a write cannot restore stale data", async () => {
+test("an outside reload asked for during a write begins when it is over", async () => {
   const mock = createMockAdapter({ mode: "async", hold: true });
-  const delayed = deferred<unknown>();
-  const get = vi.fn(mock.adapter.get);
   const silo = new Silo({
     storages: {
       default: {
-        adapters: [{ ...mock.adapter, get }],
+        adapters: [mock.adapter],
         schema: { count: value({ fallback: 0 }) },
       },
     },
@@ -80,17 +80,220 @@ test("an outside reload begun during a write cannot restore stale data", async (
   const count = silo.value("count");
   mock.calls[0]?.settle();
   await count.hydrated();
-  get.mockImplementation(() => delayed.promise);
 
   count.set(1);
   mock.emit({ key: null });
-  mock.calls.find((call) => call.operation === "set")?.settle();
+  expect(mock.calls.map(({ operation }) => operation)).toEqual(["get", "set"]);
+
+  mock.calls[1]?.settle();
   await count.flush();
-  delayed.resolve(0);
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(mock.calls.map(({ operation }) => operation)).toEqual([
+    "get",
+    "set",
+    "get",
+  ]);
+  mock.calls[2]?.settle();
+  await count.reload();
 
   expect(count.get()).toBe(1);
   expect(mock.store.get("silo:count")).toBe(1);
+  silo.dispose();
+});
+
+const THEIRS: StorageChange = { key: "silo:count", value: { is: "theirs" } };
+const ECHO: StorageChange = { key: "silo:count", value: { is: "mine" } };
+const EVERYTHING: StorageChange = { key: null };
+const UNREADABLE: StorageChange = {
+  key: "silo:count",
+  error: { cause: new Error("unreadable") },
+};
+
+test.each<{ name: string; heard: StorageChange[]; reads: number }>([
+  { name: "nothing", heard: [], reads: 0 },
+  { name: "its own echo", heard: [ECHO, ECHO], reads: 0 },
+  { name: "somebody else's change", heard: [THEIRS], reads: 1 },
+  { name: "a change of everything", heard: [EVERYTHING], reads: 1 },
+  { name: "a change that cannot be read", heard: [UNREADABLE], reads: 1 },
+  {
+    name: "many changes",
+    heard: [THEIRS, ECHO, THEIRS, EVERYTHING, UNREADABLE],
+    reads: 1,
+  },
+])(
+  "a write that hears $name is followed by $reads reads, and shows what is stored",
+  async ({ heard, reads }) => {
+    const mock = createMockAdapter({ mode: "async", hold: true });
+    const silo = new Silo({
+      storages: {
+        default: {
+          adapters: [mock.adapter],
+          schema: { count: value({ fallback: { is: "nobody's" } }) },
+        },
+      },
+    });
+    const count = silo.value("count");
+    mock.calls[0]?.settle();
+    await count.hydrated();
+    const told: string[] = [];
+    count.subscribe(() => told.push(count.get().is));
+
+    count.set({ is: "mine" });
+    heard.forEach((change) => mock.emit(change));
+    expect(count.get()).toEqual({ is: "mine" });
+    mock.calls[1]?.settle();
+    await count.flush();
+
+    // The storage took both, and the other one last.
+    mock.store.set("silo:count", { is: "theirs" });
+    const later = mock.calls.slice(2);
+    expect(later.map(({ operation }) => operation)).toEqual(
+      Array.from({ length: reads }, () => "get"),
+    );
+    later.forEach((call) => call.settle());
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(told).toEqual(reads === 0 ? ["mine"] : ["mine", "theirs"]);
+    expect(count.status.get()).toEqual({ state: "ready" });
+    expect(mock.calls).toHaveLength(2 + reads);
+    silo.dispose();
+  },
+);
+
+test("a newer write is the last word, and nothing is read behind it", async () => {
+  const mock = createMockAdapter({ mode: "async", hold: true });
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [mock.adapter],
+        schema: { count: value({ fallback: 0 }) },
+      },
+    },
+  });
+  const count = silo.value("count");
+  mock.calls[0]?.settle();
+  await count.hydrated();
+
+  count.set(1);
+  mock.emit({ key: "silo:count", value: 7 });
+  count.set(2);
+  mock.calls[1]?.settle();
+  await vi.waitFor(() => expect(mock.calls).toHaveLength(3));
+  mock.calls[2]?.settle();
+  await count.flush();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+
+  expect(mock.calls.map(({ operation }) => operation)).toEqual([
+    "get",
+    "set",
+    "set",
+  ]);
+  expect(count.get()).toBe(2);
+  silo.dispose();
+});
+
+test("a failed write that heard a change keeps its value, and nothing is read", async () => {
+  const mock = createMockAdapter({ mode: "async", hold: true });
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [mock.adapter],
+        schema: { count: value({ fallback: 0 }) },
+      },
+    },
+  });
+  const count = silo.value("count");
+  mock.calls[0]?.settle();
+  await count.hydrated();
+
+  count.set(1);
+  mock.emit({ key: "silo:count", value: 7 });
+  mock.calls[1]?.fail(new Error("quota"));
+  await expect(count.flush()).rejects.toThrow("quota");
+  await new Promise((resolve) => setTimeout(resolve, 0));
+
+  expect(mock.calls).toHaveLength(2);
+  expect(count.get()).toBe(1);
+  expect(count.status.get()).toMatchObject({ error: { phase: "write" } });
+  silo.dispose();
+});
+
+test("a removal of expired data that fails under somebody else's change reads it", async () => {
+  const mock = createMockAdapter({ mode: "async", hold: true });
+  mock.store.set("silo:token", { value: "old", expires: { at: 5 } });
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [mock.adapter],
+        schema: { token: value({ fallback: "none", expires: { in: 5 } }) },
+      },
+    },
+    now: () => 10,
+  });
+  const token = silo.value("token");
+  mock.calls[0]?.settle();
+  await token.hydrated();
+  expect(mock.calls[1]?.operation).toBe("remove");
+
+  mock.store.set("silo:token", "new");
+  mock.emit({ key: "silo:token", value: "new" });
+  mock.calls[1]?.fail(new Error("offline"));
+  await vi.waitFor(() => expect(mock.calls).toHaveLength(3));
+  mock.calls[2]?.settle();
+  await vi.waitFor(() => expect(token.get()).toBe("new"));
+
+  expect(token.status.get()).toEqual({ state: "ready" });
+  silo.dispose();
+});
+
+test("what a synchronous storage tells inside its own write is the echo, whatever it looks like", () => {
+  const stored = new Map<string, unknown>();
+  let reads = 0;
+  let report: (change: StorageChange) => void = () => {};
+  const adapter = createStorageAdapter({
+    mode: "sync",
+    name: "echoing",
+    native: null,
+    available: () => true,
+    dispose: () => {},
+    get: (key) => {
+      reads += 1;
+
+      return stored.get(key);
+    },
+    set: (key, raw) => {
+      stored.set(key, structuredClone(raw));
+      report({ key, value: stored.get(key) });
+    },
+    remove: (key) => {
+      stored.delete(key);
+      report({ key, value: undefined });
+    },
+    observe: (listener) => {
+      report = listener;
+
+      return () => {};
+    },
+  });
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [adapter],
+        schema: { tags: value({ fallback: new Map<string, number>() }) },
+      },
+    },
+  });
+  const tags = silo.value("tags");
+  const listener = vi.fn();
+  tags.subscribe(listener);
+  const mine = new Map([["a", 1]]);
+
+  tags.set(mine);
+  expect(tags.get()).toBe(mine);
+  tags.remove();
+
+  expect(tags.get()).toBe(tags.fallback);
+  expect(listener).toHaveBeenCalledTimes(2);
+  expect(reads).toBe(1);
   silo.dispose();
 });
 

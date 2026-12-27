@@ -299,7 +299,8 @@ than failing.
    with the same namespace compose the same one.
 5. If the record shows `outside dropped` with a `reason`, another tab wrote
    while this one had a write in flight or a value that was not saved, and the
-   local value won. With a `cause`, the outside change would not decode.
+   local value won. After a write in flight, the value is read once more. With a
+   `cause`, the outside change would not decode.
 
 Redaction matches known property names and does not guarantee removal of every
 sensitive value; inspect copied context before sharing it.

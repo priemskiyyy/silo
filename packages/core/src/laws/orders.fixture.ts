@@ -85,8 +85,6 @@ export const playOrder = async (acts: Act[], reactions: Reaction[] = []) => {
   let hasFailed = false;
   let isOver = false;
   let isReleased = false;
-  // A change from outside that comes under an open write is dropped. The documentation says so.
-  let isDropped = false;
   let toldFirst = word.get();
   let toldLast = word.get();
   const barriers: { state: string; name: string }[] = [];
@@ -103,9 +101,6 @@ export const playOrder = async (acts: Act[], reactions: Reaction[] = []) => {
   };
 
   const openCalls = () => mock.calls.filter(({ pending }) => pending);
-
-  const isWriting = () =>
-    openCalls().some(({ operation }) => operation !== "get");
 
   const watch = (name: string, promise: Promise<void>) => {
     const barrier = { state: "waiting", name };
@@ -158,13 +153,11 @@ export const playOrder = async (acts: Act[], reactions: Reaction[] = []) => {
     } else if (act === "somebody else writes") {
       written += 1;
       calls += 1;
-      isDropped = isDropped || isWriting();
       mock.store.set(KEY, `theirs ${written}`);
       mock.emit({ key: KEY, value: `theirs ${written}` });
     } else if (act === "somebody else writes, and only that is said") {
       written += 1;
       calls += 1;
-      isDropped = isDropped || isWriting();
       mock.store.set(KEY, `theirs ${written}`);
       mock.emit({ key: null });
     } else if (act === "the storage cannot read") {
@@ -244,7 +237,7 @@ export const playOrder = async (acts: Act[], reactions: Reaction[] = []) => {
     const isWriteError =
       status.state === "error" && status.error.phase === "write";
 
-    if (word.get() !== stored && !isDropped) {
+    if (word.get() !== stored) {
       if (!isWriteError && status.state !== "error") {
         broken.add(
           hasFailed

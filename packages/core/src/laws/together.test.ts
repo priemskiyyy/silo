@@ -31,6 +31,21 @@ test(
   },
 );
 
+// A server that announces what it stored. Its message can overtake the answer to the write.
+test(
+  "both tabs end with what a storage holds that tells everybody what it took",
+  PATIENCE,
+  async () => {
+    const words = { left: ["one"], right: ["two"] };
+    const sync = await listWrongEnds("sync", "is told by the storage", words);
+    const async = await listWrongEnds("async", "is told by the storage", words);
+
+    expect(sync.wrong).toEqual([]);
+    expect(async.wrong).toEqual([]);
+    expect(async.count).toBeGreaterThan(1000);
+  },
+);
+
 // Why the adapters ask again. When this turns red, the model does not see the mistake any more.
 test("a tab that trusts a late message can end with an older value", async () => {
   const words = { left: ["one"], right: ["two"] };

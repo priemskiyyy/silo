@@ -205,7 +205,7 @@ test("subscribers hear another tab's write", () => {
 ```
 
 - `emit` reports a change without touching `mock.store`. A change with `{ key: null }` means everything changed and makes the store read again.
-- A change that arrives while a local write is in flight or queued, or after it was refused, is dropped: the local write wins.
+- A change that arrives while a local write is in flight or queued, or after it was refused, is dropped: the local write wins. When a write that was in flight is over, the key is read once more, so a mock with `hold` has one more `get` to settle.
 
 ### Move the clock, not the timers
 

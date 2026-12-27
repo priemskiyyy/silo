@@ -50,7 +50,7 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
   let durable = 0;
   let failure: string | null = null;
   let isUnsaved = false;
-  let sent: Write | null = null;
+  let sent: (Write & { hasRival: boolean }) | null = null;
   let waiting: Write | null = null;
 
   let read: Read | null = null;
@@ -103,7 +103,7 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
       return;
     }
 
-    sent = waiting;
+    sent = { ...waiting, hasRival: false };
     waiting = null;
     send({ kind: "write", ...sent });
   };
@@ -118,9 +118,29 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
     sendNext();
   };
 
+  // "Nothing is read when nothing was heard, or only the echo: a report that says what the write says"
+  const hearRival = (next?: { raw: unknown }) => {
+    if (sent === null) {
+      return;
+    }
+
+    if (next !== undefined && describeRaw(next.raw) === describeRaw(sent.raw)) {
+      return;
+    }
+
+    sent.hasRival = true;
+  };
+
   const startRead = (promises: Asked[]) => {
-    // "skips a record with a write in flight or with a value that was not saved"
-    if (isWriting() || isUnsaved) {
+    // "A record with a write in flight is read when that write is over"
+    if (isWriting()) {
+      hearRival();
+
+      return;
+    }
+
+    // "one with a value that was not saved is skipped"
+    if (isUnsaved) {
       return;
     }
 
@@ -161,6 +181,8 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
   const hear = (next: unknown) => {
     // "An external change commits only while the value has nothing in flight and nothing pending."
     if (isWriting()) {
+      hearRival({ raw: next });
+
       return;
     }
 
@@ -215,6 +237,8 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
       return;
     }
 
+    const { hasRival } = sent;
+
     sent = null;
 
     if (answered === "done") {
@@ -237,6 +261,11 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
     }
 
     sendNext();
+
+    // "when the write is over, Silo reads the value once more", unless "a newer local write waits"
+    if (hasRival && accepted === number) {
+      startRead([]);
+    }
   };
 
   const answer = (call: Call, answered: Answer) => {
@@ -362,8 +391,12 @@ export const foldHistory = ({ mode, stored, steps }: History): Frame[] => {
         }
       }
     } else if (step.kind === "unreadable") {
-      if (!isDisposed && !isWriting()) {
-        reportUnreadable(UNREADABLE);
+      if (!isDisposed) {
+        if (isWriting()) {
+          hearRival();
+        } else {
+          reportUnreadable(UNREADABLE);
+        }
       }
     } else if (step.kind === "flush") {
       flush(ask("flush"));

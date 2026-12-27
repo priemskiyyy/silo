@@ -10,13 +10,13 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",
-    find: "    if (this.#writes.busy()) {\n      this.#trace(",
-    replace: "    if (false) {\n      this.#trace(",
+    find: "    if (this.#writes.busy()) {\n      this.#writes.contest({ raw });",
+    replace: "    if (false) {\n      this.#writes.contest({ raw });",
     describes: "an outside change applied under an open write",
   },
   {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",
-    find: "    if (this.#writes.busy()) {\n      return;\n    }\n\n    if (this.#isUnsaved)",
+    find: "    if (this.#writes.busy()) {\n      this.#writes.contest();\n      return;\n    }\n\n    if (this.#isUnsaved)",
     replace:
       "    if (false) {\n      return;\n    }\n\n    if (this.#isUnsaved)",
     describes: "a read that starts under an open write",
@@ -50,6 +50,63 @@ export const mutants = [
     find: 'if (author === "APPLICATION" && this.#current(revision)) {',
     replace: 'if (author === "APPLICATION") {',
     describes: "a late failure that marks a newer value as not saved",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "      this.#writes.contest({ raw });\n",
+    replace: "",
+    describes: "a change under an open write that is forgotten",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "    if (this.#writes.busy()) {\n      this.#writes.contest();\n      return;\n    }\n    this.#handleExternal",
+    replace:
+      "    if (this.#writes.busy()) {\n      return;\n    }\n    this.#handleExternal",
+    describes:
+      "a change that cannot be read and is forgotten under an open write",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "      this.#writes.contest();\n      return;\n    }\n\n    if (this.#isUnsaved)",
+    replace: "      return;\n    }\n\n    if (this.#isUnsaved)",
+    describes: "a change of everything that is forgotten under an open write",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/WriteQueue.ts",
+    find: 'operation?.standing !== "open"',
+    replace: "operation === undefined",
+    describes: "an echo inside the write call that causes a read",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/WriteQueue.ts",
+    find: "      heard !== undefined &&\n      isSameRaw(",
+    replace: "      heard !== undefined &&\n      false && isSameRaw(",
+    describes: "an echo of an open write that causes a read",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/WriteQueue.ts",
+    find: 'standing === "contested" && this.#generation.accepted === generation',
+    replace: 'standing === "contested"',
+    describes:
+      "a read under a newer write, because the older one heard a change",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/WriteQueue.ts",
+    find: "        this.#refuse(operation, error);\n        this.#drain();\n        this.#reportContest(operation);",
+    replace: "        this.#refuse(operation, error);\n        this.#drain();",
+    describes: "a change forgotten because the removal of expired data failed",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/isSameRaw.ts",
+    find: ".sort(([left], [right]) => (left < right ? -1 : 1))",
+    replace: "",
+    describes: "an echo with its keys in another order that is not known again",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/isSameRaw.ts",
+    find: "    if (!isPlain(inner)) {",
+    replace: "    if (false) {",
+    describes: "two maps that are taken for the same",
   },
   {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",

@@ -28,6 +28,7 @@ const tabs = host<TwoTabs, Act, null, Snapshot>({
 
 const CHOICES: Choice<Act>[] = [
   ...[0, 1, 2, 3].map((at) => choice<Act>({ op: "answer", at }, 40)),
+  ...[0, 1, 2, 3].map((at) => choice<Act>({ op: "reach", at }, 20)),
   choice<Act>({ op: "answer all" }, 40),
   choice<Act>({ op: "fail", at: 0 }, 4),
   choice<Act>({ op: "wait", milliseconds: 9 }, 6),
@@ -76,12 +77,12 @@ export default test<Act, undefined, { tabs: typeof tabs }>({
       world.collect("both show a value, and nothing is open");
     }
 
-    for (const { shown, heard, stored, status, isDropped } of seats) {
+    for (const { shown, heard, stored, status } of seats) {
       assert(heard === shown, `${shown} is shown, and ${heard} was told`);
       assert(status !== "hydrating", "a first read never ends");
       assert(hasFailed || status === "ready", "an error without a failure");
       assert(
-        isDropped || status === "error" || shown === stored,
+        status === "error" || shown === stored,
         `${shown} is shown, and ${stored} is stored`,
       );
     }

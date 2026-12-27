@@ -86,8 +86,8 @@ Other platforms do echo. MMKV reports every write, including this store's,
 and a simulcast channel delivers this device's own announcement back to it.
 The core copes without help from the adapter:
 
-- An echo that arrives **while the write is still in flight** is dropped,
-  like any external change arriving under an open write.
+- An echo that arrives **while the write is still in flight** is dropped. It
+  says what the write says, so nothing has to be read again.
 - An echo that arrives **after the write completed** carries the value the
   snapshot already holds. A primitive is deduplicated with `Object.is` and
   notifies nobody. An object is a new reference after decoding, so it does
@@ -129,9 +129,18 @@ export const still = theme.get(); // "dark"
 
 The reasoning is that the caller asked for something after the other tab
 did, and a value that snapped back under an open write would be a lost
-update the user can see. The cost is that a change dropped this way is not
-replayed: the next external change, or the next hydration, is what brings
-this store back in line.
+update the user can see.
+
+A dropped change is not forgotten. The storage took both writes, and it may have
+taken the other one last. So when the write is over, Silo reads the value once
+more and shows what the storage holds:
+
+- It is one read, however many changes were heard.
+- Nothing is read when nothing was heard, or only the echo: a report that comes
+  inside the write call, or says what the write says.
+- Nothing is read when a newer local write waits. It goes out after the change,
+  and is the last word.
+- Nothing is read after a write that failed. The value that was not saved stays.
 
 Five more rules follow from the same place:
 
@@ -158,8 +167,9 @@ Five more rules follow from the same place:
 
 A change for a key the store has never reached is ignored, because there is
 no record to update and nothing is subscribed to it. `{ key: null }` re-reads
-every record that exists, not every key in the schema, and skips a record
-with a write in flight or with a value that was not saved. Reaching a value later hydrates it from the adapter
+every record that exists, not every key in the schema. A record with a write in
+flight is read when that write is over, and one with a value that was not saved
+is skipped. Reaching a value later hydrates it from the adapter
 as usual, so nothing is lost.
 
 ## A change that will not decode
