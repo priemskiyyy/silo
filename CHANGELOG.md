@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Migrations: a `move` between two storages that lead to one place keeps the value, where it was deleted. This happens when a candidate list falls back to the storage that is moved from.
 - Core: a codec whose `decode` answers `undefined` reads the fallback, where the value was `undefined` although a fallback was declared.
 - Core: a change from outside that comes while a write is open is no longer forgotten. When the write is over, the value is read once more and shows what the storage holds, where it stayed old until the next change before. An echo of the own write causes no read.
 - Core: a value that was not saved stays, with its `write` error, until the application calls `set()` or `remove()`. A change from another tab, or a report that everything changed, replaced the value and cleared the error before.

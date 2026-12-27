@@ -76,7 +76,7 @@ Each step receives a migration store:
 | `keys()`                | Namespace-relative keys the adapter lists, without the version record.                          |
 | `storage(name)`         | The same access to another storage. An undeclared name throws.                                  |
 | `copy(key, { to, as })` | Copies a raw value into storage `to` under name `as`. An absent source copies nothing.          |
-| `move(key, { to, as })` | `copy`, then removes the source.                                                                |
+| `move(key, { to, as })` | `copy`, then removes the source. A value whose target is its source stays.                      |
 | `rename(from, to)`      | `move` within the same storage.                                                                 |
 
 - Values are raw: what the adapter returns, before any codec or schema. On a text adapter that is the parsed JSON, or the result of the storage's `format`. A codec-encoded `Date` is still its ISO string, and a key with `expires` is its `{ value, expires: { at } }` envelope.

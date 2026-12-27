@@ -320,15 +320,48 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
-    find: "        if (this.#same(name, key, target)) {\n          return;\n        }\n        adapter.remove",
+    find: '        if (place === "SAME") {\n          return;\n        }\n        adapter.remove',
     replace: "        adapter.remove",
     describes: "a move onto itself that deletes the value",
   },
   {
     file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
-    find: "        if (this.#same(name, key, target)) {\n          return;\n        }\n        await adapter.remove",
+    find: '        if (place === "SAME") {\n          return;\n        }\n        await adapter.remove',
     replace: "        await adapter.remove",
     describes: "an asynchronous move onto itself that deletes the value",
+  },
+  {
+    file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
+    find: "          moved.set(as, raw);\n        }\n      },\n      rename: (from, to) => store.move(from, { as: to }),\n    };\n    return store;\n  };\n\n  asynchronous",
+    replace:
+      "        }\n      },\n      rename: (from, to) => store.move(from, { as: to }),\n    };\n    return store;\n  };\n\n  asynchronous",
+    describes:
+      "a move between two adapters over one place that loses the value",
+  },
+  {
+    file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
+    find: "          await moved.set(as, raw);",
+    replace: "",
+    describes:
+      "an asynchronous move between two adapters over one place that loses the value",
+  },
+  {
+    file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
+    find: "return source.adapter.name === target.adapter.name ||\n      source",
+    replace: "return source",
+    describes: "two adapters of one kind taken for two places",
+  },
+  {
+    file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
+    find: "source.adapter.native === target.adapter.native",
+    replace: "false",
+    describes: "two adapters over one native handle taken for two places",
+  },
+  {
+    file: "packages/core/src/utils/internal/migrations/MigrationStore.ts",
+    find: '      ? "PERHAPS_SAME"\n      : "OTHER";',
+    replace: '      ? "PERHAPS_SAME"\n      : "PERHAPS_SAME";',
+    describes: "a move that reads a secret back from another backend",
   },
   {
     file: "packages/core/src/utils/internal/Keyspace.ts",

@@ -205,7 +205,9 @@ their different return types. A sync view narrows its adapter by mode where it i
 acquired; it does not refine the entire backend registry with a type predicate.
 Copy and move preserve the original raw value;
 moving a key onto itself does not delete it, even through another storage name
-backed by the same adapter.
+backed by the same adapter. Two adapters of one kind, or over one native handle,
+can lead to one place as well. A move between two of them looks for its copy after
+the removal, and writes it again when it is gone.
 
 Disposal prevents new migration operations, later steps, and version writes. It
 cannot cancel user code or adapter operations already running. Concurrent stores

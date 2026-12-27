@@ -1,6 +1,8 @@
+import { createTextStorageAdapter } from "src/generators/createTextStorageAdapter";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { AsyncMigrationStore } from "src/types/AsyncMigrationStore";
 import type { SyncMigrationStore } from "src/types/SyncMigrationStore";
+import type { TextFormat } from "src/types/TextFormat";
 import { Silo } from "src/utils/Silo";
 import { value } from "src/utils/value";
 import { expect, test, vi } from "vitest";
@@ -357,6 +359,126 @@ test.each(["sync", "async"])(
     await silo.ready();
     expect(mock.store.get("silo:token")).toBe("keep");
     expect(mock.calls.some((call) => call.operation === "remove")).toBe(false);
+    silo.dispose();
+  },
+);
+
+type Place = {
+  name: string;
+  texts: Map<string, string>;
+  native?: unknown;
+  format?: TextFormat;
+};
+
+const openPlace = (mode: "sync" | "async", place: Place, calls: string[]) => {
+  const { texts, ...options } = place;
+  const mapping = {
+    native: texts,
+    ...options,
+    available: () => true,
+    dispose: () => {},
+    read: (key: string) => {
+      calls.push(`read ${key}`);
+
+      return texts.get(key);
+    },
+    write: (key: string, text: string) => {
+      calls.push(`write ${key}`);
+      texts.set(key, text);
+    },
+    remove: (key: string) => {
+      calls.push(`remove ${key}`);
+      texts.delete(key);
+    },
+  };
+
+  return mode === "sync"
+    ? createTextStorageAdapter({ ...mapping, mode: "sync" })
+    : createTextStorageAdapter({
+        ...mapping,
+        mode: "async",
+        read: async (key) => mapping.read(key),
+        write: async (key, text) => mapping.write(key, text),
+        remove: async (key) => mapping.remove(key),
+      });
+};
+
+const SHOUTING = {
+  stringify: (raw: unknown) => `!${JSON.stringify(raw)}`,
+  parse: (text: string): unknown => JSON.parse(text.slice(1)),
+};
+
+test.each(
+  (["sync", "async"] as const).flatMap((mode) => [
+    { mode, name: "shared", other: {}, stored: '"keep"' },
+    { mode, name: "an older adapter", other: {}, stored: '"keep"' },
+    {
+      mode,
+      name: "shared",
+      other: { native: {}, format: SHOUTING },
+      stored: '!"keep"',
+    },
+  ]),
+)(
+  "a move between two adapters over one place keeps the value ($mode, $name, $stored)",
+  async ({ mode, name, other, stored }) => {
+    const texts = new Map([["silo:token", '"keep"']]);
+    const silo = new Silo({
+      storages: {
+        default: {
+          adapters: [openPlace(mode, { name: "shared", texts }, [])],
+          schema: {},
+        },
+        secure: {
+          adapters: [openPlace(mode, { name, texts, ...other }, [])],
+          schema: { token: value<string>() },
+        },
+      },
+      migrations: {
+        1: (store) => store.move("token", { to: "secure" }),
+        2: (store) => store.move("absent", { to: "secure" }),
+      },
+    });
+    await silo.ready();
+    const token = silo.value("secure.token");
+    await token.hydrated();
+
+    expect(token.get()).toBe("keep");
+    expect(texts.get("silo:token")).toBe(stored);
+    expect(texts.has("silo:absent")).toBe(false);
+    silo.dispose();
+  },
+);
+
+test.each([
+  { where: "another key", name: "shared", as: "moved" },
+  { where: "another backend", name: "vault", as: "token" },
+])(
+  "a move to $where reads nothing after it, because a read can ask the user",
+  ({ name, as }) => {
+    const calls: string[] = [];
+    const texts = new Map([["silo:token", '"keep"']]);
+    const others = new Map<string, string>();
+    const silo = new Silo({
+      storages: {
+        default: {
+          adapters: [openPlace("sync", { name: "shared", texts }, calls)],
+          schema: {},
+        },
+        secure: {
+          adapters: [openPlace("sync", { name, texts: others }, calls)],
+          schema: {},
+        },
+      },
+      migrations: { 1: (store) => store.move("token", { to: "secure", as }) },
+    });
+
+    expect(calls.filter((call) => !call.includes("version"))).toEqual([
+      "read silo:token",
+      `write silo:${as}`,
+      "remove silo:token",
+    ]);
+    expect(others.get(`silo:${as}`)).toBe('"keep"');
     silo.dispose();
   },
 );

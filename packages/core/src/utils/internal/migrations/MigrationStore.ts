@@ -49,11 +49,22 @@ export class MigrationStore {
         target.adapter.set(this.#physical(target.keyspace, as), raw);
       },
       move: (key, target = {}) => {
+        const place = this.#compare(name, key, target);
+        const raw = place === "PERHAPS_SAME" ? store.get(key) : undefined;
         store.copy(key, target);
-        if (this.#same(name, key, target)) {
+        if (place === "SAME") {
           return;
         }
         adapter.remove(this.#physical(keyspace, key));
+        if (raw === undefined) {
+          return;
+        }
+
+        const { to = name, as = key } = target;
+        const moved = store.storage(to);
+        if (moved.get(as) === undefined) {
+          moved.set(as, raw);
+        }
       },
       rename: (from, to) => store.move(from, { as: to }),
     };
@@ -94,11 +105,22 @@ export class MigrationStore {
         await target.adapter.set(this.#physical(target.keyspace, as), raw);
       },
       move: async (key, target = {}) => {
+        const place = this.#compare(name, key, target);
+        const raw = place === "PERHAPS_SAME" ? await store.get(key) : undefined;
         await store.copy(key, target);
-        if (this.#same(name, key, target)) {
+        if (place === "SAME") {
           return;
         }
         await adapter.remove(this.#physical(keyspace, key));
+        if (raw === undefined) {
+          return;
+        }
+
+        const { to = name, as = key } = target;
+        const moved = store.storage(to);
+        if ((await moved.get(as)) === undefined) {
+          await moved.set(as, raw);
+        }
       },
       rename: (from, to) => store.move(from, { as: to }),
     };
@@ -146,8 +168,13 @@ export class MigrationStore {
     return assertUnreachable(adapter);
   }
 
-  // Aliases are the same location only when both adapter and physical key match.
-  #same(
+  /**
+   * One adapter with one physical key is one place. Two adapters of a kind, or over one native
+   * handle, can lead to one place too, as when a candidate list falls back to the storage that is
+   * moved from. Only the storage knows, so a move looks after the removal whether its copy is still
+   * there. No other storage is asked, because a read can ask the user for a fingerprint.
+   */
+  #compare(
     name: string,
     key: string,
     {
@@ -157,10 +184,20 @@ export class MigrationStore {
   ) {
     const source = this.#storage(name);
     const target = this.#storage(to);
-    return (
-      source.adapter === target.adapter &&
-      this.#physical(source.keyspace, key) ===
-        this.#physical(target.keyspace, as)
-    );
+    if (
+      this.#physical(source.keyspace, key) !==
+      this.#physical(target.keyspace, as)
+    ) {
+      return "OTHER";
+    }
+
+    if (source.adapter === target.adapter) {
+      return "SAME";
+    }
+
+    return source.adapter.name === target.adapter.name ||
+      source.adapter.native === target.adapter.native
+      ? "PERHAPS_SAME"
+      : "OTHER";
   }
 }
