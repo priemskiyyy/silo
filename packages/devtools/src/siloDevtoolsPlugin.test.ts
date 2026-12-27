@@ -120,3 +120,35 @@ test("a plugin created again for the same store keeps one inspector in the pane"
   shell.unmount();
   silo.dispose();
 });
+
+test("a plugin created again changes how many events are kept, and keeps the number when it names none", async () => {
+  const { silo } = createStore();
+  const shell = new TanStackDevtoolsCore({
+    config: { defaultOpen: true },
+    plugins: [
+      { ...siloDevtoolsPlugin({ silo, maxEvents: 4 }), defaultOpen: true },
+    ],
+  });
+
+  shell.mount(document.body.appendChild(document.createElement("div")));
+
+  const { shadow } = await waitForPluginPane("silo");
+  const countEvents = async () => {
+    await macrotask();
+
+    return within(getInspector(shadow))
+      .getByLabelText("Event timeline")
+      .querySelectorAll("details").length;
+  };
+
+  Array.from({ length: 9 }, (_, index) => silo.value("theme").set(`${index}`));
+  expect(await countEvents()).toBe(4);
+  siloDevtoolsPlugin({ silo, maxEvents: 2 });
+  expect(await countEvents()).toBe(2);
+  siloDevtoolsPlugin({ silo });
+  silo.value("theme").set("last");
+  expect(await countEvents()).toBe(2);
+
+  shell.unmount();
+  silo.dispose();
+});

@@ -47,11 +47,11 @@ Vue, Solid and Svelte wrappers are not shipped yet. Construct the class in the
 framework's mounted hook, hand it the element the component rendered, and call
 `unmount()` where the component is torn down.
 
-| Option          | Type      | Default | Meaning                                                                             |
-| --------------- | --------- | ------- | ----------------------------------------------------------------------------------- |
-| `silo`          | `Silo`    |         | The store to inspect. The React wrapper takes it from the provider.                 |
-| `initialIsOpen` | `boolean` | `false` | Opens the panel on the first visit. Later visits restore the last open state.       |
-| `maxEvents`     | `number`  | `200`   | Events kept in memory, clamped to 1 to 1000. Older events are dropped from the top. |
+| Option          | Type      | Default | Meaning                                                                       |
+| --------------- | --------- | ------- | ----------------------------------------------------------------------------- |
+| `silo`          | `Silo`    |         | The store to inspect. The React wrapper takes it from the provider.           |
+| `initialIsOpen` | `boolean` | `false` | Opens the panel on the first visit. Later visits restore the last open state. |
+| `maxEvents`     | `number`  | `200`   | Events kept in memory, clamped to 1 to 1000. The newest are kept.             |
 
 The class adds four methods:
 
@@ -83,9 +83,10 @@ export const Devtools = () => (
 ```
 
 The shell usually renders outside `SiloProvider`, so the plugin takes the store
-explicitly, plus an optional `maxEvents`. Without React, pass the plugin from
-the package root to `TanStackDevtoolsCore`, which works the same in Vue, Solid
-and Svelte:
+explicitly, plus an optional `maxEvents`. A plugin that is created again for the
+same store keeps its inspector and takes the new `maxEvents`. Without React,
+pass the plugin from the package root to `TanStackDevtoolsCore`, which works the
+same in Vue, Solid and Svelte:
 
 ```ts
 import { TanStackDevtoolsCore } from "@tanstack/devtools";

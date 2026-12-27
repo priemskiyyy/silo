@@ -133,7 +133,7 @@ export const SiloDevtoolsPanel = ({
  * ```
  */
 export const siloDevtoolsPlugin = (options: SiloDevtoolsPanelOptions) => {
-  const panel = getPluginPanel(options.silo, () => new Panel(options));
+  const panel = getPluginPanel(options, () => new Panel(options));
 
   return {
     id: "silo",

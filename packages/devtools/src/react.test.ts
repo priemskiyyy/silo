@@ -123,27 +123,37 @@ test("the plugin renders the panel in a TanStack Devtools pane with the shell's 
   silo.dispose();
 });
 
-test("a plugin created again on every render keeps its panel", async () => {
+test("a plugin created again on every render keeps its panel and takes the new limit", async () => {
   stubResizeObserver();
   const { silo } = createStore();
-  const Shell = ({ title }: { title: string }) =>
+  const Shell = ({ title, maxEvents }: { title: string; maxEvents: number }) =>
     createElement(
       Fragment,
       null,
       createElement("h1", null, title),
       createElement(TanStackDevtools, {
         config: { defaultOpen: true },
-        plugins: [{ ...siloDevtoolsPlugin({ silo }), defaultOpen: true }],
+        plugins: [
+          { ...siloDevtoolsPlugin({ silo, maxEvents }), defaultOpen: true },
+        ],
       }),
     );
-  const view = render(createElement(Shell, { title: "Inbox" }));
-  const { host } = await waitForPluginPane("silo");
+  const view = render(createElement(Shell, { title: "Inbox", maxEvents: 5 }));
+  const { host, shadow } = await waitForPluginPane("silo");
+  const countEvents = () =>
+    within(getInspector(shadow))
+      .getByLabelText("Event timeline")
+      .querySelectorAll("details").length;
 
-  view.rerender(createElement(Shell, { title: "Settings" }));
-  await act(async () => {});
+  Array.from({ length: 9 }, (_, index) => silo.value("theme").set(`${index}`));
+  await macrotask();
+  expect(countEvents()).toBe(5);
+  view.rerender(createElement(Shell, { title: "Settings", maxEvents: 3 }));
+  await act(macrotask);
 
   expect(host.isConnected).toBe(true);
   expect((await waitForPluginPane("silo")).host).toBe(host);
+  expect(countEvents()).toBe(3);
   silo.dispose();
 });
 

@@ -1005,6 +1005,12 @@ export const mutants = [
     describes: "devtools: a log without a limit",
   },
   {
+    file: "packages/devtools/src/utils/internal/getPluginPanel.ts",
+    find: "      existing.setMaxEvents(maxEvents);",
+    replace: "",
+    describes: "devtools: a plugin that keeps the first maxEvents",
+  },
+  {
     file: "packages/core/src/utils/internal/values/ValueRecord.ts",
     find: '      if (inbound.kind === "invalid") {\n        read.completion?.reject(inbound.error);\n      }\n      this.#handleExternal(inbound);',
     replace:
