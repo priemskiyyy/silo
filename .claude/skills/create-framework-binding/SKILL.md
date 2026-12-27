@@ -11,9 +11,8 @@ ordering, hydration and migrations. The binding subscribes, reads and
 rerenders. If a binding needs a new rule about persistence, the rule belongs in
 the core.
 
-The Vue, Solid and Svelte bindings under `packages/vue`, `packages/solid` and
-`packages/svelte` are being written in a parallel session. Do not edit them
-unless asked to; treat `packages/react` as the reference.
+Treat `packages/react` as the reference. `packages/vue`, `packages/solid` and
+`packages/svelte` show how the same is done where a component runs only once.
 
 ## 1. Read before writing
 
