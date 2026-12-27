@@ -684,6 +684,18 @@ export const mutants = [
     describes: "sqlite: SQL in the name of a table",
   },
   {
+    file: "packages/adapters/sqlite/src/sqlite.ts",
+    find: "      if (!isTableMissing(error)) {",
+    replace: "      if (true) {",
+    describes: "sqlite: a table that a rollback took and nobody creates again",
+  },
+  {
+    file: "packages/adapters/sqlite/src/sqlite.ts",
+    find: "      if (!isTableMissing(error)) {",
+    replace: "      if (false) {",
+    describes: "sqlite: a failed write that is tried twice",
+  },
+  {
     file: "packages/adapters/electron-store/src/electronStore.ts",
     find: "          if (JSON.stringify(value) === JSON.stringify(own(previous, key))) {\n            continue;\n          }",
     replace: "",

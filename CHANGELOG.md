@@ -12,7 +12,7 @@
 - IndexedDB: the error of a refused open names the database. It is still a `DOMException` with the name that the browser gave it.
 - Cookie: a removal that leaves the cookie in place, because it was stored with another path or domain, reports a write error. `clear()` can reject for it.
 - Search params: parameters of others keep their spelling.
-- SQLite: an absent key is absent on `bun:sqlite`. unstorage: a number with many digits stays a number. iCloud: disposing one adapter no longer silences another one. Simulcast: a wrapped adapter that uses `this` works.
+- SQLite: a table that was created inside a transaction of the application and went with its rollback is created again, where every later read and write failed. An absent key is absent on `bun:sqlite`. unstorage: a number with many digits stays a number. iCloud: disposing one adapter no longer silences another one. Simulcast: a wrapped adapter that uses `this` works.
 - JSON file: an existing file keeps its permissions, so a private one stays private, and a link stays a link. A link into a folder that cannot be written reports a write error, where the link was replaced by a file before. A failed write leaves no temporary file.
 - Core: `silo.value()` answers a handle that works although a listener of `record created` releases the scope. Mock: a held call that `onCall` refuses is not pending any more.
 - React, Svelte: a value handle that needs its receiver works.

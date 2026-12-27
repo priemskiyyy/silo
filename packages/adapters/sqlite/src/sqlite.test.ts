@@ -129,6 +129,73 @@ test("a silo persists through this adapter and rehydrates from it synchronously"
   reader.dispose();
 });
 
+test("a table that went with the application's transaction is created again", async () => {
+  const database = new DatabaseSync(":memory:");
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [sqlite({ database })],
+        schema: { theme: value({ fallback: "light" }) },
+      },
+    },
+  });
+
+  database.exec("BEGIN");
+  const theme = silo.value("theme");
+  theme.set("dark");
+  database.exec("ROLLBACK");
+  expect(tables(database)).toEqual([]);
+
+  await theme.reload();
+  expect(theme.get()).toBe("light");
+
+  theme.set("dark");
+  await theme.flush();
+  expect(theme.status.get()).toEqual({ state: "ready" });
+  expect(database.prepare("SELECT key, value FROM silo").all()).toEqual([
+    { key: KEY, value: '"dark"' },
+  ]);
+  silo.dispose();
+});
+
+test("each operation finds a table that is gone", () => {
+  const database = new DatabaseSync(":memory:");
+  const adapter = sqlite({ database });
+  const drop = () => database.exec("DROP TABLE silo");
+
+  adapter.set(KEY, "dark");
+  drop();
+  expect(adapter.get(KEY)).toBeUndefined();
+  drop();
+  adapter.set(KEY, "dark");
+  expect(adapter.get(KEY)).toBe("dark");
+  drop();
+  adapter.remove(KEY);
+  expect(tables(database)).toEqual(["silo"]);
+  drop();
+  expect(adapter.keys?.()).toEqual([]);
+  adapter.dispose();
+});
+
+test("any other failure is told at once, and nothing is tried again", () => {
+  const database = new DatabaseSync(":memory:");
+  const adapter = sqlite({ database });
+  adapter.set(KEY, "dark");
+  let tries = 0;
+  database.function("refuse", () => {
+    tries += 1;
+
+    throw new Error("the disk is full");
+  });
+  database.exec(
+    "CREATE TRIGGER refusal BEFORE INSERT ON silo BEGIN SELECT refuse(); END",
+  );
+
+  expect(() => adapter.set("silo:other", 1)).toThrow("the disk is full");
+  expect(tries).toBe(1);
+  adapter.dispose();
+});
+
 test("an absent key is absent on bun:sqlite, which answers null for no row", () => {
   const database = new DatabaseSync(":memory:");
   const bun: SqliteDatabase = {

@@ -20,8 +20,12 @@ const cell = (row: unknown): unknown => {
   return Object.values(row).at(0);
 };
 
+const isTableMissing = (error: unknown) =>
+  error instanceof Error && error.message.includes("no such table");
+
 /**
- * Stores JSON text in a SQLite table, created lazily. The application owns the connection.
+ * Stores JSON text in a SQLite table, created lazily. The application owns the connection, and a
+ * write while its transaction is open belongs to that transaction.
  *
  * @example
  * ```ts
@@ -62,13 +66,28 @@ export const sqlite = ({
     return prepared;
   };
 
+  // The first use can be inside a transaction of the application, and its rollback takes the new table back.
+  const run = <TAnswer>(ask: (known: Statements) => TAnswer) => {
+    try {
+      return ask(statements());
+    } catch (error) {
+      if (!isTableMissing(error)) {
+        throw error;
+      }
+    }
+
+    prepared = null;
+
+    return ask(statements());
+  };
+
   return createTextStorageAdapter({
     mode: "sync",
     name: "sqlite",
     native: database,
     format,
     read: (key) => {
-      const row = statements().select.get(key);
+      const row = run(({ select }) => select.get(key));
 
       // bun:sqlite answers null when no row matches, and the other drivers undefined.
       if (row === undefined || row === null) {
@@ -86,19 +105,17 @@ export const sqlite = ({
       return text;
     },
     write: (key, text) => {
-      statements().upsert.run(key, text);
+      run(({ upsert }) => upsert.run(key, text));
     },
     remove: (key) => {
-      statements().remove.run(key);
+      run(({ remove }) => remove.run(key));
     },
     keys: () =>
-      statements()
-        .list.all()
-        .flatMap((row) => {
-          const key = cell(row);
+      run(({ list }) => list.all()).flatMap((row) => {
+        const key = cell(row);
 
-          return typeof key === "string" ? [key] : [];
-        }),
+        return typeof key === "string" ? [key] : [];
+      }),
     available,
     dispose: () => {},
   });

@@ -1154,6 +1154,12 @@ connection is handed over, so one adapter serves `node:sqlite`,
 - **A row this adapter did not write**, text the format cannot parse or a value
   that is not text, throws on read, reported as a hydrate error and left in
   place for `set` to overwrite.
+- **A transaction of the application.** Silo writes through the same connection,
+  so what it writes while your transaction is open belongs to it. A rollback takes
+  that back, and Silo does not hear of it: the value still shows what was set.
+  Call `reload()` after a rollback, or give Silo a connection of its own. When the
+  table itself was created inside the transaction, the next operation creates it
+  again.
 - **Journal mode, busy timeouts and the rest** are the application's `PRAGMA`s
   on the connection it hands over. Nothing reports a change made through
   another connection.
