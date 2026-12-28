@@ -729,9 +729,15 @@ export const mutants = [
   },
   {
     file: "packages/adapters/electron-store/src/electronStore.ts",
-    find: "          if (JSON.stringify(value) === JSON.stringify(own(previous, key))) {\n            continue;\n          }",
+    find: "          if (\n            JSON.stringify(own(next, key)) ===\n            JSON.stringify(own(previous, key))\n          ) {\n            continue;\n          }",
     replace: "",
     describes: "electron-store: every key told for each change",
+  },
+  {
+    file: "packages/adapters/electron-store/src/electronStore.ts",
+    find: "value: own(latest, key)",
+    replace: "value: own(next, key)",
+    describes: "electron-store: an older value told after a listener wrote",
   },
   {
     file: "packages/adapters/electron-store/src/electronStore.ts",
