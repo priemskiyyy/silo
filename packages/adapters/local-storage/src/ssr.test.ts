@@ -1,7 +1,7 @@
 // @vitest-environment node
 
 import { localStorage } from "src/localStorage";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
 // This file runs with no DOM at all, which is the render this adapter has to
 // survive before the client ever mounts.
@@ -40,4 +40,32 @@ test("observing on the server is a no-op", () => {
 
   expect(() => stop()).not.toThrow();
   adapter.dispose();
+});
+
+test("a storage that the server's runtime has itself is not used, because all requests would share it", () => {
+  const values = new Map<string, string>();
+
+  // Node 25 and later have one for the whole process, and no storage events.
+  vi.stubGlobal("localStorage", {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => values.set(key, value),
+    removeItem: (key: string) => values.delete(key),
+    key: (index: number) => [...values.keys()][index] ?? null,
+    get length() {
+      return values.size;
+    },
+  });
+
+  const adapter = localStorage();
+
+  expect(adapter.native).toBeNull();
+  expect(adapter.available()).toBe(false);
+  expect(() => adapter.set("silo:user", "ada")).toThrow(
+    "this environment has no localStorage",
+  );
+  expect(values.size).toBe(0);
+  expect(() => adapter.observe?.(() => {})()).not.toThrow();
+
+  adapter.dispose();
+  vi.unstubAllGlobals();
 });
