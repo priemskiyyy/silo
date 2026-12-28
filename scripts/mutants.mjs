@@ -437,6 +437,20 @@ export const mutants = [
   },
   {
     file: "packages/adapters/local-storage/src/localStorage.ts",
+    find: 'typeof globalThis.addEventListener !== "function"',
+    replace: "false",
+    describes:
+      "local-storage: the storage of a server's runtime used for every request",
+  },
+  {
+    file: "packages/adapters/session-storage/src/sessionStorage.ts",
+    find: 'typeof globalThis.addEventListener !== "function"',
+    replace: "false",
+    describes:
+      "session-storage: the storage of a server's runtime used for every request",
+  },
+  {
+    file: "packages/adapters/local-storage/src/localStorage.ts",
     find: "text: platform.getItem(event.key)",
     replace: "text: event.newValue",
     describes: "local-storage: a late event that shows an older value",

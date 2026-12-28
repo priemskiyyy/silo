@@ -24,10 +24,13 @@ jobs:
       fail-fast: false
       matrix:
         # The oldest supported Node with the oldest supported React, and the newest with the newest.
+        # Node 26 has a localStorage and a sessionStorage of its own.
         include:
           - node: "22.18.0"
             react: "19.2.0"
           - node: "24"
+            react: "19.3.0"
+          - node: "26"
             react: "19.3.0"
     steps:
       - uses: actions/checkout@v4

@@ -39,6 +39,12 @@ export const localStorage = ({
       return storage;
     }
 
+    // Node 25 and later have a localStorage on the server, which every request would share. Only a page has storage events.
+    if (typeof globalThis.addEventListener !== "function") {
+      storage = null;
+      return storage;
+    }
+
     try {
       // Reading the storage getter can throw when site data is blocked.
       storage = globalThis.localStorage ?? null;
