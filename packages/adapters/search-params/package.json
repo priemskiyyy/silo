@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-search-params",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "URL adapter for silo: synchronous persistence in the page's query string or fragment, so filters and view state are shareable links and survive a reload.",
   "type": "module",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-react-native-keychain",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "react-native-keychain adapter for silo: asynchronous, JSON-encoded persistence in the device keychain or keystore for bare React Native apps.",
   "type": "module",
   "license": "MIT",

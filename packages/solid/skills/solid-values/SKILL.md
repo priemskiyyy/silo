@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach Solid code to read Silo values through useValue accessors inside tracking scopes instead of copying them into signals or reading them once, to create primitives under a reactive owner, to pass reactive keys as getters, and to keep the store's construction and disposal outside components."
   type: framework
   library: "@priemskiyyy/silo-solid"
-  library_version: "0.1.0"
+  library_version: "0.1.3"
   framework: solid
 sources:
   - src/context/SiloProvider.ts

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-json-file",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "JSON file adapter for silo: synchronous persistence in one file on disk, for Node command line tools, scripts and Electron's main process.",
   "type": "module",
   "license": "MIT",

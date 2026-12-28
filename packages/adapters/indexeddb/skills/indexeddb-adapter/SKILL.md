@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to put large or structured values in IndexedDB through Silo: keep it out of first-frame storages, open the database before constructing the store when a memory fallback is required, give Silo its own database or object store, leave the version unpinned, and wait for hydration before read-modify-write."
   type: core
   library: "@priemskiyyy/silo-indexeddb"
-  library_version: "0.1.0"
+  library_version: "0.1.3"
 sources:
   - src/indexedDb.ts
   - src/types/IndexedDbAdapterOptions.ts

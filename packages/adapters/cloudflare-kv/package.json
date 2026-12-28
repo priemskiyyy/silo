@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-cloudflare-kv",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Cloudflare Workers KV adapter for silo: asynchronous persistence in a KV namespace binding, with no dependencies.",
   "type": "module",
   "license": "MIT",

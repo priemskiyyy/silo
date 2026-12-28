@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-unstorage",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "unstorage adapter for silo: asynchronous persistence through any unstorage driver, from the filesystem and Redis to Cloudflare KV and Vercel KV.",
   "type": "module",
   "license": "MIT",

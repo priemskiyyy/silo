@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-mmkv",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "MMKV adapter for silo: synchronous, JSON-encoded persistence in react-native-mmkv, with changes from elsewhere in the app observed through its listener.",
   "type": "module",
   "license": "MIT",

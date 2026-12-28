@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-memory",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "In-memory adapter for silo: a Map of structured clones, with no platform behind it, for tests, server rendering, and the zero-configuration start.",
   "type": "module",
   "license": "MIT",

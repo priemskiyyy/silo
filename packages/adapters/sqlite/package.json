@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-sqlite",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "SQLite adapter for silo: synchronous persistence in one key-value table through node:sqlite, better-sqlite3 or bun:sqlite.",
   "type": "module",
   "license": "MIT",

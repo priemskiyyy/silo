@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to keep Silo values on an application server through the http adapter: implement the server side of its key-value contract exactly, scope rows to the signed-in user, send fresh credentials per request, and handle the asynchronous, unobserved nature of the storage with hydration, flush, status and reload."
   type: core
   library: "@priemskiyyy/silo-http"
-  library_version: "0.1.0"
+  library_version: "0.1.3"
 sources:
   - src/http.ts
   - src/types/HttpAdapterOptions.ts

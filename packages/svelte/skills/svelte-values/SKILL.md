@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach Svelte 5 code to read Silo values through the object useValue returns instead of copying or destructuring its current snapshot, to call utilities during component initialization, to pass reactive keys as getters, and to keep the store's construction and disposal outside components."
   type: framework
   library: "@priemskiyyy/silo-svelte"
-  library_version: "0.1.0"
+  library_version: "0.1.3"
   framework: svelte
 sources:
   - src/context/SiloProvider.svelte

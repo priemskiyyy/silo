@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach Vue code to bind Silo values through useValue's writable computed ref instead of copying them into refs, to call composables during setup so their subscriptions attach on mount, to pass reactive keys as getters, and to keep the store's construction and disposal outside components."
   type: framework
   library: "@priemskiyyy/silo-vue"
-  library_version: "0.1.0"
+  library_version: "0.1.3"
   framework: vue
 sources:
   - src/context/SiloProvider.ts

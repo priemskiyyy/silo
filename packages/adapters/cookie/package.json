@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-cookie",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Cookie adapter for silo: synchronous, JSON-encoded persistence in document.cookie, for the values a server must see on every request.",
   "type": "module",
   "license": "MIT",

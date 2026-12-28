@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-solid",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Solid bindings for Silo: typed persisted values, scopes, status, and native storage.",
   "type": "module",
   "license": "MIT",
