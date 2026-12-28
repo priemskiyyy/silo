@@ -159,6 +159,11 @@ every storage, and returns a barrier over those removals, so awaiting it means
 the deletions reached every backend. Records the scope had not reached yet are
 not hydrated first: there is no point reading a value about to be removed.
 
+A listener that hears of one of these removals can write at once, for example a
+guest session. That write is newer than the `clear()`, so it stays, wherever its
+key stands in the schema. A listener that must not write during a sign-out has to
+be stopped before.
+
 ::: warning It is schema driven
 A key written at that scope by an **older version of your schema** is not in the
 current schema, so `clear()` does not know about it and it survives, even if the

@@ -245,6 +245,48 @@ test("clear removes every declared key when a listener releases the scope at the
   silo.dispose();
 });
 
+test.for(["sync", "async"] as const)(
+  "clear keeps what a listener writes while it runs, wherever the key stands in the schema: %s",
+  async (mode) => {
+    const mock =
+      mode === "sync"
+        ? createMockAdapter()
+        : createMockAdapter({ mode: "async" });
+    const silo = new Silo({
+      storages: {
+        default: {
+          adapters: [mock.adapter],
+          schema: {
+            before: value<string>(),
+            session: value<string>(),
+            after: value<string>(),
+            untouched: value<string>(),
+          },
+        },
+      },
+    });
+    for (const key of ["before", "session", "after", "untouched"] as const) {
+      silo.value(key).set("ada");
+    }
+    await silo.flush();
+    silo.value("session").subscribe(() => {
+      silo.value("before").set("guest");
+      silo.value("after").set("guest");
+    });
+
+    await silo.clear();
+
+    expect(silo.value("before").get()).toBe("guest");
+    expect(silo.value("after").get()).toBe("guest");
+    expect(silo.value("untouched").get()).toBeUndefined();
+    expect(Object.fromEntries(mock.store)).toEqual({
+      "silo:before": "guest",
+      "silo:after": "guest",
+    });
+    silo.dispose();
+  },
+);
+
 test("clear rejects when a listener disposes the store before every key is removed", async () => {
   const mock = createMockAdapter();
   mock.store.set("silo:token", "abc");

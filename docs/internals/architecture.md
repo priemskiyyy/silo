@@ -300,13 +300,16 @@ are in `packages/core/src/laws`:
 9. Two tabs that write at the same moment both end with what is stored, if the
    storage of each answers in order and the adapter asks it again when it hears of
    a change.
+10. What an application did last to a value stands, also when it did it inside of a
+    callback about another value.
 
-Five programs look for a story that breaks one:
+Six programs look for a story that breaks one:
 
 | Program                         | What it plays                                                                                                                                      | How long                                                   |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | `value.oracle.property.test.ts` | Random histories of one value, compared step by step with `truth/foldHistory.ts`, which is written from the documentation and shares no code       | 500 in `pnpm check`, 20,000 at night                       |
 | `orders.test.ts`                | Every order of what an owner, a storage and somebody else can do, also from inside each callback                                                   | Three steps in `pnpm check`, four at night (`SILO_DEPTH`)  |
+| `neighbors.test.ts`             | Every order of what an owner does to two values, clears and releases included, also from inside each callback                                      | Three steps in `pnpm check`, four at night (`SILO_DEPTH`)  |
 | `bounded.test.ts`               | A listener that acts each time, for each act, each trigger and each way in which a storage can be broken                                           | All of them in `pnpm check`                                |
 | `together.test.ts`              | Every order in which two tabs write, reach their storage, get an answer and hear of each other                                                     | All of them in `pnpm check`                                |
 | `tabs.tear.ts`                  | Random stories of two stores on one asynchronous storage that answers in any order, with scopes, two storages, expiry and migrations that can fail | 150 in CI, 2,000 at night with a new seed, which it prints |
@@ -332,10 +335,12 @@ three that play whole stories:
 | A reload from a listener is never answered       |        | found  |          |
 | A listener reads the old value                   | found  | found  | found    |
 
-`bounded.test.ts` finds a reload that reads again when the shared read fails, and
-`together.test.ts` finds an adapter that trusts a late message. No program here
-plays a tab that dies with an open write, or a real browser. The tests of the
-adapters and `tests/browser` cover the browser, and nothing covers the first.
+`bounded.test.ts` finds a reload that reads again when the shared read fails,
+`together.test.ts` finds an adapter that trusts a late message, and
+`neighbors.test.ts` finds a `clear()` that takes what a listener wrote after it.
+No program here plays a tab that dies with an open write, or a real browser. The
+tests of the adapters and `tests/browser` cover the browser, and nothing covers
+the first.
 
 [Hydration and flush](../hydration-and-flush.md) describes the consumer contract;
 [writing an adapter](../writing-an-adapter.md) describes the storage boundary.

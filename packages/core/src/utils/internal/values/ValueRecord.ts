@@ -47,6 +47,8 @@ export class ValueRecord {
   #lifecycle: Lifecycle = { state: "BLOCKED" };
 
   handle: SiloValue<unknown>;
+  /** How often it was set or removed. */
+  written = 0;
   /** True while the first read starts. Whoever asked for the value has no handle yet, so a release leaves the record alone. */
   isEntering = false;
 
@@ -341,6 +343,7 @@ export class ValueRecord {
       return;
     }
 
+    this.written += 1;
     const revision = ++this.#revision;
     this.#isUnsaved = false;
     let snapshot: Snapshot = { value, status: READY_VALUE_STATUS };

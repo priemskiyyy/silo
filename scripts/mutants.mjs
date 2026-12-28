@@ -220,9 +220,21 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/values/SiloValues.ts",
-    find: "      record.remove();\n      return record;",
-    replace: "      return record;",
+    find: "        record.remove();\n",
+    replace: "",
     describes: "a clear that removes nothing",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/SiloValues.ts",
+    find: "if (record.written === (before.get(record) ?? 0)) {",
+    replace: "if (true) {",
+    describes: "a clear that removes what a listener wrote after it",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/SiloValues.ts",
+    find: "if (record.written === (before.get(record) ?? 0)) {",
+    replace: "if (record.written === 0) {",
+    describes: "a clear that leaves what was written before it",
   },
   {
     file: "packages/core/src/utils/internal/values/SiloValues.ts",

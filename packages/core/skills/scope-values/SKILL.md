@@ -125,7 +125,7 @@ export const signOut = async (userId: string) => {
 ```
 
 - Run it after the signed-out user's screens have unmounted. Call it from the sign-out handler. When a session can also end elsewhere, such as on expiry or in another tab, call it from the auth client's own sign-out event, subscribed once at the app entry (see Common Mistakes: Clearing or releasing a scope from an effect).
-- `clear()` removes what the current schema declares at exactly that scope, across every storage. It does not read values first, and it resolves when the deletions reached every backend.
+- `clear()` removes what the current schema declares at exactly that scope, across every storage. It does not read values first, and it resolves when the deletions reached every backend. What a listener writes while it runs is newer and stays.
 - `clear()` does not touch child scopes such as `users:42:docs:7`, or keys an older schema wrote there. Remove those with their own `clear()` or in a migration.
 - `release()` then frees the records of the scope and all its descendants.
 
