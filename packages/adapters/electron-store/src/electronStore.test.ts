@@ -114,6 +114,27 @@ test("a silo persists through this adapter and rereads a write from another proc
   silo.dispose();
 });
 
+test("a listener that writes while a change of several keys is told keeps what it wrote", () => {
+  const fake = createFakeStore();
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [electronStore({ store: fake.store })],
+        schema: { account: value<string>(), draft: value<string>() },
+      },
+    },
+  });
+  const account = silo.value("account");
+  const draft = silo.value("draft");
+  account.subscribe(() => draft.set(`for ${account.get()}`));
+
+  fake.setAll({ "silo%3Aaccount": "bob", "silo%3Adraft": "of ada" });
+
+  expect(fake.values.get("silo%3Adraft")).toBe("for bob");
+  expect(draft.get()).toBe("for bob");
+  silo.dispose();
+});
+
 test("an available override decides the probe, so a candidate list can be gated", () => {
   const fake = createFakeStore();
   const gated = electronStore({ store: fake.store, available: () => false });

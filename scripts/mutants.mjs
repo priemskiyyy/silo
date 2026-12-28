@@ -220,9 +220,21 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/values/SiloValues.ts",
-    find: "      record.remove();\n      return record;",
-    replace: "      return record;",
+    find: "        record.remove();\n",
+    replace: "",
     describes: "a clear that removes nothing",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/SiloValues.ts",
+    find: "if (record.written === (before.get(record) ?? 0)) {",
+    replace: "if (true) {",
+    describes: "a clear that removes what a listener wrote after it",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/SiloValues.ts",
+    find: "if (record.written === (before.get(record) ?? 0)) {",
+    replace: "if (record.written === 0) {",
+    describes: "a clear that leaves what was written before it",
   },
   {
     file: "packages/core/src/utils/internal/values/SiloValues.ts",
@@ -729,9 +741,15 @@ export const mutants = [
   },
   {
     file: "packages/adapters/electron-store/src/electronStore.ts",
-    find: "          if (JSON.stringify(value) === JSON.stringify(own(previous, key))) {\n            continue;\n          }",
+    find: "          if (\n            JSON.stringify(own(next, key)) ===\n            JSON.stringify(own(previous, key))\n          ) {\n            continue;\n          }",
     replace: "",
     describes: "electron-store: every key told for each change",
+  },
+  {
+    file: "packages/adapters/electron-store/src/electronStore.ts",
+    find: "value: own(latest, key)",
+    replace: "value: own(next, key)",
+    describes: "electron-store: an older value told after a listener wrote",
   },
   {
     file: "packages/adapters/electron-store/src/electronStore.ts",
@@ -1084,6 +1102,18 @@ export const mutants = [
     find: "return backing.records.get(key) ?? create();",
     replace: "return record;",
     describes: "a dead handle after a listener released its new record",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/SiloValues.ts",
+    find: "if (!record.isInScope(segments) || record.isEntering) {",
+    replace: "if (!record.isInScope(segments)) {",
+    describes: "a dead handle after a listener released what was just read",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "    this.isEntering = false;\n",
+    replace: "",
+    describes: "a record that no release frees",
   },
   {
     file: "packages/core/src/mock/createMockAdapter.ts",

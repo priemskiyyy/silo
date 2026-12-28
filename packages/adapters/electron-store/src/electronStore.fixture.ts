@@ -38,5 +38,13 @@ export const createFakeStore = () => {
     },
   };
 
-  return { store, values, listeners };
+  /** One write of several keys, as `store.set({ ... })` or another process makes it. */
+  const setAll = (entries: Record<string, unknown>) =>
+    mutate(() => {
+      for (const [key, value] of Object.entries(entries)) {
+        values.set(key, value);
+      }
+    });
+
+  return { store, values, listeners, setAll };
 };

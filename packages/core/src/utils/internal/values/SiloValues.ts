@@ -95,9 +95,13 @@ export class SiloValues<TStorages extends Storages> {
     this.#assertActive();
     // Skip hydration for records that are about to be removed.
     // Each record is reached right before its removal, because a listener of an earlier one can release this scope or dispose the store.
+    // What such a listener writes is newer than this call, and stays.
+    const before = this.#countWrites();
     const records = [...this.#entries.keys()].map((path) => {
       const record = this.#record(path, segments);
-      record.remove();
+      if (record.written === (before.get(record) ?? 0)) {
+        record.remove();
+      }
       return record;
     });
     return this.#barrier(records);
@@ -216,6 +220,14 @@ export class SiloValues<TStorages extends Storages> {
     }
   }
 
+  #countWrites() {
+    const counts = new Map<ValueRecord, number>();
+    for (const { records } of this.#backings.values()) {
+      records.forEach((record) => counts.set(record, record.written));
+    }
+    return counts;
+  }
+
   #select(segments: string[]) {
     const selected: {
       backing: Backing;
@@ -224,7 +236,7 @@ export class SiloValues<TStorages extends Storages> {
     }[] = [];
     for (const backing of this.#backings.values()) {
       for (const [key, record] of backing.records) {
-        if (!record.isInScope(segments)) {
+        if (!record.isInScope(segments) || record.isEntering) {
           continue;
         }
         selected.push({ backing, key, record });

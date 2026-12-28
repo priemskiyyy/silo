@@ -54,22 +54,28 @@ export const electronStore = ({
       }
     },
     observe: (listener) => {
+      let latest: Record<string, unknown> = {};
+
       // Fresh objects from disk require comparing serialized values, not references.
       const handleChange = (
         next: Record<string, unknown> = {},
         previous: Record<string, unknown> = {},
       ) => {
+        latest = next;
+
         for (const key of new Set([
           ...Object.keys(next),
           ...Object.keys(previous),
         ])) {
-          const value = own(next, key);
-
-          if (JSON.stringify(value) === JSON.stringify(own(previous, key))) {
+          if (
+            JSON.stringify(own(next, key)) ===
+            JSON.stringify(own(previous, key))
+          ) {
             continue;
           }
 
-          listener({ key: decodeKey(key), value });
+          // A listener that writes is told of it inside of this loop, and what is left here is older then.
+          listener({ key: decodeKey(key), value: own(latest, key) });
         }
       };
       const unsubscribe = store.onDidAnyChange(handleChange);
