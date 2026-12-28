@@ -47,6 +47,8 @@ export class ValueRecord {
   #lifecycle: Lifecycle = { state: "BLOCKED" };
 
   handle: SiloValue<unknown>;
+  /** True while the first read starts. Whoever asked for the value has no handle yet, so a release leaves the record alone. */
+  isEntering = false;
 
   constructor({
     key,
@@ -125,7 +127,9 @@ export class ValueRecord {
       return;
     }
 
+    this.isEntering = true;
     this.#load("HYDRATION");
+    this.isEntering = false;
   }
 
   set = (value: unknown) => {

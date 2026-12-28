@@ -1092,6 +1092,18 @@ export const mutants = [
     describes: "a dead handle after a listener released its new record",
   },
   {
+    file: "packages/core/src/utils/internal/values/SiloValues.ts",
+    find: "if (!record.isInScope(segments) || record.isEntering) {",
+    replace: "if (!record.isInScope(segments)) {",
+    describes: "a dead handle after a listener released what was just read",
+  },
+  {
+    file: "packages/core/src/utils/internal/values/ValueRecord.ts",
+    find: "    this.isEntering = false;\n",
+    replace: "",
+    describes: "a record that no release frees",
+  },
+  {
     file: "packages/core/src/mock/createMockAdapter.ts",
     find: "        call.pending = false;\n        throw cause;",
     replace: "        throw cause;",

@@ -1020,6 +1020,33 @@ test("a listener that releases the scope of a new record leaves the caller a han
   silo.dispose();
 });
 
+test("a listener that releases the scope when the first read lands leaves the caller a handle that works", async () => {
+  const mock = createMockAdapter();
+  mock.store.set("silo:theme", "solar");
+  const silo = new Silo({
+    storages: { default: { adapters: [mock.adapter], schema: Schema } },
+  });
+  const released: Promise<void>[] = [];
+  silo.diagnostics.events.subscribe((event) => {
+    if (event.type === "hydrate landed") {
+      released.push(silo.release());
+    }
+  });
+
+  const theme = silo.value("theme");
+  expect(theme.get()).toBe("solar");
+  theme.set("dark");
+  await Promise.all([...released, silo.flush()]);
+
+  expect(released).toHaveLength(1);
+  expect(theme.get()).toBe("dark");
+  expect(mock.store.get("silo:theme")).toBe("dark");
+  expect(silo.value("theme")).toBe(theme);
+  await silo.release();
+  expect(silo.diagnostics.get().records).toEqual([]);
+  silo.dispose();
+});
+
 test("a listener that releases and reaches the value itself shares its handle with the caller", () => {
   const mock = createMockAdapter();
   const silo = new Silo({

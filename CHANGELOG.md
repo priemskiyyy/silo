@@ -18,7 +18,7 @@
 - SQLite: a table that was created inside a transaction of the application and went with its rollback is created again, where every later read and write failed. An absent key is absent on `bun:sqlite`. unstorage: a number with many digits stays a number. iCloud: disposing one adapter no longer silences another one. Simulcast: a wrapped adapter that uses `this` works.
 - JSON file: an existing file keeps its permissions, so a private one stays private, and a link stays a link. A link into a folder that cannot be written reports a write error, where the link was replaced by a file before. A failed write leaves no temporary file.
 - electron-store: a listener that writes while a change of several keys is told keeps what it wrote. The value went back to what the other process had written, and the file held the new one.
-- Core: `silo.value()` answers a handle that works although a listener of `record created` releases the scope. Mock: a held call that `onCall` refuses is not pending any more.
+- Core: `silo.value()` answers a handle that works although a listener of `record created` or, on a synchronous storage, of `hydrate landed` releases the scope. Mock: a held call that `onCall` refuses is not pending any more.
 - React, Svelte: a value handle that needs its receiver works.
 - React: after a switch to another value, a late change of the old one no longer calls `onChange` with the unchanged new one. Solid, Svelte: a handle of your own that reads a signal or state while it subscribes is not subscribed again when that changes.
 - Vue: a `SiloProvider` that gets another store and another scope at once no longer asks the new store for the old scope in between.

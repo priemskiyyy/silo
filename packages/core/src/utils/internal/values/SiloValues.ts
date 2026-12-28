@@ -224,7 +224,7 @@ export class SiloValues<TStorages extends Storages> {
     }[] = [];
     for (const backing of this.#backings.values()) {
       for (const [key, record] of backing.records) {
-        if (!record.isInScope(segments)) {
+        if (!record.isInScope(segments) || record.isEntering) {
           continue;
         }
         selected.push({ backing, key, record });
