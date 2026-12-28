@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-indexeddb",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "IndexedDB adapter for silo: structured-clone persistence with one transaction per operation and cross-tab updates.",
   "type": "module",
   "license": "MIT",

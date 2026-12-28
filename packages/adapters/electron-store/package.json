@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-electron-store",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "electron-store adapter for silo: synchronous persistence in electron-store or conf, with changes from other processes observed.",
   "type": "module",
   "license": "MIT",

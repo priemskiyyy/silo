@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-redis",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Redis adapter for silo: asynchronous, JSON-encoded persistence through ioredis, node-redis or Upstash, for a store that lives on the server.",
   "type": "module",
   "license": "MIT",

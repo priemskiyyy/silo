@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to add live change notifications to a storage adapter with the simulcast bridge: one announcer per write, publications carrying physical keys and adapter-level values, recovery after missed publications, and a realtime client the application owns."
   type: core
   library: "@priemskiyyy/silo-simulcast"
-  library_version: "0.1.0"
+  library_version: "0.1.3"
 sources:
   - src/simulcast.ts
   - src/readChange.ts

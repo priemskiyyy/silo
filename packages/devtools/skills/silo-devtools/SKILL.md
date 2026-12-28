@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to mount the Silo inspector only in development, read what it shows (chosen adapters, reached records, physical keys, hydrate outcomes, write and migration events) to diagnose fallbacks and lost writes, and build monitoring on silo.diagnostics without creating demand."
   type: core
   library: "@priemskiyyy/silo-devtools"
-  library_version: "0.1.0"
+  library_version: "0.1.3"
 sources:
   - src/SiloDevtools.ts
   - src/SiloDevtoolsPanel.ts

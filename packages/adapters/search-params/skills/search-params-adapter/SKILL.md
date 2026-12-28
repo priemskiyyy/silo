@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to keep shareable UI state in the query string through Silo: a named storage with a schema and fallback for every parameter, a plain-text format for readable links, and an explicit reload after client-side navigations the adapter cannot observe."
   type: core
   library: "@priemskiyyy/silo-search-params"
-  library_version: "0.1.0"
+  library_version: "0.1.3"
 sources:
   - src/searchParams.ts
   - src/types/SearchParamsAdapterOptions.ts

@@ -1,48 +1,136 @@
 # Changelog
 
-## Unreleased
+## @priemskiyyy/silo 0.1.3 - 2026-12-29
 
-- Migrations: a `move` between two storages that lead to one place keeps the value, where it was deleted. This happens when a candidate list falls back to the storage that is moved from.
-- Core: a codec whose `decode` answers `undefined` reads the fallback, where the value was `undefined` although a fallback was declared.
-- Core: a change from outside that comes while a write is open is no longer forgotten. When the write is over, the value is read once more and shows what the storage holds, where it stayed old until the next change before. An echo of the own write causes no read.
-- Core: a value that was not saved stays, with its `write` error, until the application calls `set()` or `remove()`. A change from another tab, or a report that everything changed, replaced the value and cleared the error before.
-- Core: `clear()` removes every key although a listener releases the scope in between, and rejects when one disposes the store. A codec or a migration that answers `undefined` removes the key instead of storing `undefined`. `expires: { in: Infinity }` survives a text backend. A `reload()` from a status listener that hears of a failed read is answered instead of hanging.
-- Conformance suite: catches an adapter that trims its keys, writes in its availability probe, or reports one removal when several keys were cleared, so an adapter of your own can fail where it passed. A harness may throw at once after dispose.
-- localStorage, sessionStorage, IndexedDB: a late notification from another tab no longer shows an older value than the storage holds. A test that dispatches a `StorageEvent` has to write the area first, as a browser does.
-- IndexedDB: the error of a refused open names the database. It is still a `DOMException` with the name that the browser gave it.
-- Cookie: a removal that leaves the cookie in place, because it was stored with another path or domain, reports a write error. `clear()` can reject for it.
-- Search params: two tabs with `sharing: "cross-tab"` that write one key at the same moment keep the same value, where they swapped theirs and stayed different. A tab with an older version is understood, and understands this one.
-- Search params: parameters of others keep their spelling.
-- Redis: `keys()` works on an ioredis client with a `keyPrefix`, so a migration that matches keys finds them. It listed the keys of others, or none.
-- Simulcast: a message from `publish` that comes after a newer one of the same device and key is ignored, where it showed the older value, for good when it was the last one. For this the message carries two more fields, `by` and `number`. An older version ignores them, and a message without them is applied as before. A backend of yours that refuses unknown fields has to allow them.
-- SQLite: a table that was created inside a transaction of the application and went with its rollback is created again, where every later read and write failed. An absent key is absent on `bun:sqlite`. unstorage: a number with many digits stays a number. iCloud: disposing one adapter no longer silences another one. Simulcast: a wrapped adapter that uses `this` works.
-- JSON file: an existing file keeps its permissions, so a private one stays private, and a link stays a link. A link into a folder that cannot be written reports a write error, where the link was replaced by a file before. A failed write leaves no temporary file.
-- Core: `clear()` leaves what a listener writes while it runs. The write was removed again without a word when its key stood later in the schema, and stayed when it stood earlier.
-- electron-store: a listener that writes while a change of several keys is told keeps what it wrote. The value went back to what the other process had written, and the file held the new one.
-- Core: `silo.value()` answers a handle that works although a listener of `record created` or, on a synchronous storage, of `hydrate landed` releases the scope. Mock: a held call that `onCall` refuses is not pending any more.
-- React, Svelte: a value handle that needs its receiver works.
-- React: after a switch to another value, a late change of the old one no longer calls `onChange` with the unchanged new one. Solid, Svelte: a handle of your own that reads a signal or state while it subscribes is not subscribed again when that changes.
-- Vue: a `SiloProvider` that gets another store and another scope at once no longer asks the new store for the old scope in between.
-- Devtools: a record in the list keeps the keyboard focus when a record changes, where it was lost with every write.
-- Devtools: `siloDevtoolsPlugin` takes a changed `maxEvents`, where only the first one counted.
-- Devtools: the React inspector keeps its state when its parent renders, the launcher stays red until the panel is opened, a refused value says why, and a `Date`, `Map` or `Set` is shown. Refused writes are recorded although a newer one waits behind them.
-- Add an Expo example with scoped drafts, user preferences, SecureStore, and cache release.
-- Put the browser notebook first, improve phone navigation and recovery controls, and confirm notebook deletion.
+- A `move` between two storages that lead to one place keeps the value, where it was deleted. This happens when a candidate list falls back to the storage that is moved from.
+- A codec whose `decode` answers `undefined` reads the fallback, where the value was `undefined` although a fallback was declared.
+- A change from outside that comes while a write is open is no longer forgotten. When the write is over, the value is read once more and shows what the storage holds, where it stayed old until the next change before. An echo of the own write causes no read.
+- A value that was not saved stays, with its `write` error, until the application calls `set()` or `remove()`. A change from another tab, or a report that everything changed, replaced the value and cleared the error before.
+- `clear()` removes every key although a listener releases the scope in between, and rejects when one disposes the store. A codec or a migration that answers `undefined` removes the key instead of storing `undefined`. `expires: { in: Infinity }` survives a text backend. A `reload()` from a status listener that hears of a failed read is answered instead of hanging.
+- The conformance suite catches an adapter that trims its keys, writes in its availability probe, or reports one removal when several keys were cleared, so an adapter of your own can fail where it passed. A harness may throw at once after dispose.
+- `clear()` leaves what a listener writes while it runs. The write was removed again without a word when its key stood later in the schema, and stayed when it stood earlier.
+- `silo.value()` answers a handle that works although a listener of `record created` or, on a synchronous storage, of `hydrate landed` releases the scope. Mock: a held call that `onCall` refuses is not pending any more.
 
-- Infer schema and codec value types independently from fallbacks, preserving enum types and rejecting incompatible fallbacks.
-- Use Zod schemas in the quickstarts and Fieldbook example, with inferred types and coercion for URL numbers.
-- Check every adapter candidate, including the final one. Failed synchronous probes, native access, and observer setup try the next candidate; exhaustion reports all causes.
-- Add `value.reload()` to retry reads without replacing handles, with pending-write protection and cancellation on scope release or disposal.
-- Report external parse and notification failures through status and diagnostics while retaining the current value. Value errors now include the `read` phase.
-- Add a complete multiworkspace and user-key recipe and use PascalCase schema constants throughout the examples.
-- Memory: copy values without `structuredClone` when the runtime has none, so the adapter works in a bare React Native app on Hermes instead of failing every read and write.
-- react-native-keychain: decode service names without `TextDecoder`, which Hermes lacks, so `keys` and the migrations that list keys work in a bare React Native app. A name whose bytes are not UTF-8 is now skipped as foreign.
+## @priemskiyyy/silo-local-storage 0.1.3 - 2026-12-29
 
-## Unreleased
+- A server on Node 25 or later no longer uses the `localStorage` that Node has itself, which all requests shared. Reads fall back and a write says that nothing was persisted, as on every other server. Node no longer warns about it either.
+- A late notification from another tab no longer shows an older value than the storage holds. A test that dispatches a `StorageEvent` has to write the area first, as a browser does.
 
-- Docs: shorter setup guides, workspace and draft examples, explicit migration retry and adapter-selection limits, and a backend test-coverage matrix. Regression tests cover failed migration checkpoints and asynchronous failures after selection.
-- Core: optional per-storage `keys: { encode, decode }` preserves existing physical keys. Migrations translate keys in both directions, and scope release uses logical scope membership.
-- React, Vue, Solid, Svelte: `useValue` and `useValueStatus` accept explicit value handles without a provider or registration. Reactive inputs retarget subscriptions; missing handles are rejected.
+## @priemskiyyy/silo-session-storage 0.1.3 - 2026-12-29
+
+- A server on Node 25 or later no longer uses the `sessionStorage` that Node has itself, which all requests shared. Reads fall back and a write says that nothing was persisted, as on every other server. Observing a value threw there.
+- A late notification from another tab no longer shows an older value than the storage holds. A test that dispatches a `StorageEvent` has to write the area first, as a browser does.
+
+## @priemskiyyy/silo-indexeddb 0.1.3 - 2026-12-29
+
+- A late notification from another tab no longer shows an older value than the storage holds. A test that dispatches a `StorageEvent` has to write the area first, as a browser does.
+- The error of a refused open names the database. It is still a `DOMException` with the name that the browser gave it.
+
+## @priemskiyyy/silo-cookie 0.1.3 - 2026-12-29
+
+- A removal that leaves the cookie in place, because it was stored with another path or domain, reports a write error. `clear()` can reject for it.
+
+## @priemskiyyy/silo-search-params 0.1.3 - 2026-12-29
+
+- Two tabs with `sharing: "cross-tab"` that write one key at the same moment keep the same value, where they swapped theirs and stayed different. A tab with an older version is understood, and understands this one.
+- Parameters of others keep their spelling.
+
+## @priemskiyyy/silo-redis 0.1.3 - 2026-12-29
+
+- `keys()` works on an ioredis client with a `keyPrefix`, so a migration that matches keys finds them. It listed the keys of others, or none.
+
+## @priemskiyyy/silo-simulcast 0.1.3 - 2026-12-29
+
+- A message from `publish` that comes after a newer one of the same device and key is ignored, where it showed the older value, for good when it was the last one. For this the message carries two more fields, `by` and `number`. An older version ignores them, and a message without them is applied as before. A backend of yours that refuses unknown fields has to allow them.
+- A wrapped adapter that uses `this` works.
+
+## @priemskiyyy/silo-sqlite 0.1.3 - 2026-12-29
+
+- A table that was created inside a transaction of the application and went with its rollback is created again, where every later read and write failed. An absent key is absent on `bun:sqlite`.
+
+## @priemskiyyy/silo-unstorage 0.1.3 - 2026-12-29
+
+- A number with many digits stays a number.
+
+## @priemskiyyy/silo-icloud 0.1.3 - 2026-12-29
+
+- Disposing one adapter no longer silences another one.
+
+## @priemskiyyy/silo-json-file 0.1.3 - 2026-12-29
+
+- An existing file keeps its permissions, so a private one stays private, and a link stays a link. A link into a folder that cannot be written reports a write error, where the link was replaced by a file before. A failed write leaves no temporary file.
+
+## @priemskiyyy/silo-electron-store 0.1.3 - 2026-12-29
+
+- A listener that writes while a change of several keys is told keeps what it wrote. The value went back to what the other process had written, and the file held the new one.
+
+## @priemskiyyy/silo-react 0.1.3 - 2026-12-29
+
+- A value handle that needs its receiver works.
+- After a switch to another value, a late change of the old one no longer calls `onChange` with the unchanged new one.
+
+## @priemskiyyy/silo-svelte 0.1.3 - 2026-12-29
+
+- A value handle that needs its receiver works.
+- A handle of your own that reads a signal or state while it subscribes is not subscribed again when that changes.
+
+## @priemskiyyy/silo-solid 0.1.3 - 2026-12-29
+
+- A handle of your own that reads a signal or state while it subscribes is not subscribed again when that changes.
+
+## @priemskiyyy/silo-vue 0.1.3 - 2026-12-29
+
+- A `SiloProvider` that gets another store and another scope at once no longer asks the new store for the old scope in between.
+
+## @priemskiyyy/silo-devtools 0.1.3 - 2026-12-29
+
+- A record in the list keeps the keyboard focus when a record changes, where it was lost with every write.
+- `siloDevtoolsPlugin` takes a changed `maxEvents`, where only the first one counted.
+- The React inspector keeps its state when its parent renders, the launcher stays red until the panel is opened, a refused value says why, and a `Date`, `Map` or `Set` is shown. Refused writes are recorded although a newer one waits behind them.
+
+## @priemskiyyy/silo-memory 0.1.3 - 2026-12-29
+
+- Copy values without `structuredClone` when the runtime has none, so the adapter works in a bare React Native app on Hermes instead of failing every read and write.
+
+## @priemskiyyy/silo-async-storage 0.1.3 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/silo-capacitor-preferences 0.1.3 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/silo-chrome-storage 0.1.3 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/silo-cloudflare-durable-objects 0.1.3 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/silo-cloudflare-kv 0.1.3 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/silo-expo-secure-store 0.1.3 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/silo-http 0.1.3 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/silo-mmkv 0.1.3 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/silo-react-native-keychain 0.1.3 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/silo-tauri-store 0.1.3 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
 
 ## @priemskiyyy/silo 0.1.2 - 2026-12-14
 
@@ -67,6 +155,16 @@
 - The adapter contract requires `available()` and `dispose()`, and leaves `keys`, `observe` and `keyspace` optional. `createStorageAdapter` adds idempotent disposal, silence after it and a named refusal for every later call; `createTextStorageAdapter` builds an adapter over a backend that holds strings, owning JSON on both sides with a `format` for `superjson`, `devalue` or anything with `stringify` and `parse`.
 - `silo.diagnostics` is an observable snapshot of every storage, the migration version and every cached record, plus a stream of events. Observing it creates no demand.
 - `@priemskiyyy/silo/testing` exports `testStorageAdapter`, the conformance suite every adapter runs, with observation and enumeration blocks for adapters that expose `observe` or `keys`. `@priemskiyyy/silo/mock` exports `createMockAdapter`, which records every call, holds operations open, and emits echoes, duplicates, stale values and post-dispose changes on demand.
+- Add an Expo example with scoped drafts, user preferences, SecureStore, and cache release.
+- Put the browser notebook first, improve phone navigation and recovery controls, and confirm notebook deletion.
+- Infer schema and codec value types independently from fallbacks, preserving enum types and rejecting incompatible fallbacks.
+- Use Zod schemas in the quickstarts and Fieldbook example, with inferred types and coercion for URL numbers.
+- Check every adapter candidate, including the final one. Failed synchronous probes, native access, and observer setup try the next candidate; exhaustion reports all causes.
+- Add `value.reload()` to retry reads without replacing handles, with pending-write protection and cancellation on scope release or disposal.
+- Report external parse and notification failures through status and diagnostics while retaining the current value. Value errors now include the `read` phase.
+- Add a complete multiworkspace and user-key recipe and use PascalCase schema constants throughout the examples.
+- Shorter setup guides, workspace and draft examples, explicit migration retry and adapter-selection limits, and a backend test-coverage matrix. Regression tests cover failed migration checkpoints and asynchronous failures after selection.
+- Optional per-storage `keys: { encode, decode }` preserves existing physical keys. Migrations translate keys in both directions, and scope release uses logical scope membership.
 
 ## @priemskiyyy/silo-memory 0.1.0 - 2026-09-17
 
@@ -139,6 +237,7 @@
 
 - First release. An asynchronous adapter over `react-native-keychain` for a bare React Native application, one keychain entry per key. Every key becomes the service `${prefix}${base64url key}`, `silo.` by default, with the plain key as the entry's username; `keys` lists the services under the prefix. A refused write, which the module answers with `false`, becomes a write error on the value's status.
 - Requires `@priemskiyyy/silo` 0.1.
+- Decode service names without `TextDecoder`, which Hermes lacks, so `keys` and the migrations that list keys work in a bare React Native app. A name whose bytes are not UTF-8 is now skipped as foreign.
 
 ## @priemskiyyy/silo-capacitor-preferences 0.1.0 - 2026-12-14
 
@@ -225,6 +324,7 @@
 - Value setters accept updater callbacks against the latest core snapshot; wrap function values in an updater. Every read hook takes an `onChange` callback that runs on later changes with the latest callback.
 - Values are read through `useSyncExternalStore` against the stored reference, so a render neither tears nor loops. On the server every value reads its schema fallback, `useValueStatus` reads `hydrating`, and `useSiloStatus` reads `migrating`, so either is safe to gate on.
 - Requires `@priemskiyyy/silo` 0.1.
+- `useValue` and `useValueStatus` accept explicit value handles without a provider or registration. Reactive inputs retarget subscriptions; missing handles are rejected.
 
 ## @priemskiyyy/silo-vue 0.1.0 - 2026-12-14
 
@@ -232,6 +332,7 @@
 - Typed through `Register`, with reactive key and provider changes, automatic subscription cleanup, and server-rendering coverage.
 - Requires `@priemskiyyy/silo` 0.1.
 - Ships the `vue-values` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+- `useValue` and `useValueStatus` accept explicit value handles without a provider or registration. Reactive inputs retarget subscriptions; missing handles are rejected.
 
 ## @priemskiyyy/silo-solid 0.1.0 - 2026-12-14
 
@@ -241,6 +342,7 @@
 - Typed through `Register`, with reactive key and provider changes, automatic subscription cleanup, and server-rendering coverage.
 - Requires `@priemskiyyy/silo` 0.1.
 - Ships the `solid-values` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+- `useValue` and `useValueStatus` accept explicit value handles without a provider or registration. Reactive inputs retarget subscriptions; missing handles are rejected.
 
 ## @priemskiyyy/silo-svelte 0.1.0 - 2026-12-14
 
@@ -248,3 +350,4 @@
 - Typed through `Register`, with reactive key and provider changes, automatic subscription cleanup, and server-rendering coverage.
 - Requires `@priemskiyyy/silo` 0.1.
 - Ships the `svelte-values` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+- `useValue` and `useValueStatus` accept explicit value handles without a provider or registration. Reactive inputs retarget subscriptions; missing handles are rejected.

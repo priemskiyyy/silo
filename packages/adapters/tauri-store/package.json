@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-tauri-store",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Tauri store adapter for silo: asynchronous persistence in @tauri-apps/plugin-store, with changes from the Rust side and other windows observed.",
   "type": "module",
   "license": "MIT",

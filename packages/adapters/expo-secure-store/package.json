@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-expo-secure-store",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Expo SecureStore adapter for silo: asynchronous, JSON-encoded persistence in the device keychain or keystore, for tokens and secrets.",
   "type": "module",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/silo-devtools",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Devtools for silo: a framework-independent inspector for a store's storages, records, migrations and events, with a React wrapper and a TanStack Devtools plugin.",
   "type": "module",
   "license": "MIT",
