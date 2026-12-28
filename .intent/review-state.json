@@ -124,23 +124,25 @@
       "evidence": ["The skill read against MigrationStore.ts and its tests"]
     },
     "skill:packages/core/skills/scope-values/SKILL.md": {
-      "fingerprint": "3c8135b7f76866a38c1c7fe37988f0732827ee7a07ba42cf4fa206a239b865ec",
+      "fingerprint": "4a6b39aa5d1a30385750418dfdb5fe5f7e6fe49d707c19d4c7cd3f20069bc4d7",
       "snapshot": {
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
-        "docs/scopes.md": "19e111923c93c504f58cafdf7ca7c18174e4537dfb535a704bc378c837fb9bbf",
-        "packages/core/skills/scope-values/SKILL.md": "904b65514304b6e967c66c8ee8060c3a8822315cb1ceb9d6a92d3dca9092e8ca",
+        "docs/scopes.md": "df629ff95ec3c3e113892a6a1924864fd2d2dd7b856db57775ec803e323e62f4",
+        "packages/core/skills/scope-values/SKILL.md": "b7a1b199ccf15609996195b54c949d10db23f692062bd49489f15df9db4e0291",
         "packages/core/src/types/SiloScope.ts": "8802bacad89fe935eaef473ae71d16016442dbf472c0a32ad1aed655318f5268",
         "packages/core/src/utils/Silo.ts": "602b9b6a943a9687350799dac5d7f4c1d85bd7d2d4ce5f8c4fcb77154bb5aa14",
         "packages/core/src/utils/internal/Keyspace.ts": "25805df360b2f12f38a94dbf320e2c1862f5d70795341b1567e1950c19aa52bf",
-        "packages/core/src/utils/internal/values/SiloValues.ts": "62273b7eb9a9ca13cf62a7988d3752596090f19b8a1829c3a2a11f39289d1e63"
+        "packages/core/src/utils/internal/values/SiloValues.ts": "e16eef067a78e09800c4001e13f29b988b20eafee110883796df640328461d16"
       },
-      "head": "9c4b4b889be36cf2a665abd6e3b3d5e3d7ba7b7d",
-      "outcome": "no-change",
-      "reason": "Only a listener of record created that releases the scope is affected, and value() answers a handle that works, as the skill says.",
-      "evidence": ["packages/core/src/utils/Silo.diagnostics.test.ts"]
+      "head": "951883d5e1c3974da243a7031366e7b22a597a67",
+      "outcome": "updated",
+      "reason": "Says that what a listener writes while `clear()` runs is newer and stays.",
+      "evidence": [
+        "The skill read against SiloValues.ts and Silo.release.test.ts"
+      ]
     },
     "skill:packages/core/skills/silo-store/SKILL.md": {
-      "fingerprint": "622dded47ca2b7a75e9e4032feaaab247da6a7769dd2bb885cc77a332f8d8c2b",
+      "fingerprint": "40cda1d51ba77ce525d1a195c2cc5ff36089967d5d82c4a4b82298f4e879468e",
       "snapshot": {
         "docs/errors-and-recovery.md": "4109d22111af9464716d3a933e0fd445395277a7e4e99c0fc19de30790d9b391",
         "docs/hydration-and-flush.md": "ff92c747a8bd14f7073b1106306890c070c91e15e0a2371d28b2d39cdd8ac2f7",
@@ -154,14 +156,14 @@
         "packages/core/src/types/ObservableValue.ts": "c0346ca426bede6e6324d665ff58f251968885427acc26572b41b8c80d366a63",
         "packages/core/src/types/SiloValue.ts": "ea8eb5b750c1f775a15e07af0afbb413dfa7a0dd1ff7223788abaa989b2cad63",
         "packages/core/src/utils/Silo.ts": "602b9b6a943a9687350799dac5d7f4c1d85bd7d2d4ce5f8c4fcb77154bb5aa14",
-        "packages/core/src/utils/internal/values/SiloValues.ts": "62273b7eb9a9ca13cf62a7988d3752596090f19b8a1829c3a2a11f39289d1e63",
-        "packages/core/src/utils/internal/values/ValueRecord.ts": "dcda88d6af82eca94acfda7489c7f41b528c3b448a5c71bd502ac6a5aa2d55d2"
+        "packages/core/src/utils/internal/values/SiloValues.ts": "e16eef067a78e09800c4001e13f29b988b20eafee110883796df640328461d16",
+        "packages/core/src/utils/internal/values/ValueRecord.ts": "0978f05f1a01cf22f35606d6313ea7566acf369993a174fe085d3cc01c7191d5"
       },
-      "head": "60d4851da10456eb04f54a5844e460ee5f505304",
-      "outcome": "updated",
-      "reason": "Says that a `write` error and its value stay until `set()` or `remove()`, also in the reference about errors.",
+      "head": "951883d5e1c3974da243a7031366e7b22a597a67",
+      "outcome": "no-change",
+      "reason": "Handles are memoized until their scope is released, as the skill says. Only a listener of the diagnostics that releases while `value()` runs is affected, and `value()` answers a handle that works.",
       "evidence": [
-        "The skill read against ValueRecord.ts and Silo.recovery.test.ts"
+        "The skill read against SiloValues.ts, ValueRecord.ts and Silo.diagnostics.test.ts"
       ]
     },
     "skill:packages/core/skills/test-silo/SKILL.md": {
@@ -310,7 +312,7 @@
       "evidence": ["The diff of SiloProvider.ts"]
     },
     "planning:_artifacts": {
-      "fingerprint": "734be5514f2d5d4a2feb80f3f52cfe7b235f47a7046fb7b5de2fde12a0b4d3ab",
+      "fingerprint": "c57e498a10cb12cf24ba7fde0f03ae9f7d8aa98f44abe409dfb12e247ddeda08",
       "snapshot": {
         "_artifacts/domain_map.yaml": "878fbb53f256a3046dd652af4d48a1f3e7774b868ace2b0444b0cb83fac856e3",
         "_artifacts/skill_spec.md": "9e276dd73b5960d0c3a4550f53208f1a45576ed20a0c3a3c4f237ccb3d9f7d5f",
@@ -327,7 +329,7 @@
         "docs/reactive-values.md": "ab6670fb88956fbd927f1827e0593891e7543444a02125562622612984b6885b",
         "docs/recipes.md": "a990d12fd269ae27909f43676391ba824e4af71f2b83e9464ae05be7eb2b7f9d",
         "docs/schema-and-codecs.md": "50d0bf2369a83e1044c013f1eb6b2e5a7e3738e534905cdbf9122532f44df8c5",
-        "docs/scopes.md": "19e111923c93c504f58cafdf7ca7c18174e4537dfb535a704bc378c837fb9bbf",
+        "docs/scopes.md": "df629ff95ec3c3e113892a6a1924864fd2d2dd7b856db57775ec803e323e62f4",
         "docs/server-rendering.md": "7b14f7baa75fbb99f289681e79b2f0962f87d9dd4d3ac26de9aa7c1947133777",
         "docs/silo.md": "1776b826430de087d53cf5d0ce9f04b844f2c466d2d1a9f7665c5bcd1504e207",
         "docs/solid.md": "7ce0aaf903a515403ca3a8079901d9903697132ebf7e2cef1aee007c3bb3805a",
@@ -358,7 +360,7 @@
         "packages/core/skills/configure-storages/SKILL.md": "341c3fb11a57b00b12cee5b0bdaac641e336bd47b311cd79e0694e415c9a22ed",
         "packages/core/skills/declare-values/SKILL.md": "0526ca44b5dad27e0cecdac8f504f218262fe04ee92be9322d7de2776aa960af",
         "packages/core/skills/migrate-to-silo/SKILL.md": "9608e10b858ba843ee29eaa75aae556dd3d2067c6deffdcd3bf580cf55edc6e3",
-        "packages/core/skills/scope-values/SKILL.md": "904b65514304b6e967c66c8ee8060c3a8822315cb1ceb9d6a92d3dca9092e8ca",
+        "packages/core/skills/scope-values/SKILL.md": "b7a1b199ccf15609996195b54c949d10db23f692062bd49489f15df9db4e0291",
         "packages/core/skills/silo-store/SKILL.md": "6bf1e5be1fe6b80019726e3d53e3231deff8849661d349b91900407cfdc7fa8e",
         "packages/core/skills/silo-store/references/errors.md": "964a4706166251cf0d85293502648ab231504c53d8c7dee4628460312e535d1e",
         "packages/core/skills/silo-store/references/reload-and-migrations.md": "0ee2ba0265a28101bc02af87e639f00df8abdc195b99241460cb639f97b23f7b",
@@ -390,9 +392,9 @@
         "packages/core/src/utils/internal/adapter/AcquiredStorages.ts": "5fce0719e2889012327a903b01185e63552369d7c15fa521921e6976cff25ff0",
         "packages/core/src/utils/internal/migrations/MigrationStore.ts": "4ed0ab6f9de797825b77ff11eccb1ffae9e0728c648bf8b5d27d13dc3ed06d3d",
         "packages/core/src/utils/internal/migrations/Migrations.ts": "524e8e08798b91c9e2e22fa2e756674dbfcffa664418918e0a57c13a9dc6a3a5",
-        "packages/core/src/utils/internal/values/SiloValues.ts": "62273b7eb9a9ca13cf62a7988d3752596090f19b8a1829c3a2a11f39289d1e63",
+        "packages/core/src/utils/internal/values/SiloValues.ts": "e16eef067a78e09800c4001e13f29b988b20eafee110883796df640328461d16",
         "packages/core/src/utils/internal/values/ValueCodec.ts": "7a41d2ab6dbd7dda89a83fe72bde2a2cc41bb3f09e2392eb6ff1b925e92e0395",
-        "packages/core/src/utils/internal/values/ValueRecord.ts": "dcda88d6af82eca94acfda7489c7f41b528c3b448a5c71bd502ac6a5aa2d55d2",
+        "packages/core/src/utils/internal/values/ValueRecord.ts": "0978f05f1a01cf22f35606d6313ea7566acf369993a174fe085d3cc01c7191d5",
         "packages/core/src/utils/value.ts": "3246013f5ce42392357b2f3cf4d0cba2c384c42a1f547012cdaaf9fa0c54a293",
         "packages/devtools/skills/silo-devtools/SKILL.md": "3c8b24ddc0f1acebb178947beb171b87a399924f14e9e375c84f19f83461cc95",
         "packages/devtools/src/SiloDevtools.ts": "8de3b79fe345bd2dd695433c8ecb882e97accb918f89b3e6d827fc80c6fc75aa",
@@ -429,10 +431,10 @@
         "packages/vue/src/context/SiloProvider.ts": "3bf7bce4a40e1a5c51e9dd9e6895e3c1deec053ca39485d6fb44de049617879b",
         "packages/vue/src/types/Register.ts": "ce01f4a72db6a3a98f4b6a77ad7789aea28013e80e89a35e94ab0373bc891518"
       },
-      "head": "60d4851da10456eb04f54a5844e460ee5f505304",
-      "outcome": "updated",
-      "reason": "The domain map says what counts as an echo. The other records name nothing that changed.",
-      "evidence": ["_artifacts read against the diff of the skills"]
+      "head": "951883d5e1c3974da243a7031366e7b22a597a67",
+      "outcome": "no-change",
+      "reason": "The records tell what `clear()` and `release()` are for, which stays. None of them speaks about a listener that writes meanwhile.",
+      "evidence": ["_artifacts read against the diff of the scope-values skill"]
     },
     "source:CONTRIBUTING.md": {
       "fingerprint": "eaa2d224c24a523887d53df0df3f992f3fa95fd40e6c606883ab7d043f3420b3",
@@ -551,13 +553,13 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "d3db610573504990f408e6fd1dd70d26670ae450a987c329fe6808f4c904b7ee",
+      "fingerprint": "50af6144eb735d4deea549388ceca13326fc9a11d102cf1d0b6de692722a189b",
       "snapshot": {
-        "CHANGELOG.md": "d9e53b4e95ea6c6d79d87a1bad9568d37f677f78c4d3cee70020b2b0835eee1d"
+        "CHANGELOG.md": "66157fe8a857a048f503c7b0807ecb25da2c57b69803742b199d6e02dcdd1556"
       },
-      "head": "60d4851da10456eb04f54a5844e460ee5f505304",
+      "head": "951883d5e1c3974da243a7031366e7b22a597a67",
       "outcome": "no-change",
-      "reason": "No skill takes this page as a source, and the skills of the same behavior were reviewed one by one.",
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
       "evidence": ["The diff of CHANGELOG.md"]
     },
     "source:scripts/verify-release.mjs": {
@@ -1693,14 +1695,16 @@
       ]
     },
     "source:packages/adapters/electron-store/src/electronStore.test.ts": {
-      "fingerprint": "c25443993f7de8913e4c04aaf9677f7b9ae067259331754858d90cfa22ded5c6",
+      "fingerprint": "38648d2841cff18e81b058bb49e7f766195d0a67c16a5853f614ba500f858905",
       "snapshot": {
-        "packages/adapters/electron-store/src/electronStore.test.ts": "b33a19374816654bbd7286e113430eb168f45ba57547bb4efb4eeece9198a848"
+        "packages/adapters/electron-store/src/electronStore.test.ts": "b5a6b5be89ff9b067f5593e0ea80f5e1a92529c3eacdf2cd41528265c0f9f430"
       },
-      "head": "bedad1ebc7368be4f67411833ea0741bcb8fd128",
-      "outcome": "out-of-scope",
-      "reason": "A test of behaviour that did not change.",
-      "evidence": ["packages/adapters/electron-store/src/electronStore.test.ts"]
+      "head": "951883d5e1c3974da243a7031366e7b22a597a67",
+      "outcome": "no-change",
+      "reason": "configure-storages names the adapter in its table of what each one observes, and that is as it was.",
+      "evidence": [
+        "The diff of packages/adapters/electron-store/src/electronStore.test.ts"
+      ]
     },
     "source:packages/adapters/expo-secure-store/src/secureStore.test.ts": {
       "fingerprint": "64ed32cedfa6a6c717e8071a8205e9120f965555ef42e4eddf357909694d1e5b",
@@ -2031,13 +2035,13 @@
       ]
     },
     "source:packages/core/src/utils/Silo.diagnostics.test.ts": {
-      "fingerprint": "65f4a9d9ee3e95646afa0d50f8db7c639c9322b411c290c3026cf01d6c3635c2",
+      "fingerprint": "13d903530ee789e74d1da5a9a26d7450261c817ceb4731d3be0bb26164de4789",
       "snapshot": {
-        "packages/core/src/utils/Silo.diagnostics.test.ts": "b07140f49eb7d9a019ab00216acb3f02d3246e416442e0b2455399a9165c829e"
+        "packages/core/src/utils/Silo.diagnostics.test.ts": "44ce63be2018b81f16940bec91bd84a62e6ea40f79c6cdeeed6ca1c68c19f9fb"
       },
-      "head": "60d4851da10456eb04f54a5844e460ee5f505304",
-      "outcome": "out-of-scope",
-      "reason": "Tests and laws, which no skill quotes.",
+      "head": "951883d5e1c3974da243a7031366e7b22a597a67",
+      "outcome": "no-change",
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
       "evidence": [
         "The diff of packages/core/src/utils/Silo.diagnostics.test.ts"
       ]
@@ -2087,16 +2091,14 @@
       "evidence": ["The diff of packages/core/src/utils/Silo.recovery.test.ts"]
     },
     "source:packages/core/src/utils/Silo.release.test.ts": {
-      "fingerprint": "65c116d20c46aee34686a1f56c20925900d923434f3f0b4d7b199faeb3629307",
+      "fingerprint": "74d4c48e9035c7d5df2d2ecebcb5afef92b23e9b734def121c1bb9b9418d54a3",
       "snapshot": {
-        "packages/core/src/utils/Silo.release.test.ts": "372896c292b602011253235b5d92db9b0ac61c5bee1be9c6a759aa1126686579"
+        "packages/core/src/utils/Silo.release.test.ts": "645474098e2017e36c11e6de0c953bff401d569060725eb89579439aeda7e52e"
       },
-      "head": "1c7d1fc347e37e311c84f0a1ab14147153672cdb",
-      "outcome": "updated",
-      "reason": "The simulcast skill names the late echo of an older write. The other skills were read beside the fixes: what they teach about clear, undefined, observation, expiry, migrations and the inspector is what the code does now",
-      "evidence": [
-        "Changed: packages/core/src/utils/Silo.release.test.ts at 1c7d1fc347e37e311c84f0a1ab14147153672cdb"
-      ]
+      "head": "951883d5e1c3974da243a7031366e7b22a597a67",
+      "outcome": "no-change",
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": ["The diff of packages/core/src/utils/Silo.release.test.ts"]
     },
     "source:packages/core/src/utils/Silo.test.ts": {
       "fingerprint": "ed0462c8466560b3916a8d39f0c4d788088b2a61051c751e1b2644b61b340581",
@@ -2993,13 +2995,13 @@
       "evidence": [".github/workflows/nightly.yml"]
     },
     "source:docs/internals/architecture.md": {
-      "fingerprint": "27ca5e9c8169c2b05742493d8a656ce6e3e59c2bed38891b8844eb316d4e919b",
+      "fingerprint": "ce4ea8007e295f76e3d15c1b582a7a2190a60cc6aecd5e614a6db402ac5260f7",
       "snapshot": {
-        "docs/internals/architecture.md": "0c1f6d16775e5f0e0e57bdeb2039bae7d7be6e91bccf039d0c09344e305f2c58"
+        "docs/internals/architecture.md": "ee5a46641c7774e87ea51a7f4028c7986d8cb65197783b45fef0b185a279f506"
       },
-      "head": "60d4851da10456eb04f54a5844e460ee5f505304",
+      "head": "951883d5e1c3974da243a7031366e7b22a597a67",
       "outcome": "no-change",
-      "reason": "No skill takes this page as a source, and the skills of the same behavior were reviewed one by one.",
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
       "evidence": ["The diff of docs/internals/architecture.md"]
     },
     "source:evals/app/AGENTS.md": {
@@ -3403,13 +3405,13 @@
       "evidence": ["scripts/attack.mjs"]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "d8652b8b7774cb1f51a319e7ad24d404f21c6d8705743b85db80ba47736997be",
+      "fingerprint": "d854370b86b2143664b9b86942c9a5644b19e71382ddc0a8883a8275597d1869",
       "snapshot": {
-        "scripts/mutants.mjs": "aba6eb00a6aa359f1f7b0f24f4dc723daf446bbd501ca63c9b17c8eee66709fb"
+        "scripts/mutants.mjs": "185346cdf09f92fbc8de191fa45df60d07e25710d92be56d1deb77742fc5df78"
       },
-      "head": "60d4851da10456eb04f54a5844e460ee5f505304",
+      "head": "951883d5e1c3974da243a7031366e7b22a597a67",
       "outcome": "no-change",
-      "reason": "Internal, or of an adapter without a skill. What it changes for an application was reviewed with the skills above it.",
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
       "evidence": ["The diff of scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3643,6 +3645,50 @@
       "outcome": "out-of-scope",
       "reason": "Tests and laws, which no skill quotes.",
       "evidence": ["The diff of tests/browser/storage.spec.ts"]
+    },
+    "source:packages/adapters/electron-store/src/electronStore.fixture.ts": {
+      "fingerprint": "f2723e06acffa4dfe3e70e8b37f7c74a79e9e09891f59d2a9a2b4d426d15d922",
+      "snapshot": {
+        "packages/adapters/electron-store/src/electronStore.fixture.ts": "51003c1f35e6841d92ff4883d656f6e8707ec9097bf3a3cb55105941290e6e3a"
+      },
+      "head": "951883d5e1c3974da243a7031366e7b22a597a67",
+      "outcome": "no-change",
+      "reason": "configure-storages names the adapter in its table of what each one observes, and that is as it was.",
+      "evidence": [
+        "The diff of packages/adapters/electron-store/src/electronStore.fixture.ts"
+      ]
+    },
+    "source:packages/adapters/electron-store/src/electronStore.ts": {
+      "fingerprint": "9c9beac3c964d9878c670278a70a89763732216014940c91dad146bf824fd2ed",
+      "snapshot": {
+        "packages/adapters/electron-store/src/electronStore.ts": "002b776e359f8345a03cbaf0576df4cfae2145a23924ba6063005569f6b71fc8"
+      },
+      "head": "951883d5e1c3974da243a7031366e7b22a597a67",
+      "outcome": "no-change",
+      "reason": "configure-storages names the adapter in its table of what each one observes, and that is as it was.",
+      "evidence": [
+        "The diff of packages/adapters/electron-store/src/electronStore.ts"
+      ]
+    },
+    "source:packages/core/src/laws/neighbors.fixture.ts": {
+      "fingerprint": "015e3c7594e6dafad425fab0c08c088efabbb26c95566329df8b95910d8fa499",
+      "snapshot": {
+        "packages/core/src/laws/neighbors.fixture.ts": "aee5eb2138cdeb2aeb60775543ab356f711b45525f3076ed2fb8c2dd70b65b53"
+      },
+      "head": "951883d5e1c3974da243a7031366e7b22a597a67",
+      "outcome": "no-change",
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": ["The diff of packages/core/src/laws/neighbors.fixture.ts"]
+    },
+    "source:packages/core/src/laws/neighbors.test.ts": {
+      "fingerprint": "d74c9715c238d5ab6c7338d20ded8452417ec61a722073ddc18140c30f30bdf8",
+      "snapshot": {
+        "packages/core/src/laws/neighbors.test.ts": "ee593be547136c4324580d6b0626bca469075a6e2a8a1b99147b2ab81cfa3080"
+      },
+      "head": "951883d5e1c3974da243a7031366e7b22a597a67",
+      "outcome": "no-change",
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": ["The diff of packages/core/src/laws/neighbors.test.ts"]
     }
   }
 }
