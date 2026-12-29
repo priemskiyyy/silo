@@ -1,5 +1,6 @@
 import { Silo, value } from "@priemskiyyy/silo";
 import { cookie } from "src/cookie";
+import type { CookieAdapterOptions } from "src/types/CookieAdapterOptions";
 import { beforeEach, expect, test, vi } from "vitest";
 
 const KEY = "silo:theme";
@@ -114,10 +115,12 @@ test("a maxAge of less than a second does not delete what it stores", () => {
 test.each([31_536_000, "31536000", "1y", "-1d", Number.NaN])(
   "a maxAge of %s is refused at once, by its name",
   (maxAge) => {
-    expect(() =>
-      // @ts-expect-error seconds were right in earlier releases, and code without types says anything
-      cookie({ maxAge }),
-    ).toThrow(
+    const options: CookieAdapterOptions = {};
+
+    // As JavaScript calls it, where no compiler looks. Seconds were right in earlier releases.
+    Reflect.set(options, "maxAge", maxAge);
+
+    expect(() => cookie(options)).toThrow(
       `The maxAge of the cookie adapter is ${maxAge}, and has to be a duration such as "365d".`,
     );
   },
