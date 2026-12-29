@@ -1,10 +1,10 @@
 # Releasing the packages
 
-All packages share one version line. Each has its own GitHub release tag; one publishing workflow serves them all. Pushes and verification runs do not publish npm packages.
+Each package has its own version and its own GitHub release tag; one publishing workflow serves them all. Pushes and verification runs do not publish npm packages.
 
 The release tag uses the package name without its scope: `<name>-v<version>`, for example `silo-react-v0.1.0` for `@priemskiyyy/silo-react`. The publish workflow resolves the package from the tag, verifies its metadata and changelog entry, runs the test workflows, and publishes the verified tarball from `.artifacts/release/<package>/` with provenance after checking its checksum. Prereleases use the `next` dist-tag; stable releases use `latest`.
 
-Publish `@priemskiyyy/silo` first, then the adapters, then the framework bindings and `@priemskiyyy/silo-devtools`. Dependents declare the matching minor as a peer dependency.
+Publish `@priemskiyyy/silo` first, then the adapters, then the framework bindings and `@priemskiyyy/silo-devtools`. Dependents declare the matching minor as a peer dependency. Their range is `>=0.1.0 <0.2`, so a core `0.2.0` needs a release of every package that is to work with it, with a wider range.
 
 ## Prepare a release
 
