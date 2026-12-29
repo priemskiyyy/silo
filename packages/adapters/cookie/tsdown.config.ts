@@ -8,4 +8,6 @@ export default defineConfig({
   dts: true,
   clean: true,
   sourcemap: true,
+  // Any other package that gets in would be a mistake, and fails the build.
+  deps: { onlyBundle: ["@priemskiyyy/noon"] },
 });

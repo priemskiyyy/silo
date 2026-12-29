@@ -90,9 +90,9 @@ test("every write carries path=/ and no lifetime by default, and a removal the s
   adapter.dispose();
 });
 
-test("maxAge is written in seconds and secure as a bare attribute", () => {
+test("maxAge reaches the browser in whole seconds, and secure as a bare attribute", () => {
   const written = recordWrites();
-  const adapter = cookie({ secure: true, maxAge: 3_600 });
+  const adapter = cookie({ secure: true, maxAge: "1h" });
 
   adapter.set(KEY, 1);
 
@@ -101,6 +101,27 @@ test("maxAge is written in seconds and secure as a bare attribute", () => {
   ]);
   adapter.dispose();
 });
+
+test("a maxAge of less than a second does not delete what it stores", () => {
+  const adapter = cookie({ maxAge: "300ms" });
+
+  adapter.set(KEY, "dark");
+
+  expect(adapter.get(KEY)).toBe("dark");
+  adapter.dispose();
+});
+
+test.each([31_536_000, "31536000", "1y", "-1d", Number.NaN])(
+  "a maxAge of %s is refused at once, by its name",
+  (maxAge) => {
+    expect(() =>
+      // @ts-expect-error seconds were right in earlier releases, and code without types says anything
+      cookie({ maxAge }),
+    ).toThrow(
+      `The maxAge of the cookie adapter is ${maxAge}, and has to be a duration such as "365d".`,
+    );
+  },
+);
 
 test("available and format are the application's when given", () => {
   const adapter = cookie({

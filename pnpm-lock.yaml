@@ -311,6 +311,9 @@ importers:
 
   packages/adapters/cookie:
     devDependencies:
+      '@priemskiyyy/noon':
+        specifier: 0.1.0
+        version: 0.1.0
       '@priemskiyyy/silo':
         specifier: workspace:*
         version: link:../../core
@@ -1571,6 +1574,9 @@ packages:
     resolution: {integrity: sha512-oxMK4vllB9RK5NQ2l1pq1IfOf2AvnEuj/vYGDj0H2nMtmtZpKtCwt/l00GEO6xjGfpBNAvjovvYdCm50dRQkpQ==}
     engines: {node: '>=20'}
     hasBin: true
+
+  '@priemskiyyy/noon@0.1.0':
+    resolution: {integrity: sha512-rHITUgEl0jeWtN/AUNautT6VNV+BhIgRqTFNeL4x4sz7AA5exofj2BBAXVubmDwTdiVPrN/LSAA2UMtT0ypV2Q==}
 
   '@priemskiyyy/simulcast-broadcast-channel@0.4.0':
     resolution: {integrity: sha512-ItrybNYa0655sCncg0nKVN2DKgV53nB7FitXb/08YY8dmZPr9SWPgZFdGb60jB2oB0Pz+Zq4mffNnUJOsEOS6w==}
@@ -7096,6 +7102,8 @@ snapshots:
   '@playwright/test@1.63.0':
     dependencies:
       playwright: 1.63.0
+
+  '@priemskiyyy/noon@0.1.0': {}
 
   '@priemskiyyy/simulcast-broadcast-channel@0.4.0(@priemskiyyy/simulcast@0.4.0(vitest@5.1.2(@types/node@22.20.2)(jsdom@27.4.0)(vite@8.3.8(@types/node@22.20.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))))':
     dependencies:
