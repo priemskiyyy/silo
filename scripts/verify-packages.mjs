@@ -104,6 +104,12 @@ try {
         );
         assert(packed.files.some((file) => file.path === "README.md"));
         assert(packed.files.some((file) => file.path === "LICENSE"));
+        assert(
+          !existsSync(
+            path.join(packageDirectory, "node_modules/@priemskiyyy/noon"),
+          ) || packed.files.some((file) => file.path === "dist/noon/LICENSE"),
+          `${packed.name} has Noon built in without its license.`,
+        );
         assert(!packed.files.some((file) => file.path.startsWith("src/")));
         assert(
           !packed.files.some((file) =>
