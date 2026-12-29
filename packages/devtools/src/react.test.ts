@@ -12,7 +12,7 @@ import {
   getInspector,
   getPanelHost,
   macrotask,
-  stubResizeObserver,
+  prepareShell,
   waitForPluginPane,
 } from "src/devtools.fixture";
 import { SiloDevtools, SiloDevtoolsPanel, siloDevtoolsPlugin } from "src/react";
@@ -101,7 +101,7 @@ test("the panel mounts one host under Strict Mode, applies a new theme to it in 
 });
 
 test("the plugin renders the panel in a TanStack Devtools pane with the shell's theme", async () => {
-  stubResizeObserver();
+  prepareShell();
   const { silo } = createStore();
   const plugin: TanStackDevtoolsReactPlugin = siloDevtoolsPlugin({ silo });
   const view = render(
@@ -124,7 +124,7 @@ test("the plugin renders the panel in a TanStack Devtools pane with the shell's 
 });
 
 test("a plugin created again on every render keeps its panel and takes the new limit", async () => {
-  stubResizeObserver();
+  prepareShell();
   const { silo } = createStore();
   const Shell = ({ title, maxEvents }: { title: string; maxEvents: number }) =>
     createElement(
@@ -158,7 +158,7 @@ test("a plugin created again on every render keeps its panel and takes the new l
 });
 
 test("a plugin for another store replaces the panel", async () => {
-  stubResizeObserver();
+  prepareShell();
   const { silo } = createStore();
   const { silo: nextSilo } = createStore();
   const Shell = ({ store }: { store: Silo }) =>
@@ -182,7 +182,7 @@ test("a plugin for another store replaces the panel", async () => {
 });
 
 test("closing the plugin's tab unmounts the panel and reopening it mounts it again with the recorded events", async () => {
-  stubResizeObserver();
+  prepareShell();
   const { silo } = createStore();
 
   render(

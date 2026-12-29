@@ -19,8 +19,11 @@ export const createStore = () => {
 
 export const macrotask = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-/** The TanStack shell measures its panes; jsdom has no `ResizeObserver`. */
-export const stubResizeObserver = () => {
+/** Lets the TanStack shell mount in jsdom, which has no `ResizeObserver` to measure panes with. */
+export const prepareShell = () => {
+  // The shell keeps its styles in the element that a browser finds as `window._goober`. Here it found none, and added a
+  // `<style>` for each class, which jsdom parses and `getByRole` looks through. In a `<template>` they cost nothing.
+  vi.stubGlobal("_goober", document.createElement("template"));
   vi.stubGlobal(
     "ResizeObserver",
     class {

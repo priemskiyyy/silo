@@ -6,13 +6,13 @@ import {
   getInspector,
   getPanelHost,
   macrotask,
-  stubResizeObserver,
+  prepareShell,
   waitForPluginPane,
 } from "src/devtools.fixture";
 import { siloDevtoolsPlugin } from "src/siloDevtoolsPlugin";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-beforeEach(stubResizeObserver);
+beforeEach(prepareShell);
 
 afterEach(() => {
   vi.unstubAllGlobals();
