@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/silo-cookie - Unreleased
+
+- **Breaking:** `maxAge` is a duration such as `"365d"` or `"12h"`, and no longer a number of seconds. Everywhere else a number is milliseconds, also in `expires.in`, so a lifetime in the wrong unit went unnoticed. TypeScript refuses a number now, and without types the adapter throws when it is created. To change over, write `cookie({ maxAge: "365d" })` for `cookie({ maxAge: 60 * 60 * 24 * 365 })`. The cookies that are stored stay as they are.
+
 ## @priemskiyyy/silo 0.1.3 - 2026-12-29
 
 - A `move` between two storages that lead to one place keeps the value, where it was deleted. This happens when a candidate list falls back to the storage that is moved from.

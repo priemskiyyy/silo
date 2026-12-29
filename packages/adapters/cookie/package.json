@@ -39,6 +39,7 @@
     "@priemskiyyy/silo": ">=0.1.0 <0.2"
   },
   "devDependencies": {
+    "@priemskiyyy/noon": "0.1.0",
     "@priemskiyyy/silo": "workspace:*"
   },
   "keywords": [

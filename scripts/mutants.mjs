@@ -541,9 +541,21 @@ export const mutants = [
   },
   {
     file: "packages/adapters/cookie/src/cookie.ts",
-    find: '    const lifetime = age === undefined ? "" : `; max-age=${age}`;',
-    replace: '    const lifetime = "";',
+    find: '    const expiry = age === undefined ? "" : `; max-age=${age}`;',
+    replace: '    const expiry = "";',
     describes: "cookie: a removal and a maxAge without a lifetime",
+  },
+  {
+    file: "packages/adapters/cookie/src/utils/internal/toSeconds.ts",
+    find: "ms(maxAge) / 1_000",
+    replace: "ms(maxAge)",
+    describes: "cookie: a maxAge in milliseconds",
+  },
+  {
+    file: "packages/adapters/cookie/src/utils/internal/toSeconds.ts",
+    find: "Math.ceil(",
+    replace: "Math.floor(",
+    describes: "cookie: a short maxAge that deletes the cookie",
   },
   {
     file: "packages/adapters/search-params/src/replaceParameter.ts",

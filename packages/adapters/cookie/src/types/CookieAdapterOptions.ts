@@ -1,3 +1,4 @@
+import type { Duration } from "@priemskiyyy/noon";
 import type { TextFormat } from "@priemskiyyy/silo";
 
 /**
@@ -5,7 +6,7 @@ import type { TextFormat } from "@priemskiyyy/silo";
  *
  * @example
  * ```ts
- * const adapter = cookie({ maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+ * const adapter = cookie({ maxAge: "365d", sameSite: "lax" });
  * ```
  */
 export type CookieAdapterOptions = {
@@ -13,8 +14,8 @@ export type CookieAdapterOptions = {
   domain?: string;
   secure?: boolean;
   sameSite?: "strict" | "lax" | "none";
-  /** Lifetime in seconds. Omitted, the cookie is a session cookie. */
-  maxAge?: number;
+  /** How long the browser keeps the cookie. Omitted, the cookie is a session cookie. */
+  maxAge?: Duration;
   /**
    * Whether the store's namespace belongs in the cookie names. `visible` by
    * default, because a cookie jar is shared by everything on the site;

@@ -1,5 +1,6 @@
 import { createTextStorageAdapter } from "@priemskiyyy/silo";
 import type { CookieAdapterOptions } from "src/types/CookieAdapterOptions";
+import { toSeconds } from "src/utils/internal/toSeconds";
 
 const parse = (header: string) => {
   const cookies = new Map<string, string>();
@@ -29,7 +30,7 @@ const parse = (header: string) => {
  *
  * @example
  * ```ts
- * const adapter = cookie({ maxAge: 31_536_000, sameSite: "lax" });
+ * const adapter = cookie({ maxAge: "365d", sameSite: "lax" });
  * ```
  */
 export const cookie = ({
@@ -42,6 +43,7 @@ export const cookie = ({
   available,
   format,
 }: CookieAdapterOptions = {}) => {
+  const lifetime = maxAge === undefined ? undefined : toSeconds(maxAge);
   let page: Document | null | undefined;
 
   const resolve = () => {
@@ -101,9 +103,9 @@ export const cookie = ({
     value: string,
     age: number | undefined,
   ) => {
-    const lifetime = age === undefined ? "" : `; max-age=${age}`;
+    const expiry = age === undefined ? "" : `; max-age=${age}`;
 
-    document.cookie = `${encodeURIComponent(key)}=${value}; ${attributes}${lifetime}`;
+    document.cookie = `${encodeURIComponent(key)}=${value}; ${attributes}${expiry}`;
   };
 
   return createTextStorageAdapter<Document | null>({
@@ -129,7 +131,7 @@ export const cookie = ({
       const platform = writable("write", key);
       const encoded = encodeURIComponent(text);
 
-      writeHeader(platform, key, encoded, maxAge);
+      writeHeader(platform, key, encoded, lifetime);
 
       // Cookie setters can silently refuse a write, so verify the stored value.
       if (parse(platform.cookie).get(key) !== encoded) {

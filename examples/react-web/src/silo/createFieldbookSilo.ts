@@ -37,7 +37,6 @@ export const SORTS = SortSchema.options;
 export const SLOW_JOURNAL_LATENCY = 900;
 /** How long quiet hours last, checked lazily by the core when the raw value arrives. */
 export const QUIET_HOURS_LENGTH = 60_000;
-const COOKIE_LIFETIME = 60 * 60 * 24 * 30;
 
 /** The version the schema is at; the migration keyed by it renamed `legacyTheme`. */
 export const FIELDBOOK_VERSION = 2;
@@ -128,7 +127,7 @@ const createStorages = (flags: LabFlags, faults: Faults) => ({
     },
   },
   preferences: {
-    adapters: [cookie({ maxAge: COOKIE_LIFETIME }), memory()],
+    adapters: [cookie({ maxAge: "30d" }), memory()],
     schema: {
       ...playground(),
       units: value({ schema: UnitsSchema, fallback: "metric" }),

@@ -466,10 +466,7 @@ import { memory } from "@priemskiyyy/silo-memory";
 const silo = new Silo({
   storages: {
     default: {
-      adapters: [
-        cookie({ maxAge: 60 * 60 * 24 * 365, sameSite: "lax" }),
-        memory(),
-      ],
+      adapters: [cookie({ maxAge: "365d", sameSite: "lax" }), memory()],
       schema: { locale: value<"en" | "de">({ fallback: "en" }) },
     },
   },
@@ -484,7 +481,7 @@ silo.value("locale").set("de"); // document.cookie now carries silo%3Alocale=%22
 | `domain`    | none                  | Written as given.                                                                              |
 | `secure`    | `false`               | Adds the `secure` attribute.                                                                   |
 | `sameSite`  | none                  | `"strict"`, `"lax"` or `"none"`.                                                               |
-| `maxAge`    | none                  | Lifetime in seconds. Omitted, the cookie lasts the session.                                    |
+| `maxAge`    | none                  | How long the browser keeps it, such as `"365d"`. Omitted, the cookie lasts the session.        |
 | `namespace` | `"visible"`           | Whether cookie names carry the store's namespace. See [Namespaces](#namespaces-in-the-medium). |
 | `available` | the document resolves | Replaces the probe. No `document.cookie`, or cookies disabled, reads as absent.                |
 | `format`    | `JSON`                | See [Text formats](#text-formats).                                                             |
