@@ -1,21 +1,22 @@
 import { createTextStorageAdapter } from "@priemskiyyy/silo";
 import type { MmkvAdapterOptions } from "src/types/MmkvAdapterOptions";
+import type { MmkvStorage } from "src/types/MmkvStorage";
 
 const alwaysAvailable = () => true;
 
 /**
- * Stores JSON text through an MMKV v3 instance and observes its value changes.
+ * Stores JSON text through an instance of MMKV 3 or 4 and observes its value changes.
  *
  * @example
  * ```ts
- * const adapter = mmkv({ storage: new MMKV({ id: "app" }) });
+ * const adapter = mmkv({ storage: createMMKV({ id: "app" }) });
  * ```
  */
-export const mmkv = ({
+export const mmkv = <TStorage extends MmkvStorage>({
   storage,
   available = alwaysAvailable,
   format,
-}: MmkvAdapterOptions) => {
+}: MmkvAdapterOptions<TStorage>) => {
   const stops = new Set<() => void>();
 
   return createTextStorageAdapter({
@@ -24,8 +25,16 @@ export const mmkv = ({
     native: storage,
     format,
     read: (key) => storage.getString(key),
-    write: (key, text) => storage.set(key, text),
-    remove: (key) => storage.delete(key),
+    write: (key, text) => {
+      storage.set(key, text);
+    },
+    remove: (key) => {
+      if ("remove" in storage) {
+        storage.remove(key);
+      } else {
+        storage.delete(key);
+      }
+    },
     keys: () => storage.getAllKeys(),
     available,
     dispose: () => {
@@ -42,6 +51,7 @@ export const mmkv = ({
           listener({ key, error: { cause } });
           return;
         }
+
         listener({ key, text });
       });
       const stop = () => {

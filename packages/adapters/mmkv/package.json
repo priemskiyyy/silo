@@ -36,10 +36,13 @@
     "test:unit": "vitest run --root ../../.. --project mmkv"
   },
   "peerDependencies": {
-    "@priemskiyyy/silo": ">=0.1.0 <0.2"
+    "@priemskiyyy/silo": ">=0.1.0 <0.2",
+    "react-native-mmkv": ">=3 <5"
   },
   "devDependencies": {
-    "@priemskiyyy/silo": "workspace:*"
+    "@priemskiyyy/silo": "workspace:*",
+    "react-native-mmkv": "4.3.2",
+    "react-native-mmkv-3": "npm:react-native-mmkv@3.3.3"
   },
   "keywords": [
     "mmkv",
