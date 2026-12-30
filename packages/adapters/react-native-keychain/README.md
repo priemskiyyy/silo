@@ -9,16 +9,16 @@ Store [Silo](../../core) values through react-native-keychain. The application s
 ## Installation
 
 ```sh
-pnpm add @priemskiyyy/silo @priemskiyyy/silo-react-native-keychain @priemskiyyy/silo-mmkv @priemskiyyy/silo-memory react-native-keychain react-native-mmkv@3
+pnpm add @priemskiyyy/silo @priemskiyyy/silo-react-native-keychain @priemskiyyy/silo-mmkv @priemskiyyy/silo-memory react-native-keychain react-native-mmkv react-native-nitro-modules
 ```
 
 ## Create a silo
 
-This example uses the MMKV v3 API supported by the [MMKV adapter](../mmkv).
+This example uses MMKV 4. The [MMKV adapter](../mmkv) takes an instance of MMKV 3 too.
 
 ```ts
 import * as Keychain from "react-native-keychain";
-import { MMKV } from "react-native-mmkv";
+import { createMMKV } from "react-native-mmkv";
 import { Silo, value } from "@priemskiyyy/silo";
 import { memory } from "@priemskiyyy/silo-memory";
 import { mmkv } from "@priemskiyyy/silo-mmkv";
@@ -27,7 +27,7 @@ import { keychain } from "@priemskiyyy/silo-react-native-keychain";
 const silo = new Silo({
   storages: {
     default: {
-      adapters: [mmkv({ storage: new MMKV() }), memory()],
+      adapters: [mmkv({ storage: createMMKV() }), memory()],
       schema: { theme: value<"light" | "dark">({ fallback: "light" }) },
     },
     secure: {

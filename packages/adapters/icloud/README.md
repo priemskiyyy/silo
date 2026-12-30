@@ -25,14 +25,14 @@ import { memory } from "@priemskiyyy/silo-memory";
 import { mmkv } from "@priemskiyyy/silo-mmkv";
 import { Platform } from "react-native";
 import * as CloudStore from "react-native-cloud-store";
-import { MMKV } from "react-native-mmkv";
+import { createMMKV } from "react-native-mmkv";
 
 const silo = new Silo({
   storages: {
     default: {
       adapters: [
         icloud({ store: CloudStore, available: () => Platform.OS === "ios" }),
-        mmkv({ storage: new MMKV({ id: "app" }) }),
+        mmkv({ storage: createMMKV({ id: "app" }) }),
         memory(),
       ],
       schema: {

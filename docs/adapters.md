@@ -693,24 +693,24 @@ Nothing reports a change made elsewhere, so there is no `observe`.
 
 ### MMKV
 
-The examples use MMKV 3 and its `new MMKV()` / `delete()` API. The adapter
-currently expects that shape. MMKV 4 uses `createMMKV()` and `remove()`, so its
-instance needs a compatibility wrapper. See the [MMKV API](https://github.com/mrousavy/react-native-mmkv#usage).
+The adapter takes an instance of MMKV 3 or 4. The examples use MMKV 4, which
+needs `react-native-nitro-modules` beside it. With MMKV 3 leave that out and
+pass `new MMKV({ id: "app" })`. See the [MMKV API](https://github.com/mrousavy/react-native-mmkv#usage).
 
 ```sh
-pnpm add @priemskiyyy/silo @priemskiyyy/silo-mmkv @priemskiyyy/silo-memory react-native-mmkv
+pnpm add @priemskiyyy/silo @priemskiyyy/silo-mmkv @priemskiyyy/silo-memory react-native-mmkv react-native-nitro-modules
 ```
 
 ```ts
 import { Silo, value } from "@priemskiyyy/silo";
 import { memory } from "@priemskiyyy/silo-memory";
 import { mmkv } from "@priemskiyyy/silo-mmkv";
-import { MMKV } from "react-native-mmkv";
+import { createMMKV } from "react-native-mmkv";
 
 const silo = new Silo({
   storages: {
     default: {
-      adapters: [mmkv({ storage: new MMKV({ id: "app" }) }), memory()],
+      adapters: [mmkv({ storage: createMMKV({ id: "app" }) }), memory()],
       schema: { theme: value<"light" | "dark">({ fallback: "light" }) },
     },
   },
@@ -719,11 +719,11 @@ const silo = new Silo({
 silo.value("theme").get(); // read synchronously, in the first frame
 ```
 
-| Option      | Default      | Meaning                                                                      |
-| ----------- | ------------ | ---------------------------------------------------------------------------- |
-| `storage`   | required     | An `MMKV` instance. Its id, encryption key and path are constructor options. |
-| `available` | `() => true` | Replaces the probe.                                                          |
-| `format`    | `JSON`       | See [Text formats](#text-formats).                                           |
+| Option      | Default      | Meaning                                                                          |
+| ----------- | ------------ | -------------------------------------------------------------------------------- |
+| `storage`   | required     | An instance of MMKV 3 or 4. Its id, encryption key and path are its own options. |
+| `available` | `() => true` | Replaces the probe.                                                              |
+| `format`    | `JSON`       | See [Text formats](#text-formats).                                               |
 
 Synchronous, text, and read in the calling frame, which is what makes it the
 React Native adapter for anything the first render needs. `native` is the
@@ -733,8 +733,10 @@ the value back before reporting.
 
 #### Traps
 
-- **The listener reports the application's own writes too.** The core drops
-  the echo. A cleared instance arrives key by key, never as `{ key: null }`.
+- **The listener reports the application's own writes too.** MMKV 3 does it
+  inside the call, where the core drops the echo. MMKV 4 does it a moment
+  later, so the adapter keeps the text it wrote last for each key and leaves
+  the echo out. A cleared instance arrives key by key, never as `{ key: null }`.
 - **A native module.** Expo Go cannot load `react-native-mmkv`; a development
   build can.
 - **One adapter per instance.** Two adapters over one `MMKV` see each other
@@ -906,7 +908,7 @@ import { memory } from "@priemskiyyy/silo-memory";
 import { mmkv } from "@priemskiyyy/silo-mmkv";
 import { Platform } from "react-native";
 import * as CloudStore from "react-native-cloud-store";
-import { MMKV } from "react-native-mmkv";
+import { createMMKV } from "react-native-mmkv";
 
 const silo = new Silo({
   storages: {
@@ -914,7 +916,7 @@ const silo = new Silo({
       adapters: [
         // iOS only, so the probe reads the platform and Android uses MMKV.
         icloud({ store: CloudStore, available: () => Platform.OS === "ios" }),
-        mmkv({ storage: new MMKV({ id: "app" }) }),
+        mmkv({ storage: createMMKV({ id: "app" }) }),
         memory(),
       ],
       schema: { theme: value<"light" | "dark">({ fallback: "light" }) },

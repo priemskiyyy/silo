@@ -129,8 +129,10 @@ difference matters for anyone writing a third:
   it cannot hear itself; a second Silo adapter in the same tab is a different
   object and does hear it, which is the point. An adapter that opened a second
   channel to listen on would echo every one of its own writes.
-- MMKV reports the application's own writes too, in the same call. The core
-  drops them, because a local write is in flight when they arrive.
+- MMKV reports the application's own writes too. MMKV 3 does it in the same
+  call, and the core drops them, because a local write is in flight when they
+  arrive. MMKV 4 does it when the write is over, so the adapter remembers what
+  it wrote last and leaves out a report that says the same.
 
 ## The options type
 

@@ -36,20 +36,19 @@ declare module "arktype" {
 }
 
 declare module "react-native-mmkv" {
-  export class MMKV {
-    constructor(configuration?: {
-      id?: string;
-      path?: string;
-      encryptionKey?: string;
-    });
+  export const createMMKV: (configuration?: {
+    id?: string;
+    path?: string;
+    encryptionKey?: string;
+  }) => {
     getString(key: string): string | undefined;
     set(key: string, value: boolean | string | number | ArrayBuffer): void;
-    delete(key: string): void;
+    remove(key: string): boolean;
     getAllKeys(): string[];
     addOnValueChangedListener(listener: (key: string) => void): {
       remove: () => void;
     };
-  }
+  };
 }
 
 declare module "react-native-keychain" {
@@ -200,11 +199,16 @@ declare module "src/mmkv" {
 declare module "src/mmkv.fixture" {
   import type { MmkvStorage } from "@priemskiyyy/silo-mmkv";
 
-  export const createFakeMmkv: () => { storage: MmkvStorage };
+  export const createFakeMmkv: () => {
+    storage: Extract<MmkvStorage, { delete: unknown }>;
+  };
 }
 
 declare module "src/nativeKeyValue.fixture" {
   import type { MmkvStorage } from "@priemskiyyy/silo-mmkv";
 
-  export const createFakeNativeStore: () => MmkvStorage;
+  export const createFakeNativeStore: () => Extract<
+    MmkvStorage,
+    { delete: unknown }
+  >;
 }
