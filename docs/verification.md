@@ -13,31 +13,31 @@ supported SDK version or device has been tested.
 
 ## Verification matrix
 
-| Adapter                    | Contract and unit environment                                                                                                           | Additional integration coverage in this repository                                                              |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| memory                     | Real JavaScript `Map`                                                                                                                   | Used throughout core and framework tests                                                                        |
-| localStorage               | jsdom; synthetic storage events                                                                                                         | Chromium, Firefox, WebKit: reload persistence and cross-tab delivery                                            |
-| sessionStorage             | jsdom; synthetic storage events                                                                                                         | Chromium, Firefox, WebKit: reload persistence and tab isolation                                                 |
-| IndexedDB                  | `fake-indexeddb`                                                                                                                        | Chromium, Firefox, WebKit: structured values, reloads, transaction timing, and adapter-to-adapter notifications |
-| cookie                     | jsdom                                                                                                                                   | Fieldbook browser tests exercise storing and reloading values                                                   |
-| searchParams               | jsdom                                                                                                                                   | Fieldbook browser tests exercise URL filters and cross-tab URL sharing; two tabs write at one moment            |
-| chrome-storage             | Fake storage area and events                                                                                                            | No browser-extension installation tests                                                                         |
-| MMKV                       | Fake native store; the types of MMKV 3.3.3 and 4.3.2; MMKV 4.3.2 in an app on an iPhone 12 Pro (iOS 18.3) and a Galaxy A14 (Android 15) | MMKV 3 ran nowhere                                                                                              |
-| AsyncStorage               | Fake SDK                                                                                                                                | No device tests                                                                                                 |
-| Expo SecureStore           | Fake SDK                                                                                                                                | No device or biometric-prompt tests                                                                             |
-| react-native-keychain      | Fake SDK                                                                                                                                | No device or keychain-permission tests                                                                          |
-| Capacitor Preferences      | Fake plugin                                                                                                                             | No installed application tests                                                                                  |
-| iCloud                     | Fake native module and notifications                                                                                                    | No device, account, or iCloud synchronization tests                                                             |
-| JSON file                  | Real temporary files through Node                                                                                                       | Filesystem behavior is exercised locally                                                                        |
-| SQLite                     | Real `node:sqlite` in-memory database                                                                                                   | Once by hand on `bun:sqlite`; better-sqlite3 not run                                                            |
-| electron-store             | Fake store and change events                                                                                                            | No Electron process tests                                                                                       |
-| Tauri store                | Fake plugin and events                                                                                                                  | No Tauri application tests                                                                                      |
-| Redis                      | Fake client                                                                                                                             | No Redis service tests                                                                                          |
-| Cloudflare KV              | Fake namespace                                                                                                                          | No deployed Worker tests                                                                                        |
-| Cloudflare Durable Objects | Fake storage                                                                                                                            | No deployed Durable Object tests                                                                                |
-| unstorage                  | Real library with its memory driver                                                                                                     | Other drivers are not exercised                                                                                 |
-| HTTP                       | Simulated server supplied as `fetch`                                                                                                    | Fieldbook uses an in-page server; no external HTTP service tests                                                |
-| Simulcast                  | Fake channel and sync/async mock adapters                                                                                               | Fieldbook exercises browser messaging; no hosted realtime-provider tests                                        |
+| Adapter                    | Contract and unit environment                                                                                                           | Additional integration coverage in this repository                                                                   |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| memory                     | Real JavaScript `Map`                                                                                                                   | Used throughout core and framework tests                                                                             |
+| localStorage               | jsdom; synthetic storage events                                                                                                         | Chromium, Firefox, WebKit: reload persistence and cross-tab delivery                                                 |
+| sessionStorage             | jsdom; synthetic storage events                                                                                                         | Chromium, Firefox, WebKit: reload persistence and tab isolation                                                      |
+| IndexedDB                  | `fake-indexeddb`                                                                                                                        | Chromium, Firefox, WebKit: structured values, reloads, transaction timing, and adapter-to-adapter notifications      |
+| cookie                     | jsdom                                                                                                                                   | Fieldbook browser tests exercise storing and reloading values                                                        |
+| searchParams               | jsdom                                                                                                                                   | Fieldbook browser tests exercise URL filters and cross-tab URL sharing; two tabs write at one moment                 |
+| chrome-storage             | Fake storage area and events                                                                                                            | No browser-extension installation tests                                                                              |
+| MMKV                       | Fake native store; the types of MMKV 3.3.3 and 4.3.2; MMKV 4.3.2 in an app on an iPhone 12 Pro (iOS 18.3) and a Galaxy A14 (Android 15) | MMKV 3 ran nowhere                                                                                                   |
+| AsyncStorage               | Fake SDK                                                                                                                                | No device tests                                                                                                      |
+| Expo SecureStore           | Fake SDK                                                                                                                                | No device or biometric-prompt tests                                                                                  |
+| react-native-keychain      | Fake SDK                                                                                                                                | No device or keychain-permission tests                                                                               |
+| Capacitor Preferences      | Fake plugin                                                                                                                             | No installed application tests                                                                                       |
+| iCloud                     | Fake native module and notifications                                                                                                    | No device, account, or iCloud synchronization tests                                                                  |
+| JSON file                  | Real temporary files through Node                                                                                                       | Filesystem behavior is exercised locally                                                                             |
+| SQLite                     | Real `node:sqlite` in-memory database                                                                                                   | Once by hand on `bun:sqlite`; better-sqlite3 not run                                                                 |
+| electron-store             | Fake store and change events                                                                                                            | No Electron process tests                                                                                            |
+| Tauri store                | Fake plugin and events                                                                                                                  | No Tauri application tests                                                                                           |
+| Redis                      | Fake client                                                                                                                             | A real Redis 8.8 with ioredis 6, node-redis 6 and `@upstash/redis` behind a local REST proxy; no Redis at a provider |
+| Cloudflare KV              | Fake namespace                                                                                                                          | `workerd`, the runtime of Cloudflare, on one machine: every write is seen at once there. No deployed Worker          |
+| Cloudflare Durable Objects | Fake storage                                                                                                                            | `workerd`, with SQLite and with the old storage. No deployed Durable Object                                          |
+| unstorage                  | Real library with its memory driver                                                                                                     | Other drivers are not exercised                                                                                      |
+| HTTP                       | Simulated server supplied as `fetch`                                                                                                    | Fieldbook uses an in-page server; no external HTTP service tests                                                     |
+| Simulcast                  | Fake channel and sync/async mock adapters                                                                                               | Fieldbook exercises browser messaging; no hosted realtime-provider tests                                             |
 
 The IndexedDB Blob case runs on Chromium and Firefox and is skipped on WebKit
 in the checked-in browser suite. Other structured-value tests still run there.
@@ -52,6 +52,10 @@ and 7, ESLint, and formatting, and runs unit and garbage-collection tests.
 `pnpm test:lint` proves that each lint rule still rejects what it is there for. Core tests cover write
 ordering, interrupted migrations, scope release, expiry, and observation using
 a controlled mock adapter.
+
+`pnpm test:servers` runs the contract suite against a real Redis in Docker and
+against Cloudflare's `workerd`, with keys and values that a server could take for
+something else.
 
 `pnpm test:browser` runs the dedicated storage fixture in Chromium, Firefox, and
 WebKit. `pnpm test:examples` runs the Fieldbook application at phone and desktop
@@ -76,11 +80,11 @@ nothing about a device or a service.
 
 ## What never ran
 
-- A phone, a tablet or a simulator, with any adapter. The native adapters met
-  only fakes with the shape of their SDK.
+- A phone, a tablet or a simulator, with any adapter but MMKV. The other native
+  adapters met only fakes with the shape of their SDK.
 - iCloud with an account, and a prompt for biometrics or a passcode.
-- A real Redis, Cloudflare, Electron or Tauri application, and a browser
-  extension.
+- A Redis at a provider, a deployed Worker, an Electron or Tauri application, and
+  a browser extension.
 - An application that dies while a write is open. What is on its way then can be
   lost, and Silo cannot know it. Wait for `flush()` before you say that something
   is saved.
