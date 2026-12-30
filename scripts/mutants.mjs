@@ -640,6 +640,19 @@ export const mutants = [
   },
   {
     file: "packages/adapters/mmkv/src/mmkv.ts",
+    find: "written.get(key) === text",
+    replace: "false",
+    describes: "mmkv: a late report replacing the value that was set",
+  },
+  {
+    file: "packages/adapters/mmkv/src/mmkv.ts",
+    find: "        written.delete(key);",
+    replace: "",
+    describes:
+      "mmkv: a change elsewhere, back to the last own text, told nowhere",
+  },
+  {
+    file: "packages/adapters/mmkv/src/mmkv.ts",
     find: "        subscription.remove();",
     replace: "",
     describes: "mmkv: a listener that stays after dispose",

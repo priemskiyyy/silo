@@ -18,6 +18,10 @@ export const mmkv = <TStorage extends MmkvStorage>({
   format,
 }: MmkvAdapterOptions<TStorage>) => {
   const stops = new Set<() => void>();
+  // What this adapter wrote last. MMKV 3 reports a write inside the call, where
+  // Silo knows it for its own. MMKV 4 reports it when the write is over, and
+  // the decoded copy would then replace the value that the application set.
+  const written = new Map<string, string | undefined>();
 
   return createTextStorageAdapter({
     mode: "sync",
@@ -27,6 +31,7 @@ export const mmkv = <TStorage extends MmkvStorage>({
     read: (key) => storage.getString(key),
     write: (key, text) => {
       storage.set(key, text);
+      written.set(key, text);
     },
     remove: (key) => {
       if ("remove" in storage) {
@@ -34,6 +39,8 @@ export const mmkv = <TStorage extends MmkvStorage>({
       } else {
         storage.delete(key);
       }
+
+      written.set(key, undefined);
     },
     keys: () => storage.getAllKeys(),
     available,
@@ -52,6 +59,11 @@ export const mmkv = <TStorage extends MmkvStorage>({
           return;
         }
 
+        if (written.has(key) && written.get(key) === text) {
+          return;
+        }
+
+        written.delete(key);
         listener({ key, text });
       });
       const stop = () => {

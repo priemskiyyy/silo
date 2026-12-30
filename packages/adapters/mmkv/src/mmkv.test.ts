@@ -1,3 +1,4 @@
+import { Silo, value } from "@priemskiyyy/silo";
 import type { StorageChange } from "@priemskiyyy/silo";
 import { mmkv } from "src/mmkv";
 import { createFakeMmkv, createFakeMmkv4 } from "src/mmkv.fixture";
@@ -141,4 +142,43 @@ test("a report of MMKV 4 comes later, and one on its way at the end reaches nobo
   await Promise.resolve();
 
   expect(changes).toHaveLength(2);
+});
+
+test("one write is told once, although MMKV 4 reports it when the write is over", async () => {
+  const fake = createFakeMmkv4();
+  const silo = new Silo({
+    storages: {
+      default: {
+        adapters: [mmkv({ storage: fake.storage })],
+        schema: { user: value<{ name: string }>() },
+      },
+    },
+  });
+  const user = silo.value("user");
+  const ada = { name: "Ada" };
+  const told: unknown[] = [];
+
+  user.subscribe(() => told.push(user.get()));
+  user.set(ada);
+  await Promise.resolve();
+
+  expect(told).toEqual([ada]);
+  // The very object, and no copy that went through JSON.
+  expect(user.get()).toBe(ada);
+
+  const [key = ""] = fake.store.keys();
+
+  fake.storage.set(key, JSON.stringify({ name: "Bob" }));
+  await Promise.resolve();
+  fake.storage.set(key, JSON.stringify(ada));
+  await Promise.resolve();
+
+  // Somebody else wrote these, the second one with the text of the first write.
+  expect(told).toEqual([ada, { name: "Bob" }, ada]);
+
+  user.remove();
+  await Promise.resolve();
+
+  expect(told).toHaveLength(4);
+  silo.dispose();
 });
