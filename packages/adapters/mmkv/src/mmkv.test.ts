@@ -1,6 +1,6 @@
 import type { StorageChange } from "@priemskiyyy/silo";
 import { mmkv } from "src/mmkv";
-import { createFakeMmkv } from "src/mmkv.fixture";
+import { createFakeMmkv, createFakeMmkv4 } from "src/mmkv.fixture";
 import { expect, test, vi } from "vitest";
 
 const KEY = "silo:theme";
@@ -119,4 +119,26 @@ test("a failed read in a native notification reports its cause", () => {
   expect(() => fake.storage.set(KEY, "1")).not.toThrow();
   expect(changes).toEqual([{ key: KEY, error: { cause: failure } }]);
   adapter.dispose();
+});
+
+test("a report of MMKV 4 comes later, and one on its way at the end reaches nobody", async () => {
+  const fake = createFakeMmkv4();
+  const adapter = mmkv({ storage: fake.storage });
+  const { changes } = observe(adapter);
+
+  fake.storage.set(KEY, JSON.stringify("dark"));
+  fake.storage.set(KEY, JSON.stringify("light"));
+  await Promise.resolve();
+
+  // Both read the value back, so the first one tells no old value.
+  expect(changes).toEqual([
+    { key: KEY, value: "light" },
+    { key: KEY, value: "light" },
+  ]);
+
+  fake.storage.remove(KEY);
+  adapter.dispose();
+  await Promise.resolve();
+
+  expect(changes).toHaveLength(2);
 });

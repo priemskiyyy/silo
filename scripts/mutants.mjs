@@ -634,6 +634,12 @@ export const mutants = [
   },
   {
     file: "packages/adapters/mmkv/src/mmkv.ts",
+    find: 'if ("remove" in storage) {',
+    replace: "if (false) {",
+    describes: "mmkv: the delete of MMKV 3 called on an instance of 4",
+  },
+  {
+    file: "packages/adapters/mmkv/src/mmkv.ts",
     find: "        subscription.remove();",
     replace: "",
     describes: "mmkv: a listener that stays after dispose",
