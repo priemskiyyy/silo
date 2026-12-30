@@ -1,0 +1,25 @@
+{
+  "name": "silo-servers",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The adapters for a server, against a real Redis and the runtime of Cloudflare.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "lint:typescript": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@priemskiyyy/silo": "workspace:*",
+    "@priemskiyyy/silo-cloudflare-durable-objects": "workspace:*",
+    "@priemskiyyy/silo-cloudflare-kv": "workspace:*",
+    "@priemskiyyy/silo-redis": "workspace:*",
+    "@upstash/redis": "1.38.4",
+    "ioredis": "6.0.0",
+    "miniflare": "5.20261217.1",
+    "redis": "6.2.1",
+    "vitest": "5.1.2"
+  },
+  "exports": {
+    "./*": "./*.ts"
+  }
+}

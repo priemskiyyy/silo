@@ -40,6 +40,8 @@ An adapter maps one backend onto the contract and nothing more. It owns serializ
 
 Silo needs no Docker, no server and no credentials to run its full suite. Storage is local, so every backend it supports is either in process, faked in process, or in the test runtime.
 
+`pnpm test:servers` holds the adapters for a server against real ones: Redis in Docker with ioredis, node-redis and Upstash's client, and Cloudflare KV and Durable Objects in `workerd`. It is not part of `pnpm check`, because it needs Docker. CI runs it.
+
 Fakes cannot prove everything. Run `pnpm exec playwright install chromium firefox webkit` once, then `pnpm test:browser` for the Playwright fixture, which covers the claims that need a real browser: a real IndexedDB, a real cross-tab `storage` event between two pages and transaction timing. Quota errors are simulated in unit tests; the browser suite does not fill an origin to its quota. `pnpm test:examples` builds the example and runs its spec at phone and desktop widths. `pnpm test:package` packs every tarball, installs it into a throwaway consumer and typechecks the public contracts against the emitted declarations with TypeScript 5.8, 6 and 7. `pnpm check:release` runs everything, including the documentation build.
 
 `pnpm check` builds first, runs the unit tests alone, and then everything else side by side; it prints one line for each check and the output of those that failed. `pnpm test:any` fails on a type that TypeScript inferred as `any`, which ESLint cannot see. `pnpm test:lint` writes a wrong line for each lint rule and expects it to be rejected, so a new rule gets a line there too.

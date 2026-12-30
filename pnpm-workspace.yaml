@@ -4,9 +4,12 @@ packages:
   - tools/*
   - examples/*
   - tests/browser
+  - tests/servers
 
 allowBuilds:
   esbuild: true
+  # Its script only checks what is there.
+  workerd: false
 
 minimumReleaseAgeExclude:
   - "@priemskiyyy/simulcast@0.4.0"

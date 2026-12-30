@@ -70,6 +70,21 @@ jobs:
       - name: Released memory
         run: pnpm test:memory
 
+  # Redis in Docker, and the runtime of Cloudflare. The only ones that need more than Node.
+  servers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: The adapters for a server, against the real ones
+        run: pnpm test:servers
+
   # The night in small: the same command on a clean machine, so that it cannot be broken for a day without a sign.
   attack:
     runs-on: ubuntu-latest
