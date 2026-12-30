@@ -82,9 +82,10 @@ context that wrote, and a `BroadcastChannel` does not deliver to the channel
 object that posted, so the IndexedDB adapter, which posts and listens on one
 memoized channel, cannot hear itself.
 
-Other platforms do echo. MMKV reports every write, including this store's,
-and a simulcast channel delivers this device's own announcement back to it.
-The core copes without help from the adapter:
+Other platforms do echo. MMKV reports every write, including this store's.
+MMKV 3 does it inside the call, and MMKV 4 when the write is over, so `mmkv()`
+leaves out a report that says what it wrote last. A simulcast channel delivers
+this device's own announcement back to it. The core copes without help from the adapter:
 
 - An echo that arrives **while the write is still in flight** is dropped. It
   says what the write says, so nothing has to be read again.

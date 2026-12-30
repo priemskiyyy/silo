@@ -1,5 +1,11 @@
 # Changelog
 
+## @priemskiyyy/silo-mmkv - Unreleased
+
+- An instance of MMKV 4 works as it is, beside one of MMKV 3: `mmkv({ storage: createMMKV({ id: "app" }) })`. MMKV 4 has `remove()` in place of `delete()`, so it needed a wrapper. `react-native-mmkv` 3 or 4 is a peer dependency now.
+- MMKV 4 reports a write of this store when the write is over. The adapter leaves such a report out, so one `set()` notifies once and the value stays the very object you set.
+- `silo.native` keeps the type of the instance you pass, with all of its methods. `MmkvStorage` stands for both versions, so a function of yours that takes one and calls `delete()` asks first which version it has.
+
 ## @priemskiyyy/silo-cookie 0.2.0 - 2026-12-30
 
 - **Breaking:** `maxAge` is a duration such as `"365d"` or `"12h"`, and no longer a number of seconds. Everywhere else a number is milliseconds, also in `expires.in`, so a lifetime in the wrong unit went unnoticed. TypeScript refuses a number now, and without types the adapter throws when it is created. To change over, write `cookie({ maxAge: "365d" })` for `cookie({ maxAge: 60 * 60 * 24 * 365 })`. The cookies that are stored stay as they are.

@@ -47,7 +47,7 @@ failover after a backend has been selected.
 
 | Backend               | Package                                   | Factory                | Mode  | Install alongside                           |
 | --------------------- | ----------------------------------------- | ---------------------- | ----- | ------------------------------------------- |
-| MMKV                  | `@priemskiyyy/silo-mmkv`                  | `mmkv`                 | sync  | `react-native-mmkv`                         |
+| MMKV                  | `@priemskiyyy/silo-mmkv`                  | `mmkv`                 | sync  | `react-native-mmkv` 3 or 4                  |
 | AsyncStorage          | `@priemskiyyy/silo-async-storage`         | `asyncStorage`         | async | `@react-native-async-storage/async-storage` |
 | Expo SecureStore      | `@priemskiyyy/silo-expo-secure-store`     | `secureStore`          | async | `expo-secure-store`                         |
 | react-native-keychain | `@priemskiyyy/silo-react-native-keychain` | `keychain`             | async | `react-native-keychain`                     |

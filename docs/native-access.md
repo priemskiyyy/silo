@@ -178,10 +178,11 @@ server.native.default === client; // true
 ```
 
 `native` is typed as the part of the client the adapter calls, `get`, `set`,
-`del` and `keys`, so the adapter depends on no client package. For anything
-else, such as an `expire`, call the client you constructed. The store never
-closes a client it did not open: `dispose()` on such an adapter releases
-nothing, and quitting the client stays your call.
+`del` and `keys`, so the adapter depends on no client package. `mmkv()` keeps
+the type of the instance you pass, because MMKV 3 and 4 remove a key by
+different names. For anything else, such as an `expire`, call the client you
+constructed. The store never closes a client it did not open: `dispose()` on
+such an adapter releases nothing, and quitting the client stays your call.
 
 ## What a native write bypasses
 
